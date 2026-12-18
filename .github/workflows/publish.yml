@@ -1,0 +1,30 @@
+name: Publish Thikra Hub
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Download the latest page
+        run: |
+          mkdir site
+          curl -fsS "https://qxdgzkywxukpquqzvdkd.supabase.co/functions/v1/hub-file?name=index.html" -o site/index.html
+          test -s site/index.html
+          grep -q "Thikra Hub" site/index.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4
