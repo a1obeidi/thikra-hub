@@ -114,7 +114,20 @@ h1,h2{text-wrap:balance}
 .lim .set{display:flex;align-items:center;gap:8px}.lim input{width:72px;border:1px solid var(--line);background:var(--p2);border-radius:12px;padding:8px 12px;text-align:right;font-weight:700;font-size:16px}
 .lim input[aria-invalid=true]{border-color:var(--late)}.lim .fx{grid-column:1/-1;margin:0}
 .acts{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:16px}
-.bottom{display:none}
+.note{background:var(--soonb);color:var(--ink);border-radius:12px;padding:12px 16px;margin-bottom:14px;font-size:13px;max-width:none}.note b{color:var(--soon)}
+.ph{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:flex-start;justify-content:space-between}
+.list.nomoney .row{grid-template-columns:minmax(150px,1.4fr) minmax(0,.9fr) minmax(0,1.2fr) minmax(0,.8fr) minmax(0,.8fr) 90px}
+.list.des .row{grid-template-columns:minmax(160px,1.5fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,.8fr)}
+.list.wait .row{grid-template-columns:minmax(160px,1.4fr) minmax(0,1.3fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,.8fr)}
+.tnums{display:flex;flex-wrap:wrap;gap:8px 24px;margin:12px 0}.tnums div{font-size:12px;color:var(--mut)}.tnums b{display:block;font-size:28px;line-height:1.1;color:var(--ink)}.tnums .late b{color:var(--late)}
+.dtable.sm td,.dtable.sm th{padding:8px}.dtable.sm td.n{font-size:15px}.dtable tr.z td{color:var(--mut)}.dtable td .btn{padding:4px 12px}
+.ship{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.6fr) 176px;gap:4px 16px;align-items:center;padding:12px 8px;border-bottom:1px solid var(--line);border-radius:10px;text-decoration:none;color:inherit}
+.ship:hover{background:var(--p2)}.ship .tags{display:flex;flex-wrap:wrap;gap:8px}.gh{display:flex;gap:8px;align-items:baseline;margin:16px 0 4px;font-size:14px;font-weight:700}.gh span{font-weight:400}.gh.late{color:var(--late)}
+.days{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;margin-top:12px}
+.day{border:1px solid transparent;background:none;border-radius:12px;padding:8px 0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}.day:hover{background:var(--p2)}.day.on{background:var(--tint);border-color:var(--or)}
+.day .pair{display:flex;align-items:flex-end;gap:4px;height:72px}.day i{display:block;width:12px;border-radius:4px 4px 0 0;min-height:2px}.day span{font-size:11px;color:var(--mut);white-space:nowrap}.day.on span{color:var(--ink);font-weight:700}
+.tl{display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 16px;padding:8px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit;border-radius:10px}.tl:hover{background:var(--p2)}.tl time{color:var(--mut)}.tl.nt{grid-template-columns:minmax(0,1fr)}
+.pm{display:none}.bottom{display:none}
 [dir=auto]{unicode-bidi:plaintext}
 @media (max-width:900px){.grid2,.op-grid{grid-template-columns:minmax(0,1fr)}.op-side{position:static;order:-1}}
 @media (max-width:760px){.app{grid-template-columns:minmax(0,1fr)}.side{display:none}.main{padding:14px 12px 100px}.hero{display:block}.hero .v{font-size:58px;margin-bottom:12px}
@@ -122,6 +135,10 @@ h1,h2{text-wrap:balance}
  .list .head{display:none}.list .row{grid-template-columns:minmax(0,1fr) auto}.list .row>div:nth-child(n+3):not(:nth-child(6)){display:none}
  .fun .fr{grid-template-columns:96px minmax(0,1fr) 84px}.hm{display:none}
  .bottom{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--side);border-top:1px solid var(--line);z-index:10;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+ .list.nomoney .row,.list.des .row,.list.wait .row{grid-template-columns:minmax(0,1fr) auto}.list.des .row>div:nth-child(6),.list.wait .row>div:nth-child(n+3){display:none}
+ .list.des .row>div:nth-child(2),.list.wait .row>div:nth-child(2){display:none}.list.des .row>div:nth-child(n+3):nth-child(-n+5),.list.wait .row>div:nth-child(3){display:block}
+ .list.des .row>div:nth-child(5){order:1}.list.des .row>div:nth-child(3){order:2}.list.des .row>div:nth-child(4){order:3}.pm{display:block}
+ .ship{grid-template-columns:minmax(0,1fr)}.days{grid-template-columns:repeat(7,minmax(0,1fr))}.day.far{display:none}
  .bottom .nav{flex-direction:column;gap:4px;font-size:11.5px;font-weight:600;padding:8px 2px;justify-content:center;flex:1}.bottom .nav.on{background:var(--tint);color:var(--or)}}
 </style>
 </head>
@@ -153,8 +170,14 @@ const ICON = {
   now: '<svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>',
   orders: '<svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10"/></svg>',
   prod: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="11" height="6" rx="2"/></svg>',
+  teams: '<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.3 5 2.7 5 5.8"/></svg>',
+  shipping: '<svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg>',
+  reports: '<svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>',
+  more: '<svg viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg>',
   limits: '<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>' };
 const isOwner = () => me?.role === 'owner';
+const seesAll = () => ['owner', 'founder', 'finance', 'manager'].includes(me?.role), seesMoney = () => ['owner', 'founder', 'finance'].includes(me?.role);
+const ROLE = { owner: 'Owner', founder: 'Founder', finance: 'Finance', manager: 'Manager', leader: 'Team leader', designer: 'Designer' };
 
 let D = null, S = { homeK: null, seg: 'open', q: '', stage: null, batch: null }, me = null, loadErr = null;
 let theme = 'light'; try { theme = localStorage.getItem('hub-theme') || 'light'; } catch (e) {}
@@ -169,33 +192,57 @@ async function fetchAll(table, cols, order) {
   }
   return out;
 }
+async function fetchMoney() {
+  const out = [];
+  for (let from = 0; ; from += 1000) {
+    const { data, error } = await sb.rpc('order_money').order('id').range(from, from + 999);
+    if (error) throw error; out.push(...data); if (data.length < 1000) break;
+  }
+  return out;
+}
+const bday = t => new Date(new Date(t).getTime() + 108e5).toISOString().slice(0, 10);
+async function fetchEvents(from, to) {   // status changes between two Baghdad days
+  const out = [];
+  for (let i = 0; ; i += 1000) {
+    const { data, error } = await sb.from('events').select('id, at, order_id, unit_id, what, from_value, to_value, by_user, source').in('what', ['Design status', 'Status'])
+      .gte('at', from + 'T00:00:00+03:00').lt('at', shift(to, 1) + 'T00:00:00+03:00').order('id', { ascending: false }).range(i, i + 999);
+    if (error) throw error; out.push(...data); if (data.length < 1000) break;
+  }
+  out.forEach(e => e.day = bday(e.at));
+  return out.sort((a, b) => a.at < b.at ? -1 : a.at > b.at ? 1 : a.id - b.id);
+}
 async function load() {
-  const [orders, units, b, l] = await Promise.all([
+  const [orders, units, b, l, des, cash] = await Promise.all([
     fetchAll('v_orders', '*', 'order_date'), fetchAll('v_units', '*', 'order_date'),
     sb.from('batches').select('*').order('upload_date', { ascending: false, nullsFirst: false }),
-    sb.from('stage_limits').select('*').order('sort')]);
+    sb.from('stage_limits').select('*').order('sort'),
+    sb.from('designers').select('id, name, active, team, is_leader').order('name'), seesMoney() ? fetchMoney() : []]);
+  if (des.error) throw des.error;
   if (b.error) throw b.error; if (l.error) throw l.error;
-  const today = todayStr();
+  const today = todayStr(), cashOf = Object.fromEntries(cash.map(m => [m.id, m]));
   orders.forEach(o => {
+    if (seesMoney()) Object.assign(o, cashOf[o.id]);
     o.open = !DONE.includes(o.main_status);
     o.age = o.clock_start ? dd(today, o.clock_start) : null;
     o.left = o.due_date ? dd(o.due_date, today) : null;
     o.inStatus = o.status_since ? dd(today, String(o.status_since).slice(0, 10)) : null;
     o.door = o.delivered_on && o.clock_start ? dd(o.delivered_on, o.clock_start) : null;
   });
-  D = { orders, units, batches: b.data, limits: l.data, limit: Object.fromEntries(l.data.map(x => [x.stage, x.days])), today, at: new Date(), byId: Object.fromEntries(orders.map(o => [o.id, o])) };
+  const mainAt = orders.reduce((m, o) => o.status_since > m ? o.status_since : m, '');
+  D = { orders, units, designers: des.data, mainAt, batches: b.data, limits: l.data, limit: Object.fromEntries(l.data.map(x => [x.stage, x.days])), today, at: new Date(), byId: Object.fromEntries(orders.map(o => [o.id, o])) };
 }
 const F = {
   late: o => o.open && !o.on_hold && o.left != null && o.left < 0,
   soon: o => o.open && !o.on_hold && o.left != null && o.left >= 0 && o.left <= 3,
   hold: o => o.open && o.on_hold,
   nodate: o => o.open && !o.on_hold && o.left == null,
-  stagelate: o => o.open && o.max_late_days > 0,
+  stagelate: o => o.open && !o.on_hold && o.max_late_days > 0,
   door_over: o => o.open && !o.on_hold && o.age != null && o.age > TARGET && o.main_status !== 'Waiting for Photos' && o.main_status !== 'Photo Received',
   door_risk: o => o.open && !o.on_hold && o.age != null && o.age > TARGET - 3 && o.age <= TARGET && o.main_status !== 'Waiting for Photos' && o.main_status !== 'Photo Received',
   cl_old: o => o.open && o.order_date && dd(D.today, o.order_date) >= 60,
   cl_photos: o => o.main_status === 'Waiting for Photos' && (o.inStatus ?? dd(D.today, o.order_date)) >= 30,
   cl_boxy: o => o.open && /deliver/i.test(o.boxy_status || '') && !/delivery/i.test(o.boxy_status || ''),
+  cl_return: o => o.open && /return|راجع|cancel/i.test(o.boxy_status || '') && o.main_status !== 'Returned',
   cl_printed: o => o.main_status === 'Printed' && o.inStatus != null && o.inStatus >= 7,
   cl_nobatch: o => /^Sent to/.test(o.main_status || '') && !o.has_batch,
   cl_returned: o => o.main_status === 'Returned',
@@ -204,6 +251,7 @@ const CLEAN = [
   ['cl_old', 'Open for 60+ days since the order date', 'Probably delivered, canceled or forgotten. Fix the status in Main.'],
   ['cl_photos', 'Waiting for photos for 30+ days', 'Ask the customer once more, or cancel.'],
   ['cl_boxy', 'Boxy says delivered, Main does not', 'Set Delivered in Main.'],
+  ['cl_return', 'Boxy says returned or canceled, Main does not', 'Call the customer and set the right status in Main.'],
   ['cl_printed', 'Printed 7+ days ago, not shipped', 'Find the book: ship it or fix the status.'],
   ['cl_nobatch', 'At the printer with no batch', 'Add the batch in Main so printer delays are counted.'],
   ['cl_returned', 'Returned, no decision yet', 'Decide: reship, refund or cancel, and set that status in Main.']];
@@ -212,26 +260,44 @@ const LISTNAME = { late: 'Late (past the promised date)', soon: 'Due in the next
 
 /* ---------- shell ---------- */
 function shell() {
-  const navs = [['now', 'Now', ICON.now], ['orders', 'Orders', ICON.orders], ['production', 'Production', ICON.prod], ...(isOwner() ? [['limits', 'Limits', ICON.limits]] : [])];
-  const n = (cls) => navs.map(([k, l, i]) => `<a class="nav" data-r="${k}" href="#/${k}">${i}<span>${l}</span></a>`).join('');
+  const navs = pages();
+  const n = list => list.map(([k, l, i]) => `<a class="nav" data-r="${k}" href="#/${k}">${i}<span>${l}</span></a>`).join('');
   $('#root').innerHTML = `<div class="app"><aside class="side"><div class="brand"><div class="logo">ذ</div><div><b>Thikra Hub</b><span>Production, live</span></div></div>
-    ${n()}<div class="me"><b>${esc(me.email)}</b><br><button class="btn" id="th">${theme === 'dark' ? 'Light mode' : 'Dark mode'}</button> <button class="btn" id="so">Sign out</button></div></aside>
+    ${n(navs)}<div class="me"><b>${esc(me.name || me.email)}</b><br>${esc(ROLE[me.role] || '')}<br><button class="btn" id="th">${theme === 'dark' ? 'Light mode' : 'Dark mode'}</button> <button class="btn" id="so">Sign out</button></div></aside>
     <main class="main"><div class="top"><h1 id="pt"></h1><div class="sync"><span class="dot" id="ld"></span><span id="lt">connecting…</span><button class="btn" id="rf">Refresh</button></div></div><div id="page"></div></main></div>
-    <nav class="bottom">${n()}</nav>`;
+    <nav class="bottom">${n([...navs.slice(0, navs.length > 4 ? 4 : 3), ['more', 'More', ICON.more]])}</nav>`;
   $('#so').onclick = () => sb.auth.signOut();
   $('#rf').onclick = () => refresh(true);
-  $('#th').onclick = () => { theme = theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = theme; try { localStorage.setItem('hub-theme', theme); } catch (e) {} $('#th').textContent = theme === 'dark' ? 'Light mode' : 'Dark mode'; };
+  $('#th').onclick = flipTheme;
+}
+function flipTheme() { theme = theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = theme; try { localStorage.setItem('hub-theme', theme); } catch (e) {} $$('#th, #th2').forEach(b => b.textContent = theme === 'dark' ? 'Light mode' : 'Dark mode'); }
+function pages() {
+  if (!seesAll()) return [['teams', me.role === 'leader' ? 'My team' : 'My designs', ICON.teams], ['orders', 'Orders', ICON.orders], ['reports', 'Reports', ICON.reports]];
+  return [['now', 'Now', ICON.now], ['orders', 'Orders', ICON.orders], ['teams', 'Teams', ICON.teams], ['shipping', 'Shipping', ICON.shipping],
+    ['production', 'Production', ICON.prod], ['reports', 'Reports', ICON.reports], ...(isOwner() ? [['limits', 'Limits', ICON.limits]] : [])];
+}
+function pMore() {
+  $('#pt').textContent = 'More';
+  $('#page').innerHTML = `<div class="panel">${pages().slice(pages().length > 4 ? 4 : 3).map(([k, l, i]) => `<a class="nav" href="#/${k}">${i}<span>${l}</span></a>`).join('')}
+    <div class="acts"><button class="btn" id="th2">${theme === 'dark' ? 'Light mode' : 'Dark mode'}</button><button class="btn" id="so2">Sign out</button></div><p class="mut">Signed in as ${esc(me.email)}</p></div>`;
+  $('#th2').onclick = flipTheme; $('#so2').onclick = () => sb.auth.signOut();
+}
+// Until Main's own edits reach the database, say how far the statuses go.
+function freshNote() {
+  if (!D.mainAt || Date.now() - new Date(D.mainAt) < 36e5) return '';
+  return `<p class="note"><b>Statuses from Main are up to ${ft(D.mainAt)}.</b> Changes made in Main or on the scan page after that aren't in the Hub yet. Design statuses from the designer app are live.</p>`;
 }
 function setLive(ok) { const d = $('#ld'), t = $('#lt'); if (!d) return; d.className = 'dot' + (ok ? '' : ' warn');
   t.textContent = (ok ? 'Live' : 'Reconnecting') + (D ? ' · data from ' + D.at.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : ''); }
 
 function orderRows(rows, opts = {}) {
   if (!rows.length) return `<p class="msg">${esc(opts.empty || 'No orders here. That is good news.')}</p>`;
-  return `<div class="list"><div class="row head"><div>Order</div><div>Status</div><div>Design / stage</div><div>Designer</div><div>Promised</div><div class="r">${esc(opts.col || 'Days open')}</div><div class="r">Remaining</div></div>
+  const cash = seesMoney();
+  return `<div class="list${cash ? '' : ' nomoney'}"><div class="row head"><div>Order</div><div>Status</div><div>Design / stage</div><div>Designer</div><div>Promised</div><div class="r">${esc(opts.col || 'Days open')}</div>${cash ? '<div class="r">Remaining</div>' : ''}</div>
   ${rows.map(o => `<a class="row" href="#/order/${encodeURIComponent(o.id)}"><div><span class="code">${esc(o.id)}</span> <span dir="auto">${esc(o.customer_name || '')}</span></div>
     <div>${st(o.main_status)}</div><div class="mut">${esc(o.design_statuses || '')}${o.stage && o.stage !== 'Done' ? ' · ' + esc(o.stage) : ''}</div><div>${esc(o.designer || '')}</div>
     <div>${o.on_hold ? '<span class="tag">On hold</span>' : o.left == null ? '<span class="mut">—</span>' : `<span class="tag ${o.left < 0 ? 'late' : o.left <= 3 ? 'soon' : ''}">${o.left < 0 ? -o.left + 'd late' : o.left === 0 ? 'Today' : fd(o.due_date)}</span>`}</div>
-    <div class="r">${opts.col === 'In status' ? (o.inStatus != null ? o.inStatus + 'd' : '—') : (o.age != null && o.open ? o.age + 'd' : '—')}</div><div class="r">${money(o.remaining)}</div></a>`).join('')}</div>`;
+    <div class="r">${opts.col === 'In status' ? (o.inStatus != null ? o.inStatus + 'd' : '—') : (o.age != null && o.open ? o.age + 'd' : '—')}</div>${cash ? `<div class="r">${money(o.remaining)}</div>` : ''}</a>`).join('')}</div>`;
 }
 
 /* ---------- NOW ---------- */
@@ -260,12 +326,12 @@ function goalPanel(open) {
     <div class="legend" style="margin-top:10px"><span><i class="sw" style="background:var(--or)"></i>Within the ${TARGET}-day goal</span><span><i class="sw" style="background:var(--line)"></i>Over the goal</span></div></div>`;
 }
 function stagePanel() {
-  const act = D.units.filter(u => u.stage && u.stage !== 'Done' && !DONE.includes(u.main_status));
+  const all = D.units.filter(u => u.stage && u.stage !== 'Done' && !DONE.includes(u.main_status)), act = all.filter(u => u.design_status !== 'Customer Delay');
   const keys = [...STAGES.filter(s => act.some(u => u.stage === s)), ...[...new Set(act.map(u => u.stage))].filter(s => !STAGES.includes(s))];
   const rows = keys.map(k => { const inS = act.filter(u => u.stage === k), late = inS.filter(u => Number(u.late_days) > 0);
     const limit = D.limit[k] ?? null;
     return { k, n: inS.length, late: late.length, worst: late.reduce((m, u) => Math.max(m, Number(u.late_days)), 0), limit }; });
-  return `<div class="panel"><h2>Where orders are stuck</h2><p class="sub">Units in each stage now. Red means over that stage's time limit. Tap a stage to see the orders.</p>
+  return `<div class="panel"><h2>Where orders are stuck</h2><p class="sub">Books in each stage now. Red means over that stage's time limit. ${all.length - act.length} books waiting on the customer are left out. Tap a stage to see the orders.</p>
   <table class="dtable"><tr><th>Stage</th><th class="n hm">Limit</th><th class="n">In stage</th><th class="n">Over the limit</th><th class="n">Worst</th></tr>
   ${rows.map(r => `<tr class="click${S.homeK === 'stage:' + r.k ? ' sel' : ''}" data-k="stage:${esc(r.k)}" tabindex="0"><td><b>${esc(r.k)}</b></td><td class="n hm" style="font-size:14px">${r.limit != null ? r.limit + 'd' : '—'}</td>
     <td class="n">${r.n}</td><td class="n" style="color:${r.late ? 'var(--late)' : ''}">${r.late || ''}</td><td class="n" style="font-size:14px;color:${r.worst ? 'var(--late)' : ''}">${r.worst ? r.worst + 'd' : '—'}</td></tr>`).join('')}</table></div>`;
@@ -286,7 +352,7 @@ function pNow() {
   const shipToday = open.filter(o => o.main_status === 'Ship Today');
   let list = '';
   if (S.homeK) {
-    const f = S.homeK.startsWith('stage:') ? (o => D.units.some(u => u.order_id === o.id && u.stage === S.homeK.slice(6))) : S.homeK.startsWith('st:') ? (o => o.main_status === S.homeK.slice(3)) : F[S.homeK];
+    const f = S.homeK.startsWith('stage:') ? (o => D.units.some(u => u.order_id === o.id && u.stage === S.homeK.slice(6) && u.design_status !== 'Customer Delay')) : S.homeK.startsWith('st:') ? (o => o.main_status === S.homeK.slice(3)) : F[S.homeK];
     const base = S.homeK === 'cl_returned' ? D.orders : open;
     const rows = base.filter(f).sort((a, b) => S.homeK.startsWith('stage') || S.homeK === 'stagelate' ? (b.max_late_days || 0) - (a.max_late_days || 0) : (b.age ?? -1) - (a.age ?? -1));
     const name = LISTNAME[S.homeK] || (CLEAN.find(c => c[0] === S.homeK) || [])[1] || S.homeK.replace(/^(stage|st):/, '');
@@ -341,9 +407,9 @@ async function pOrder(id) {
   $('#page').innerHTML = `<div class="sk" style="height:420px"></div>`;
   const [ev, full] = await Promise.all([
     sb.from('events').select('*').eq('order_id', id).order('at', { ascending: false }).limit(300),
-    sb.from('orders').select('extra, customers(*)').eq('id', id).maybeSingle()]);
+    sb.from('orders').select('extra_public, customers(*)').eq('id', id).maybeSingle()]);
   if (ev.error || full.error) { $('#page').innerHTML = `<div class="warnbar">Couldn't load this order: ${esc((ev.error || full.error).message)}. Try Refresh.</div>`; return; }
-  const x = full.data?.extra || {}, c = full.data?.customers || {}, cx = c.extra || {}, units = D.units.filter(u => u.order_id === id).sort((a, b) => a.unit_no - b.unit_no);
+  const x = full.data?.extra_public || {}, c = full.data?.customers || {}, cx = c.extra || {}, units = D.units.filter(u => u.order_id === id).sort((a, b) => a.unit_no - b.unit_no);
   const evs = ev.data || [], when = re => { const e = [...evs].reverse().find(e => e.what === 'Status' && re.test(e.to_value || '')); return e ? ft(e.at) : ''; };
   const ms = (o.main_status || '').toLowerCase();
   const order = ['photo', 'designing', 'sent to', 'printed', 'ship', 'delivered'];
@@ -366,7 +432,7 @@ async function pOrder(id) {
       <div class="jt">${ft(e.at)} · ${esc(e.source)}</div></div></div>`).join('')}</div>` : '<p class="msg">No changes recorded yet.</p>'}</div>
   </div><div class="op-side">
     <div class="panel"><h2>Customer</h2>${kv({ Name: esc(c.name || o.customer_name || ''), Phone: c.phone ? `<a href="tel:${esc(c.phone)}" style="color:var(--or)">${esc(c.phone)}</a>` : '', 'Phone 2': esc(cx['Phone 2'] || ''), Telegram: esc(c.telegram_user || ''), Instagram: esc(cx['Instagram'] || ''), Governorate: esc(cx['Governorate'] || o.governorate || ''), Address: esc(cx['Address'] || ''), 'Orders so far': esc(cx['Orders'] || '') })}</div>
-    <div class="panel"><h2>Money</h2>${kv({ Total: money(o.total_price), 'Down payment': money(o.down_payment), 'Final payment': money(o.final_payment), Remaining: `<b>${money(o.remaining)}</b>`, Upsells: esc(o.upsells || '') })}</div>
+    ${seesMoney() ? `<div class="panel"><h2>Money</h2>${kv({ Total: money(o.total_price), 'Down payment': money(o.down_payment), 'Final payment': money(o.final_payment), Remaining: `<b>${money(o.remaining)}</b>`, Upsells: esc(o.upsells || '') })}</div>` : ''}
     <div class="panel"><h2>Dates</h2>${kv({ Ordered: fd(o.order_date), 'Clock started': o.clock_start ? fd(o.clock_start) : '', Promised: o.due_date ? fd(o.due_date) : '', Delivered: o.delivered_on ? fd(o.delivered_on) : '', 'Boxy status': esc(o.boxy_status || '') })}</div>
   </div></div>`;
 }
@@ -410,6 +476,128 @@ function pProduction() {
   $('#blx') && ($('#blx').onclick = () => { S.batch = null; pProduction(); });
 }
 
+/* ---------- TEAMS: what is late first, then who has it, then every design ---------- */
+const DS = [['Not Started', 'var(--mut)'], ['Designing', 'var(--or)'], ['Design Sent', 'var(--vio)'], ['Customer Edits', 'var(--amber)'], ['Approved', 'var(--ok)'], ['Uploaded', 'var(--teal)'], ['Customer Delay', 'var(--line)']];
+const days = n => n + (n === 1 ? ' day' : ' days');
+function designs() {
+  return D.units.filter(u => u.main_status === 'Designing').map(u => {
+    const o = D.byId[u.order_id] || {}, hold = u.design_status === 'Customer Delay', over = !hold && u.stage !== 'Batch' && u.late_days > 0 ? u.late_days : 0;
+    return { u, o, hold, over, ds: u.design_status || 'Not Started', late: over > 0, soon: !hold && !over && o.left != null && o.left <= 3, ns: !u.design_status || u.design_status === 'Not Started',
+      since: u.design_since ? Math.max(0, dd(D.today, u.design_since)) : null };
+  });
+}
+const TF = [['late', 'Late', r => r.late], ['soon', 'Promised within 3 days', r => r.soon], ['hold', 'Waiting on customer', r => r.hold], ['ns', 'Not started', r => r.ns], ['all', 'All', () => true]];
+function pTeams() {
+  const own = me.role === 'designer', all = designs();
+  $('#pt').textContent = own ? 'My designs' : me.role === 'leader' ? 'My team' : 'Teams';
+  const teams = [...new Set(D.designers.filter(d => d.team).map(d => d.team))].sort().filter(t => seesAll() || (me.role === 'leader' && t === D.designers.find(d => d.id === me.designer_id)?.team));
+  const none = all.filter(r => !r.u.designer_id), T = S.team, W = S.who;
+  const scope = all.filter(r => W ? r.u.designer_id === W : T === '-' ? !r.u.designer_id : T ? r.u.team === T : true);
+  if (!S.tf) S.tf = scope.some(r => r.late) ? 'late' : 'all';
+  const c = (rs, k) => rs.filter(TF.find(f => f[0] === k)[2]).length;
+  const nums = rs => `<div class="tnums"><div class="${c(rs, 'late') ? 'late' : ''}"><b>${c(rs, 'late')}</b>Late</div><div><b>${c(rs, 'soon')}</b>Promised within 3 days</div><div><b>${c(rs, 'hold')}</b>Waiting on customer</div><div><b>${rs.length}</b>Active designs</div></div>
+    ${rs.length ? `<div class="pbar">${DS.map(([k, col]) => { const n = rs.filter(r => r.ds === k).length; return n ? `<i style="flex:${n};background:${col}" title="${k}: ${n}"></i>` : ''; }).join('')}</div>
+    <div class="legend" style="margin-top:8px">${DS.map(([k, col]) => { const n = rs.filter(r => r.ds === k).length; return n ? `<span><i class="sw" style="background:${col}"></i>${k} ${n}</span>` : ''; }).join('')}</div>` : ''}`;
+  const card = t => { const rs = all.filter(r => r.u.team === t), mem = D.designers.filter(d => d.team === t && d.active).map(d => ({ d, rs: rs.filter(r => r.u.designer_id === d.id) })).sort((a, b) => c(b.rs, 'late') - c(a.rs, 'late') || b.rs.length - a.rs.length);
+    return `<div class="panel"><h2>${esc(t)} · ${esc(D.designers.find(d => d.team === t && d.is_leader)?.name || 'no leader')}</h2>${nums(rs)}
+      <table class="dtable sm" style="margin-top:12px"><tr><th>Designer</th><th class="n">Late</th><th class="n">Not started</th><th class="n hm">Waiting</th><th class="n">Active</th></tr>
+      ${mem.map(({ d, rs }) => `<tr class="click${W === d.id ? ' sel' : ''}" data-who="${d.id}" tabindex="0"><td><b>${esc(d.name)}</b></td><td class="n" style="color:${c(rs, 'late') ? 'var(--late)' : 'var(--mut)'}">${c(rs, 'late')}</td><td class="n">${c(rs, 'ns')}</td><td class="n hm">${c(rs, 'hold')}</td><td class="n">${rs.length}</td></tr>`).join('')}</table></div>`; };
+  const noneLate = c(none, 'late');
+  $('#page').innerHTML = (seesAll() && none.length ? `<div class="panel ph"><div><h2>${none.length} designs need a designer</h2><p class="sub" style="margin:0">${noneLate ? `<b style="color:var(--late)">${noneLate} are past the ${days(D.limit['Assign a designer'])} limit.</b> ` : ''}Assign them in Main.</p></div><button class="btn pri" id="tn">Show them</button></div>` : '')
+    + (own ? `<div class="panel"><h2>Right now</h2>${nums(all)}</div>` : `<div class="${teams.length > 1 ? 'grid2' : ''}">${teams.map(card).join('')}</div>`)
+    + `<div class="panel" id="tl"></div>`;
+  const draw = () => {
+    const f = TF.find(x => x[0] === S.tf), q = (S.tq || '').trim().toLowerCase(), wait = S.tf === 'hold';
+    const rows = scope.filter(r => f[2](r) && (!q || [r.u.id, r.u.customer_name, r.u.designer].join(' ').toLowerCase().includes(q)))
+      .sort((a, b) => wait ? (b.since ?? -1) - (a.since ?? -1) : b.over - a.over || (a.o.left ?? 1e9) - (b.o.left ?? 1e9));
+    const who = W ? D.designers.find(d => d.id === W)?.name : T === '-' ? 'No designer yet' : T || (own ? 'My designs' : seesAll() ? 'All designs' : 'Team designs'), old = wait ? rows.filter(r => r.since >= 7).length : 0;
+    const prom = r => r.hold ? '<span class="tag">On hold</span>' : r.o.left == null ? '<span class="mut">—</span>' : `<span class="tag ${r.o.left < 0 ? 'late' : r.o.left <= 3 ? 'soon' : ''}">${r.o.left < 0 ? -r.o.left + 'd late' : r.o.left === 0 ? 'Today' : fd(r.o.due_date)}</span>`;
+    const name = r => `<div><span class="code">${esc(r.o.unit_count > 1 ? r.u.id : r.u.order_id)}</span> <span dir="auto">${esc(r.u.customer_name || '')}</span>${own ? '' : `<span class="pm mut">${esc(r.u.designer || 'No designer yet')}</span>`}</div>`;
+    $('#tr').innerHTML = `<p class="sub">${wait ? `Each of these needs a message to the customer. Longest wait first.${old ? ` <b style="color:var(--late)">${old} waited a week or more.</b>` : ''}` : S.tf === 'late' ? 'Over the time limit of the stage they are in. Most overdue first.' : 'Late first, then by promised date.'} ${rows.length} ${rows.length === 1 ? 'design' : 'designs'}${rows.length > 300 ? ', showing 300' : ''}.</p>` + (!rows.length ? `<p class="msg">${q ? 'No design matches that search.' : S.tf === 'late' ? 'Nothing is late here.' : 'No designs here right now.'}</p>` : wait
+      ? `<div class="list wait"><div class="row head"><div>Design</div><div>Contact</div><div>Waiting</div><div>Designer</div><div>Promised</div></div>${rows.slice(0, 300).map(r => `<a class="row" href="#/order/${encodeURIComponent(r.u.order_id)}">${name(r)}<div class="mut">${esc(r.o.phone || '—')}</div><div>${r.since == null ? '<span class="mut">Not recorded</span>' : `<span class="tag ${r.since >= 7 ? 'late' : ''}">${days(r.since)}</span>`}</div><div>${esc(r.u.designer || '—')}</div><div class="mut">${fd(r.o.due_date)}</div></a>`).join('')}</div>`
+      : `<div class="list des"><div class="row head"><div>Design</div><div>Designer</div><div>Design status</div><div>Over the limit</div><div>Promised</div><div>In this status</div></div>${rows.slice(0, 300).map(r => `<a class="row" href="#/order/${encodeURIComponent(r.u.order_id)}">${name(r)}<div>${esc(r.u.designer || '—')}</div><div><span class="st s-design">${esc(r.ds)}</span></div><div>${r.over ? `<span class="tag late">${days(r.over)}</span>` : '<span class="mut">—</span>'}</div><div>${prom(r)}</div><div class="mut">${r.since == null ? '—' : days(r.since)}</div></a>`).join('')}</div>`);
+    $('#tw').textContent = who;
+  };
+  $('#tl').innerHTML = `<div class="ph"><h2 id="tw"></h2>${T || W ? '<button class="btn" id="tx">Show everyone</button>' : ''}</div>
+    <div class="segs" style="margin-top:8px">${TF.map(([k, l]) => `<button class="btn${S.tf === k ? ' on' : ''}" data-tf="${k}">${l} · ${c(scope, k)}</button>`).join('')}</div>
+    <input class="search" id="tq" type="search" placeholder="Search MS code, customer or designer" aria-label="Search designs" value="${esc(S.tq || '')}" autocomplete="off"><div id="tr"></div>`;
+  const pick = (t, w) => { S.team = t; S.who = w; S.tf = null; pTeams(); $('#tl').scrollIntoView({ block: 'start' }); };
+  $$('#page [data-tf]').forEach(b => b.onclick = () => { S.tf = b.dataset.tf; $$('#page [data-tf]').forEach(x => x.classList.toggle('on', x === b)); draw(); });
+  $$('#page [data-who]').forEach(el => { const go = () => W === +el.dataset.who ? pick(null, null) : pick(null, +el.dataset.who); el.onclick = go; el.onkeydown = e => { if (e.key === 'Enter') go(); }; });
+  $('#tn') && ($('#tn').onclick = () => pick('-', null)); $('#tx') && ($('#tx').onclick = () => pick(null, null));
+  $('#tq').oninput = e => { S.tq = e.target.value; draw(); };
+  draw();
+}
+
+/* ---------- SHIPPING: left from earlier days, then today's, then what Boxy has ---------- */
+function pShipping() {
+  $('#pt').textContent = 'Shipping';
+  const ship = D.orders.filter(o => D.units.some(u => u.order_id === o.id && u.main_status === 'Ship Today')).map(o => ({ o, us: D.units.filter(u => u.order_id === o.id), since: o.status_since ? bday(o.status_since) : null }));
+  const byDue = (a, b) => (a.o.due_date || '9999').localeCompare(b.o.due_date || '9999'), late = ship.filter(x => x.since && x.since < D.today).sort((a, b) => a.since.localeCompare(b.since) || byDue(a, b)), now = ship.filter(x => !late.includes(x)).sort(byDue);
+  const boxy = D.orders.filter(o => ['Shipped', 'In Delivery'].includes(o.main_status)).sort((a, b) => (b.inStatus ?? -1) - (a.inStatus ?? -1));
+  const row = ({ o, us, since }) => { const wait = us.filter(u => !['Ship Today', 'Shipped', 'In Delivery', ...DONE].includes(u.main_status)), add = [o.has_magnets && 'magnets', o.has_postcards && 'postcards'].filter(Boolean), t = [];
+    if (wait.length) t.push(`<span class="tag late">Not ready: ${wait.map(u => esc(u.id) + ' (' + esc(u.main_status) + ')').join(', ')}</span>`);
+    if (add.length) t.push(`<span class="tag soon">Add the ${add.join(' and ')}</span>`);
+    if (us.length > 1) t.push(`<span class="tag">${us.length} books, one shipment</span>`);
+    if (o.boxy_id === null) t.push('<span class="tag soon">No Boxy ID in Main</span>');
+    if (since && since < D.today) t.push(`<span class="tag late">Waiting since ${fd(since)}</span>`);
+    return `<a class="ship" href="#/order/${encodeURIComponent(o.id)}"><div><span class="code">${esc(o.id)}</span> <span dir="auto">${esc(o.customer_name || '')}</span><div class="mut" dir="auto">${esc(o.governorate || '')}</div></div><div class="tags">${t.join('')}</div>
+      <div>${o.left == null ? '' : `<span class="tag ${o.left < 0 ? 'late' : o.left <= 3 ? 'soon' : ''}">${o.left < 0 ? 'Promised ' + fd(o.due_date) + ', ' + -o.left + 'd late' : o.left === 0 ? 'Promised today' : 'Promised ' + fd(o.due_date)}</span>`}</div></a>`; };
+  $('#page').innerHTML = freshNote() + `<div class="panel hero"><div><div class="k">Orders to ship</div><div class="v">${ship.length}</div></div><div class="pills">
+      <div class="pill static${late.length ? ' late' : ''}"><b>${late.length}</b><span>Left from an earlier day</span></div><div class="pill static"><b>${now.length}</b><span>Set today</span></div>
+      <div class="pill static good"><b id="sn">…</b><span>Shipped today</span></div><div class="pill static"><b>${boxy.length}</b><span>With Boxy now</span></div></div></div>
+    <div class="panel"><h2>To ship</h2><p class="sub">Orders on Ship Today, oldest first. Scanning stays on the scan page; this page only shows the orders.</p>
+      ${ship.length ? '<input class="search" id="sq" type="search" placeholder="Search MS code, name or city" aria-label="Search orders to ship" autocomplete="off"><div id="sl"></div>' : '<p class="msg">Nothing is on Ship Today. Orders appear here when their status in Main is set to Ship Today.</p>'}</div>
+    <div class="panel"><h2>With Boxy</h2><p class="sub">${boxy.length ? `${boxy.length} orders handed over and not delivered yet, longest first.` : 'No orders are with Boxy right now.'}</p>${boxy.length ? orderRows(boxy, { col: 'In status' }) : ''}</div>`;
+  const draw = () => { const q = (S.sq || '').trim().toLowerCase(), m = x => !q || [x.o.id, x.o.customer_name, x.o.governorate].join(' ').toLowerCase().includes(q), a = late.filter(m), b = now.filter(m);
+    $('#sl').innerHTML = (a.length ? `<div class="gh late">Left from an earlier day <span>${a.length}</span></div>${a.map(row).join('')}` : '') + (b.length ? `<div class="gh">Set today <span class="mut">${b.length}</span></div>${b.map(row).join('')}` : '') || '<p class="msg">No order matches that search.</p>'; };
+  if (ship.length) { $('#sq').value = S.sq || ''; $('#sq').oninput = e => { S.sq = e.target.value; draw(); }; draw(); }
+  const at = D;
+  fetchEvents(D.today, D.today).then(ev => { if (D === at && $('#sn')) $('#sn').textContent = new Set(ev.filter(e => e.what === 'Status' && /^shipped/i.test(e.to_value || '')).map(e => e.order_id)).size; }).catch(() => { if ($('#sn')) $('#sn').textContent = '—'; });
+}
+
+/* ---------- REPORTS: pick a day, see design and shipping for that day ---------- */
+async function pReports() {
+  $('#pt').textContent = 'Reports';
+  const all = seesAll(), end = S.repEnd || D.today, start = shift(end, -13); S.day = S.day && S.day >= start && S.day <= end ? S.day : end;
+  const key = end + D.at.getTime();
+  if (S.repKey !== key) {
+    if (!$('#rp')) $('#page').innerHTML = '<div class="sk" style="height:160px;margin-bottom:14px"></div><div class="sk" style="height:320px"></div>';
+    try { S.ev = await fetchEvents(shift(start, -14), end); S.repKey = key; }
+    catch (e) { if (location.hash.startsWith('#/reports')) { $('#page').innerHTML = `<div class="warnbar">Couldn't load the reports: ${esc(e.message)}</div><button class="btn pri" id="ra">Try again</button>`; $('#ra').onclick = pReports; } return; }
+    if (!location.hash.startsWith('#/reports')) return;
+  }
+  const uOf = S.uOf && S.uAt === D ? S.uOf : (S.uAt = D, S.uOf = Object.fromEntries(D.units.map(u => [u.id, u])));
+  const des = S.ev.filter(e => e.what === 'Design status' && e.from_value && !/^assigned/i.test(e.to_value || '') && uOf[e.unit_id]), is = (e, re) => re.test(e.to_value || '');
+  const shipped = S.ev.filter(e => e.what === 'Status' && is(e, /^shipped/i)), uniq = es => [...new Map(es.map(e => [e.order_id, e])).values()];
+  const strip = Array.from({ length: 14 }, (_, i) => shift(start, i)).map(d => ({ d, a: des.filter(e => e.day === d && is(e, /^design sent/i)).length, b: all ? uniq(shipped.filter(e => e.day === d)).length : 0 }));
+  const mx = Math.max(1, ...strip.map(x => Math.max(x.a, x.b))), day = S.day, dn = d => d === D.today ? 'Today' : `${DOW[pd(d).getUTCDay()]} ${fd(d)}`;
+  const today = des.filter(e => e.day === day), sent = today.filter(e => is(e, /^design sent/i)), up = today.filter(e => is(e, /^uploaded/i)), out = uniq(shipped.filter(e => e.day === day));
+  // still on Ship Today when the day ended
+  const lastOf = {}; S.ev.forEach(e => { if (e.what === 'Status' && e.day <= day) lastOf[e.unit_id || e.order_id] = e; });
+  const left = day === D.today ? D.orders.filter(o => o.main_status === 'Ship Today').map(o => ({ order_id: o.id, at: o.status_since })) : uniq(Object.values(lastOf).filter(e => is(e, /^ship today/i)));
+  const COL = [['Sent', /^design sent/i], ['Edits', /^customer edits/i], ['Approved', /^approved/i], ['Uploaded', /^uploaded/i]];
+  const ids = [...new Set([...D.designers.filter(d => d.team && d.active).map(d => d.id), ...today.map(e => uOf[e.unit_id].designer_id)])].filter(id => id && (all || D.units.some(u => u.designer_id === id)));
+  const rows = ids.map(id => { const es = today.filter(e => uOf[e.unit_id].designer_id === id); return { id, name: D.designers.find(d => d.id === id)?.name || '—', es, n: COL.map(c => es.filter(e => is(e, c[1])).length) }; }).sort((a, b) => b.n[0] - a.n[0] || b.es.length - a.es.length || a.name.localeCompare(b.name));
+  const who = me.role === 'designer' ? rows[0] : rows.find(x => x.id === S.rwho), nm = id => esc(D.byId[id]?.customer_name || '');
+  const line = (e, extra) => `<a class="tl${e.at ? '' : ' nt'}" href="#/order/${encodeURIComponent(e.order_id)}">${e.at ? `<time>${new Date(new Date(e.at).getTime() + 108e5).toISOString().slice(11, 16)}</time>` : ''}<div><b>${esc(e.unit_id && D.byId[e.order_id]?.unit_count > 1 ? e.unit_id : e.order_id)}</b> <span dir="auto">${nm(e.order_id)}</span>${extra}</div></a>`;
+  const pill = (v, l, cls = '') => `<div class="pill static ${cls}"><b>${v}</b><span>${l}</span></div>`;
+  $('#page').innerHTML = `<div id="rp">${all ? freshNote() : ''}<div class="panel"><div class="ph"><div><h2>Pick a day</h2><div class="legend"><span><i class="sw" style="background:var(--or)"></i>Designs sent to customers</span>${all ? '<span><i class="sw" style="background:var(--blue)"></i>Orders shipped</span>' : ''}</div></div>
+      <div class="acts" style="margin:0"><button class="btn" id="rb">Earlier</button><button class="btn" id="rn" ${end === D.today ? 'disabled' : ''}>Later</button></div></div>
+      <div class="days">${strip.map((x, i) => `<button class="day${x.d === day ? ' on' : ''}${i < 7 ? ' far' : ''}" data-d="${x.d}" aria-pressed="${x.d === day}" aria-label="${dn(x.d)}: ${x.a} designs sent${all ? `, ${x.b} orders shipped` : ''}"><div class="pair"><i style="height:${x.a / mx * 72}px;background:var(--or)"></i>${all ? `<i style="height:${x.b / mx * 72}px;background:var(--blue)"></i>` : ''}</div><span>${DOW[pd(x.d).getUTCDay()]}</span><span>${pd(x.d).getUTCDate()}</span></button>`).join('')}</div></div>
+    <div class="panel hero"><div style="min-width:160px"><div class="k">${day === D.today ? 'So far today' : 'That day'}</div><div style="font-size:26px;font-weight:700">${dn(day)}</div></div><div class="pills">${pill(sent.length, 'Designs sent')}${pill(up.length, 'Designs uploaded')}${all ? pill(out.length, 'Orders shipped') + pill(left.length, day === D.today ? 'Still to ship' : 'Not shipped that day', left.length && day !== D.today ? 'late' : '') : ''}</div></div>
+    <div class="${all ? 'grid2' : ''}">${me.role === 'designer' ? '' : `<div class="panel"><h2>Designers</h2><p class="sub">Status changes on each designer's books. Tap a name for the full list.</p><table class="dtable sm"><tr><th>Designer</th>${COL.map(([l], i) => `<th class="n${i === 1 ? ' hm' : ''}">${l}</th>`).join('')}</tr>
+      ${rows.map(x => `<tr class="click${who?.id === x.id ? ' sel' : ''}${x.es.length ? '' : ' z'}" data-rw="${x.id}" tabindex="0"><td><b>${esc(x.name)}</b></td>${x.n.map((v, i) => `<td class="n${i === 1 ? ' hm' : ''}">${v || '<span class="mut">0</span>'}</td>`).join('')}</tr>`).join('')}</table></div>`}
+      ${all ? `<div class="panel"><h2>Shipping</h2>${left.length ? `<div class="gh${day === D.today ? '' : ' late'}">${day === D.today ? 'Still to ship' : 'Not shipped that day'} <span>${left.length}</span></div>${left.slice(0, 60).map(e => line({ ...e, at: null, unit_id: null }, e.at ? `<div class="mut">On Ship Today since ${ft(e.at)}</div>` : '')).join('')}` : ''}
+        <div class="gh">Shipped <span class="mut">${out.length}</span></div>${out.length ? out.map(e => line({ ...e, unit_id: null }, `<div class="mut">${esc([e.source, e.by_user].filter(Boolean).join(' · '))}</div>`)).join('') : '<p class="msg">No orders were recorded as shipped.</p>'}</div>` : ''}</div>
+    ${who ? `<div class="panel" id="rt"><div class="ph"><div><h2>${me.role === 'designer' ? 'My changes' : esc(who.name)}</h2><p class="sub">Every design status change, in order.</p></div>${me.role === 'designer' ? '' : '<button class="btn" id="rx">Close</button>'}</div>${who.es.length ? who.es.map(e => line(e, `<div class="mut">${esc(e.from_value)} → <b style="color:var(--ink)">${esc(e.to_value)}</b></div>`)).join('') : '<p class="msg">No design status changes recorded on this day.</p>'}</div>` : ''}</div>`;
+  $$('#page [data-d]').forEach(b => b.onclick = () => { S.day = b.dataset.d; pReports(); });
+  $$('#page [data-rw]').forEach(el => { const go = () => { S.rwho = S.rwho === +el.dataset.rw ? null : +el.dataset.rw; pReports(); if (S.rwho) $('#rt')?.scrollIntoView({ block: 'start' }); }; el.onclick = go; el.onkeydown = e => { if (e.key === 'Enter') go(); }; });
+  $('#rx') && ($('#rx').onclick = () => { S.rwho = null; pReports(); });
+  const step = n => { const e = shift(end, n); S.repEnd = e >= D.today ? null : e; S.day = null; pReports(); };
+  $('#rb').onclick = () => step(-14); $('#rn').onclick = () => step(14);
+}
+
 /* ---------- LIMITS (owner only; the database refuses changes from anyone else) ---------- */
 function pLimits() {
   $('#pt').textContent = 'Limits';
@@ -451,14 +639,20 @@ function pLimits() {
 function route() {
   if (!me) return;
   if (location.hash !== '#/limits') S.limDirty = false;
-  const [, page = 'now', arg] = (location.hash || '#/now').split('/');
-  $$('.nav').forEach(a => a.classList.toggle('on', a.dataset.r === page || (page === 'order' && a.dataset.r === 'orders')));
+  let [, page = '', arg] = location.hash.split('/');
+  if (!['order', 'more'].includes(page) && !pages().some(p => p[0] === page)) page = pages()[0][0];
+  const inMore = !$(`.bottom [data-r="${page === 'order' ? 'orders' : page}"]`);
+  $$('.nav').forEach(a => a.classList.toggle('on', a.dataset.r === page || (page === 'order' && a.dataset.r === 'orders') || (inMore && a.dataset.r === 'more')));
   if (loadErr) { $('#page').innerHTML = `<div class="warnbar">Couldn't load the data: ${esc(loadErr)}</div><button class="btn pri" onclick="refresh(true)">Try again</button>`; return; }
   if (!D) { $('#page').innerHTML = `<div class="sk" style="height:160px;margin-bottom:14px"></div><div class="sk" style="height:320px"></div>`; return; }
   if (page === 'orders') return pOrders();
   if (page === 'order') return pOrder(decodeURIComponent(arg || ''));
   if (page === 'production') return pProduction();
-  if (page === 'limits' && isOwner()) return pLimits();
+  if (page === 'teams') return pTeams();
+  if (page === 'shipping') return pShipping();
+  if (page === 'reports') return pReports();
+  if (page === 'more') return pMore();
+  if (page === 'limits') return pLimits();
   return pNow();
 }
 let busy = false, again = false;
@@ -467,8 +661,8 @@ async function refresh(show) {
   try { if (show && !D) route(); await load(); loadErr = null; } catch (e) { loadErr = e.message || String(e); }
   busy = false; setLive(true);
   if (S.limDirty && location.hash === '#/limits' && $('#lmf')) { if (again) { again = false; refresh(); } return; } // keep limits being edited
-  const typing = document.activeElement && document.activeElement.id === 'q';
-  if (!typing || show) route(); else { const v = $('#q').value; route(); const q = $('#q'); if (q) { q.focus(); q.setSelectionRange(v.length, v.length); } }
+  const tid = ['q', 'tq', 'sq'].find(id => document.activeElement?.id === id);
+  if (!tid || show) route(); else { const v = $('#' + tid).value; route(); const q = $('#' + tid); if (q) { q.focus(); q.setSelectionRange(v.length, v.length); } }
   if (again) { again = false; refresh(); }
 }
 let tmr = null;
@@ -491,8 +685,8 @@ async function boot(session) {
   const { data: ok, error } = await sb.rpc('is_dashboard_user');
   if (error || !ok) { $('#root').innerHTML = `<div class="login"><h1>No access yet</h1><p class="sub">${esc(session.user.email)} is signed in but isn't on the Hub list. Ask an admin to add you.</p><button class="btn" id="so">Sign out</button></div>`; $('#so').onclick = () => sb.auth.signOut(); return; }
   if (me && me.email === session.user.email) return;
-  const { data: mine } = await sb.from('dashboard_users').select('name, role').eq('email', session.user.email.toLowerCase()).maybeSingle();
-  me = { email: session.user.email, name: mine?.name, role: mine?.role }; shell(); route();
+  const { data: mine } = await sb.from('dashboard_users').select('name, role, designer_id').eq('email', session.user.email.toLowerCase()).maybeSingle();
+  me = { email: session.user.email, name: mine?.name, role: mine?.role, designer_id: mine?.designer_id }; shell(); route();
   if (!started) { started = true; window.addEventListener('hashchange', route); live(); }
   refresh(true);
 }
