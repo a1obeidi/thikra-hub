@@ -1,15 +1,22 @@
 name: Publish Thikra Hub
+# Every push to main publishes index.html to GitHub Pages.
+# "Run workflow" with import ticked is a one-time step that copies the page and CLAUDE.md in from the old Supabase helper.
 on:
-  workflow_dispatch:
   push:
     branches: [main]
+  workflow_dispatch:
+    inputs:
+      import:
+        description: "One-time: copy index.html and CLAUDE.md from the Supabase helper into the repo"
+        type: boolean
+        default: false
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   publish:
     runs-on: ubuntu-latest
@@ -17,12 +24,24 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - name: Download the latest page
+      - uses: actions/checkout@v4
+      - name: One-time import from the Supabase helper
+        if: ${{ inputs.import }}
         run: |
+          for f in index.html CLAUDE.md; do
+            curl -fsS "https://qxdgzkywxukpquqzvdkd.supabase.co/functions/v1/hub-file?name=$f" -o "$f"
+          done
+          grep -q "Thikra Hub" index.html
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html CLAUDE.md
+          git commit -m "Import Thikra Hub page and handover note" || echo "nothing to commit"
+          git push
+      - name: Prepare the site
+        run: |
+          test -s index.html
           mkdir site
-          curl -fsS "https://qxdgzkywxukpquqzvdkd.supabase.co/functions/v1/hub-file?name=index.html" -o site/index.html
-          test -s site/index.html
-          grep -q "Thikra Hub" site/index.html
+          cp index.html site/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
