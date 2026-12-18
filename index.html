@@ -127,6 +127,12 @@ h1,h2{text-wrap:balance}
 .day{border:1px solid transparent;background:none;border-radius:12px;padding:8px 0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}.day:hover{background:var(--p2)}.day.on{background:var(--tint);border-color:var(--or)}
 .day .pair{display:flex;align-items:flex-end;gap:4px;height:72px}.day i{display:block;width:12px;border-radius:4px 4px 0 0;min-height:2px}.day span{font-size:11px;color:var(--mut);white-space:nowrap}.day.on span{color:var(--ink);font-weight:700}
 .tl{display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 16px;padding:8px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit;border-radius:10px}.tl:hover{background:var(--p2)}.tl time{color:var(--mut)}.tl.nt{grid-template-columns:minmax(0,1fr)}
+.segs a.btn{text-decoration:none}.segs a.btn:not(.on){color:var(--ink)}
+.mem{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.4fr) minmax(0,1fr) 72px;gap:8px 16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.mem.role{grid-template-columns:minmax(0,.7fr) minmax(0,2fr) 120px}.mem>:last-child{justify-self:end}.mem .mut{overflow-wrap:anywhere;font-size:12.5px}.mem.off>div:first-child{opacity:.6}
+.mem .tags{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.mform{background:var(--p2);border-radius:12px;padding:16px;margin:12px 0}.mform fieldset{border:0;padding:0;margin:16px 0 0;display:flex;flex-wrap:wrap;gap:8px 24px}.mform legend{font-weight:700;padding:0;margin-bottom:8px}
+.flds{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 16px}.flds label{font-size:12.5px;font-weight:700;display:block}.flds label[hidden]{display:none}.flds input,.flds select{display:block;width:100%;margin-top:4px;border:1px solid var(--line);background:var(--p);color:var(--ink);border-radius:12px;padding:8px 12px;font:inherit;font-size:16px;font-weight:400;min-height:44px}
+.chk{display:flex;gap:8px;align-items:flex-start;cursor:pointer;min-height:32px}.chk input{width:20px;height:20px;margin:0;accent-color:var(--orf);flex:none}.chk small{display:block;color:var(--mut);font-size:12.5px}
+.hl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.hl p{margin:4px 0 0;font-size:13px;color:var(--mut)}
 .pm{display:none}.bottom{display:none}
 [dir=auto]{unicode-bidi:plaintext}
 @media (max-width:900px){.grid2,.op-grid{grid-template-columns:minmax(0,1fr)}.op-side{position:static;order:-1}}
@@ -138,6 +144,7 @@ h1,h2{text-wrap:balance}
  .list.nomoney .row,.list.des .row,.list.wait .row{grid-template-columns:minmax(0,1fr) auto}.list.des .row>div:nth-child(6),.list.wait .row>div:nth-child(n+3){display:none}
  .list.des .row>div:nth-child(2),.list.wait .row>div:nth-child(2){display:none}.list.des .row>div:nth-child(n+3):nth-child(-n+5),.list.wait .row>div:nth-child(3){display:block}
  .list.des .row>div:nth-child(5){order:1}.list.des .row>div:nth-child(3){order:2}.list.des .row>div:nth-child(4){order:3}.pm{display:block}
+ .mem,.mem.role{grid-template-columns:minmax(0,1fr) auto}.mem>.tags,.mem:not(.role)>.mut{grid-column:1/-1;order:1}
  .ship{grid-template-columns:minmax(0,1fr)}.days{grid-template-columns:repeat(7,minmax(0,1fr))}.day.far{display:none}
  .bottom .nav{flex-direction:column;gap:4px;font-size:11.5px;font-weight:600;padding:8px 2px;justify-content:center;flex:1}.bottom .nav.on{background:var(--tint);color:var(--or)}}
 </style>
@@ -174,10 +181,10 @@ const ICON = {
   shipping: '<svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg>',
   reports: '<svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>',
   more: '<svg viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg>',
+  settings: '<svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.8"/><circle cx="8" cy="17" r="2.8"/></svg>',
   limits: '<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>' };
 const isOwner = () => me?.role === 'owner';
-const seesAll = () => ['owner', 'founder', 'finance', 'manager'].includes(me?.role), seesMoney = () => ['owner', 'founder', 'finance'].includes(me?.role);
-const ROLE = { owner: 'Owner', founder: 'Founder', finance: 'Finance', manager: 'Manager', leader: 'Team leader', designer: 'Designer' };
+const seesAll = () => me?.scope === 'all', seesMoney = () => !!me?.money, seesContacts = () => !!me?.contacts;
 
 let D = null, S = { homeK: null, seg: 'open', q: '', stage: null, batch: null }, me = null, loadErr = null;
 let theme = 'light'; try { theme = localStorage.getItem('hub-theme') || 'light'; } catch (e) {}
@@ -192,10 +199,10 @@ async function fetchAll(table, cols, order) {
   }
   return out;
 }
-async function fetchMoney() {
+async function fetchRpc(name) {
   const out = [];
   for (let from = 0; ; from += 1000) {
-    const { data, error } = await sb.rpc('order_money').order('id').range(from, from + 999);
+    const { data, error } = await sb.rpc(name).order('id').range(from, from + 999);
     if (error) throw error; out.push(...data); if (data.length < 1000) break;
   }
   return out;
@@ -212,16 +219,17 @@ async function fetchEvents(from, to) {   // status changes between two Baghdad d
   return out.sort((a, b) => a.at < b.at ? -1 : a.at > b.at ? 1 : a.id - b.id);
 }
 async function load() {
-  const [orders, units, b, l, des, cash] = await Promise.all([
+  const [orders, units, b, l, des, cash, tel] = await Promise.all([
     fetchAll('v_orders', '*', 'order_date'), fetchAll('v_units', '*', 'order_date'),
     sb.from('batches').select('*').order('upload_date', { ascending: false, nullsFirst: false }),
     sb.from('stage_limits').select('*').order('sort'),
-    sb.from('designers').select('id, name, active, team, is_leader').order('name'), seesMoney() ? fetchMoney() : []]);
+    sb.from('designers').select('id, name, active, team, is_leader').order('name'), seesMoney() ? fetchRpc('order_money') : [], seesContacts() ? fetchRpc('order_contacts') : []]);
   if (des.error) throw des.error;
   if (b.error) throw b.error; if (l.error) throw l.error;
-  const today = todayStr(), cashOf = Object.fromEntries(cash.map(m => [m.id, m]));
+  const today = todayStr(), cashOf = Object.fromEntries(cash.map(m => [m.id, m])), telOf = Object.fromEntries(tel.map(c => [c.id, c.phone]));
   orders.forEach(o => {
     if (seesMoney()) Object.assign(o, cashOf[o.id]);
+    o.phone = telOf[o.id] || null;
     o.open = !DONE.includes(o.main_status);
     o.age = o.clock_start ? dd(today, o.clock_start) : null;
     o.left = o.due_date ? dd(o.due_date, today) : null;
@@ -263,7 +271,7 @@ function shell() {
   const navs = pages();
   const n = list => list.map(([k, l, i]) => `<a class="nav" data-r="${k}" href="#/${k}">${i}<span>${l}</span></a>`).join('');
   $('#root').innerHTML = `<div class="app"><aside class="side"><div class="brand"><div class="logo">ذ</div><div><b>Thikra Hub</b><span>Production, live</span></div></div>
-    ${n(navs)}<div class="me"><b>${esc(me.name || me.email)}</b><br>${esc(ROLE[me.role] || '')}<br><button class="btn" id="th">${theme === 'dark' ? 'Light mode' : 'Dark mode'}</button> <button class="btn" id="so">Sign out</button></div></aside>
+    ${n(navs)}<div class="me"><b>${esc(me.name || me.email)}</b><br>${esc(me.role_name || '')}<br><button class="btn" id="th">${theme === 'dark' ? 'Light mode' : 'Dark mode'}</button> <button class="btn" id="so">Sign out</button></div></aside>
     <main class="main"><div class="top"><h1 id="pt"></h1><div class="sync"><span class="dot" id="ld"></span><span id="lt">connecting…</span><button class="btn" id="rf">Refresh</button></div></div><div id="page"></div></main></div>
     <nav class="bottom">${n([...navs.slice(0, navs.length > 4 ? 4 : 3), ['more', 'More', ICON.more]])}</nav>`;
   $('#so').onclick = () => sb.auth.signOut();
@@ -272,9 +280,9 @@ function shell() {
 }
 function flipTheme() { theme = theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = theme; try { localStorage.setItem('hub-theme', theme); } catch (e) {} $$('#th, #th2').forEach(b => b.textContent = theme === 'dark' ? 'Light mode' : 'Dark mode'); }
 function pages() {
-  if (!seesAll()) return [['teams', me.role === 'leader' ? 'My team' : 'My designs', ICON.teams], ['orders', 'Orders', ICON.orders], ['reports', 'Reports', ICON.reports]];
-  return [['now', 'Now', ICON.now], ['orders', 'Orders', ICON.orders], ['teams', 'Teams', ICON.teams], ['shipping', 'Shipping', ICON.shipping],
-    ['production', 'Production', ICON.prod], ['reports', 'Reports', ICON.reports], ...(isOwner() ? [['limits', 'Limits', ICON.limits]] : [])];
+  const all = { now: ['Now', ICON.now], orders: ['Orders', ICON.orders], teams: [me.scope === 'own' ? 'My designs' : me.scope === 'team' ? 'My team' : 'Teams', ICON.teams], shipping: ['Shipping', ICON.shipping], production: ['Production', ICON.prod], reports: ['Reports', ICON.reports] };
+  const keys = Object.keys(all).filter(k => (me.pages || []).includes(k)); if (!seesAll()) keys.sort((a, b) => (b === 'teams') - (a === 'teams'));
+  return [...keys.map(k => [k, ...all[k]]), ...(isOwner() ? [['settings', 'Settings', ICON.settings]] : [])];
 }
 function pMore() {
   $('#pt').textContent = 'More';
@@ -405,11 +413,11 @@ async function pOrder(id) {
   const o = D.byId[id];
   if (!o) { $('#page').innerHTML = `<a class="back" href="#/orders">← Orders</a><div class="panel"><p class="msg">Order ${esc(id)} isn't in the database.</p></div>`; return; }
   $('#page').innerHTML = `<div class="sk" style="height:420px"></div>`;
-  const [ev, full] = await Promise.all([
+  const [ev, full, card] = await Promise.all([
     sb.from('events').select('*').eq('order_id', id).order('at', { ascending: false }).limit(300),
-    sb.from('orders').select('extra_public, customers(*)').eq('id', id).maybeSingle()]);
-  if (ev.error || full.error) { $('#page').innerHTML = `<div class="warnbar">Couldn't load this order: ${esc((ev.error || full.error).message)}. Try Refresh.</div>`; return; }
-  const x = full.data?.extra_public || {}, c = full.data?.customers || {}, cx = c.extra || {}, units = D.units.filter(u => u.order_id === id).sort((a, b) => a.unit_no - b.unit_no);
+    sb.from('orders').select('extra_public').eq('id', id).maybeSingle(), seesContacts() ? sb.rpc('customer_card', { p_order: id }) : { data: [] }]);
+  if (ev.error || full.error || card.error) { $('#page').innerHTML = `<div class="warnbar">Couldn't load this order: ${esc((ev.error || full.error || card.error).message)}. Try Refresh.</div>`; return; }
+  const x = full.data?.extra_public || {}, c = card.data?.[0] || {}, cx = c.extra || {}, units = D.units.filter(u => u.order_id === id).sort((a, b) => a.unit_no - b.unit_no);
   const evs = ev.data || [], when = re => { const e = [...evs].reverse().find(e => e.what === 'Status' && re.test(e.to_value || '')); return e ? ft(e.at) : ''; };
   const ms = (o.main_status || '').toLowerCase();
   const order = ['photo', 'designing', 'sent to', 'printed', 'ship', 'delivered'];
@@ -488,9 +496,9 @@ function designs() {
 }
 const TF = [['late', 'Late', r => r.late], ['soon', 'Promised within 3 days', r => r.soon], ['hold', 'Waiting on customer', r => r.hold], ['ns', 'Not started', r => r.ns], ['all', 'All', () => true]];
 function pTeams() {
-  const own = me.role === 'designer', all = designs();
-  $('#pt').textContent = own ? 'My designs' : me.role === 'leader' ? 'My team' : 'Teams';
-  const teams = [...new Set(D.designers.filter(d => d.team).map(d => d.team))].sort().filter(t => seesAll() || (me.role === 'leader' && t === D.designers.find(d => d.id === me.designer_id)?.team));
+  const own = me.scope === 'own', all = designs();
+  $('#pt').textContent = own ? 'My designs' : me.scope === 'team' ? 'My team' : 'Teams';
+  const teams = [...new Set(D.designers.filter(d => d.team).map(d => d.team))].sort().filter(t => seesAll() || (me.scope === 'team' && t === D.designers.find(d => d.id === me.designer_id)?.team));
   const none = all.filter(r => !r.u.designer_id), T = S.team, W = S.who;
   const scope = all.filter(r => W ? r.u.designer_id === W : T === '-' ? !r.u.designer_id : T ? r.u.team === T : true);
   if (!S.tf) S.tf = scope.some(r => r.late) ? 'late' : 'all';
@@ -579,18 +587,18 @@ async function pReports() {
   const COL = [['Sent', /^design sent/i], ['Edits', /^customer edits/i], ['Approved', /^approved/i], ['Uploaded', /^uploaded/i]];
   const ids = [...new Set([...D.designers.filter(d => d.team && d.active).map(d => d.id), ...today.map(e => uOf[e.unit_id].designer_id)])].filter(id => id && (all || D.units.some(u => u.designer_id === id)));
   const rows = ids.map(id => { const es = today.filter(e => uOf[e.unit_id].designer_id === id); return { id, name: D.designers.find(d => d.id === id)?.name || '—', es, n: COL.map(c => es.filter(e => is(e, c[1])).length) }; }).sort((a, b) => b.n[0] - a.n[0] || b.es.length - a.es.length || a.name.localeCompare(b.name));
-  const who = me.role === 'designer' ? rows[0] : rows.find(x => x.id === S.rwho), nm = id => esc(D.byId[id]?.customer_name || '');
+  const who = me.scope === 'own' ? rows[0] : rows.find(x => x.id === S.rwho), nm = id => esc(D.byId[id]?.customer_name || '');
   const line = (e, extra) => `<a class="tl${e.at ? '' : ' nt'}" href="#/order/${encodeURIComponent(e.order_id)}">${e.at ? `<time>${new Date(new Date(e.at).getTime() + 108e5).toISOString().slice(11, 16)}</time>` : ''}<div><b>${esc(e.unit_id && D.byId[e.order_id]?.unit_count > 1 ? e.unit_id : e.order_id)}</b> <span dir="auto">${nm(e.order_id)}</span>${extra}</div></a>`;
   const pill = (v, l, cls = '') => `<div class="pill static ${cls}"><b>${v}</b><span>${l}</span></div>`;
   $('#page').innerHTML = `<div id="rp">${all ? freshNote() : ''}<div class="panel"><div class="ph"><div><h2>Pick a day</h2><div class="legend"><span><i class="sw" style="background:var(--or)"></i>Designs sent to customers</span>${all ? '<span><i class="sw" style="background:var(--blue)"></i>Orders shipped</span>' : ''}</div></div>
       <div class="acts" style="margin:0"><button class="btn" id="rb">Earlier</button><button class="btn" id="rn" ${end === D.today ? 'disabled' : ''}>Later</button></div></div>
       <div class="days">${strip.map((x, i) => `<button class="day${x.d === day ? ' on' : ''}${i < 7 ? ' far' : ''}" data-d="${x.d}" aria-pressed="${x.d === day}" aria-label="${dn(x.d)}: ${x.a} designs sent${all ? `, ${x.b} orders shipped` : ''}"><div class="pair"><i style="height:${x.a / mx * 72}px;background:var(--or)"></i>${all ? `<i style="height:${x.b / mx * 72}px;background:var(--blue)"></i>` : ''}</div><span>${DOW[pd(x.d).getUTCDay()]}</span><span>${pd(x.d).getUTCDate()}</span></button>`).join('')}</div></div>
     <div class="panel hero"><div style="min-width:160px"><div class="k">${day === D.today ? 'So far today' : 'That day'}</div><div style="font-size:26px;font-weight:700">${dn(day)}</div></div><div class="pills">${pill(sent.length, 'Designs sent')}${pill(up.length, 'Designs uploaded')}${all ? pill(out.length, 'Orders shipped') + pill(left.length, day === D.today ? 'Still to ship' : 'Not shipped that day', left.length && day !== D.today ? 'late' : '') : ''}</div></div>
-    <div class="${all ? 'grid2' : ''}">${me.role === 'designer' ? '' : `<div class="panel"><h2>Designers</h2><p class="sub">Status changes on each designer's books. Tap a name for the full list.</p><table class="dtable sm"><tr><th>Designer</th>${COL.map(([l], i) => `<th class="n${i === 1 ? ' hm' : ''}">${l}</th>`).join('')}</tr>
+    <div class="${all ? 'grid2' : ''}">${me.scope === 'own' ? '' : `<div class="panel"><h2>Designers</h2><p class="sub">Status changes on each designer's books. Tap a name for the full list.</p><table class="dtable sm"><tr><th>Designer</th>${COL.map(([l], i) => `<th class="n${i === 1 ? ' hm' : ''}">${l}</th>`).join('')}</tr>
       ${rows.map(x => `<tr class="click${who?.id === x.id ? ' sel' : ''}${x.es.length ? '' : ' z'}" data-rw="${x.id}" tabindex="0"><td><b>${esc(x.name)}</b></td>${x.n.map((v, i) => `<td class="n${i === 1 ? ' hm' : ''}">${v || '<span class="mut">0</span>'}</td>`).join('')}</tr>`).join('')}</table></div>`}
       ${all ? `<div class="panel"><h2>Shipping</h2>${left.length ? `<div class="gh${day === D.today ? '' : ' late'}">${day === D.today ? 'Still to ship' : 'Not shipped that day'} <span>${left.length}</span></div>${left.slice(0, 60).map(e => line({ ...e, at: null, unit_id: null }, e.at ? `<div class="mut">On Ship Today since ${ft(e.at)}</div>` : '')).join('')}` : ''}
         <div class="gh">Shipped <span class="mut">${out.length}</span></div>${out.length ? out.map(e => line({ ...e, unit_id: null }, `<div class="mut">${esc([e.source, e.by_user].filter(Boolean).join(' · '))}</div>`)).join('') : '<p class="msg">No orders were recorded as shipped.</p>'}</div>` : ''}</div>
-    ${who ? `<div class="panel" id="rt"><div class="ph"><div><h2>${me.role === 'designer' ? 'My changes' : esc(who.name)}</h2><p class="sub">Every design status change, in order.</p></div>${me.role === 'designer' ? '' : '<button class="btn" id="rx">Close</button>'}</div>${who.es.length ? who.es.map(e => line(e, `<div class="mut">${esc(e.from_value)} → <b style="color:var(--ink)">${esc(e.to_value)}</b></div>`)).join('') : '<p class="msg">No design status changes recorded on this day.</p>'}</div>` : ''}</div>`;
+    ${who ? `<div class="panel" id="rt"><div class="ph"><div><h2>${me.scope === 'own' ? 'My changes' : esc(who.name)}</h2><p class="sub">Every design status change, in order.</p></div>${me.scope === 'own' ? '' : '<button class="btn" id="rx">Close</button>'}</div>${who.es.length ? who.es.map(e => line(e, `<div class="mut">${esc(e.from_value)} → <b style="color:var(--ink)">${esc(e.to_value)}</b></div>`)).join('') : '<p class="msg">No design status changes recorded on this day.</p>'}</div>` : ''}</div>`;
   $$('#page [data-d]').forEach(b => b.onclick = () => { S.day = b.dataset.d; pReports(); });
   $$('#page [data-rw]').forEach(el => { const go = () => { S.rwho = S.rwho === +el.dataset.rw ? null : +el.dataset.rw; pReports(); if (S.rwho) $('#rt')?.scrollIntoView({ block: 'start' }); }; el.onclick = go; el.onkeydown = e => { if (e.key === 'Enter') go(); }; });
   $('#rx') && ($('#rx').onclick = () => { S.rwho = null; pReports(); });
@@ -598,14 +606,142 @@ async function pReports() {
   $('#rb').onclick = () => step(-14); $('#rn').onclick = () => step(14);
 }
 
-/* ---------- LIMITS (owner only; the database refuses changes from anyone else) ---------- */
+/* ---------- SETTINGS (owner only; the database refuses changes from anyone else) ---------- */
+const SET = [['limits', 'Time limits'], ['members', 'Members'], ['roles', 'Roles'], ['health', 'Health check']];
+const PG = [['now', 'Now'], ['orders', 'Orders'], ['teams', 'Teams'], ['shipping', 'Shipping'], ['production', 'Production'], ['reports', 'Reports']];
+const SCOPE = { all: 'All orders', team: 'Only their team\'s designs', own: 'Only their own designs' };
+function pSettings(sub) {
+  if (!SET.some(x => x[0] === sub)) sub = 'limits';
+  $('#pt').textContent = 'Settings'; S.sub = sub;
+  $('#page').innerHTML = `<nav class="segs" aria-label="Settings sections">${SET.map(([k, l]) => `<a class="btn${k === sub ? ' on' : ''}" href="#/settings/${k}"${k === sub ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav><div id="set"><div class="sk" style="height:320px"></div></div>`;
+  return { limits: pLimits, members: pMembers, roles: pRoles, health: pHealth }[sub]();
+}
+const onSet = k => location.hash.startsWith('#/settings') && S.sub === k && $('#set');
+const setFail = (msg, again) => { $('#set').innerHTML = `<div class="warnbar">${esc(msg)}</div><button class="btn pri" id="sa">Try again</button>`; $('#sa').onclick = again; };
+const opt = (v, l, cur) => `<option value="${esc(v)}"${String(v) === String(cur ?? '') ? ' selected' : ''}>${esc(l)}</option>`;
+async function getMembers() {
+  const [m, ro] = await Promise.all([sb.rpc('hub_members'), sb.from('hub_roles').select('*').order('sort')]);
+  if (m.error || ro.error) throw m.error || ro.error;
+  S.roles = ro.data; S.members = m.data.sort((a, b) => (ro.data.find(x => x.key === a.role)?.sort - ro.data.find(x => x.key === b.role)?.sort) || (a.name || a.email).localeCompare(b.name || b.email));
+}
+async function pMembers() {
+  try { await getMembers(); } catch (e) { if (onSet('members')) setFail("Couldn't load the members: " + e.message, pMembers); return; }
+  if (onSet('members')) drawMembers();
+}
+function drawMembers() {
+  const R = Object.fromEntries(S.roles.map(x => [x.key, x])), dn = id => D.designers.find(d => d.id === id)?.name, ed = S.memEdit;
+  const form = m => `<form class="mform" id="mf" novalidate><div class="flds"><label>Name<input id="mn" value="${esc(m.name || '')}" autocomplete="off" required></label>
+      ${m.email ? '' : '<label>Email they sign in with<input id="me" type="email" autocomplete="off" required></label>'}
+      ${m.role === 'owner' ? '' : `<label>Role<select id="mr">${S.roles.filter(x => x.key !== 'owner').map(x => opt(x.key, x.name, m.role || 'operations')).join('')}</select></label>
+      <label id="mdl">Which designer are they?<select id="md">${opt('', 'Choose a designer', m.designer_id)}${D.designers.filter(d => d.active || d.id === m.designer_id).map(d => opt(d.id, d.name + (d.team ? ' · ' + d.team : ''), m.designer_id)).join('')}</select></label>
+      <label>Sees money<select id="mm"></select></label>`}</div>
+    <p class="mut" id="mx"></p><div class="acts"><button class="btn pri">${m.email ? 'Save' : 'Add member'}</button><button class="btn" type="button" id="mc">Cancel</button>
+      ${m.email && m.role !== 'owner' ? `<button class="btn" type="button" id="mo">${m.active ? 'Turn off access' : 'Turn access back on'}</button>${m.active ? '' : '<button class="btn" type="button" id="mz">Remove</button>'}` : ''}<span class="mut" id="ms" role="status"></span></div></form>`;
+  const line = m => { const ro = R[m.role] || {}, t = [];
+    if (!m.active) t.push('<span class="tag late">Access off</span>');
+    if (m.role !== 'owner' && ro.scope !== 'all') t.push(dn(m.designer_id) ? `<span class="tag">${esc(dn(m.designer_id))}</span>` : '<span class="tag late">Not linked to a designer, sees nothing</span>');
+    if (m.money_override != null && m.money_override !== ro.money) t.push(`<span class="tag soon">${m.money_override ? 'Sees money' : 'No money'}</span>`);
+    return `<div class="mem${m.active ? '' : ' off'}"><div><b dir="auto">${esc(m.name || m.email)}</b><div class="mut">${esc(m.email)}</div></div><div class="tags"><b>${esc(ro.name || m.role)}</b>${t.join('')}</div>
+      <div class="mut">${m.last_sign_in ? 'Last signed in ' + ft(m.last_sign_in) : 'Never signed in'}</div><button class="btn" data-ed="${esc(m.email)}" aria-expanded="${ed === m.email}">Edit</button></div>${ed === m.email ? form(m) : ''}`; };
+  $('#set').innerHTML = `<div class="panel"><div class="ph"><div><h2>Members</h2><p class="sub">Who can open the Hub. Their role decides what they see.</p></div>${ed === '+' ? '' : '<button class="btn pri" id="ma">Add member</button>'}</div>
+    ${S.memMsg ? `<p class="note" role="status">${esc(S.memMsg)}</p>` : ''}${ed === '+' ? form({}) : ''}${S.members.map(line).join('')}</div>`;
+  S.memMsg = null;
+  const open = k => { S.memEdit = k; drawMembers(); $('#mn')?.focus(); };
+  $('#ma') && ($('#ma').onclick = () => open('+'));
+  $$('#set [data-ed]').forEach(b => b.onclick = () => open(ed === b.dataset.ed ? null : b.dataset.ed));
+  if (!$('#mf')) return;
+  const m = ed === '+' ? null : S.members.find(x => x.email === ed), say = t => $('#ms').innerHTML = `<span class="err">${esc(t)}</span>`;
+  const done = async msg => { S.memEdit = null; S.memMsg = msg; await pMembers(); };
+  const roleUi = keep => { if (!$('#mr')) return; const ro = R[$('#mr').value], cur = keep ? (m?.money_override ?? '') : $('#mm').value; $('#mdl').hidden = ro.scope === 'all';
+    $('#mm').innerHTML = opt('', `Same as the role (${ro.money ? 'yes' : 'no'})`, cur) + opt('true', 'Yes', cur) + opt('false', 'No', cur);
+    $('#mx').textContent = `${ro.name}: ${SCOPE[ro.scope].toLowerCase()}. Pages: ${PG.filter(g => ro.pages.includes(g[0])).map(g => g[1]).join(', ')}.`; };
+  roleUi(true); $('#mr') && ($('#mr').onchange = () => roleUi());
+  $('#mc').onclick = () => open(null);
+  $('#mf').onsubmit = async e => {
+    e.preventDefault();
+    const v = { name: $('#mn').value.trim() }, email = m ? m.email : $('#me').value.trim().toLowerCase();
+    if (!v.name) return say('Enter a name.');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return say('Enter a full email address.');
+    if (!m && S.members.some(x => x.email === email)) return say('That email is already a member.');
+    if ($('#mr')) { v.role = $('#mr').value; const all = R[v.role].scope === 'all'; v.designer_id = all ? null : +$('#md').value || null; v.money_override = $('#mm').value === '' ? null : $('#mm').value === 'true';
+      if (!all && !v.designer_id) return say('Choose which designer this person is.'); }
+    $('#mf .pri').disabled = true; $('#ms').textContent = 'Saving…';
+    const { data, error } = m ? await sb.from('dashboard_users').update(v).eq('email', email).select('email') : await sb.from('dashboard_users').insert({ ...v, email }).select('email');
+    if (error || !data.length) { $('#mf .pri').disabled = false; return say("Couldn't save: " + (error?.message || 'no change was made') + '.'); }
+    done(m ? `${v.name} saved. They see the change after reloading the Hub.` : `${v.name} added. The Hub doesn't email them: send them the Hub link and tell them to sign in with ${email}.`);
+  };
+  $('#mo') && ($('#mo').onclick = async () => { const { data, error } = await sb.from('dashboard_users').update({ active: !m.active }).eq('email', m.email).select('email');
+    if (error || !data.length) return say("Couldn't change access: " + (error?.message || 'no change was made') + '.'); done(`${m.name || m.email}: access ${m.active ? 'turned off' : 'turned on'}.`); });
+  $('#mz') && ($('#mz').onclick = async () => { const b = $('#mz'); if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Yes, remove for good'; return; }
+    const { data, error } = await sb.from('dashboard_users').delete().eq('email', m.email).select('email'); if (error || !data.length) return say("Couldn't remove: " + (error?.message || 'no change was made') + '.'); done(`${m.name || m.email} removed.`); });
+}
+async function pRoles() {
+  try { await getMembers(); } catch (e) { if (onSet('roles')) setFail("Couldn't load the roles: " + e.message, pRoles); return; }
+  if (onSet('roles')) drawRoles();
+}
+function drawRoles() {
+  const ed = S.roleEdit, chk = (id, on, l, sub = '') => `<label class="chk"><input type="checkbox" id="${id}"${on ? ' checked' : ''}><span>${l}${sub ? `<small>${sub}</small>` : ''}</span></label>`;
+  $('#set').innerHTML = `<div class="panel"><h2>Roles</h2><p class="sub">What each role can see. A change applies to everyone with that role after they reload. Only the owner can open Settings.</p>${S.roleMsg ? `<p class="note" role="status">${esc(S.roleMsg)}</p>` : ''}
+    ${S.roles.map(x => { const n = S.members.filter(m => m.role === x.key).length; return `<div class="mem role"><div><b>${esc(x.name)}</b><div class="mut">${n} ${n === 1 ? 'member' : 'members'}</div></div>
+      <div class="tags"><span class="tag">${SCOPE[x.scope]}</span><span class="tag">${x.money ? 'Money' : 'No money'}</span><span class="tag">${x.contacts ? 'Customer contacts' : 'No customer contacts'}</span><div class="mut" style="width:100%">${PG.filter(g => x.pages.includes(g[0])).map(g => g[1]).join(', ')}${x.key === 'owner' ? ', Settings' : ''}</div></div>
+      ${x.key === 'owner' ? '<span class="mut">Always everything</span>' : `<button class="btn" data-ro="${x.key}" aria-expanded="${ed === x.key}">Edit</button>`}</div>${ed === x.key ? `<form class="mform" id="rform"><div class="flds"><label>Which orders<select id="rs">${Object.entries(SCOPE).map(([k, l]) => opt(k, l, x.scope)).join('')}</select></label></div>
+      <fieldset><legend>Information</legend>${chk('rm', x.money, 'Money', 'Prices, payments and what is left to pay')}${chk('rc', x.contacts, 'Customer contacts', 'Phone, Telegram, Instagram and address')}</fieldset>
+      <fieldset><legend>Pages in the menu</legend>${PG.map(([k, l]) => chk('pg-' + k, x.pages.includes(k), l)).join('')}</fieldset>
+      <div class="acts"><button class="btn pri">Save ${esc(x.name)}</button><button class="btn" type="button" id="rq">Cancel</button><span class="mut" id="rr" role="status"></span></div></form>` : ''}`; }).join('')}</div>`;
+  S.roleMsg = null;
+  $$('#set [data-ro]').forEach(b => b.onclick = () => { S.roleEdit = ed === b.dataset.ro ? null : b.dataset.ro; drawRoles(); $('#rs')?.focus(); });
+  if (!$('#rform')) return;
+  const x = S.roles.find(y => y.key === ed), say = t => $('#rr').innerHTML = `<span class="err">${esc(t)}</span>`;
+  $('#rq').onclick = () => { S.roleEdit = null; drawRoles(); };
+  $('#rform').onsubmit = async e => {
+    e.preventDefault(); const pages = PG.map(g => g[0]).filter(k => $('#pg-' + k).checked);
+    if (!pages.length) return say('Choose at least one page.');
+    const v = { scope: $('#rs').value, money: $('#rm').checked, contacts: $('#rc').checked, pages };
+    $('#rform .pri').disabled = true; $('#rr').textContent = 'Saving…';
+    const { data, error } = await sb.from('hub_roles').update(v).eq('key', x.key).select('key');
+    if (error || !data.length) { $('#rform .pri').disabled = false; return say("Couldn't save: " + (error?.message || 'no change was made') + '.'); }
+    const lost = v.scope === 'all' ? 0 : S.members.filter(m => m.role === x.key && !m.designer_id).length;
+    S.roleEdit = null; S.roleMsg = `${x.name} saved.` + (lost ? ` ${lost} ${lost === 1 ? 'member needs' : 'members need'} a designer chosen in Members, or they will see nothing.` : ''); pRoles();
+  };
+}
+async function pHealth() {
+  const t0 = performance.now(), ago = t => (Date.now() - new Date(t)) / 36e5, row = (st, name, text) => ({ st, name, text });
+  const site = async () => { const r = await fetch(location.pathname + '?h=' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw Error('The site answered with error ' + r.status); return { ms: performance.now() - t0, mod: r.headers.get('last-modified') }; };
+  const runs = async () => { const r = await fetch('https://api.github.com/repos/a1obeidi/thikra-hub/actions/runs?per_page=1'); if (!r.ok) throw Error('GitHub answered with error ' + r.status); return (await r.json()).workflow_runs[0]; };
+  const dbq = async () => { const a = performance.now(), { data, error } = await sb.rpc('hub_health'); if (error) throw error; if (!data) throw Error('no access'); return { ...data, ms: performance.now() - a }; };
+  const [w, g, b] = await Promise.allSettled([site(), runs(), dbq()]);
+  if (!onSet('health')) return;
+  const web = [], dbr = [], dat = [];
+  if (w.status === 'fulfilled') { const v = w.value, newer = v.mod && Date.parse(v.mod) - Date.parse(document.lastModified) > 2000;
+    web.push(row(v.ms > 4000 ? 'soon' : 'ok', 'Website', `Answered in ${(v.ms / 1000).toFixed(1)} seconds.`), row(newer ? 'soon' : 'ok', 'Version you have open', newer ? 'A newer version is published. Reload the page to get it.' : 'This is the newest version.')); }
+  else web.push(row('late', 'Website', "Didn't answer: " + w.reason.message));
+  if (g.status === 'fulfilled' && g.value) { const v = g.value, run = v.status !== 'completed'; web.push(row(run ? 'soon' : v.conclusion === 'success' ? 'ok' : 'late', 'Last publish', run ? 'Publishing now.' : v.conclusion === 'success' ? `Worked, ${ft(v.updated_at)}.` : `Failed, ${ft(v.updated_at)}. The site still shows the version before it.`)); }
+  else web.push(row('soon', 'Last publish', "Couldn't ask GitHub right now."));
+  web.push(row(S.live ? 'ok' : 'soon', 'Live updates', S.live ? 'Connected. Pages refresh by themselves.' : 'Not connected. Press Refresh to see new changes.'));
+  if (b.status === 'fulfilled') { const v = b.value, mb = v.db_bytes / 1048576, open = v.unprotected + v.anon_open;
+    dbr.push(row(v.ms > 3000 ? 'soon' : 'ok', 'Database', `Answered in ${(v.ms / 1000).toFixed(1)} seconds, with ${v.orders.toLocaleString('en')} orders and ${v.units.toLocaleString('en')} books.`),
+      row(mb > 450 ? 'late' : mb > 350 ? 'soon' : 'ok', 'Space used', `${Math.round(mb)} MB of the free plan's 500 MB.`),
+      row(open ? 'late' : 'ok', 'Protection', open ? `${open} tables can be read without the right access.` : 'Every table is protected. Nobody can read data without signing in.'),
+      row('soon', 'Backup', 'No automatic backup is set up yet.'),
+      row(v.never_signed_in ? 'soon' : 'ok', 'Member sign-in', v.never_signed_in ? `${v.never_signed_in} active ${v.never_signed_in === 1 ? 'member has' : 'members have'} never signed in.` : 'Every active member has signed in.'));
+    const d = v.last_designer, m = v.last_main;
+    dat.push(row(!d || ago(d) > 72 ? 'late' : ago(d) > 24 ? 'soon' : 'ok', 'Designer app', d ? `Last design status arrived ${ft(d)}.` : 'No design status has arrived.'),
+      row(!m || ago(m) > 24 ? 'late' : ago(m) > 1 ? 'soon' : 'ok', 'Main sheet statuses', `${m ? `Last status change recorded ${ft(m)}.` : 'No status change recorded.'} Changes made in Main don't reach the Hub by themselves yet.`),
+      row(v.no_books ? 'soon' : 'ok', 'Open orders with no books', v.no_books ? `${v.no_books} to fix.` : 'None.'), row(v.odd_status ? 'soon' : 'ok', 'Books with an unknown status', v.odd_status ? `${v.odd_status} to fix.` : 'None.'),
+      row(v.no_date ? 'soon' : 'ok', 'Open orders with no promised date', v.no_date ? `${v.no_date} to fix.` : 'None.')); }
+  else dbr.push(row('late', 'Database', "Didn't answer: " + b.reason.message));
+  const all = [...web, ...dbr, ...dat], bad = all.filter(x => x.st === 'late').length, chk = all.filter(x => x.st === 'soon').length, W = { ok: 'OK', soon: 'Check', late: 'Problem' };
+  const list = (h, rs) => rs.length ? `<div class="gh">${h}</div>${rs.map(x => `<div class="hl"><div><b>${x.name}</b><p>${esc(x.text)}</p></div><span class="tag ${x.st}">${W[x.st]}</span></div>`).join('')}` : '';
+  $('#set').innerHTML = `<div class="panel" style="max-width:820px"><div class="ph"><div><h2>Health check</h2><p class="sub">${bad ? `<b style="color:var(--late)">${bad} ${bad === 1 ? 'problem' : 'problems'}</b>` : 'No problems'}${chk ? `, ${chk} to check` : ''}. Checked ${ft(new Date().toISOString())}.</p></div><button class="btn" id="hr">Check again</button></div>${list('Website', web)}${list('Database', dbr)}${list('Data coming in', dat)}</div>`;
+  $('#hr').onclick = () => { $('#hr').disabled = true; $('#hr').textContent = 'Checking…'; pHealth(); };
+}
+
 function pLimits() {
-  $('#pt').textContent = 'Limits';
   const act = D.units.filter(u => u.stage !== 'Done'), timed = k => act.filter(u => u.stage === k && u.stage_due);
   const lateAt = (k, days) => timed(k).filter(u => u.design_status !== 'Customer Delay' && new Date(u.stage_due.replace(' ', 'T') + '+03:00').getTime() + (days - u.stage_limit) * 864e5 < Date.now()).length;
   const last = D.limits.reduce((m, l) => l.updated_at > m.updated_at ? l : m, D.limits[0]);
-  $('#page').innerHTML = `<form class="panel" id="lmf" novalidate style="max-width:820px"><h2>Stage time limits</h2>
-    <p class="sub">How many days a book may stay in each stage before the Hub marks it late. Only you can see this tab. Saving updates the Hub for everyone; it doesn't change the Rules tab in the sheet.</p>
+  $('#set').innerHTML = `<form class="panel" id="lmf" novalidate style="max-width:820px"><h2>Stage time limits</h2>
+    <p class="sub">How many days a book may stay in each stage before the Hub marks it late. Saving updates the Hub for everyone; it doesn't change the Rules tab in the sheet.</p>
     ${D.limits.map((l, i) => `<div class="lim"><div><label for="lm${i}">${esc(l.stage)}</label><p>${esc(l.meaning)}</p></div>
       <div class="set"><input id="lm${i}" data-i="${i}" type="number" inputmode="numeric" min="1" max="60" step="1" required value="${l.days}" aria-describedby="fx${i}"><span class="mut">days</span></div><p class="fx" id="fx${i}"></p></div>`).join('')}
     <div class="acts"><button class="btn pri" id="lms" disabled>Save limits</button><button class="btn" type="button" id="lmu" disabled>Undo changes</button><span class="mut" id="lmm" role="status">${esc(S.limMsg || `Last changed ${ft(last.updated_at)}`)}</span></div></form>`;
@@ -638,7 +774,7 @@ function pLimits() {
 /* ---------- routing, live, sign-in ---------- */
 function route() {
   if (!me) return;
-  if (location.hash !== '#/limits') S.limDirty = false;
+  if (!/^#\/settings(\/limits)?$/.test(location.hash)) S.limDirty = false;
   let [, page = '', arg] = location.hash.split('/');
   if (!['order', 'more'].includes(page) && !pages().some(p => p[0] === page)) page = pages()[0][0];
   const inMore = !$(`.bottom [data-r="${page === 'order' ? 'orders' : page}"]`);
@@ -652,7 +788,7 @@ function route() {
   if (page === 'shipping') return pShipping();
   if (page === 'reports') return pReports();
   if (page === 'more') return pMore();
-  if (page === 'limits') return pLimits();
+  if (page === 'settings') return pSettings(arg);
   return pNow();
 }
 let busy = false, again = false;
@@ -660,7 +796,7 @@ async function refresh(show) {
   if (busy) { again = true; return; } busy = true;
   try { if (show && !D) route(); await load(); loadErr = null; } catch (e) { loadErr = e.message || String(e); }
   busy = false; setLive(true);
-  if (S.limDirty && location.hash === '#/limits' && $('#lmf')) { if (again) { again = false; refresh(); } return; } // keep limits being edited
+  if ($('#set') && location.hash.startsWith('#/settings') && (S.limDirty || (!show && S.sub !== 'limits'))) { if (again) { again = false; refresh(); } return; } // keep what is being edited
   const tid = ['q', 'tq', 'sq'].find(id => document.activeElement?.id === id);
   if (!tid || show) route(); else { const v = $('#' + tid).value; route(); const q = $('#' + tid); if (q) { q.focus(); q.setSelectionRange(v.length, v.length); } }
   if (again) { again = false; refresh(); }
@@ -669,7 +805,7 @@ let tmr = null;
 function live() {
   const go = () => { clearTimeout(tmr); tmr = setTimeout(() => refresh(), 2000); };
   sb.channel('hub').on('postgres_changes', { event: '*', schema: 'public', table: 'units' }, go).on('postgres_changes', { event: '*', schema: 'public', table: 'orders' }, go).on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'stage_limits' }, go)
-    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'events' }, go).subscribe(s => setLive(s === 'SUBSCRIBED'));
+    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'events' }, go).subscribe(s => { S.live = s === 'SUBSCRIBED'; setLive(S.live); });
 }
 function loginView(msg) {
   me = null;
@@ -677,16 +813,17 @@ function loginView(msg) {
     <label for="em" class="mut">Email</label><input type="email" id="em" required autocomplete="email"><button class="btn pri">Send sign-in link</button><p class="sub" id="lm" style="margin:12px 0 0">${esc(msg || '')}</p></form>`;
   $('#lf').onsubmit = async e => { e.preventDefault(); const b = $('#lf button'); b.disabled = true; $('#lm').textContent = 'Sending…';
     const { error } = await sb.auth.signInWithOtp({ email: $('#em').value.trim(), options: { emailRedirectTo: location.origin + location.pathname } });
-    b.disabled = false; $('#lm').innerHTML = error ? `<span class="err">Couldn't send: ${esc(error.message)}</span>` : 'Check your inbox. Open the newest link, on this device.'; };
+    b.disabled = false; $('#lm').innerHTML = error ? `<span class="err">${error.code === 'email_address_not_authorized' ? "Sign-in emails aren't set up for this address yet. Tell the Hub's owner." : "Couldn't send: " + esc(error.message)}</span>` : 'Check your inbox. Open the newest link, on this device.'; };
 }
 let started = false;
 async function boot(session) {
   if (!session) return loginView();
   const { data: ok, error } = await sb.rpc('is_dashboard_user');
-  if (error || !ok) { $('#root').innerHTML = `<div class="login"><h1>No access yet</h1><p class="sub">${esc(session.user.email)} is signed in but isn't on the Hub list. Ask an admin to add you.</p><button class="btn" id="so">Sign out</button></div>`; $('#so').onclick = () => sb.auth.signOut(); return; }
+  if (error || !ok) { $('#root').innerHTML = `<div class="login"><h1>No access yet</h1><p class="sub">${esc(session.user.email)} is signed in but isn't on the Hub list. Ask the Hub's owner to add you.</p><button class="btn" id="so">Sign out</button></div>`; $('#so').onclick = () => sb.auth.signOut(); return; }
   if (me && me.email === session.user.email) return;
-  const { data: mine } = await sb.from('dashboard_users').select('name, role, designer_id').eq('email', session.user.email.toLowerCase()).maybeSingle();
-  me = { email: session.user.email, name: mine?.name, role: mine?.role, designer_id: mine?.designer_id }; shell(); route();
+  const { data: mine, error: e2 } = await sb.rpc('hub_me');
+  if (e2 || !mine) { $('#root').innerHTML = `<div class="login"><h1>Couldn't open the Hub</h1><p class="sub">${esc(e2?.message || 'Your access could not be read.')}</p><button class="btn pri" onclick="location.reload()">Try again</button></div>`; return; }
+  me = { email: session.user.email, ...mine }; shell(); route();
   if (!started) { started = true; window.addEventListener('hashchange', route); live(); }
   refresh(true);
 }
