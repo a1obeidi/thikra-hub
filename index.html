@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Thikra Hub</title>
 <meta name="description" content="Thikra Store production hub: open orders, the 10-day goal, where orders are stuck, and batches, live from the database.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='620 81 248 248'%3E%3Crect x='620' y='81' width='248' height='248' rx='56' fill='%23ff6a2d'/%3E%3Cpath fill='%23fff' d='M 828.4 118.5 C 812.5 118 770.4 121.5 744.2 169.6 C 718 121.5 675.9 118 660 118.5 C 656.4 118.6 653.6 121.5 653.6 125.1 L 653.6 238.2 C 653.6 241.4 656.3 244 659.6 243.9 C 715.1 241 738.4 281.5 743.2 291.4 C 743.6 292.3 744.8 292.3 745.2 291.4 C 750 281.5 773.3 241 828.8 243.9 C 832.1 244 834.8 241.4 834.8 238.2 L 834.8 125.1 C 834.8 121.5 832 118.6 828.4 118.5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -25,7 +26,7 @@ h1,h2{text-wrap:balance}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 .app{display:grid;grid-template-columns:210px minmax(0,1fr);min-height:100vh}
 .side{background:var(--side);border:1px solid var(--line);box-shadow:var(--shadow);margin:14px;border-radius:22px;padding:22px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:14px;height:calc(100vh - 28px)}
-.brand{display:flex;gap:10px;align-items:center;margin:0 6px 18px}.logo{width:34px;height:34px;border-radius:10px;background:var(--orf);display:grid;place-items:center;color:var(--onor);font-weight:800;flex:none}
+.brand{display:flex;gap:10px;align-items:center;margin:0 6px 18px}.logo{width:34px;height:34px;border-radius:10px;background:var(--or);display:grid;place-items:center;flex:none}.logo svg{width:22px;height:22px;fill:var(--onor)}.lockup{display:block;height:52px;fill:var(--or);margin-bottom:20px}
 .brand b{display:block}.brand span{font-size:11px;color:var(--mut)}
 .nav{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;color:var(--mut);font-size:15px;padding:11px 14px;border-radius:12px;cursor:pointer;text-align:left;text-decoration:none;transition:background-color .15s,color .15s}
 .nav:hover{background:var(--p2);color:var(--ink)}.nav.on{background:var(--orf);color:var(--onor);font-weight:600}
@@ -89,13 +90,6 @@ h1,h2{text-wrap:balance}
 .ff{display:flex;justify-content:space-between;font-size:12px;color:var(--mut)}
 .op-top{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between;margin-bottom:16px}.op-top h2{margin:0;font-size:26px}
 .op-grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;align-items:start}.op-side{position:sticky;top:16px}
-.stepper{display:flex;flex-direction:column}
-.step{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;position:relative;padding-bottom:20px}
-.step:not(:last-child):before{content:'';position:absolute;left:13px;top:26px;bottom:2px;width:2px;background:var(--line)}.step.done:not(:last-child):before{background:var(--or)}
-.sdot2{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--p2);border:2px solid var(--line)}
-.step.done .sdot2{background:var(--or);border-color:var(--or)}.step.now .sdot2{border-color:var(--or);box-shadow:0 0 0 5px var(--tint)}
-.step.now .sdot2:after{content:'';width:10px;height:10px;border-radius:50%;background:var(--or)}
-.step b{display:block;font-size:14.5px}.step span{font-size:12.5px;color:var(--mut)}.step.todo b{color:var(--mut);font-weight:500}
 .jl{display:flex;flex-direction:column}.ji{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;position:relative;padding-bottom:16px}
 .ji:not(:last-child):before{content:'';position:absolute;left:7px;top:18px;bottom:0;width:2px;background:var(--line)}
 .jd{width:16px;height:16px;border-radius:50%;background:var(--c,var(--or));margin-top:2px;box-shadow:0 0 0 4px var(--p)}
@@ -133,6 +127,28 @@ h1,h2{text-wrap:balance}
 .flds{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 16px}.flds label{font-size:12.5px;font-weight:700;display:block}.flds label[hidden]{display:none}.flds input,.flds select{display:block;width:100%;margin-top:4px;border:1px solid var(--line);background:var(--p);color:var(--ink);border-radius:12px;padding:8px 12px;font:inherit;font-size:16px;font-weight:400;min-height:44px}
 .chk{display:flex;gap:8px;align-items:flex-start;cursor:pointer;min-height:32px}.chk input{width:20px;height:20px;margin:0;accent-color:var(--orf);flex:none}.chk small{display:block;color:var(--mut);font-size:12.5px}
 .hl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.hl p{margin:4px 0 0;font-size:13px;color:var(--mut)}
+.main:has(.mt){max-width:none}
+.vw{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 10px;margin:-2px -2px 0;scrollbar-width:thin}.vw .btn{white-space:nowrap;flex:none}.vw .btn b{margin-left:6px;font-weight:600;color:var(--mut)}.vw .btn.on b{color:inherit}
+.find{display:flex;gap:8px;margin-bottom:8px}.find .search{margin:0;flex:1;min-width:0;padding:10px 16px}.find .ftog{display:none}
+.fs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.fs select{border:1px solid var(--line);background:var(--p);color:var(--ink);border-radius:12px;padding:0 10px;height:38px;flex:1 1 112px;min-width:0;max-width:190px;cursor:pointer}.fs select:hover{border-color:var(--or)}.fs select.on{background:var(--tint);border-color:var(--or);font-weight:600}.fs .so{display:none}
+.res{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:baseline;margin:0 4px 8px;font-size:13px;color:var(--mut)}.res b{color:var(--ink)}
+.lnk{border:0;background:none;padding:4px 0;color:var(--orf);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}[data-theme=dark] .lnk,[data-theme=dark] .olink{color:var(--or)}
+.mt{overflow:auto;background:var(--p);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overscroll-behavior:contain}
+.mt table{border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:13.5px}
+.mt th{position:sticky;top:0;z-index:2;background:var(--p2);border-bottom:1px solid var(--line);padding:0;text-align:left;height:40px}.mt th button{width:100%;height:40px;border:0;background:none;padding:0 12px;text-align:left;font-size:12.5px;font-weight:600;color:var(--mut);cursor:pointer;white-space:nowrap}.mt th button:hover,.mt th[aria-sort] button{color:var(--ink)}.mt th button:focus-visible{outline-offset:-2px}
+.mt th svg{width:10px;height:10px;margin-left:6px;fill:currentColor;vertical-align:0}.mt th.n button,.mt td.n{text-align:right}
+.mt td{height:52px;padding:0 12px;border-bottom:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--p)}.mt tbody tr.o{cursor:pointer}.mt tbody tr.o:hover td{background:var(--p2)}.mt tr.gap td{height:auto;padding:0;border:0}
+.mt th:first-child,.mt tbody .o td:first-child{position:sticky;left:0;z-index:1;border-right:1px solid var(--line)}.mt th:first-child{z-index:3}
+.mt tr.seen td{background:var(--sel)}.olink{font-weight:700;color:var(--ink);text-decoration:none}.olink:hover{text-decoration:underline}
+.jm{display:flex;gap:3px;margin-top:5px;width:132px}.jm i{flex:1;height:4px;border-radius:2px;background:var(--line)}.jm i.on{background:var(--or)}.jm.all i{background:var(--ok)}
+.none{padding:48px 20px;text-align:center}.none p{margin:0 0 14px;color:var(--mut)}
+.onav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.onav .back{margin:0 auto 0 0;padding:6px 0}.onav a.btn{text-decoration:none;color:var(--ink)}
+.jr{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:16px 0 0;padding:0;list-style:none}
+.jr li{position:relative;padding:34px 10px 0 0;font-size:12.5px;color:var(--mut)}.jr li:before{content:'';position:absolute;left:0;top:8px;width:100%;height:4px;background:var(--line)}.jr li.done:before{background:var(--or)}.jr li:last-child:before{width:20px}
+.jr li:after{content:'';position:absolute;left:0;top:0;width:20px;height:20px;box-sizing:border-box;border-radius:50%;background:var(--p);border:4px solid var(--line)}.jr li.done:after{background:var(--or);border-color:var(--or)}.jr li.now:after{border-color:var(--or);box-shadow:0 0 0 5px var(--tint)}
+.jr b{display:block;font-size:14px;color:var(--ink);margin-bottom:2px}.jr li.todo b{color:var(--mut);font-weight:500}.jr span{display:block;overflow-wrap:anywhere}
+.ut2 td{vertical-align:top}.ut2 .fl td{padding-top:0;color:var(--mut);white-space:normal;overflow-wrap:anywhere}.ut2 .wf td{border-bottom:0}.utable .r{text-align:right}.sumr td{font-weight:700;border-bottom:0}
+.olist{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.olist a{text-decoration:none;color:var(--ink)}
 .pm{display:none}.bottom{display:none}
 [dir=auto]{unicode-bidi:plaintext}
 @media (max-width:900px){.grid2,.op-grid{grid-template-columns:minmax(0,1fr)}.op-side{position:static;order:-1}}
@@ -146,6 +162,10 @@ h1,h2{text-wrap:balance}
  .list.des .row>div:nth-child(5){order:1}.list.des .row>div:nth-child(3){order:2}.list.des .row>div:nth-child(4){order:3}.pm{display:block}
  .mem,.mem.role{grid-template-columns:minmax(0,1fr) auto}.mem>.tags,.mem:not(.role)>.mut{grid-column:1/-1;order:1}
  .ship{grid-template-columns:minmax(0,1fr)}.days{grid-template-columns:repeat(7,minmax(0,1fr))}.day.far{display:none}
+ .find .ftog{display:block;min-height:44px}.find .search{font-size:16px}.fs{display:none}.fs.open{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.fs select{height:44px;max-width:none;width:100%;font-size:16px}.fs .so{display:block}.vw .btn{min-height:40px}
+ .mt thead{display:none}.mt table{width:100%!important;table-layout:auto}.mt td.card{height:96px;padding:10px 14px;white-space:normal}.mt tbody .o td:first-child{position:static;border-right:0}
+ .pc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center}.pc>*{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.onav .back{flex:1 0 100%}.onav .mut{display:none}.pc>:last-child{justify-self:end}.pc .jm{grid-column:1/-1;width:100%;margin:4px 0}
+ .jr{grid-template-columns:minmax(0,1fr)}.jr li{padding:0 0 18px 34px;min-height:44px}.jr li:before{left:8px;top:0;width:4px;height:100%}.jr li:last-child:before{display:none}
  .bottom .nav{flex-direction:column;gap:4px;font-size:11.5px;font-weight:600;padding:8px 2px;justify-content:center;flex:1}.bottom .nav.on{background:var(--tint);color:var(--or)}}
 </style>
 </head>
@@ -156,6 +176,10 @@ const sb = supabase.createClient('https://qxdgzkywxukpquqzvdkd.supabase.co', 'sb
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = v => v == null ? '' : String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const money = v => v == null || v === '' || isNaN(Number(String(v).replace(/,/g, ''))) ? (v || '') : Number(String(v).replace(/,/g, '')).toLocaleString('en-US');
+// Thikra's own logo shapes, from the brand file
+const BOOK = '<path d="M 828.4 118.5 C 812.5 118 770.4 121.5 744.2 169.6 C 718 121.5 675.9 118 660 118.5 C 656.4 118.6 653.6 121.5 653.6 125.1 L 653.6 238.2 C 653.6 241.4 656.3 244 659.6 243.9 C 715.1 241 738.4 281.5 743.2 291.4 C 743.6 292.3 744.8 292.3 745.2 291.4 C 750 281.5 773.3 241 828.8 243.9 C 832.1 244 834.8 241.4 834.8 238.2 L 834.8 125.1 C 834.8 121.5 832 118.6 828.4 118.5"/>', WORD = '<path d="M 350.5 226.7 L 350.5 227.3 C 349.5 240.1 343.9 250.9 334 259.6 C 324 268.4 312 272.8 298.1 272.8 L 297.8 272.8 C 283.1 272.8 270.7 267.9 260.5 258.2 C 250.3 248.5 245.2 236.8 245.2 223 L 245.2 208.9 C 245.2 201 249.2 197 257.2 197 C 261.9 197 266.6 197.8 271.3 199.2 C 269.4 205.7 268.5 213.6 268.5 222.9 L 268.5 223 C 268.5 233.1 270.9 241.4 275.6 247.6 C 280.9 254.6 288.3 258.1 298 258.1 C 312.5 258.1 321.8 250.8 325.7 236.2 L 317.6 236.2 C 306.6 236.2 297.8 232.5 291.3 225.3 C 285.2 218.5 282.1 209.8 282.1 199.3 C 282.1 188.7 285.2 180.1 291.4 173.3 C 297.9 166.1 306.7 162.6 317.6 162.6 L 318.3 162.6 C 326.5 162.6 332.9 164 337.5 166.8 C 342.5 169.8 344.9 173.4 344.9 177.5 C 344.9 184.9 341.2 189.1 333.6 189.9 C 333.6 184.6 331.9 181 328.7 178.9 C 327 177.8 323.7 177.2 318.8 177.2 L 317.6 177.2 C 309.5 177.4 305.4 184.8 305.4 199.4 C 305.4 214.1 309.4 221.4 317.6 221.5 L 331.7 221.5 C 337.3 221.5 341.8 219.9 345 216.6 C 348.7 220.3 350.5 223.7 350.5 226.7  M 418.8 236.2 L 402.6 236.2 C 402.6 246.6 399.4 265.1 393.2 271.8 C 386.7 279 378 282.6 367.2 282.6 L 363.4 282.6 C 355.5 282.6 350.5 280.3 348.5 275.6 C 348.1 274.8 348 273.9 348 272.9 C 348 270 349.8 266.7 353.5 262.9 C 356.7 266.2 361.1 267.9 366.8 267.9 C 375 267.9 379.3 250.7 379.3 236 L 379.3 184.4 C 379.3 176.5 383.3 172.6 391.3 172.6 C 395.9 172.6 400.7 173.3 405.4 174.7 C 403.6 181.2 402.6 189.1 402.6 198.4 L 402.6 221.4 L 418.8 221.4 Z M 418.8 236.2  M 415.6 221.4 L 448.5 221.4 L 448.5 236.2 L 415.6 236.2 Z M 415.6 221.4  M 507.2 202.5 C 519.4 212.9 528.5 218.7 534.3 219.8 C 530.8 227.7 527.3 232.6 523.9 234.5 C 521.9 235.6 520.1 236.2 518.5 236.2 L 444.7 236.2 L 444.7 221.4 L 500.9 221.4 L 467.4 194.8 C 464.5 192 462.5 188.9 461.4 185.6 C 461 184.3 460.7 183 460.7 181.7 C 460.7 178.9 461.8 176.3 464.1 173.9 L 491.2 154.6 C 501.3 146.7 507.6 140.1 510.1 134.9 C 516.6 139.6 520.4 143.5 521.4 146.7 C 521.8 148.1 522.1 149.5 522.1 150.9 C 522.1 154.3 520.5 157.5 517.2 160.2 L 484.7 183.5 Z M 507.2 202.5  M 569.2 150.4 C 566.8 148.1 565.6 145 565.6 141.4 C 565.6 137.9 566.8 135 569.3 132.6 C 571.8 130.2 574.7 129 578 129 C 581.3 129 584.1 130.2 586.5 132.6 C 588.8 135 590 137.9 590 141.4 C 590 144.9 588.7 147.9 586.2 150.3 C 583.8 152.8 580.9 154 577.7 154 C 574.4 154 571.5 152.8 569.2 150.4 M 578.6 162.5 C 589.6 162.5 598.3 166.1 604.9 173.3 C 611.1 180 614.2 188.7 614.2 199.3 C 614.2 209.8 611.1 218.5 605 225.3 C 598.5 232.5 589.7 236.1 578.7 236.2 L 561.2 236.2 C 553.2 236.2 548.3 233.8 546.2 229.2 C 545.9 228.4 545.7 227.5 545.7 226.6 C 545.7 223.6 547.6 220.3 551.3 216.5 C 554.4 219.8 558.7 221.4 564.3 221.4 L 578.7 221.4 C 586.8 221.4 590.9 214 590.9 199.3 C 590.9 184.7 586.8 177.4 578.6 177.2 L 577.3 177.2 C 572.5 177.2 569.3 177.8 567.5 178.9 C 564.3 181 562.7 184.6 562.6 189.9 C 555.1 189 551.3 184.9 551.3 177.5 C 551.3 173.4 553.8 169.7 558.8 166.7 C 563.3 163.9 569.7 162.5 578 162.5 Z M 578.6 162.5"/>';
+const MARK = `<div class="logo"><svg viewBox="644 108 200 194" aria-hidden="true">${BOOK}</svg></div>`;
+const LOCKUP = `<svg class="lockup" viewBox="240 112 600 186" role="img" aria-label="Thikra Photobooks">${BOOK}${WORD}</svg>`;
 const TARGET = 10;
 const DONE = ['Delivered', 'Canceled', 'Refund'];
 const todayStr = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Baghdad' });
@@ -207,6 +231,11 @@ async function fetchRpc(name) {
   }
   return out;
 }
+const toNum = v => { const n = Number(String(v ?? '').replace(/[^\d.-]/g, '')); return isNaN(n) ? 0 : n; };
+// one spelling for search: lower case, plain digits, and the Arabic letters people type differently
+const plain = s => String(s).toLowerCase().replace(/[٠-٩]/g, d => d.charCodeAt(0) - 1632).replace(/[\u064b-\u065f\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
+const GOV = { 'بغداد': 'Baghdad', 'البصرة': 'Basra', 'أربيل': 'Erbil', 'بابل': 'Babil Hilla', 'كربلاء': 'Karbala', 'النجف': 'Najaf', 'ديالى': 'Diyala', 'كركوك': 'Kirkuk', 'نينوى': 'Nineveh Mosul', 'الأنبار': 'Anbar', 'القادسية': 'Qadisiyah Diwaniyah',
+  'ذي قار': 'Dhi Qar Nasiriyah', 'دهوك': 'Duhok', 'واسط': 'Wasit Kut', 'صلاح الدين': 'Salahaddin Tikrit', 'ميسان': 'Maysan Amarah', 'السليمانية': 'Sulaymaniyah', 'المثنى': 'Muthanna Samawah' };
 const bday = t => new Date(new Date(t).getTime() + 108e5).toISOString().slice(0, 10);
 async function fetchEvents(from, to) {   // status changes between two Baghdad days
   const out = [];
@@ -236,7 +265,18 @@ async function load() {
     o.inStatus = o.status_since ? dd(today, String(o.status_since).slice(0, 10)) : null;
     o.door = o.delivered_on && o.clock_start ? dd(o.delivered_on, o.clock_start) : null;
   });
-  const mainAt = orders.reduce((m, o) => o.status_since > m ? o.status_since : m, '');
+  const mainAt = '2026-12-18T20:05:00+03:00';   // when Main was last copied; change it when other Main edits start arriving
+  const of = {}; units.forEach(u => (of[u.order_id] ||= []).push(u));
+  orders.forEach(o => {
+    o.units = (of[o.id] || []).sort((a, b) => a.unit_no - b.unit_no);
+    o.num = Number((o.id.match(/\d+/) || [0])[0]); o.owed = toNum(o.remaining);
+    const set = k => [...new Set(o.units.map(u => u[k]).filter(Boolean))];
+    o.designers = set('designer').length ? set('designer') : o.designer ? [o.designer] : [];
+    o.batches = set('batch_id'); o.covers = set('cover_type'); o.sizes = set('size');
+    o.ups = ['Magnets', 'Postcards', 'Extra pages'].filter(k => (o.upsell_items || '').includes(k));
+    o.hay = plain([o.id, o.customer_name, o.governorate, GOV[o.governorate], o.main_status, o.design_statuses, o.designers, o.batches, o.covers, o.sizes, o.ups, o.boxy_id, o.b2b_client].flat().filter(Boolean).join(' '));
+    o.tel = String(o.phone || '').replace(/\D/g, '');
+  });
   D = { orders, units, designers: des.data, mainAt, batches: b.data, limits: l.data, limit: Object.fromEntries(l.data.map(x => [x.stage, x.days])), today, at: new Date(), byId: Object.fromEntries(orders.map(o => [o.id, o])) };
 }
 const F = {
@@ -270,7 +310,7 @@ const LISTNAME = { late: 'Late (past the promised date)', soon: 'Due in the next
 function shell() {
   const navs = pages();
   const n = list => list.map(([k, l, i]) => `<a class="nav" data-r="${k}" href="#/${k}">${i}<span>${l}</span></a>`).join('');
-  $('#root').innerHTML = `<div class="app"><aside class="side"><div class="brand"><div class="logo">ذ</div><div><b>Thikra Hub</b><span>Production, live</span></div></div>
+  $('#root').innerHTML = `<div class="app"><aside class="side"><div class="brand">${MARK}<div><b>Thikra Hub</b><span>Production, live</span></div></div>
     ${n(navs)}<div class="me"><b>${esc(me.name || me.email)}</b><br>${esc(me.role_name || '')}<br><button class="btn" id="th">${theme === 'dark' ? 'Light mode' : 'Dark mode'}</button> <button class="btn" id="so">Sign out</button></div></aside>
     <main class="main"><div class="top"><h1 id="pt"></h1><div class="sync"><span class="dot" id="ld"></span><span id="lt">connecting…</span><button class="btn" id="rf">Refresh</button></div></div><div id="page"></div></main></div>
     <nav class="bottom">${n([...navs.slice(0, navs.length > 4 ? 4 : 3), ['more', 'More', ICON.more]])}</nav>`;
@@ -293,7 +333,7 @@ function pMore() {
 // Until Main's own edits reach the database, say how far the statuses go.
 function freshNote() {
   if (!D.mainAt || Date.now() - new Date(D.mainAt) < 36e5) return '';
-  return `<p class="note"><b>Statuses from Main are up to ${ft(D.mainAt)}.</b> Changes made in Main or on the scan page after that aren't in the Hub yet. Design statuses from the designer app are live.</p>`;
+  return `<p class="note"><b>Statuses from Main are up to ${ft(D.mainAt)}.</b> Orders added and changes typed in Main after that aren't in the Hub yet. Design statuses from the designer app are live.</p>`;
 }
 function setLive(ok) { const d = $('#ld'), t = $('#lt'); if (!d) return; d.className = 'dot' + (ok ? '' : ' warn');
   t.textContent = (ok ? 'Live' : 'Reconnecting') + (D ? ' · data from ' + D.at.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : ''); }
@@ -387,62 +427,173 @@ function pNow() {
   $('#hlx') && ($('#hlx').onclick = () => { S.homeK = null; pNow(); });
 }
 
-/* ---------- ORDERS ---------- */
-const SEGS = [['open', 'Open', o => o.open], ['late', 'Late', F.late], ['soon', 'Due in 3 days', F.soon], ['hold', 'Waiting on customer', F.hold],
-  ['delivered', 'Delivered', o => o.main_status === 'Delivered'], ['all', 'All', () => true]];
+/* ---------- ORDERS: the master table ---------- */
+const VIEWS = [['all', 'All orders', () => true], ['open', 'Open', o => o.open], ['late', 'Late', F.late], ['soon', 'Due in 3 days', F.soon], ['hold', 'Waiting on customer', F.hold], ['stuck', 'Over a stage limit', F.stagelate],
+  ['ship', 'Ship Today', o => o.main_status === 'Ship Today'], ['ups', 'With upsells', o => !!o.upsell_items], ['again', 'Repeat customers', o => o.is_repeat], ['back', 'Returned', o => o.main_status === 'Returned'],
+  ['owed', 'Delivered, money still due', o => o.main_status === 'Delivered' && o.owed > 0, () => seesMoney()]];
+const STEPS = ['Ordered', 'Photos', 'Designing', 'At the printer', 'Printed', 'Shipping', 'Delivered'];
+const stepOf = s => { s = String(s || '').toLowerCase();   // how many of STEPS are reached; -1 = the order stopped
+  return /cancel|refund|return/.test(s) ? -1 : /^delivered/.test(s) ? 6 : /ship|delivery/.test(s) ? 5 : /^printed/.test(s) ? 4 : /sent to/.test(s) ? 3 : /designing/.test(s) ? 2 : /photo received|review/.test(s) ? 1 : 0; };
+const meter = o => { const n = stepOf(o.main_status); return n < 0 ? '' : `<span class="jm${n === 6 ? ' all' : ''}" aria-hidden="true">${[1, 2, 3, 4, 5, 6].map(i => `<i${i <= n ? ' class="on"' : ''}></i>`).join('')}</span>`; };
+const dash = '<span class="mut">—</span>', mon = d => `${MON[Number(d.slice(5, 7)) - 1]} ${d.slice(0, 4)}`;
+const promised = o => !o.due_date ? dash : !o.open ? fd(o.due_date) : o.on_hold ? '<span class="tag">On hold</span>' : `<span class="tag ${o.left < 0 ? 'late' : o.left <= 3 ? 'soon' : ''}">${o.left < 0 ? -o.left + 'd late' : o.left === 0 ? 'Today' : fd(o.due_date)}</span>`;
+const books = o => o.units.length ? `${o.units.length} × ${esc(o.sizes.join(', ') || '?')} ${esc(o.covers.map(c => c.replace('cover', '')).join(' + ').toLowerCase())}` : dash;
+const orDash = v => esc(v) || dash;
+// key, heading, width, value to sort by, cell, who sees it ('n' = number column)
+const COLS = [
+  ['id', 'Order', 104, o => o.num, o => `<a class="olink" href="#/order/${encodeURIComponent(o.id)}">${esc(o.id)}</a>`],
+  ['name', 'Customer', 190, o => o.customer_name, o => `<span dir="auto">${esc(o.customer_name || '')}</span>`],
+  ['status', 'Status', 164, o => stepOf(o.main_status), o => st(o.main_status) + meter(o)],
+  ['ordered', 'Ordered', 96, o => o.order_date, o => fd(o.order_date)],
+  ['due', 'Promised', 104, o => o.due_date, promised],
+  ['books', 'Books', 136, o => o.units.length, books],
+  ['ups', 'Upsells', 178, o => o.ups.length || null, o => orDash(o.ups.join(', '))],
+  ['designer', 'Designer', 124, o => o.designers[0], o => orDash(o.designers.join(', '))],
+  ['design', 'Design', 136, o => o.design_statuses, o => orDash(o.design_statuses)],
+  ['batch', 'Batch', 108, o => o.batches[0], o => orDash(o.batches.join(', '))],
+  ['gov', 'Governorate', 124, o => o.governorate, o => `<span dir="auto">${orDash(o.governorate)}</span>`],
+  ['phone', 'Phone', 136, o => o.tel, o => orDash(o.phone), () => seesContacts()],
+  ['boxy', 'Boxy', 160, o => o.boxy_id, o => orDash(o.boxy_id)],
+  ['delivered', 'Delivered', 104, o => o.delivered_on, o => o.delivered_on ? fd(o.delivered_on) : dash],
+  ['total', 'Total', 100, o => toNum(o.total_price), o => money(o.total_price), () => seesMoney(), 'n'],
+  ['down', 'Down payment', 124, o => toNum(o.down_payment), o => money(o.down_payment) || dash, () => seesMoney(), 'n'],
+  ['final', 'Final payment', 124, o => toNum(o.final_payment), o => money(o.final_payment) || dash, () => seesMoney(), 'n'],
+  ['owed', 'Remaining', 110, o => o.owed, o => o.owed ? `<b>${money(o.remaining)}</b>` : dash, () => seesMoney(), 'n']];
+const byNum = (a, b) => b.localeCompare(a, undefined, { numeric: true });
+// key, "all" label, values of an order, how values are ordered, how they read
+const FACETS = [
+  ['st', 'All statuses', o => [o.main_status || 'No status'], (a, b) => stepOf(a) - stepOf(b) || a.localeCompare(b)],
+  ['ds', 'All designers', o => o.designers.length ? o.designers : ['No designer']],
+  ['mo', 'All months', o => [o.order_date ? o.order_date.slice(0, 7) : 'No date'], byNum, v => /^\d/.test(v) ? mon(v) : v],
+  ['gv', 'All governorates', o => [o.governorate || 'Not recorded']],
+  ['cv', 'All covers', o => o.covers],
+  ['sz', 'All sizes', o => o.sizes],
+  ['up', 'All upsells', o => o.ups],
+  ['bt', 'All batches', o => o.batches, byNum]];
+const ROWH = () => S.phone ? 96 : 52;
+const ordersHash = () => { const p = new URLSearchParams(Object.entries(S.o).filter(([k, v]) => v && !(k === 'v' && v === 'all') && !(k === 'sort' && v === 'id'))); return '#/orders' + (String(p) ? '?' + p : ''); };
+
 function pOrders() {
   $('#pt').textContent = 'Orders';
-  $('#page').innerHTML = `<input class="search" id="q" type="search" placeholder="Search by MS code, customer name or phone" value="${esc(S.q)}" autocomplete="off">
-    <div class="segs">${SEGS.map(([k, l, f]) => `<button class="btn${S.seg === k ? ' on' : ''}" data-s="${k}">${l} · ${D.orders.filter(f).length}</button>`).join('')}</div>
-    <div class="panel" id="ol"></div>`;
-  const draw = () => {
-    const q = S.q.trim().toLowerCase(), qn = q.replace(/^ms-?/, '');
-    const f = SEGS.find(s => s[0] === S.seg)[2];
-    const rows = D.orders.filter(o => (q ? true : f(o)) && (!q || o.id.toLowerCase().replace(/^ms-?/, '').startsWith(qn) || (o.customer_name || '').toLowerCase().includes(q) || (o.phone || '').replace(/\s/g, '').includes(q.replace(/\s/g, ''))))
-      .sort((a, b) => S.seg === 'late' ? a.left - b.left : String(b.order_date).localeCompare(String(a.order_date)) || b.id.localeCompare(a.id, undefined, { numeric: true }));
-    $('#ol').innerHTML = `<p class="sub">${rows.length} orders${q ? ' matching your search (all statuses)' : ''}${rows.length > 300 ? '. Showing the newest 300' : ''}</p>${orderRows(rows.slice(0, 300), { empty: q ? 'No order matches that search.' : undefined })}`;
-  };
-  $('#q').oninput = e => { S.q = e.target.value; draw(); };
-  $$('[data-s]').forEach(b => b.onclick = () => { S.seg = b.dataset.s; pOrders(); });
-  draw(); if (!matchMedia('(max-width:760px)').matches) $('#q').focus();
+  S.o = { v: 'all', q: '', sort: 'id', ...Object.fromEntries(new URLSearchParams(location.hash.split('?')[1] || '')) };
+  if (!VIEWS.some(v => v[0] === S.o.v && (!v[3] || v[3]()))) S.o.v = 'all';
+  S.phone = matchMedia('(max-width:760px)').matches;
+  if (!$('#mt')) {
+    $('#page').innerHTML = `${freshNote()}<div class="vw" id="vw" role="group" aria-label="Ready-made filters"></div>
+      <div class="find"><input class="search" id="q" name="q" type="search" aria-label="Search orders" placeholder="Search by code, name, ${seesContacts() ? 'phone, ' : ''}city, designer, batch or status" autocomplete="off"><button class="btn ftog" type="button" id="ftog" aria-expanded="false" aria-controls="fs">Filters</button></div>
+      <div class="fs" id="fs">${FACETS.map(f => `<select data-f="${f[0]}" aria-label="${f[1].replace('All ', 'Filter by ')}"></select>`).join('')}
+        <select class="so" data-so aria-label="Sort by">${COLS.filter(c => !c[5] || c[5]()).flatMap(c => [`<option value="${c[0]}">Sort: ${c[1]}, up</option>`, `<option value="-${c[0]}">Sort: ${c[1]}, down</option>`]).join('')}</select></div>
+      <div class="res" id="res" role="status"></div><div class="mt" id="mt" tabindex="-1"></div>`;
+    $('#q').oninput = e => setO({ q: e.target.value });
+    $('#vw').onclick = e => { const b = e.target.closest('[data-v]'); if (b) setO({ v: b.dataset.v }); };
+    $('#fs').onchange = e => setO(e.target.dataset.f ? { [e.target.dataset.f]: e.target.value } : { sort: e.target.value });
+    $('#ftog').onclick = e => e.target.setAttribute('aria-expanded', $('#fs').classList.toggle('open'));
+    $('#mt').onscroll = e => { const m = e.currentTarget; if (!m.isConnected) return; S.top = m.scrollTop; S.left = m.scrollLeft; drawRows(); };
+    $('#mt').onclick = e => {
+      const h = e.target.closest('[data-c]'); if (h) return setO({ sort: (S.o.sort === h.dataset.c ? '-' : '') + h.dataset.c });
+      if (e.target.closest('[data-clear]')) return clearO();
+      const tr = e.target.closest('tr.o'); if (tr && !e.target.closest('a') && !String(getSelection())) location.hash = '#/order/' + encodeURIComponent(tr.dataset.id); };
+    $('#res').onclick = e => { if (e.target.closest('[data-clear]')) clearO(); if (e.target.closest('[data-flip]')) setO({ sort: S.o.sort[0] === '-' ? S.o.sort.slice(1) : '-' + S.o.sort }); };
+    drawOrders(true);
+  } else drawOrders(S.listHash !== location.hash);
 }
+function setO(p) { Object.assign(S.o, p); history.replaceState(null, '', ordersHash()); S.top = 0; drawOrders(true); }
+function clearO() { const s = S.o.sort; S.o = { v: 'all', q: '', sort: s }; $('#q').value = ''; setO({}); $('#q').focus(); }
+function findOrders(skip) {   // skip: a filter to leave out, so its own list shows every choice
+  const words = plain(S.o.q).split(/\s+/).filter(Boolean), v = VIEWS.find(x => x[0] === S.o.v)[2], fs = FACETS.filter(f => S.o[f[0]] && f[0] !== skip);
+  const hit = (o, w) => { const n = w.replace(/^ms-?0*/, ''); return /^\d{1,4}$/.test(n) ? String(o.num).startsWith(n.replace(/^0+/, '')) : /^\d{5,}$/.test(w) ? o.tel.includes(w) || o.hay.includes(w) : o.hay.includes(w); };
+  return D.orders.filter(o => v(o) && fs.every(f => f[2](o).includes(S.o[f[0]])) && words.every(w => hit(o, w)));
+}
+function drawOrders(fresh) {
+  const desc = S.o.sort[0] === '-', key = S.o.sort.replace('-', ''), col = COLS.find(c => c[0] === key && (!c[5] || c[5]())) || COLS[0], val = col[3], sg = desc ? -1 : 1;
+  const empty = v => v == null || v === '';
+  S.list = findOrders().sort((a, b) => { const x = val(a), y = val(b);   // orders without a value stay at the end either way
+    return empty(x) || empty(y) ? empty(x) - empty(y) || a.num - b.num : sg * (typeof x === 'number' ? x - y : String(x).localeCompare(String(y), undefined, { numeric: true })) || a.num - b.num; });
+  S.listHash = location.hash;
+  if (document.activeElement !== $('#q')) $('#q').value = S.o.q;
+  $('#vw').innerHTML = VIEWS.filter(v => !v[3] || v[3]()).map(([k, l, f]) => `<button type="button" class="btn${S.o.v === k ? ' on' : ''}" aria-pressed="${S.o.v === k}" data-v="${k}">${l}<b>${D.orders.filter(f).length.toLocaleString('en')}</b></button>`).join('');
+  FACETS.forEach(([k, all, get, cmp, say = v => v]) => {
+    const el = $(`[data-f=${k}]`), cur = S.o[k] || ''; if (!fresh && el === document.activeElement) return;   // a live update must not close an open list
+    const n = {}; findOrders(k).forEach(o => get(o).forEach(v => n[v] = (n[v] || 0) + 1)); if (cur && !n[cur]) n[cur] = 0;
+    el.innerHTML = `<option value="">${all}</option>` + Object.keys(n).sort(cmp || ((a, b) => a.localeCompare(b))).map(v => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(say(v))} (${n[v]})</option>`).join('');
+    el.classList.toggle('on', !!cur); });
+  $('[data-so]').value = S.o.sort;
+  const on = FACETS.filter(f => S.o[f[0]]).length, any = on || S.o.q || S.o.v !== 'all', sum = k => S.list.reduce((t, o) => t + (o.main_status === 'Canceled' || o.main_status === 'Refund' ? 0 : toNum(o[k])), 0).toLocaleString('en');
+  $('#ftog').textContent = on ? `Filters (${on})` : 'Filters';
+  $('#res').innerHTML = `<span><b>${S.list.length.toLocaleString('en')}</b> ${S.list.length === 1 ? 'order' : 'orders'}${any ? ` of ${D.orders.length.toLocaleString('en')}` : ''}</span>${seesMoney() && S.list.length ? `<span>Total <b>${sum('total_price')}</b> IQD</span><span>Remaining <b>${sum('remaining')}</b> IQD</span><span>Canceled and refunded orders aren't in these sums</span>` : ''}
+    ${key === 'id' && S.list.length > 1 ? `<button type="button" class="lnk" data-flip>${desc ? 'Start from the first order' : 'Start from the newest order'}</button>` : ''}${any ? '<button type="button" class="lnk" data-clear>Clear filters</button>' : ''}`;
+  const cols = COLS.filter(c => !c[5] || c[5]()), mt = $('#mt'), top = S.top || 0, left = S.left || 0;
+  mt.innerHTML = !S.list.length ? `<div class="none"><p>${D.orders.length ? 'No order matches these filters.' : 'There are no orders for you here yet.'}</p>${any ? '<button type="button" class="btn" data-clear>Clear filters</button>' : ''}</div>`
+    : `<table style="width:${cols.reduce((w, c) => w + c[2], 0)}px;min-width:100%" aria-rowcount="${S.list.length + 1}"><colgroup>${S.phone ? '' : cols.map(c => `<col style="width:${c[2]}px">`).join('')}</colgroup><thead><tr>${cols.map(c => `<th scope="col"${c[6] ? ' class="n"' : ''}${c === col ? ` aria-sort="${desc ? 'descending' : 'ascending'}"` : ''}><button type="button" data-c="${c[0]}">${c[1]}${c === col ? `<svg viewBox="0 0 10 10" aria-hidden="true"><path d="${desc ? 'M0 2h10L5 9z' : 'M0 8h10L5 1z'}"/></svg>` : ''}</button></th>`).join('')}</tr></thead><tbody><tr class="gap"><td colspan="${cols.length}" style="height:${S.list.length * ROWH()}px"></td></tr></tbody></table>`;   // full height first, so the scroll position survives a redraw
+  S.win = null; sizeTable(); mt.scrollTop = top; mt.scrollLeft = left; drawRows();
+}
+function sizeTable() { const mt = $('#mt'); if (mt) mt.style.height = Math.max(340, innerHeight - mt.getBoundingClientRect().top - scrollY - (S.phone ? 84 : 20)) + 'px'; }
+function drawRows() {   // only the rows near the screen exist, so thousands of orders stay fast
+  const mt = $('#mt'), tb = $('#mt tbody'); if (!tb) return;
+  const h = ROWH(), n = S.list.length, first = Math.floor(mt.scrollTop / h), seen = Math.ceil(mt.clientHeight / h);
+  if (S.win && first >= S.win[0] + (S.win[0] ? 4 : 0) && first + seen <= S.win[1] - (S.win[1] < n ? 4 : 0)) return;
+  const a = Math.max(0, first - 15), b = Math.min(n, first + seen + 15), cols = COLS.filter(c => !c[5] || c[5]()), keep = document.activeElement?.closest?.('#mt tr.o')?.dataset.id;
+  const gap = k => k ? `<tr class="gap" aria-hidden="true"><td colspan="${cols.length}" style="height:${k * h}px"></td></tr>` : '';
+  tb.innerHTML = gap(a) + S.list.slice(a, b).map((o, i) => `<tr class="o${o.id === S.lastOrder ? ' seen' : ''}" data-id="${esc(o.id)}" aria-rowindex="${a + i + 2}">${S.phone
+    ? `<td class="card"><div class="pc"><span>${COLS[0][4](o)} ${COLS[1][4](o)}</span>${st(o.main_status)}${meter(o)}<span class="mut">${books(o)}${o.designers.length ? ', ' + esc(o.designers.join(', ')) : ''}</span><span>${o.open ? promised(o) : `<span class="mut">${fd(o.delivered_on || o.order_date)}</span>`}</span></div></td>`
+    : cols.map(c => `<td${c[6] ? ' class="n"' : ''}>${c[4](o)}</td>`).join('')}</tr>`).join('') + gap(n - b);
+  S.win = [a, b];
+  if (keep) tb.querySelector(`tr[data-id="${CSS.escape(keep)}"] a`)?.focus({ preventScroll: true });
+}
+addEventListener('resize', () => { if (!$('#mt')) return; const p = matchMedia('(max-width:760px)').matches; if (p !== S.phone) { S.phone = p; S.top = 0; drawOrders(true); } else { sizeTable(); S.win = null; drawRows(); } });
 
 /* ---------- ORDER ---------- */
+// "MS-1-UP1: Magnets ×3, Extra pages ×8 = 21,500  |  MS-1-UP2: ...  →  Total 29,000 IQD"
+function readUpsells(text) {
+  const [list, tot] = String(text || '').split('→');
+  return { total: (tot || '').match(/[\d,]+/)?.[0] || '', lines: list.split(/\s\|\s/).map(x => x.trim()).filter(Boolean).map(x => { const m = x.match(/^(\S+?):\s*(.*?)(?:\s*=\s*([\d,]+))?$/); return m ? { id: m[1], items: m[2], price: m[3] || '' } : { id: '', items: x, price: '' }; }) };
+}
 async function pOrder(id) {
   $('#pt').textContent = 'Order';
-  const o = D.byId[id];
-  if (!o) { $('#page').innerHTML = `<a class="back" href="#/orders">← Orders</a><div class="panel"><p class="msg">Order ${esc(id)} isn't in the database.</p></div>`; return; }
-  $('#page').innerHTML = `<div class="sk" style="height:420px"></div>`;
-  const [ev, full, card] = await Promise.all([
-    sb.from('events').select('*').eq('order_id', id).order('at', { ascending: false }).limit(300),
-    sb.from('orders').select('extra_public').eq('id', id).maybeSingle(), seesContacts() ? sb.rpc('customer_card', { p_order: id }) : { data: [] }]);
-  if (ev.error || full.error || card.error) { $('#page').innerHTML = `<div class="warnbar">Couldn't load this order: ${esc((ev.error || full.error || card.error).message)}. Try Refresh.</div>`; return; }
-  const x = full.data?.extra_public || {}, c = card.data?.[0] || {}, cx = c.extra || {}, units = D.units.filter(u => u.order_id === id).sort((a, b) => a.unit_no - b.unit_no);
+  const o = D.byId[id], back = S.o ? ordersHash() : '#/orders';
+  if (!o) { $('#page').innerHTML = `<a class="back" href="${esc(back)}">Back to orders</a><div class="panel"><p class="msg">Order ${esc(id)} isn't in the database.</p></div>`; return; }
+  const same = S.lastOrder === id && $('#op'); S.lastOrder = id;
+  if (!same) { S.allEv = false; scrollTo(0, 0); $('#page').innerHTML = `<div class="sk" style="height:170px;margin-bottom:14px"></div><div class="sk" style="height:420px"></div>`; }
+  const [ev, full, card, cash, un] = await Promise.all([
+    sb.from('events').select('*').eq('order_id', id).order('at', { ascending: false }).limit(500),
+    sb.from('orders').select('extra_public').eq('id', id).maybeSingle(), seesContacts() ? sb.rpc('customer_card', { p_order: id }) : { data: [] },
+    seesMoney() ? sb.rpc('order_money_card', { p_order: id }) : { data: null }, sb.from('units').select('id, drive_folder, assigned_at').eq('order_id', id)]);
+  if (location.hash !== '#/order/' + encodeURIComponent(id)) return;   // the person already moved on
+  const bad = [ev, full, card, cash, un].find(x => x.error);
+  if (bad) { $('#page').innerHTML = `<div class="warnbar">Couldn't load this order: ${esc(bad.error.message)}. Try Refresh.</div>`; return; }
+  const x = full.data?.extra_public || {}, c = card.data?.[0] || {}, cx = c.extra || {}, m = cash.data || {}, units = o.units, more = Object.fromEntries((un.data || []).map(u => [u.id, u]));
   const evs = ev.data || [], when = re => { const e = [...evs].reverse().find(e => e.what === 'Status' && re.test(e.to_value || '')); return e ? ft(e.at) : ''; };
-  const ms = (o.main_status || '').toLowerCase();
-  const order = ['photo', 'designing', 'sent to', 'printed', 'ship', 'delivered'];
-  const idx = /cancel|refund/.test(ms) ? -1 : /deliver(ed)?$/.test(ms) && ms === 'delivered' ? 5 : /ship|delivery/.test(ms) ? 4 : /^printed/.test(ms) ? 3 : /sent to/.test(ms) ? 2 : /designing/.test(ms) ? 1 : 0;
-  const steps = [['Photos received', /photo received/i, ms.startsWith('waiting') ? 'Waiting for the customer\'s photos' : ''], ['Designing', /designing/i, o.designer ? 'Designer: ' + o.designer : ''],
-    ['At the printer', /sent to/i, x['Batch'] ? 'Batch ' + x['Batch'] : ''], ['Printed', /^printed/i, ''], ['Shipping', /ship|delivery/i, x['Boxy'] ? 'Boxy ' + x['Boxy'] : ''], ['Delivered', /^delivered/i, o.delivered_on ? fd(o.delivered_on) : '']];
-  const kv = obj => `<dl class="kv">${Object.entries(obj).filter(([, v]) => v !== '' && v != null).map(([k, v]) => `<dt>${esc(k)}</dt><dd dir="auto">${v}</dd>`).join('')}</dl>`;
-  $('#page').innerHTML = `<a class="back" href="#/orders">← Orders</a>
-  <div class="op-top"><div><h2>${esc(o.id)} <span dir="auto" style="font-weight:500">${esc(o.customer_name || '')}</span></h2>
-    <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">${st(o.main_status)}${o.on_hold ? '<span class="tag">Waiting on customer</span>' : ''}${o.left != null && o.open ? `<span class="tag ${o.left < 0 ? 'late' : o.left <= 3 ? 'soon' : 'ok'}">${o.left < 0 ? -o.left + ' days late' : o.left === 0 ? 'Due today' : 'Due ' + fd(o.due_date)}</span>` : ''}${o.age != null && o.open ? `<span class="tag ${o.age > TARGET ? 'late' : ''}">Day ${o.age} of ${TARGET}</span>` : ''}</div></div></div>
-  ${idx === -1 ? `<div class="warnbar">This order is ${esc(o.main_status)}.</div>` : ''}
+  const at = stepOf(o.main_status);
+  // canceled or returned: show how far it got, from what was recorded
+  const got = at >= 0 ? at : Math.max(o.clock_start ? 2 : 0, o.batches.length ? 3 : 0, o.delivered_on ? 6 : 0, ...evs.filter(e => e.what === 'Status').flatMap(e => [stepOf(e.from_value), stepOf(e.to_value)]));
+  const printer = [...new Set(units.map(u => u.printer).filter(Boolean))].join(', ');
+  const steps = [[fd(o.order_date)], [when(/photo received/i), at === 0 ? 'Waiting for the photos' : ''], [when(/^designing/i) || (o.clock_start ? fd(o.clock_start) : ''), o.designers.join(', '), at === 2 ? o.design_statuses : ''], [when(/^sent to/i), o.batches.join(', ') || printer], [when(/^printed/i)],
+    [when(/ship|delivery/i), o.boxy_status ? 'Boxy: ' + o.boxy_status : ''], [o.delivered_on ? fd(o.delivered_on) : when(/^delivered/i), o.door > 0 ? `${o.door} days from Designing` : '']];
+  const kv = obj => { const r = Object.entries(obj).filter(([, v]) => v !== '' && v != null && v !== '—'); return r.length ? `<dl class="kv">${r.map(([k, v]) => `<dt>${esc(k)}</dt><dd dir="auto">${v}</dd>`).join('')}</dl>` : '<p class="msg">Nothing recorded.</p>'; };
+  const links = t => esc(t || '').replace(/MS-\d+/g, k => D.byId[k] ? `<a class="olink" href="#/order/${k}">${k}</a>` : k), day = v => /^\d{4}-/.test(v || '') ? fd(v) : esc(v || '');
+  const list = S.list?.some(r => r.id === id) ? S.list : [...D.orders].sort((a, b) => a.num - b.num), i = list.findIndex(r => r.id === id), go = (r, t) => r ? `<a class="btn" href="#/order/${encodeURIComponent(r.id)}">${t} ${esc(r.id)}</a>` : '';
+  const up = readUpsells(seesMoney() && o.upsells ? o.upsells : o.upsell_items), others = o.customer_id ? D.orders.filter(r => r.customer_id === o.customer_id && r.id !== id).sort((a, b) => a.num - b.num) : [];
+  const shown = S.allEv ? evs : evs.slice(0, 12);
+  $('#page').innerHTML = `<div id="op"><div class="onav"><a class="back" href="${esc(back)}">Back to orders</a><span class="mut">${(i + 1).toLocaleString('en')} of ${list.length.toLocaleString('en')}</span>${go(list[i - 1], 'Previous:')}${go(list[i + 1], 'Next:')}</div>
+  <div class="panel"><div class="op-top" style="margin:0"><div><h2 style="text-transform:none;letter-spacing:0">${esc(o.id)} <span dir="auto" style="font-weight:500">${esc(o.customer_name || '')}</span></h2>
+    <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">${st(o.main_status)}${o.on_hold ? '<span class="tag">Waiting on customer</span>' : ''}${o.left != null && o.open ? `<span class="tag ${o.left < 0 ? 'late' : o.left <= 3 ? 'soon' : 'ok'}">${o.left < 0 ? -o.left + ' days late' : o.left === 0 ? 'Due today' : 'Due ' + fd(o.due_date)}</span>` : ''}${o.age != null && o.open ? `<span class="tag ${o.age > TARGET ? 'late' : ''}">Day ${o.age} of ${TARGET}</span>` : ''}${o.ups.map(u => `<span class="tag">${esc(u)}</span>`).join('')}${o.is_repeat ? '<span class="tag">Repeat customer</span>' : ''}</div></div></div>
+    ${at === -1 ? `<div class="warnbar" style="margin:16px 0 0">This order is ${esc(o.main_status)}. The steps below show how far it got.</div>` : ''}<ol class="jr" aria-label="Order journey">${STEPS.map((s, k) => `<li class="${k < got || at === 6 || (at === -1 && k === got) ? 'done' : k === got ? 'now' : 'todo'}"${k === at ? ' aria-current="step"' : ''}><b>${s}</b>${(k > got && !(k === 1 && at === 0) ? [] : steps[k]).filter(v => v && v !== '—').map(v => `<span>${esc(v)}</span>`).join('') || `<span>${k > got ? (at === -1 ? 'Not reached' : 'Not yet') : 'Time not recorded'}</span>`}</li>`).join('')}</ol></div>
   <div class="op-grid"><div>
-    ${idx >= 0 ? `<div class="panel"><h2>Journey</h2><p class="sub">Where this order is, with the time each step happened when it was recorded.</p><div class="stepper">
-      ${steps.map((s, i) => `<div class="step ${i < idx || (i === idx && i === 5) ? 'done' : i === idx ? 'now' : 'todo'}"><div class="sdot2"></div><div><b>${s[0]}</b><span>${[when(s[1]), s[2]].filter(Boolean).map(esc).join(' · ') || (i > idx ? 'Not yet' : '')}</span></div></div>`).join('')}</div></div>` : ''}
-    <div class="panel"><h2>Units</h2><p class="sub">${units.length} ${units.length === 1 ? 'book' : 'books'} in this order.</p><div class="uwrap"><table class="utable"><tr><th>Unit</th><th>Size</th><th>Pages</th><th>Cover</th><th>Status</th><th>Design</th><th>Designer</th><th>Stage</th><th>Batch</th></tr>
-      ${units.map(u => `<tr><td><b>${esc(u.id)}</b></td><td>${esc(u.size)}</td><td>${esc(u.pages)}</td><td>${esc(u.cover_type)}</td><td>${st(u.main_status)}</td><td>${esc(u.design_status || '—')}</td><td>${esc(u.designer || '—')}</td>
-        <td>${esc(u.stage || '')}${Number(u.late_days) > 0 ? ` <span class="tag late">${esc(u.late_days)}d over</span>` : ''}</td><td>${esc(u.batch_id || '—')}</td></tr>`).join('')}</table></div></div>
-    <div class="panel"><h2>History</h2><p class="sub">Every recorded change, newest first.</p>${evs.length ? `<div class="jl">${evs.map(e => `<div class="ji" style="--c:${/design/i.test(e.what) ? 'var(--or)' : /status/i.test(e.what) ? 'var(--blue)' : 'var(--mut)'}"><div class="jd"></div><div>
-      <b>${esc(e.what)}${e.unit_id && units.length > 1 ? ' · ' + esc(e.unit_id) : ''}: ${esc(e.to_value || '—')}</b><div class="js">${e.from_value ? 'from ' + esc(e.from_value) : ''}${e.by_user ? (e.from_value ? ' · ' : '') + 'by ' + esc(e.by_user) : ''}</div>
-      <div class="jt">${ft(e.at)} · ${esc(e.source)}</div></div></div>`).join('')}</div>` : '<p class="msg">No changes recorded yet.</p>'}</div>
-  </div><div class="op-side">
-    <div class="panel"><h2>Customer</h2>${kv({ Name: esc(c.name || o.customer_name || ''), Phone: c.phone ? `<a href="tel:${esc(c.phone)}" style="color:var(--or)">${esc(c.phone)}</a>` : '', 'Phone 2': esc(cx['Phone 2'] || ''), Telegram: esc(c.telegram_user || ''), Instagram: esc(cx['Instagram'] || ''), Governorate: esc(cx['Governorate'] || o.governorate || ''), Address: esc(cx['Address'] || ''), 'Orders so far': esc(cx['Orders'] || '') })}</div>
-    ${seesMoney() ? `<div class="panel"><h2>Money</h2>${kv({ Total: money(o.total_price), 'Down payment': money(o.down_payment), 'Final payment': money(o.final_payment), Remaining: `<b>${money(o.remaining)}</b>`, Upsells: esc(o.upsells || '') })}</div>` : ''}
-    <div class="panel"><h2>Dates</h2>${kv({ Ordered: fd(o.order_date), 'Clock started': o.clock_start ? fd(o.clock_start) : '', Promised: o.due_date ? fd(o.due_date) : '', Delivered: o.delivered_on ? fd(o.delivered_on) : '', 'Boxy status': esc(o.boxy_status || '') })}</div>
-  </div></div>`;
+    <div class="panel"><h2>Books</h2><p class="sub">${units.length} ${units.length === 1 ? 'book' : 'books'} in this order.</p><div class="uwrap"><table class="utable ut2"><tr><th>Book</th><th>Size</th><th>Pages</th><th>Cover</th><th>Status</th><th>Design</th><th>Designer</th><th>Stage</th><th>Batch</th></tr>
+      ${units.map(u => { const note = [u.file_name && 'File: ' + u.file_name, more[u.id]?.drive_folder && 'Folder: ' + more[u.id].drive_folder, more[u.id]?.assigned_at && 'Assigned ' + ft(more[u.id].assigned_at)].filter(Boolean); return `<tr${note.length ? ' class="wf"' : ''}><td><b>${esc(u.id)}</b></td><td>${esc(u.size)}</td><td>${esc(u.pages)}</td><td>${esc(u.cover_type)}</td><td>${st(u.main_status)}</td><td>${orDash(u.design_status)}</td><td>${orDash(u.designer)}</td>
+        <td>${esc(u.stage || '')}${Number(u.late_days) > 0 ? ` <span class="tag late">${esc(u.late_days)}d over</span>` : ''}</td><td>${orDash(u.batch_id)}</td></tr>${note.length ? `<tr class="fl"><td colspan="9">${note.map(t => `<div dir="auto">${esc(t)}</div>`).join('')}</td></tr>` : ''}`; }).join('')}</table></div></div>
+    <div class="panel"><h2>Upsells</h2>${up.lines.length ? `<div class="uwrap"><table class="utable"><tr><th>Upsell</th><th>What was added</th>${seesMoney() ? '<th class="r">Price (IQD)</th>' : ''}</tr>${up.lines.map(l => `<tr><td><b>${esc(l.id)}</b></td><td>${esc(l.items)}</td>${seesMoney() ? `<td class="r">${esc(l.price)}</td>` : ''}</tr>`).join('')}${seesMoney() && up.total ? `<tr class="sumr"><td colspan="2">Total</td><td class="r">${esc(up.total)}</td></tr>` : ''}</table></div>` : '<p class="msg">Nothing was added to this order.</p>'}</div>
+    <div class="panel"><h2>History</h2><p class="sub">Every recorded change, newest first.</p>${evs.length ? `<div class="jl">${shown.map(e => `<div class="ji" style="--c:${/design/i.test(e.what) ? 'var(--or)' : /status/i.test(e.what) ? 'var(--blue)' : 'var(--mut)'}"><div class="jd"></div><div>
+      <b>${e.unit_id && units.length > 1 ? esc(e.unit_id) + ', ' : ''}${esc(e.what)}: ${esc(e.to_value || '—')}</b><div class="js">${[e.from_value && 'from ' + esc(e.from_value), e.by_user && 'by ' + esc(e.by_user)].filter(Boolean).join(', ')}</div>
+      <div class="jt">${ft(e.at)}${e.source ? ', ' + esc(e.source) : ''}</div></div></div>`).join('')}</div>${evs.length > shown.length ? `<button type="button" class="btn" id="evall">Show all ${evs.length} changes</button>` : ''}` : '<p class="msg">No changes recorded yet.</p>'}</div>
+  </div><div>
+    <div class="panel"><h2>Customer</h2>${kv({ Name: esc(c.name || o.customer_name || ''), Phone: c.phone ? `<a class="olink" href="tel:${esc(c.phone)}">${esc(c.phone)}</a>` : '', 'Phone 2': esc(cx['Phone 2'] || ''), Telegram: esc(c.telegram_user || ''), Instagram: esc(cx['Instagram'] || ''), Governorate: esc(cx['Governorate'] || o.governorate || ''), Address: esc(cx['Address'] || ''), Client: esc(o.b2b_client || '') })}
+      ${others.length ? `<p class="sub" style="margin:16px 0 0">Other orders from this customer</p><div class="olist">${others.map(r => `<a class="tag" href="#/order/${encodeURIComponent(r.id)}">${esc(r.id)}, ${esc(r.main_status)}</a>`).join('')}</div>` : ''}</div>
+    ${seesMoney() ? `<div class="panel"><h2>Money (IQD)</h2>${kv({ Total: money(o.total_price), 'Down payment': money(o.down_payment), 'Final payment': money(o.final_payment), Remaining: `<b>${money(o.remaining)}</b>`, 'Collected by Boxy': esc(m.collected || ''), 'Production cost': esc(m.cost || ''), Promotion: esc(m.promotion || '') })}</div>` : ''}
+    <div class="panel"><h2>Delivery</h2>${kv({ 'Boxy code': esc(o.boxy_id || ''), 'Boxy status': esc(o.boxy_status || ''), 'Sent to Boxy': day(x['Sent to Boxy']), Delivered: o.delivered_on ? fd(o.delivered_on) : '', 'Date comes from': esc(x['Delivered On Source'] || '') })}</div>
+    <div class="panel"><h2>Dates and links</h2>${kv({ Ordered: fd(o.order_date), 'Clock started': o.clock_start ? fd(o.clock_start) : '', Promised: o.due_date ? fd(o.due_date) : '', 'Planned delivery': o.planned_delivery ? fd(o.planned_delivery) : '', Source: links(x['Source']), 'Linked orders': links(x['Linked Orders']), 'Original order': links(x['Original Order']) })}</div>
+  </div></div></div>`;
+  $('#evall') && ($('#evall').onclick = () => { S.allEv = true; pOrder(id); });
 }
 
 /* ---------- PRODUCTION ---------- */
@@ -724,8 +875,9 @@ async function pHealth() {
       row(open ? 'late' : 'ok', 'Protection', open ? `${open} tables can be read without the right access.` : 'Every table is protected. Nobody can read data without signing in.'),
       row('soon', 'Backup', 'No automatic backup is set up yet.'),
       row(v.never_signed_in ? 'soon' : 'ok', 'Member sign-in', v.never_signed_in ? `${v.never_signed_in} active ${v.never_signed_in === 1 ? 'member has' : 'members have'} never signed in.` : 'Every active member has signed in.'));
-    const d = v.last_designer, m = v.last_main;
+    const d = v.last_designer, m = v.last_main, s = v.last_scan;
     dat.push(row(!d || ago(d) > 72 ? 'late' : ago(d) > 24 ? 'soon' : 'ok', 'Designer app', d ? `Last design status arrived ${ft(d)}.` : 'No design status has arrived.'),
+      row(!s || ago(s) > 72 ? 'late' : ago(s) > 36 ? 'soon' : 'ok', 'Shipping scans', s ? `Last scan recorded ${ft(s)}.` : 'No scan has arrived.'),
       row(!m || ago(m) > 24 ? 'late' : ago(m) > 1 ? 'soon' : 'ok', 'Main sheet statuses', `${m ? `Last status change recorded ${ft(m)}.` : 'No status change recorded.'} Changes made in Main don't reach the Hub by themselves yet.`),
       row(v.no_books ? 'soon' : 'ok', 'Open orders with no books', v.no_books ? `${v.no_books} to fix.` : 'None.'), row(v.odd_status ? 'soon' : 'ok', 'Books with an unknown status', v.odd_status ? `${v.odd_status} to fix.` : 'None.'),
       row(v.no_date ? 'soon' : 'ok', 'Open orders with no promised date', v.no_date ? `${v.no_date} to fix.` : 'None.')); }
@@ -775,7 +927,7 @@ function pLimits() {
 function route() {
   if (!me) return;
   if (!/^#\/settings(\/limits)?$/.test(location.hash)) S.limDirty = false;
-  let [, page = '', arg] = location.hash.split('/');
+  let [, page = '', arg] = location.hash.split('?')[0].split('/');
   if (!['order', 'more'].includes(page) && !pages().some(p => p[0] === page)) page = pages()[0][0];
   const inMore = !$(`.bottom [data-r="${page === 'order' ? 'orders' : page}"]`);
   $$('.nav').forEach(a => a.classList.toggle('on', a.dataset.r === page || (page === 'order' && a.dataset.r === 'orders') || (inMore && a.dataset.r === 'more')));
@@ -809,7 +961,7 @@ function live() {
 }
 function loginView(msg) {
   me = null;
-  $('#root').innerHTML = `<form class="login" id="lf"><div class="logo">ذ</div><h1>Thikra Hub</h1><p class="sub">Sign in with your work email. We'll email you a sign-in link.</p>
+  $('#root').innerHTML = `<form class="login" id="lf">${LOCKUP}<h1>Thikra Hub</h1><p class="sub">Sign in with your work email. We'll email you a sign-in link.</p>
     <label for="em" class="mut">Email</label><input type="email" id="em" required autocomplete="email"><button class="btn pri">Send sign-in link</button><p class="sub" id="lm" style="margin:12px 0 0">${esc(msg || '')}</p></form>`;
   $('#lf').onsubmit = async e => { e.preventDefault(); const b = $('#lf button'); b.disabled = true; $('#lm').textContent = 'Sending…';
     const { error } = await sb.auth.signInWithOtp({ email: $('#em').value.trim(), options: { emailRedirectTo: location.origin + location.pathname } });
