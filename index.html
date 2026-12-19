@@ -6,7 +6,7 @@
 <title>Thikra Hub</title>
 <meta name="description" content="Thikra Store production hub: open orders, the 10-day goal, where orders are stuck, and batches, live from the database.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='620 81 248 248'%3E%3Crect x='620' y='81' width='248' height='248' rx='56' fill='%23ff6a2d'/%3E%3Cpath fill='%23fff' d='M 828.4 118.5 C 812.5 118 770.4 121.5 744.2 169.6 C 718 121.5 675.9 118 660 118.5 C 656.4 118.6 653.6 121.5 653.6 125.1 L 653.6 238.2 C 653.6 241.4 656.3 244 659.6 243.9 C 715.1 241 738.4 281.5 743.2 291.4 C 743.6 292.3 744.8 292.3 745.2 291.4 C 750 281.5 773.3 241 828.8 243.9 C 832.1 244 834.8 241.4 834.8 238.2 L 834.8 125.1 C 834.8 121.5 832 118.6 828.4 118.5'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://qxdgzkywxukpquqzvdkd.supabase.co" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <style>
@@ -96,6 +96,7 @@ h1,h2{text-wrap:balance}
 .ji b{display:block;font-size:14px}.ji .js{font-size:13px;color:var(--mut);margin-top:2px;overflow-wrap:anywhere}.ji .jt{font-size:12px;color:var(--mut);margin-top:3px}
 .kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px 14px;font-size:14px;margin:0}.kv dt{color:var(--mut)}.kv dd{margin:0;text-align:right;overflow-wrap:anywhere}
 .back{background:none;border:0;color:var(--mut);cursor:pointer;padding:0;margin-bottom:8px;font-size:14px;text-decoration:none;display:inline-block}.back:hover{color:var(--or)}
+#warn{position:fixed;left:16px;right:16px;bottom:88px;z-index:60;max-width:560px;margin:0 auto;display:flex;gap:12px;align-items:center;justify-content:space-between}
 .warnbar{background:var(--lateb);color:var(--late);border-radius:12px;padding:10px 14px;margin-bottom:12px;font-weight:600}
 .msg{color:var(--mut);padding:14px 0}
 .login{max-width:380px;margin:12vh auto;background:var(--p);border:1px solid var(--line);border-radius:20px;padding:26px}
@@ -211,29 +212,13 @@ const ICON = {
   limits: '<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>' };
 const canEdit = () => !!me?.edit;
 const isOwner = () => me?.role === 'owner';
-const seesAll = () => me?.scope === 'all', seesMoney = () => !!me?.money, seesContacts = () => !!me?.contacts;
+const seesAll = () => me?.scope === 'all', seesMoney = () => !!me?.money && !D?.old, seesContacts = () => !!me?.contacts;
 
 let D = null, S = { homeK: null, seg: 'open', q: '', stage: null, batch: null }, me = null, loadErr = null;
 let theme = 'light'; try { theme = localStorage.getItem('hub-theme') || 'light'; } catch (e) {}
 document.documentElement.dataset.theme = theme;
 
 /* ---------- data ---------- */
-async function fetchAll(table, cols, order) {
-  const out = [];
-  for (let from = 0; ; from += 1000) {
-    const { data, error } = await sb.from(table).select(cols).order(order, { ascending: false }).range(from, from + 999);
-    if (error) throw error; out.push(...data); if (data.length < 1000) break;
-  }
-  return out;
-}
-async function fetchRpc(name) {
-  const out = [];
-  for (let from = 0; ; from += 1000) {
-    const { data, error } = await sb.rpc(name).order('id').range(from, from + 999);
-    if (error) throw error; out.push(...data); if (data.length < 1000) break;
-  }
-  return out;
-}
 const toNum = v => { const n = Number(String(v ?? '').replace(/[^\d.-]/g, '')); return isNaN(n) ? 0 : n; };
 // one spelling for search: lower case, plain digits, and the Arabic letters people type differently
 const plain = s => String(s).toLowerCase().replace(/[٠-٩]/g, d => d.charCodeAt(0) - 1632).replace(/[\u064b-\u065f\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
@@ -241,26 +226,48 @@ const GOV = { 'بغداد': 'Baghdad', 'البصرة': 'Basra', 'أربيل': 'E
   'ذي قار': 'Dhi Qar Nasiriyah', 'دهوك': 'Duhok', 'واسط': 'Wasit Kut', 'صلاح الدين': 'Salahaddin Tikrit', 'ميسان': 'Maysan Amarah', 'السليمانية': 'Sulaymaniyah', 'المثنى': 'Muthanna Samawah' };
 const bday = t => new Date(new Date(t).getTime() + 108e5).toISOString().slice(0, 10);
 async function fetchEvents(from, to) {   // status changes between two Baghdad days
-  const out = [];
-  for (let i = 0; ; i += 1000) {
+  const out = [], page = async i => {
     const { data, error } = await sb.from('events').select('id, at, order_id, unit_id, what, from_value, to_value, by_user, source').in('what', ['Design status', 'Status'])
       .gte('at', from + 'T00:00:00+03:00').lt('at', shift(to, 1) + 'T00:00:00+03:00').order('id', { ascending: false }).range(i, i + 999);
-    if (error) throw error; out.push(...data); if (data.length < 1000) break;
-  }
+    if (error) throw error; return data;
+  };
+  for (let i = 0; ; i += 6000) { const got = await Promise.all([0, 1, 2, 3, 4, 5].map(k => page(i + k * 1000))); out.push(...got.flat()); if (got[5].length < 1000) break; }   // six pages at a time
   out.forEach(e => e.day = bday(e.at));
   return out.sort((a, b) => a.at < b.at ? -1 : a.at > b.at ? 1 : a.id - b.id);
 }
-async function load() {
-  const [orders, units, b, l, des, cash, tel, lk] = await Promise.all([
-    fetchAll('v_orders', '*', 'order_date'), fetchAll('v_units', '*', 'order_date'),
-    sb.from('batches').select('*').order('upload_date', { ascending: false, nullsFirst: false }),
-    sb.from('stage_limits').select('*').order('sort'),
-    sb.from('designers').select('id, name, active, team, is_leader').order('name'), seesMoney() ? fetchRpc('order_money') : [], seesContacts() ? fetchRpc('order_contacts') : [], sb.rpc('hub_link_state')]);
-  if (des.error) throw des.error;
-  if (b.error) throw b.error; if (l.error) throw l.error;
+// RAW is what the database sent; D is worked out from it. After the first load only changed orders are fetched.
+let RAW = null, lastFull = 0;
+async function load(ids) {
+  const who = me.email, { data: got, error } = await sb.rpc('hub_data', ids ? { p_ids: ids } : {});
+  if (me?.email !== who) return;   // signed out meanwhile
+  if (error) throw error;
+  if (ids) {
+    const is = new Set(ids), mix = (a, b, k) => a.filter(x => !is.has(x[k])).concat(b), newest = (a, b) => a.order_date === b.order_date ? (a.id < b.id ? -1 : 1) : a.order_date == null ? -1 : b.order_date == null ? 1 : a.order_date < b.order_date ? 1 : -1;
+    RAW = { ...got, orders: mix(RAW.orders, got.orders, 'id').sort(newest), units: mix(RAW.units, got.units, 'order_id').sort(newest), cash: mix(RAW.cash, got.cash, 'id'), tel: mix(RAW.tel, got.tel, 'id') };
+  } else { RAW = got; lastFull = Date.now(); }
+  build(); keepCopy();
+}
+/* A copy on this device, so the Hub opens at once. Without phone numbers and prices; deleted on sign-out, after 3 days, or when access ends. */
+const copyDb = (mode, f) => new Promise((ok, no) => { const q = indexedDB.open('thikra-hub', 1); q.onupgradeneeded = () => q.result.createObjectStore('copy'); q.onerror = () => no(q.error);
+  q.onsuccess = () => { const t = q.result.transaction('copy', mode), a = f(t.objectStore('copy')); t.oncomplete = () => { q.result.close(); ok(a.result); }; t.onabort = t.onerror = () => { q.result.close(); no(t.error); }; }; });
+let copyT = null;
+const dropCopy = () => { clearTimeout(copyT); return copyDb('readwrite', x => x.clear()).catch(() => {}); };
+function keepCopy() { clearTimeout(copyT); copyT = setTimeout(() => { if (me && RAW) copyDb('readwrite', x => x.put({ me, at: Date.now(), raw: { ...RAW, cash: [], tel: [] } }, 'hub')).catch(() => {}); }, 3000); }   // no copy only means a slower start
+async function readCopy(email) { const c = await copyDb('readonly', x => x.get('hub')).catch(() => null); if (!c) return null; if (c.me.email !== email || Date.now() - c.at > 3 * 864e5) { await dropCopy(); return null; } return c; }
+// statuses saved here but not confirmed yet are shown at once; the order shows the book that is furthest behind, as in set_order_status
+const pend = [];
+function put({ orders, units }, p) {
+  const mine = units.filter(u => u.order_id === p.order), o = orders.find(x => x.id === p.order); if (!o || !mine.length) return;
+  mine.forEach(u => { if (!p.unit || u.id === p.unit) u.main_status = p.to; });
+  const at = u => { const i = STATUSES.indexOf(u.main_status); return i < 0 ? 99 : i; };
+  o.main_status = mine.reduce((a, b) => at(b) < at(a) ? b : a).main_status;
+}
+function build(copyAt) {
+  const orders = RAW.orders.map(o => ({ ...o })), units = RAW.units.map(u => ({ ...u })), { cash, tel } = RAW;
+  pend.forEach(p => put({ orders, units }, p));
   const today = todayStr(), cashOf = Object.fromEntries(cash.map(m => [m.id, m])), telOf = Object.fromEntries(tel.map(c => [c.id, c.phone]));
   orders.forEach(o => {
-    if (seesMoney()) Object.assign(o, cashOf[o.id]);
+    Object.assign(o, cashOf[o.id]);
     o.phone = telOf[o.id] || null;
     o.open = !DONE.includes(o.main_status);
     o.age = o.clock_start ? dd(today, o.clock_start) : null;
@@ -268,7 +275,7 @@ async function load() {
     o.inStatus = o.status_since ? dd(today, String(o.status_since).slice(0, 10)) : null;
     o.door = o.delivered_on && o.clock_start ? dd(o.delivered_on, o.clock_start) : null;
   });
-  const link = lk.data || { alive: false, open: [] }, mainAt = link.last_ok || '2026-12-18T20:05:00+03:00';   // when Main last reached the Hub; before the link existed, when it was copied
+  const link = RAW.link || { alive: false, open: [] }, mainAt = link.last_ok || '2026-12-18T20:05:00+03:00';   // when Main last reached the Hub; before the link existed, when it was copied
   const of = {}; units.forEach(u => (of[u.order_id] ||= []).push(u));
   orders.forEach(o => {
     o.units = (of[o.id] || []).sort((a, b) => a.unit_no - b.unit_no);
@@ -280,7 +287,7 @@ async function load() {
     o.hay = plain([o.id, o.customer_name, o.governorate, GOV[o.governorate], o.main_status, o.design_statuses, o.designers, o.batches, o.covers, o.sizes, o.ups, o.boxy_id, o.b2b_client].flat().filter(Boolean).join(' '));
     o.tel = String(o.phone || '').replace(/\D/g, '');
   });
-  D = { orders, units, designers: des.data, mainAt, link, batches: b.data, limits: l.data, limit: Object.fromEntries(l.data.map(x => [x.stage, x.days])), today, at: new Date(), byId: Object.fromEntries(orders.map(o => [o.id, o])) };
+  D = { orders, units, designers: RAW.designers, mainAt, link, batches: RAW.batches, limits: RAW.limits, limit: Object.fromEntries(RAW.limits.map(x => [x.stage, x.days])), today, at: new Date(copyAt || Date.now()), old: !!copyAt, byId: Object.fromEntries(orders.map(o => [o.id, o])) };
 }
 const F = {
   late: o => o.open && !o.on_hold && o.left != null && o.left < 0,
@@ -339,7 +346,7 @@ function freshNote() {
   return `<p class="note"><b>Statuses from Main are up to ${ft(D.mainAt)}.</b> Orders added and changes typed in Main after that aren't in the Hub yet. Design statuses from the designer app are live.</p>`;
 }
 function setLive(ok) { const d = $('#ld'), t = $('#lt'); if (!d) return; d.className = 'dot' + (ok ? '' : ' warn');
-  t.textContent = (ok ? 'Live' : 'Reconnecting') + (D ? ' · data from ' + D.at.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : ''); }
+  t.textContent = (!ok ? 'Reconnecting' : D?.old ? 'Updating' : 'Live') + (D ? ' · data from ' + (D.old ? ft(D.at) : D.at.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })) : ''); }
 
 function orderRows(rows, opts = {}) {
   if (!rows.length) return `<p class="msg">${esc(opts.empty || 'No orders here. That is good news.')}</p>`;
@@ -556,19 +563,24 @@ async function pOrder(id) {
   const o = D.byId[id], back = S.o ? ordersHash() : '#/orders';
   if (!o) { $('#page').innerHTML = `<a class="back" href="${esc(back)}">Back to orders</a><div class="panel"><p class="msg">Order ${esc(id)} isn't in the database.</p></div>`; return; }
   const same = S.lastOrder === id && $('#op'); S.lastOrder = id;
-  if (!same) { S.allEv = false; scrollTo(0, 0); $('#page').innerHTML = `<div class="sk" style="height:170px;margin-bottom:14px"></div><div class="sk" style="height:420px"></div>`; }
-  const [ev, full, card, cash, un] = await Promise.all([
+  if (!same) { S.allEv = false; scrollTo(0, 0); }
+  S.oc ||= {}; drawOrder(o, S.oc[id]);   // at once, with what is already here
+  const got = await Promise.all([
     sb.from('events').select('*').eq('order_id', id).order('at', { ascending: false }).limit(500),
     sb.from('orders').select('extra_public').eq('id', id).maybeSingle(), seesContacts() ? sb.rpc('customer_card', { p_order: id }) : { data: [] },
     seesMoney() ? sb.rpc('order_money_card', { p_order: id }) : { data: null }, sb.from('units').select('id, drive_folder, assigned_at').eq('order_id', id)]);
   if (location.hash !== '#/order/' + encodeURIComponent(id)) return;   // the person already moved on
-  const bad = [ev, full, card, cash, un].find(x => x.error);
+  const bad = got.find(x => x.error);
   if (bad) { $('#page').innerHTML = `<div class="warnbar">Couldn't load this order: ${esc(bad.error.message)}. Try Refresh.</div>`; return; }
-  const x = full.data?.extra_public || {}, c = card.data?.[0] || {}, cx = c.extra || {}, m = cash.data || {}, units = o.units, more = Object.fromEntries((un.data || []).map(u => [u.id, u]));
+  S.oc[id] = got; if (D.byId[id]) drawOrder(D.byId[id], got);
+}
+function drawOrder(o, got) {
+  const id = o.id, back = S.o ? ordersHash() : '#/orders', focus = document.activeElement?.id, none = { data: null }, [ev, full, card, cash, un] = got || [none, none, none, none, none];
+  const x = full.data?.extra_public || {}, c = card.data?.[0] || { phone: o.phone }, cx = c.extra || {}, m = cash.data || {}, units = o.units, more = Object.fromEntries((un.data || []).map(u => [u.id, u]));
   const evs = ev.data || [], when = re => { const e = [...evs].reverse().find(e => e.what === 'Status' && re.test(e.to_value || '')); return e ? ft(e.at) : ''; };
   const at = stepOf(o.main_status);
   // canceled or returned: show how far it got, from what was recorded
-  const got = at >= 0 ? at : Math.max(o.clock_start ? 2 : 0, o.batches.length ? 3 : 0, o.delivered_on ? 6 : 0, ...evs.filter(e => e.what === 'Status').flatMap(e => [stepOf(e.from_value), stepOf(e.to_value)]));
+  const far = at >= 0 ? at : Math.max(o.clock_start ? 2 : 0, o.batches.length ? 3 : 0, o.delivered_on ? 6 : 0, ...evs.filter(e => e.what === 'Status').flatMap(e => [stepOf(e.from_value), stepOf(e.to_value)]));
   const printer = [...new Set(units.map(u => u.printer).filter(Boolean))].join(', ');
   const steps = [[fd(o.order_date)], [when(/photo received/i), at === 0 ? 'Waiting for the photos' : ''], [when(/^designing/i) || (o.clock_start ? fd(o.clock_start) : ''), o.designers.join(', '), at === 2 ? o.design_statuses : ''], [when(/^sent to/i), o.batches.join(', ') || printer], [when(/^printed/i)],
     [when(/ship|delivery/i), o.boxy_status ? 'Boxy: ' + o.boxy_status : ''], [o.delivered_on ? fd(o.delivered_on) : when(/^delivered/i), o.door > 0 ? `${o.door} days from Designing` : '']];
@@ -580,7 +592,7 @@ async function pOrder(id) {
   $('#page').innerHTML = `<div id="op"><div class="onav"><a class="back" href="${esc(back)}">Back to orders</a><span class="mut">${(i + 1).toLocaleString('en')} of ${list.length.toLocaleString('en')}</span>${go(list[i - 1], 'Previous:')}${go(list[i + 1], 'Next:')}</div>
   <div class="panel"><div class="op-top" style="margin:0"><div><h2 style="text-transform:none;letter-spacing:0">${esc(o.id)} <span dir="auto" style="font-weight:500">${esc(o.customer_name || '')}</span></h2>
     <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">${st(o.main_status)}${o.on_hold ? '<span class="tag">Waiting on customer</span>' : ''}${o.left != null && o.open ? `<span class="tag ${o.left < 0 ? 'late' : o.left <= 3 ? 'soon' : 'ok'}">${o.left < 0 ? -o.left + ' days late' : o.left === 0 ? 'Due today' : 'Due ' + fd(o.due_date)}</span>` : ''}${o.age != null && o.open ? `<span class="tag ${o.age > TARGET ? 'late' : ''}">Day ${o.age} of ${TARGET}</span>` : ''}${o.ups.map(u => `<span class="tag">${esc(u)}</span>`).join('')}${o.is_repeat ? '<span class="tag">Repeat customer</span>' : ''}</div></div>${canEdit() ? '<form class="chg" id="chg"></form>' : ''}</div>
-    ${at === -1 ? `<div class="warnbar" style="margin:16px 0 0">This order is ${esc(o.main_status)}. The steps below show how far it got.</div>` : ''}<ol class="jr" aria-label="Order journey">${STEPS.map((s, k) => `<li class="${k < got || at === 6 || (at === -1 && k === got) ? 'done' : k === got ? 'now' : 'todo'}"${k === at ? ' aria-current="step"' : ''}><b>${s}</b>${(k > got && !(k === 1 && at === 0) ? [] : steps[k]).filter(v => v && v !== '—').map(v => `<span>${esc(v)}</span>`).join('') || `<span>${k > got ? (at === -1 ? 'Not reached' : 'Not yet') : 'Time not recorded'}</span>`}</li>`).join('')}</ol></div>
+    ${at === -1 ? `<div class="warnbar" style="margin:16px 0 0">This order is ${esc(o.main_status)}. The steps below show how far it got.</div>` : ''}<ol class="jr" aria-label="Order journey">${STEPS.map((s, k) => `<li class="${k < far || at === 6 || (at === -1 && k === far) ? 'done' : k === far ? 'now' : 'todo'}"${k === at ? ' aria-current="step"' : ''}><b>${s}</b>${(k > far && !(k === 1 && at === 0) ? [] : steps[k]).filter(v => v && v !== '—').map(v => `<span>${esc(v)}</span>`).join('') || `<span>${k > got ? (at === -1 ? 'Not reached' : 'Not yet') : 'Time not recorded'}</span>`}</li>`).join('')}</ol></div>
   <div class="op-grid"><div>
     <div class="panel"><h2>Books</h2><p class="sub">${units.length} ${units.length === 1 ? 'book' : 'books'} in this order.</p><div class="uwrap"><table class="utable ut2"><tr><th>Book</th><th>Size</th><th>Pages</th><th>Cover</th><th>Status</th><th>Design</th><th>Designer</th><th>Stage</th><th>Batch</th></tr>
       ${units.map(u => { const note = [u.file_name && 'File: ' + u.file_name, more[u.id]?.drive_folder && 'Folder: ' + more[u.id].drive_folder, more[u.id]?.assigned_at && 'Assigned ' + ft(more[u.id].assigned_at)].filter(Boolean); return `<tr${note.length ? ' class="wf"' : ''}><td><b>${esc(u.id)}</b></td><td>${esc(u.size)}</td><td>${esc(u.pages)}</td><td>${esc(u.cover_type)}</td><td>${st(u.main_status)}</td><td>${orDash(u.design_status)}</td><td>${orDash(u.designer)}</td>
@@ -588,7 +600,7 @@ async function pOrder(id) {
     <div class="panel"><h2>Upsells</h2>${up.lines.length ? `<div class="uwrap"><table class="utable"><tr><th>Upsell</th><th>What was added</th>${seesMoney() ? '<th class="r">Price (IQD)</th>' : ''}</tr>${up.lines.map(l => `<tr><td><b>${esc(l.id)}</b></td><td>${esc(l.items)}</td>${seesMoney() ? `<td class="r">${esc(l.price)}</td>` : ''}</tr>`).join('')}${seesMoney() && up.total ? `<tr class="sumr"><td colspan="2">Total</td><td class="r">${esc(up.total)}</td></tr>` : ''}</table></div>` : '<p class="msg">Nothing was added to this order.</p>'}</div>
     <div class="panel"><h2>History</h2><p class="sub">Every recorded change, newest first.</p>${evs.length ? `<div class="jl">${shown.map(e => `<div class="ji" style="--c:${/design/i.test(e.what) ? 'var(--or)' : /status/i.test(e.what) ? 'var(--blue)' : 'var(--mut)'}"><div class="jd"></div><div>
       <b>${e.unit_id && units.length > 1 ? esc(e.unit_id) + ', ' : ''}${esc(e.what)}: ${esc(e.to_value || '—')}</b><div class="js">${[e.from_value && 'from ' + esc(e.from_value), e.by_user && 'by ' + esc(e.by_user)].filter(Boolean).join(', ')}</div>
-      <div class="jt">${ft(e.at)}${e.source ? ', ' + esc(e.source) : ''}</div></div></div>`).join('')}</div>${evs.length > shown.length ? `<button type="button" class="btn" id="evall">Show all ${evs.length} changes</button>` : ''}` : '<p class="msg">No changes recorded yet.</p>'}</div>
+      <div class="jt">${ft(e.at)}${e.source ? ', ' + esc(e.source) : ''}</div></div></div>`).join('')}</div>${evs.length > shown.length ? `<button type="button" class="btn" id="evall">Show all ${evs.length} changes</button>` : ''}` : `<p class="msg">${got ? 'No changes recorded yet.' : 'Loading…'}</p>`}</div>
   </div><div>
     <div class="panel"><h2>Customer</h2>${kv({ Name: esc(c.name || o.customer_name || ''), Phone: c.phone ? `<a class="olink" href="tel:${esc(c.phone)}">${esc(c.phone)}</a>` : '', 'Phone 2': esc(cx['Phone 2'] || ''), Telegram: esc(c.telegram_user || ''), Instagram: esc(cx['Instagram'] || ''), Governorate: esc(cx['Governorate'] || o.governorate || ''), Address: esc(cx['Address'] || ''), Client: esc(o.b2b_client || '') })}
       ${others.length ? `<p class="sub" style="margin:16px 0 0">Other orders from this customer</p><div class="olist">${others.map(r => `<a class="tag" href="#/order/${encodeURIComponent(r.id)}">${esc(r.id)}, ${esc(r.main_status)}</a>`).join('')}</div>` : ''}</div>
@@ -596,9 +608,15 @@ async function pOrder(id) {
     <div class="panel"><h2>Delivery</h2>${kv({ 'Boxy code': esc(o.boxy_id || ''), 'Boxy status': esc(o.boxy_status || ''), 'Sent to Boxy': day(x['Sent to Boxy']), Delivered: o.delivered_on ? fd(o.delivered_on) : '', 'Date comes from': esc(x['Delivered On Source'] || '') })}</div>
     <div class="panel"><h2>Dates and links</h2>${kv({ Ordered: fd(o.order_date), 'Clock started': o.clock_start ? fd(o.clock_start) : '', Promised: o.due_date ? fd(o.due_date) : '', 'Planned delivery': o.planned_delivery ? fd(o.planned_delivery) : '', Source: links(x['Source']), 'Linked orders': links(x['Linked Orders']), 'Original order': links(x['Original Order']) })}</div>
   </div></div></div>`;
-  $('#evall') && ($('#evall').onclick = () => { S.allEv = true; pOrder(id); });
+  $('#evall') && ($('#evall').onclick = () => { S.allEv = true; drawOrder(o, got); });
   if (canEdit()) drawChange(o);
+  if (['cu', 'ct', 'evall'].includes(focus)) $('#' + focus)?.focus({ preventScroll: true });
 }
+function warn(text) {
+  $('#warn')?.remove(); document.body.insertAdjacentHTML('beforeend', `<div id="warn" class="warnbar" role="alert"><span>${esc(text)}</span><button type="button" class="btn">Close</button></div>`);
+  $('#warn button').onclick = () => $('#warn').remove();
+}
+addEventListener('beforeunload', e => { if (pend.length) e.preventDefault(); });   // a save is still on its way
 const STATUSES = ['Waiting for Photos', 'In Review', 'Photo Received', 'Designing', 'Sent to Halab', 'Sent to Anas', 'Printed', 'Ship Today', 'Shipped', 'In Delivery', 'Delivered', 'Returned', 'Canceled', 'Refund'];
 function drawChange(o) {
   const c = S.chg?.id === o.id ? S.chg : (S.chg = { id: o.id, unit: '', to: '' }), alive = D.link.alive, many = o.units.length > 1;   // what is being chosen survives a live update
@@ -608,7 +626,7 @@ function drawChange(o) {
   $('#chg').innerHTML = `${many ? `<label>Change<select id="cu"${alive ? '' : ' disabled'}>${opt('', 'Whole order', c.unit)}${o.units.map(u => opt(u.id, `Only ${u.id}`, c.unit)).join('')}</select></label>` : ''}
     <label>New status<select id="ct"${alive ? '' : ' disabled'}>${opt('', 'Choose a status', c.to)}${STATUSES.map(x => opt(x, x, c.to)).join('')}</select></label>
     <button class="btn${ready ? ' pri' : ''}"${ready && alive && !c.busy ? '' : ' disabled'}>${c.busy ? 'Saving…' : 'Save'}</button>
-    <p role="status">${c.err ? `<span class="err">${esc(c.err)}</span>` : !alive ? "Paused: the link with Main isn't running, so change the status in Main for now." : ready ? `Changes ${esc(what)} from ${esc(now || 'no status')} to ${esc(c.to)}.`
+    <p role="status">${c.busy ? 'Saving…' : c.err ? `<span class="err">${esc(c.err)}</span>` : !alive ? "Paused: the link with Main isn't running, so change the status in Main for now." : ready ? `Changes ${esc(what)} from ${esc(now || 'no status')} to ${esc(c.to)}.`
       : wait ? 'Saved. It reaches Main within about 5 minutes.' : bad ? `<span class="err">The change to ${esc(bad.to)} wasn't kept. ${esc(bad.note)}</span>` : c.ok ? 'Saved.' : ''}</p>`;
   const set = v => { Object.assign(c, v, { err: '', ok: false }); drawChange(o); };
   $('#cu') && ($('#cu').onchange = e => { set({ unit: e.target.value }); $('#cu').focus(); });
@@ -616,11 +634,15 @@ function drawChange(o) {
   $('#chg').onsubmit = async e => {
     e.preventDefault(); if (!ready || c.busy) return;
     c.busy = true; c.err = ''; drawChange(o);
-    const { error } = await sb.rpc('set_order_status', { p_order: o.id, p_status: c.to, p_seen: now, p_unit: c.unit || null }).then(r => r, x => ({ error: x }));
-    c.busy = false;
-    if (error) c.err = /fetch|network/i.test(error.message) ? "Couldn't reach the Hub, so nothing was saved. Try again." : error.message; else Object.assign(c, { to: '', unit: '', ok: true });
-    await refresh();   // shows the new status, or what someone else changed it to
-    if ($('#chg') && S.chg === c && D.byId[o.id]) drawChange(D.byId[o.id]);
+    const p = { order: o.id, unit: c.unit, to: c.to }; pend.push(p); build();   // shown at once
+    const here = () => S.chg === c && location.hash === '#/order/' + encodeURIComponent(p.order), show = () => here() ? drawOrder(D.byId[p.order], S.oc[p.order]) : draw();
+    show();
+    const { error } = await sb.rpc('set_order_status', { p_order: o.id, p_status: p.to, p_seen: now, p_unit: p.unit || null }).then(r => r, x => ({ error: x }));
+    c.busy = false; pend.splice(pend.indexOf(p), 1); if (!me) return;
+    if (error) c.err = /fetch|network/i.test(error.message) ? "Couldn't reach the Hub, so this wasn't saved. Try again." : error.message; else { put(RAW, p); Object.assign(c, { to: '', unit: '', ok: true }); }
+    build(); show();
+    if (error && !here()) warn(`${p.unit || p.order} was not changed to ${p.to}. ${c.err}`);
+    refresh(false, [p.order]);
   };
 }
 
@@ -961,7 +983,7 @@ function route() {
   if (!['order', 'more'].includes(page) && !pages().some(p => p[0] === page)) page = pages()[0][0];
   const inMore = !$(`.bottom [data-r="${page === 'order' ? 'orders' : page}"]`);
   $$('.nav').forEach(a => a.classList.toggle('on', a.dataset.r === page || (page === 'order' && a.dataset.r === 'orders') || (inMore && a.dataset.r === 'more')));
-  if (loadErr) { $('#page').innerHTML = `<div class="warnbar">Couldn't load the data: ${esc(loadErr)}</div><button class="btn pri" onclick="refresh(true)">Try again</button>`; return; }
+  if (loadErr && !D) { $('#page').innerHTML = `<div class="warnbar">Couldn't load the data: ${esc(loadErr)}</div><button class="btn pri" onclick="refresh(true)">Try again</button>`; return; }
   if (!D) { $('#page').innerHTML = `<div class="sk" style="height:160px;margin-bottom:14px"></div><div class="sk" style="height:320px"></div>`; return; }
   if (page === 'orders') return pOrders();
   if (page === 'order') return pOrder(decodeURIComponent(arg || ''));
@@ -973,21 +995,39 @@ function route() {
   if (page === 'settings') return pSettings(arg);
   return pNow();
 }
-let busy = false, again = false;
-async function refresh(show) {
-  if (busy) { again = true; return; } busy = true;
-  try { if (show && !D) route(); await load(); loadErr = null; } catch (e) { loadErr = e.message || String(e); }
-  busy = false; setLive(true);
-  if ($('#set') && location.hash.startsWith('#/settings') && (S.limDirty || (!show && S.sub !== 'limits'))) { if (again) { again = false; refresh(); } return; } // keep what is being edited
+let busy = false, want = null;   // want: nothing, a set of order codes, or 'all'
+function draw(show) {
+  setLive(!loadErr && S.live !== false);
+  if ($('#set') && location.hash.startsWith('#/settings') && (S.limDirty || (!show && S.sub !== 'limits'))) return; // keep what is being edited
   const tid = ['q', 'tq', 'sq'].find(id => document.activeElement?.id === id);
   if (!tid || show) route(); else { const v = $('#' + tid).value; route(); const q = $('#' + tid); if (q) { q.focus(); q.setSelectionRange(v.length, v.length); } }
-  if (again) { again = false; refresh(); }
 }
-let tmr = null;
+async function refresh(show, ids) {
+  want = !ids || want === 'all' || !RAW || D?.old ? 'all' : new Set([...(want || []), ...ids]);
+  if (want !== 'all' && want.size > 150) want = 'all';
+  if (busy) return; busy = true;
+  if (show && !D) route();
+  while (want && me) {
+    const w = want; want = null;
+    try { await load(w === 'all' ? null : [...w]); loadErr = null; } catch (e) { loadErr = e.message || String(e); lastFull = 0; }
+    if (!me) break;
+    const open = location.hash.match(/^#\/order\/([^?]+)/)?.[1];
+    if (show || w === 'all' || !open || w.has(decodeURIComponent(open))) draw(show); else setLive(!loadErr && S.live !== false);   // an open order is only redrawn when it changed
+  }
+  busy = false; if (!me) want = null;
+}
+let tmr = null, changed = new Set(), unknown = false;
 function live() {
-  const go = () => { clearTimeout(tmr); tmr = setTimeout(() => refresh(), 2000); };
-  sb.channel('hub').on('postgres_changes', { event: '*', schema: 'public', table: 'units' }, go).on('postgres_changes', { event: '*', schema: 'public', table: 'orders' }, go).on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'stage_limits' }, go)
-    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'events' }, go).subscribe(s => { S.live = s === 'SUBSCRIBED'; setLive(S.live); });
+  const go = x => {   // many changes arrive together: collect them for a moment, then fetch those orders once
+    const id = x.table === 'orders' ? x.new?.id || x.old?.id : x.new?.order_id; if (id) changed.add(id); else unknown = true;
+    tmr ||= setTimeout(() => { const c = unknown ? null : changed; tmr = null; unknown = false; changed = new Set(); refresh(false, c); }, 250);
+  };
+  let lost = false;
+  sb.channel('hub').on('postgres_changes', { event: '*', schema: 'public', table: 'units' }, go).on('postgres_changes', { event: '*', schema: 'public', table: 'orders' }, go).on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'stage_limits' }, () => refresh())
+    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'events' }, go).subscribe(s => { S.live = s === 'SUBSCRIBED'; setLive(S.live); if (!S.live) lost = true; else if (lost) { lost = false; refresh(); } });
+  // catches what live changes can't tell: orders removed from Main, days passing, the state of the Main link
+  const old = ms => { if (me && !document.hidden && Date.now() - lastFull > ms) refresh(); };
+  setInterval(() => old(9e5), 6e4); document.addEventListener('visibilitychange', () => old(3e5));
 }
 function loginView(msg) {
   me = null;
@@ -998,19 +1038,24 @@ function loginView(msg) {
     b.disabled = false; $('#lm').innerHTML = error ? `<span class="err">${error.code === 'email_address_not_authorized' ? "Sign-in emails aren't set up for this address yet. Tell the Hub's owner." : "Couldn't send: " + esc(error.message)}</span>` : 'Check your inbox. Open the newest link, on this device.'; };
 }
 let started = false;
+let booting = null;
 async function boot(session) {
   if (!session) return loginView();
-  const { data: ok, error } = await sb.rpc('is_dashboard_user');
-  if (error || !ok) { $('#root').innerHTML = `<div class="login"><h1>No access yet</h1><p class="sub">${esc(session.user.email)} is signed in but isn't on the Hub list. Ask the Hub's owner to add you.</p><button class="btn" id="so">Sign out</button></div>`; $('#so').onclick = () => sb.auth.signOut(); return; }
-  if (me && me.email === session.user.email) return;
-  const { data: mine, error: e2 } = await sb.rpc('hub_me');
+  const email = session.user.email; if (booting === email) return; booting = email;
+  const asked = Promise.all([sb.rpc('is_dashboard_user'), sb.rpc('hub_me')]);
+  const begin = m => { me = m; shell(); route(); if (!started) { started = true; window.addEventListener('hashchange', route); live(); } };
+  const copy = await readCopy(email);
+  if (copy) { me = copy.me; RAW = copy.raw; build(copy.at); begin(copy.me); refresh(); }
+  const [{ data: ok, error }, { data: mine, error: e2 }] = await asked;
+  if (copy && (error || e2)) return;   // no connection: keep showing the copy, marked as reconnecting
+  if (error || !ok) { me = D = RAW = null; dropCopy(); $('#root').innerHTML = `<div class="login"><h1>No access yet</h1><p class="sub">${esc(email)} is signed in but isn't on the Hub list. Ask the Hub's owner to add you.</p><button class="btn" id="so">Sign out</button></div>`; $('#so').onclick = () => sb.auth.signOut(); return; }
   if (e2 || !mine) { $('#root').innerHTML = `<div class="login"><h1>Couldn't open the Hub</h1><p class="sub">${esc(e2?.message || 'Your access could not be read.')}</p><button class="btn pri" onclick="location.reload()">Try again</button></div>`; return; }
-  me = { email: session.user.email, ...mine }; shell(); route();
-  if (!started) { started = true; window.addEventListener('hashchange', route); live(); }
-  refresh(true);
+  const now = { email, ...mine };
+  if (copy && JSON.stringify(now) === JSON.stringify(me)) return;
+  begin(now); if (!copy) refresh(true);
 }
 sb.auth.onAuthStateChange((ev, session) => {
-  if (ev === 'SIGNED_OUT') { started = false; D = null; return loginView('Signed out.'); }
+  if (ev === 'SIGNED_OUT') { booting = me = D = RAW = null; S.oc = {}; dropCopy(); return loginView('Signed out.'); }
   if (ev === 'INITIAL_SESSION' || ev === 'SIGNED_IN') setTimeout(() => boot(session), 0);
 });
 </script>
