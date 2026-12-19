@@ -225,16 +225,25 @@ const plain = s => String(s).toLowerCase().replace(/[٠-٩]/g, d => d.charCodeAt
 const GOV = { 'بغداد': 'Baghdad', 'البصرة': 'Basra', 'أربيل': 'Erbil', 'بابل': 'Babil Hilla', 'كربلاء': 'Karbala', 'النجف': 'Najaf', 'ديالى': 'Diyala', 'كركوك': 'Kirkuk', 'نينوى': 'Nineveh Mosul', 'الأنبار': 'Anbar', 'القادسية': 'Qadisiyah Diwaniyah',
   'ذي قار': 'Dhi Qar Nasiriyah', 'دهوك': 'Duhok', 'واسط': 'Wasit Kut', 'صلاح الدين': 'Salahaddin Tikrit', 'ميسان': 'Maysan Amarah', 'السليمانية': 'Sulaymaniyah', 'المثنى': 'Muthanna Samawah' };
 const bday = t => new Date(new Date(t).getTime() + 108e5).toISOString().slice(0, 10);
-async function fetchEvents(from, to) {   // status changes between two Baghdad days
-  const out = [], page = async i => {
-    const { data, error } = await sb.from('events').select('id, at, order_id, unit_id, what, from_value, to_value, by_user, source').in('what', ['Design status', 'Status'])
-      .gte('at', from + 'T00:00:00+03:00').lt('at', shift(to, 1) + 'T00:00:00+03:00').order('id', { ascending: false }).range(i, i + 999);
-    if (error) throw error; return data;
-  };
-  for (let i = 0; ; i += 6000) { const got = await Promise.all([0, 1, 2, 3, 4, 5].map(k => page(i + k * 1000))); out.push(...got.flat()); if (got[5].length < 1000) break; }   // six pages at a time
-  out.forEach(e => e.day = bday(e.at));
-  return out.sort((a, b) => a.at < b.at ? -1 : a.at > b.at ? 1 : a.id - b.id);
+// Status history for Reports and Shipping: one trip, kept in memory and on this device, then only what is new. Once a day it is read in full again.
+let EV = null, evJob = Promise.resolve();
+const evFrom = () => shift(D.today, -27), onPage = k => !!me && location.hash.startsWith('#/' + k);
+function askEv(p) {   // now and then one request hangs for seconds: after 2.5 s ask again and take the first answer
+  let done = false; const go = () => sb.rpc('hub_events', p).then(r => { if (r.error) throw r.error; done = true; return r.data; }), one = go();
+  return Promise.any([one, new Promise(x => setTimeout(x, 2500)).then(() => done ? one : go())]).catch(e => { throw e.errors[0]; });
 }
+const syncEv = from => evJob = evJob.catch(() => {}).then(async () => {
+  const who = me, was = EV, t = d => d + 'T00:00:00+03:00'; if (!who) return;
+  const keep = was && Date.now() - was.full < 864e5, asks = keep ? [askEv({ p_from: t(was.from), p_after: was.last - 200 })] : [askEv({ p_from: t(from) })];   // 200 back: rows saved at the same moment can arrive out of order
+  if (keep && from < was.from) asks.push(askEv({ p_from: t(from), p_to: t(was.from) }));
+  const got = (await Promise.all(asks)).flat().map(([id, at, order_id, unit_id, what, from_value, to_value, by_user, source]) => ({ id, at, order_id, unit_id, what, from_value, to_value, by_user, source, day: bday(at) }));
+  if (me !== who) return;
+  const rows = [...new Map([...(keep ? was.rows : []), ...got].map(e => [e.id, e])).values()];
+  if (keep && rows.length === was.rows.length && from >= was.from) return;
+  rows.sort((a, b) => a.at < b.at ? -1 : a.at > b.at ? 1 : a.id - b.id);
+  EV = { email: who.email, full: keep ? was.full : Date.now(), from: keep && was.from < from ? was.from : from, last: rows.reduce((m, e) => Math.max(m, e.id), 0), rows };
+  copyDb('readwrite', x => x.put(EV, 'ev')).catch(() => {});
+});
 // RAW is what the database sent; D is worked out from it. After the first load only changed orders are fetched.
 let RAW = null, lastFull = 0;
 async function load(ids) {
@@ -762,20 +771,25 @@ function pShipping() {
     $('#sl').innerHTML = (a.length ? `<div class="gh late">Left from an earlier day <span>${a.length}</span></div>${a.map(row).join('')}` : '') + (b.length ? `<div class="gh">Set today <span class="mut">${b.length}</span></div>${b.map(row).join('')}` : '') || '<p class="msg">No order matches that search.</p>'; };
   if (ship.length) { $('#sq').value = S.sq || ''; $('#sq').oninput = e => { S.sq = e.target.value; draw(); }; draw(); }
   const at = D;
-  fetchEvents(D.today, D.today).then(ev => { if (D === at && $('#sn')) $('#sn').textContent = new Set(ev.filter(e => e.what === 'Status' && /^shipped/i.test(e.to_value || '')).map(e => e.order_id)).size; }).catch(() => { if ($('#sn')) $('#sn').textContent = '—'; });
+  const count = () => { if (D === at && EV && $('#sn')) $('#sn').textContent = new Set(EV.rows.filter(e => e.day === D.today && e.what === 'Status' && /^shipped/i.test(e.to_value || '')).map(e => e.order_id)).size; };
+  count(); syncEv(evFrom()).then(count).catch(() => { if (!EV && $('#sn')) $('#sn').textContent = '—'; });
 }
 
 /* ---------- REPORTS: pick a day, see design and shipping for that day ---------- */
 async function pReports() {
   $('#pt').textContent = 'Reports';
   const all = seesAll(), end = S.repEnd || D.today, start = shift(end, -13); S.day = S.day && S.day >= start && S.day <= end ? S.day : end;
-  const key = end + D.at.getTime();
-  if (S.repKey !== key) {
-    if (!$('#rp')) $('#page').innerHTML = '<div class="sk" style="height:160px;margin-bottom:14px"></div><div class="sk" style="height:320px"></div>';
-    try { S.ev = await fetchEvents(shift(start, -14), end); S.repKey = key; }
-    catch (e) { if (location.hash.startsWith('#/reports')) { $('#page').innerHTML = `<div class="warnbar">Couldn't load the reports: ${esc(e.message)}</div><button class="btn pri" id="ra">Try again</button>`; $('#ra').onclick = pReports; } return; }
-    if (!location.hash.startsWith('#/reports')) return;
+  const from = shift(start, -14), key = from + D.at.getTime(), ready = () => EV && EV.from <= from;
+  if (S.repKey !== key || !ready()) {
+    const had = ready() && EV, job = syncEv(from); S.repKey = key;
+    if (had) job.then(() => { if (EV !== had && onPage('reports')) pReports(); }).catch(() => { S.repKey = null; });   // show what we have, then add what is new
+    else {
+      if (!$('#rp')) $('#page').innerHTML = '<div class="sk" style="height:160px;margin-bottom:14px"></div><div class="sk" style="height:320px"></div>';
+      try { await job; } catch (e) { S.repKey = null; if (onPage('reports')) { $('#page').innerHTML = `<div class="warnbar">Couldn't load the reports: ${esc(e.message)}</div><button class="btn pri" id="ra">Try again</button>`; $('#ra').onclick = pReports; } return; }
+      if (!onPage('reports') || !ready()) return;
+    }
   }
+  S.ev = EV.rows.filter(e => e.day >= from && e.day <= end);
   const uOf = S.uOf && S.uAt === D ? S.uOf : (S.uAt = D, S.uOf = Object.fromEntries(D.units.map(u => [u.id, u])));
   const des = S.ev.filter(e => e.what === 'Design status' && e.from_value && !/^assigned/i.test(e.to_value || '') && uOf[e.unit_id]), is = (e, re) => re.test(e.to_value || '');
   const shipped = S.ev.filter(e => e.what === 'Status' && is(e, /^shipped/i)), uniq = es => [...new Map(es.map(e => [e.order_id, e])).values()];
@@ -1013,6 +1027,7 @@ async function refresh(show, ids) {
     if (!me) break;
     const open = location.hash.match(/^#\/order\/([^?]+)/)?.[1];
     if (show || w === 'all' || !open || w.has(decodeURIComponent(open))) draw(show); else setLive(!loadErr && S.live !== false);   // an open order is only redrawn when it changed
+    if (w === 'all' && !loadErr && ['reports', 'shipping'].some(k => me.pages?.includes(k) && !onPage(k))) syncEv(evFrom()).catch(() => {});   // ready before the page is opened
   }
   busy = false; if (!me) want = null;
 }
@@ -1044,18 +1059,18 @@ async function boot(session) {
   const email = session.user.email; if (booting === email) return; booting = email;
   const asked = Promise.all([sb.rpc('is_dashboard_user'), sb.rpc('hub_me')]);
   const begin = m => { me = m; shell(); route(); if (!started) { started = true; window.addEventListener('hashchange', route); live(); } };
-  const copy = await readCopy(email);
-  if (copy) { me = copy.me; RAW = copy.raw; build(copy.at); begin(copy.me); refresh(); }
+  const [copy, ev] = await Promise.all([readCopy(email), copyDb('readonly', x => x.get('ev')).catch(() => null)]);
+  if (copy) { EV = ev?.email === email ? ev : null; me = copy.me; RAW = copy.raw; build(copy.at); begin(copy.me); refresh(); }
   const [{ data: ok, error }, { data: mine, error: e2 }] = await asked;
   if (copy && (error || e2)) return;   // no connection: keep showing the copy, marked as reconnecting
-  if (error || !ok) { me = D = RAW = null; dropCopy(); $('#root').innerHTML = `<div class="login"><h1>No access yet</h1><p class="sub">${esc(email)} is signed in but isn't on the Hub list. Ask the Hub's owner to add you.</p><button class="btn" id="so">Sign out</button></div>`; $('#so').onclick = () => sb.auth.signOut(); return; }
+  if (error || !ok) { me = D = RAW = EV = null; dropCopy(); $('#root').innerHTML = `<div class="login"><h1>No access yet</h1><p class="sub">${esc(email)} is signed in but isn't on the Hub list. Ask the Hub's owner to add you.</p><button class="btn" id="so">Sign out</button></div>`; $('#so').onclick = () => sb.auth.signOut(); return; }
   if (e2 || !mine) { $('#root').innerHTML = `<div class="login"><h1>Couldn't open the Hub</h1><p class="sub">${esc(e2?.message || 'Your access could not be read.')}</p><button class="btn pri" onclick="location.reload()">Try again</button></div>`; return; }
   const now = { email, ...mine };
   if (copy && JSON.stringify(now) === JSON.stringify(me)) return;
-  begin(now); if (!copy) refresh(true);
+  EV = null; begin(now); if (!copy) refresh(true);
 }
 sb.auth.onAuthStateChange((ev, session) => {
-  if (ev === 'SIGNED_OUT') { booting = me = D = RAW = null; S.oc = {}; dropCopy(); return loginView('Signed out.'); }
+  if (ev === 'SIGNED_OUT') { booting = me = D = RAW = EV = null; S.oc = {}; dropCopy(); return loginView('Signed out.'); }
   if (ev === 'INITIAL_SESSION' || ev === 'SIGNED_IN') setTimeout(() => boot(session), 0);
 });
 </script>
