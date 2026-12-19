@@ -1,1 +1,5 @@
 CLAUDE.md
+private/
+*.gs
+.DS_Store
+.claude/
