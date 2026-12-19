@@ -1,17 +1,11 @@
 name: Publish Thikra Hub
 # Every push to main publishes index.html to GitHub Pages.
-# "Run workflow" with import ticked is a one-time step that copies the page in from the old Supabase helper.
 on:
   push:
     branches: [main]
   workflow_dispatch:
-    inputs:
-      import:
-        description: "One-time: copy index.html from the Supabase helper into the repo"
-        type: boolean
-        default: false
 permissions:
-  contents: write
+  contents: read
   pages: write
   id-token: write
 concurrency:
@@ -25,18 +19,6 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: One-time import from the Supabase helper
-        if: ${{ inputs.import }}
-        run: |
-          for f in index.html; do
-            curl -fsS "https://qxdgzkywxukpquqzvdkd.supabase.co/functions/v1/hub-file?name=$f" -o "$f"
-          done
-          grep -q "Thikra Hub" index.html
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html
-          git commit -m "Import Thikra Hub page" || echo "nothing to commit"
-          git push
       - name: Prepare the site
         run: |
           test -s index.html
