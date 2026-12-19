@@ -167,6 +167,8 @@ h1,h2{text-wrap:balance}
  .pc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center}.pc>*{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.onav .back{flex:1 0 100%}.onav .mut{display:none}.pc>:last-child{justify-self:end}.pc .jm{grid-column:1/-1;width:100%;margin:4px 0}
  .jr{grid-template-columns:minmax(0,1fr)}.jr li{padding:0 0 18px 34px;min-height:44px}.jr li:before{left:8px;top:0;width:4px;height:100%}.jr li:last-child:before{display:none}
  .bottom .nav{flex-direction:column;gap:4px;font-size:11.5px;font-weight:600;padding:8px 2px;justify-content:center;flex:1}.bottom .nav.on{background:var(--tint);color:var(--or)}}
+.chg{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}.chg label{font-size:12.5px;font-weight:600;color:var(--mut)}.chg select{display:block;margin-top:4px;height:40px;min-width:170px;border:1px solid var(--line);background:var(--p);color:var(--ink);border-radius:12px;padding:0 10px;cursor:pointer}.chg select:hover{border-color:var(--or)}.chg select:disabled{opacity:.55;cursor:not-allowed}.chg .btn{min-height:40px}.chg p{flex:1 0 100%;margin:0;font-size:13px;color:var(--mut);min-height:1lh}
+@media(max-width:760px){.chg{width:100%}.chg label{flex:1 1 140px}.chg select{width:100%;min-width:0;height:44px;font-size:16px}.chg .btn{min-height:44px}}
 </style>
 </head>
 <body>
@@ -207,6 +209,7 @@ const ICON = {
   more: '<svg viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg>',
   settings: '<svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.8"/><circle cx="8" cy="17" r="2.8"/></svg>',
   limits: '<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>' };
+const canEdit = () => !!me?.edit;
 const isOwner = () => me?.role === 'owner';
 const seesAll = () => me?.scope === 'all', seesMoney = () => !!me?.money, seesContacts = () => !!me?.contacts;
 
@@ -248,11 +251,11 @@ async function fetchEvents(from, to) {   // status changes between two Baghdad d
   return out.sort((a, b) => a.at < b.at ? -1 : a.at > b.at ? 1 : a.id - b.id);
 }
 async function load() {
-  const [orders, units, b, l, des, cash, tel] = await Promise.all([
+  const [orders, units, b, l, des, cash, tel, lk] = await Promise.all([
     fetchAll('v_orders', '*', 'order_date'), fetchAll('v_units', '*', 'order_date'),
     sb.from('batches').select('*').order('upload_date', { ascending: false, nullsFirst: false }),
     sb.from('stage_limits').select('*').order('sort'),
-    sb.from('designers').select('id, name, active, team, is_leader').order('name'), seesMoney() ? fetchRpc('order_money') : [], seesContacts() ? fetchRpc('order_contacts') : []]);
+    sb.from('designers').select('id, name, active, team, is_leader').order('name'), seesMoney() ? fetchRpc('order_money') : [], seesContacts() ? fetchRpc('order_contacts') : [], sb.rpc('hub_link_state')]);
   if (des.error) throw des.error;
   if (b.error) throw b.error; if (l.error) throw l.error;
   const today = todayStr(), cashOf = Object.fromEntries(cash.map(m => [m.id, m])), telOf = Object.fromEntries(tel.map(c => [c.id, c.phone]));
@@ -265,7 +268,7 @@ async function load() {
     o.inStatus = o.status_since ? dd(today, String(o.status_since).slice(0, 10)) : null;
     o.door = o.delivered_on && o.clock_start ? dd(o.delivered_on, o.clock_start) : null;
   });
-  const mainAt = '2026-12-18T20:05:00+03:00';   // when Main was last copied; change it when other Main edits start arriving
+  const link = lk.data || { alive: false, open: [] }, mainAt = link.last_ok || '2026-12-18T20:05:00+03:00';   // when Main last reached the Hub; before the link existed, when it was copied
   const of = {}; units.forEach(u => (of[u.order_id] ||= []).push(u));
   orders.forEach(o => {
     o.units = (of[o.id] || []).sort((a, b) => a.unit_no - b.unit_no);
@@ -277,7 +280,7 @@ async function load() {
     o.hay = plain([o.id, o.customer_name, o.governorate, GOV[o.governorate], o.main_status, o.design_statuses, o.designers, o.batches, o.covers, o.sizes, o.ups, o.boxy_id, o.b2b_client].flat().filter(Boolean).join(' '));
     o.tel = String(o.phone || '').replace(/\D/g, '');
   });
-  D = { orders, units, designers: des.data, mainAt, batches: b.data, limits: l.data, limit: Object.fromEntries(l.data.map(x => [x.stage, x.days])), today, at: new Date(), byId: Object.fromEntries(orders.map(o => [o.id, o])) };
+  D = { orders, units, designers: des.data, mainAt, link, batches: b.data, limits: l.data, limit: Object.fromEntries(l.data.map(x => [x.stage, x.days])), today, at: new Date(), byId: Object.fromEntries(orders.map(o => [o.id, o])) };
 }
 const F = {
   late: o => o.open && !o.on_hold && o.left != null && o.left < 0,
@@ -332,7 +335,7 @@ function pMore() {
 }
 // Until Main's own edits reach the database, say how far the statuses go.
 function freshNote() {
-  if (!D.mainAt || Date.now() - new Date(D.mainAt) < 36e5) return '';
+  if (D.link.alive) return '';
   return `<p class="note"><b>Statuses from Main are up to ${ft(D.mainAt)}.</b> Orders added and changes typed in Main after that aren't in the Hub yet. Design statuses from the designer app are live.</p>`;
 }
 function setLive(ok) { const d = $('#ld'), t = $('#lt'); if (!d) return; d.className = 'dot' + (ok ? '' : ' warn');
@@ -576,7 +579,7 @@ async function pOrder(id) {
   const shown = S.allEv ? evs : evs.slice(0, 12);
   $('#page').innerHTML = `<div id="op"><div class="onav"><a class="back" href="${esc(back)}">Back to orders</a><span class="mut">${(i + 1).toLocaleString('en')} of ${list.length.toLocaleString('en')}</span>${go(list[i - 1], 'Previous:')}${go(list[i + 1], 'Next:')}</div>
   <div class="panel"><div class="op-top" style="margin:0"><div><h2 style="text-transform:none;letter-spacing:0">${esc(o.id)} <span dir="auto" style="font-weight:500">${esc(o.customer_name || '')}</span></h2>
-    <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">${st(o.main_status)}${o.on_hold ? '<span class="tag">Waiting on customer</span>' : ''}${o.left != null && o.open ? `<span class="tag ${o.left < 0 ? 'late' : o.left <= 3 ? 'soon' : 'ok'}">${o.left < 0 ? -o.left + ' days late' : o.left === 0 ? 'Due today' : 'Due ' + fd(o.due_date)}</span>` : ''}${o.age != null && o.open ? `<span class="tag ${o.age > TARGET ? 'late' : ''}">Day ${o.age} of ${TARGET}</span>` : ''}${o.ups.map(u => `<span class="tag">${esc(u)}</span>`).join('')}${o.is_repeat ? '<span class="tag">Repeat customer</span>' : ''}</div></div></div>
+    <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">${st(o.main_status)}${o.on_hold ? '<span class="tag">Waiting on customer</span>' : ''}${o.left != null && o.open ? `<span class="tag ${o.left < 0 ? 'late' : o.left <= 3 ? 'soon' : 'ok'}">${o.left < 0 ? -o.left + ' days late' : o.left === 0 ? 'Due today' : 'Due ' + fd(o.due_date)}</span>` : ''}${o.age != null && o.open ? `<span class="tag ${o.age > TARGET ? 'late' : ''}">Day ${o.age} of ${TARGET}</span>` : ''}${o.ups.map(u => `<span class="tag">${esc(u)}</span>`).join('')}${o.is_repeat ? '<span class="tag">Repeat customer</span>' : ''}</div></div>${canEdit() ? '<form class="chg" id="chg"></form>' : ''}</div>
     ${at === -1 ? `<div class="warnbar" style="margin:16px 0 0">This order is ${esc(o.main_status)}. The steps below show how far it got.</div>` : ''}<ol class="jr" aria-label="Order journey">${STEPS.map((s, k) => `<li class="${k < got || at === 6 || (at === -1 && k === got) ? 'done' : k === got ? 'now' : 'todo'}"${k === at ? ' aria-current="step"' : ''}><b>${s}</b>${(k > got && !(k === 1 && at === 0) ? [] : steps[k]).filter(v => v && v !== '—').map(v => `<span>${esc(v)}</span>`).join('') || `<span>${k > got ? (at === -1 ? 'Not reached' : 'Not yet') : 'Time not recorded'}</span>`}</li>`).join('')}</ol></div>
   <div class="op-grid"><div>
     <div class="panel"><h2>Books</h2><p class="sub">${units.length} ${units.length === 1 ? 'book' : 'books'} in this order.</p><div class="uwrap"><table class="utable ut2"><tr><th>Book</th><th>Size</th><th>Pages</th><th>Cover</th><th>Status</th><th>Design</th><th>Designer</th><th>Stage</th><th>Batch</th></tr>
@@ -594,6 +597,31 @@ async function pOrder(id) {
     <div class="panel"><h2>Dates and links</h2>${kv({ Ordered: fd(o.order_date), 'Clock started': o.clock_start ? fd(o.clock_start) : '', Promised: o.due_date ? fd(o.due_date) : '', 'Planned delivery': o.planned_delivery ? fd(o.planned_delivery) : '', Source: links(x['Source']), 'Linked orders': links(x['Linked Orders']), 'Original order': links(x['Original Order']) })}</div>
   </div></div></div>`;
   $('#evall') && ($('#evall').onclick = () => { S.allEv = true; pOrder(id); });
+  if (canEdit()) drawChange(o);
+}
+const STATUSES = ['Waiting for Photos', 'In Review', 'Photo Received', 'Designing', 'Sent to Halab', 'Sent to Anas', 'Printed', 'Ship Today', 'Shipped', 'In Delivery', 'Delivered', 'Returned', 'Canceled', 'Refund'];
+function drawChange(o) {
+  const c = S.chg?.id === o.id ? S.chg : (S.chg = { id: o.id, unit: '', to: '' }), alive = D.link.alive, many = o.units.length > 1;   // what is being chosen survives a live update
+  const now = c.unit ? o.units.find(u => u.id === c.unit)?.main_status : o.main_status, ready = c.to && (c.to !== now || (!c.unit && o.units.some(u => u.main_status !== c.to)));
+  const mine = D.link.open.filter(x => x.order_id === o.id), bad = mine.filter(x => x.state === 'refused').pop(), wait = mine.some(x => x.state === 'waiting');
+  const what = c.unit || (many ? `all ${o.units.length} books of ${o.id}` : o.id);
+  $('#chg').innerHTML = `${many ? `<label>Change<select id="cu"${alive ? '' : ' disabled'}>${opt('', 'Whole order', c.unit)}${o.units.map(u => opt(u.id, `Only ${u.id}`, c.unit)).join('')}</select></label>` : ''}
+    <label>New status<select id="ct"${alive ? '' : ' disabled'}>${opt('', 'Choose a status', c.to)}${STATUSES.map(x => opt(x, x, c.to)).join('')}</select></label>
+    <button class="btn${ready ? ' pri' : ''}"${ready && alive && !c.busy ? '' : ' disabled'}>${c.busy ? 'Saving…' : 'Save'}</button>
+    <p role="status">${c.err ? `<span class="err">${esc(c.err)}</span>` : !alive ? "Paused: the link with Main isn't running, so change the status in Main for now." : ready ? `Changes ${esc(what)} from ${esc(now || 'no status')} to ${esc(c.to)}.`
+      : wait ? 'Saved. It reaches Main within about 5 minutes.' : bad ? `<span class="err">The change to ${esc(bad.to)} wasn't kept. ${esc(bad.note)}</span>` : c.ok ? 'Saved.' : ''}</p>`;
+  const set = v => { Object.assign(c, v, { err: '', ok: false }); drawChange(o); };
+  $('#cu') && ($('#cu').onchange = e => { set({ unit: e.target.value }); $('#cu').focus(); });
+  $('#ct').onchange = e => { set({ to: e.target.value }); $('#ct').focus(); };
+  $('#chg').onsubmit = async e => {
+    e.preventDefault(); if (!ready || c.busy) return;
+    c.busy = true; c.err = ''; drawChange(o);
+    const { error } = await sb.rpc('set_order_status', { p_order: o.id, p_status: c.to, p_seen: now, p_unit: c.unit || null }).then(r => r, x => ({ error: x }));
+    c.busy = false;
+    if (error) c.err = /fetch|network/i.test(error.message) ? "Couldn't reach the Hub, so nothing was saved. Try again." : error.message; else Object.assign(c, { to: '', unit: '', ok: true });
+    await refresh();   // shows the new status, or what someone else changed it to
+    if ($('#chg') && S.chg === c && D.byId[o.id]) drawChange(D.byId[o.id]);
+  };
 }
 
 /* ---------- PRODUCTION ---------- */
@@ -832,11 +860,12 @@ async function pRoles() {
 }
 function drawRoles() {
   const ed = S.roleEdit, chk = (id, on, l, sub = '') => `<label class="chk"><input type="checkbox" id="${id}"${on ? ' checked' : ''}><span>${l}${sub ? `<small>${sub}</small>` : ''}</span></label>`;
-  $('#set').innerHTML = `<div class="panel"><h2>Roles</h2><p class="sub">What each role can see. A change applies to everyone with that role after they reload. Only the owner can open Settings.</p>${S.roleMsg ? `<p class="note" role="status">${esc(S.roleMsg)}</p>` : ''}
+  $('#set').innerHTML = `<div class="panel"><h2>Roles</h2><p class="sub">What each role can see and change. A change applies to everyone with that role after they reload. Only the owner can open Settings.</p>${S.roleMsg ? `<p class="note" role="status">${esc(S.roleMsg)}</p>` : ''}
     ${S.roles.map(x => { const n = S.members.filter(m => m.role === x.key).length; return `<div class="mem role"><div><b>${esc(x.name)}</b><div class="mut">${n} ${n === 1 ? 'member' : 'members'}</div></div>
-      <div class="tags"><span class="tag">${SCOPE[x.scope]}</span><span class="tag">${x.money ? 'Money' : 'No money'}</span><span class="tag">${x.contacts ? 'Customer contacts' : 'No customer contacts'}</span><div class="mut" style="width:100%">${PG.filter(g => x.pages.includes(g[0])).map(g => g[1]).join(', ')}${x.key === 'owner' ? ', Settings' : ''}</div></div>
+      <div class="tags"><span class="tag">${SCOPE[x.scope]}</span><span class="tag">${x.money ? 'Money' : 'No money'}</span><span class="tag">${x.contacts ? 'Customer contacts' : 'No customer contacts'}</span><span class="tag">${x.can_edit ? 'Changes orders' : 'View only'}</span><div class="mut" style="width:100%">${PG.filter(g => x.pages.includes(g[0])).map(g => g[1]).join(', ')}${x.key === 'owner' ? ', Settings' : ''}</div></div>
       ${x.key === 'owner' ? '<span class="mut">Always everything</span>' : `<button class="btn" data-ro="${x.key}" aria-expanded="${ed === x.key}">Edit</button>`}</div>${ed === x.key ? `<form class="mform" id="rform"><div class="flds"><label>Which orders<select id="rs">${Object.entries(SCOPE).map(([k, l]) => opt(k, l, x.scope)).join('')}</select></label></div>
       <fieldset><legend>Information</legend>${chk('rm', x.money, 'Money', 'Prices, payments and what is left to pay')}${chk('rc', x.contacts, 'Customer contacts', 'Phone, Telegram, Instagram and address')}</fieldset>
+      <fieldset><legend>Changes</legend>${chk('re', x.can_edit, 'Change order statuses', 'Saved here and in Main, with their name in the history')}</fieldset>
       <fieldset><legend>Pages in the menu</legend>${PG.map(([k, l]) => chk('pg-' + k, x.pages.includes(k), l)).join('')}</fieldset>
       <div class="acts"><button class="btn pri">Save ${esc(x.name)}</button><button class="btn" type="button" id="rq">Cancel</button><span class="mut" id="rr" role="status"></span></div></form>` : ''}`; }).join('')}</div>`;
   S.roleMsg = null;
@@ -847,7 +876,7 @@ function drawRoles() {
   $('#rform').onsubmit = async e => {
     e.preventDefault(); const pages = PG.map(g => g[0]).filter(k => $('#pg-' + k).checked);
     if (!pages.length) return say('Choose at least one page.');
-    const v = { scope: $('#rs').value, money: $('#rm').checked, contacts: $('#rc').checked, pages };
+    const v = { scope: $('#rs').value, money: $('#rm').checked, contacts: $('#rc').checked, can_edit: $('#re').checked, pages };
     $('#rform .pri').disabled = true; $('#rr').textContent = 'Saving…';
     const { data, error } = await sb.from('hub_roles').update(v).eq('key', x.key).select('key');
     if (error || !data.length) { $('#rform .pri').disabled = false; return say("Couldn't save: " + (error?.message || 'no change was made') + '.'); }
@@ -859,7 +888,7 @@ async function pHealth() {
   const t0 = performance.now(), ago = t => (Date.now() - new Date(t)) / 36e5, row = (st, name, text) => ({ st, name, text });
   const site = async () => { const r = await fetch(location.pathname + '?h=' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw Error('The site answered with error ' + r.status); return { ms: performance.now() - t0, mod: r.headers.get('last-modified') }; };
   const runs = async () => { const r = await fetch('https://api.github.com/repos/a1obeidi/thikra-hub/actions/runs?per_page=1'); if (!r.ok) throw Error('GitHub answered with error ' + r.status); return (await r.json()).workflow_runs[0]; };
-  const dbq = async () => { const a = performance.now(), { data, error } = await sb.rpc('hub_health'); if (error) throw error; if (!data) throw Error('no access'); return { ...data, ms: performance.now() - a }; };
+  const dbq = async () => { const a = performance.now(), [{ data, error }, lk] = await Promise.all([sb.rpc('hub_health'), sb.rpc('hub_link_state')]); if (error || lk.error) throw error || lk.error; if (!data) throw Error('no access'); return { ...data, link: lk.data, ms: performance.now() - a }; };
   const [w, g, b] = await Promise.allSettled([site(), runs(), dbq()]);
   if (!onSet('health')) return;
   const web = [], dbr = [], dat = [];
@@ -875,10 +904,11 @@ async function pHealth() {
       row(open ? 'late' : 'ok', 'Protection', open ? `${open} tables can be read without the right access.` : 'Every table is protected. Nobody can read data without signing in.'),
       row('soon', 'Backup', 'No automatic backup is set up yet.'),
       row(v.never_signed_in ? 'soon' : 'ok', 'Member sign-in', v.never_signed_in ? `${v.never_signed_in} active ${v.never_signed_in === 1 ? 'member has' : 'members have'} never signed in.` : 'Every active member has signed in.'));
-    const d = v.last_designer, m = v.last_main, s = v.last_scan;
+    const d = v.last_designer, m = v.last_main, s = v.last_scan, k = v.link, no = k.open.filter(x => x.state === 'refused');
     dat.push(row(!d || ago(d) > 72 ? 'late' : ago(d) > 24 ? 'soon' : 'ok', 'Designer app', d ? `Last design status arrived ${ft(d)}.` : 'No design status has arrived.'),
       row(!s || ago(s) > 72 ? 'late' : ago(s) > 36 ? 'soon' : 'ok', 'Shipping scans', s ? `Last scan recorded ${ft(s)}.` : 'No scan has arrived.'),
-      row(!m || ago(m) > 24 ? 'late' : ago(m) > 1 ? 'soon' : 'ok', 'Main sheet statuses', `${m ? `Last status change recorded ${ft(m)}.` : 'No status change recorded.'} Changes made in Main don't reach the Hub by themselves yet.`),
+      row(k.alive ? 'ok' : 'late', 'Link with Main', k.alive ? `Working. Last run ${ft(k.last_ok)}${m ? `, last status change ${ft(m)}` : ''}.` : k.last_ok ? `Stopped. Last run ${ft(k.last_ok)}. Changing orders in the Hub is paused until it runs again.` : "Not switched on yet. Changes made in Main don't reach the Hub, and orders can't be changed here."),
+      row(no.length ? 'soon' : 'ok', 'Hub changes not kept in Main', no.length ? no.map(x => `${x.unit_id} to ${x.to}: ${x.note}`).join(' ') : 'None in the last 2 days.'),
       row(v.no_books ? 'soon' : 'ok', 'Open orders with no books', v.no_books ? `${v.no_books} to fix.` : 'None.'), row(v.odd_status ? 'soon' : 'ok', 'Books with an unknown status', v.odd_status ? `${v.odd_status} to fix.` : 'None.'),
       row(v.no_date ? 'soon' : 'ok', 'Open orders with no promised date', v.no_date ? `${v.no_date} to fix.` : 'None.')); }
   else dbr.push(row('late', 'Database', "Didn't answer: " + b.reason.message));
