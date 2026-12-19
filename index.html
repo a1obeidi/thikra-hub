@@ -113,7 +113,6 @@ h1,h2{text-wrap:balance}
 .ph{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:flex-start;justify-content:space-between}
 .list.nomoney .row{grid-template-columns:minmax(150px,1.4fr) minmax(0,.9fr) minmax(0,1.2fr) minmax(0,.8fr) minmax(0,.8fr) 90px}
 .list.des .row{grid-template-columns:minmax(160px,1.5fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,.8fr)}
-.list.wait .row{grid-template-columns:minmax(160px,1.4fr) minmax(0,1.3fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,.8fr)}
 .tnums{display:flex;flex-wrap:wrap;gap:8px 24px;margin:12px 0}.tnums div{font-size:12px;color:var(--mut)}.tnums b{display:block;font-size:28px;line-height:1.1;color:var(--ink)}.tnums .late b{color:var(--late)}
 .dtable.sm td,.dtable.sm th{padding:8px}.dtable.sm td.n{font-size:15px}.dtable tr.z td{color:var(--mut)}.dtable td .btn{padding:4px 12px}
 .ship{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.6fr) 176px;gap:4px 16px;align-items:center;padding:12px 8px;border-bottom:1px solid var(--line);border-radius:10px;text-decoration:none;color:inherit}
@@ -158,8 +157,8 @@ h1,h2{text-wrap:balance}
  .list .head{display:none}.list .row{grid-template-columns:minmax(0,1fr) auto}.list .row>div:nth-child(n+3):not(:nth-child(6)){display:none}
  .fun .fr{grid-template-columns:96px minmax(0,1fr) 84px}.hm{display:none}
  .bottom{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--side);border-top:1px solid var(--line);z-index:10;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
- .list.nomoney .row,.list.des .row,.list.wait .row{grid-template-columns:minmax(0,1fr) auto}.list.des .row>div:nth-child(6),.list.wait .row>div:nth-child(n+3){display:none}
- .list.des .row>div:nth-child(2),.list.wait .row>div:nth-child(2){display:none}.list.des .row>div:nth-child(n+3):nth-child(-n+5),.list.wait .row>div:nth-child(3){display:block}
+ .list.nomoney .row,.list.des .row{grid-template-columns:minmax(0,1fr) auto}.list.des .row>div:nth-child(6){display:none}
+ .list.des .row>div:nth-child(2){display:none}.list.des .row>div:nth-child(n+3):nth-child(-n+5){display:block}
  .list.des .row>div:nth-child(5){order:1}.list.des .row>div:nth-child(3){order:2}.list.des .row>div:nth-child(4){order:3}.pm{display:block}
  .mem,.mem.role{grid-template-columns:minmax(0,1fr) auto}.mem>.tags,.mem:not(.role)>.mut{grid-column:1/-1;order:1}
  .ship{grid-template-columns:minmax(0,1fr)}.days{grid-template-columns:repeat(7,minmax(0,1fr))}.day.far{display:none}
@@ -170,6 +169,13 @@ h1,h2{text-wrap:balance}
  .bottom .nav{flex-direction:column;gap:4px;font-size:11.5px;font-weight:600;padding:8px 2px;justify-content:center;flex:1}.bottom .nav.on{background:var(--tint);color:var(--or)}}
 .chg{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}.chg label{font-size:12.5px;font-weight:600;color:var(--mut)}.chg select{display:block;margin-top:4px;height:40px;min-width:170px;border:1px solid var(--line);background:var(--p);color:var(--ink);border-radius:12px;padding:0 10px;cursor:pointer}.chg select:hover{border-color:var(--or)}.chg select:disabled{opacity:.55;cursor:not-allowed}.chg .btn{min-height:40px}.chg p{flex:1 0 100%;margin:0;font-size:13px;color:var(--mut);min-height:1lh}
 @media(max-width:760px){.chg{width:100%}.chg label{flex:1 1 140px}.chg select{width:100%;min-width:0;height:44px;font-size:16px}.chg .btn{min-height:44px}}
+.ph[hidden]{display:none}.bk{padding:16px 0 0}.bk+.bk{margin-top:18px;border-top:1px solid var(--line)}.bk .ph{align-items:center}.acts2{display:flex;flex-wrap:wrap;gap:8px}.acts2 a.btn{text-decoration:none;color:var(--ink)}.acts2 .btn{min-height:40px;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.fnm{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:14px;font-size:13px;overflow-wrap:anywhere}.fnm .btn{padding:5px 12px}
+.jr.ds{grid-template-columns:repeat(6,minmax(0,1fr))}.jr.ds li{padding:0}.jr.ds li:before,.jr.ds li:after{pointer-events:none}.jr.ds .sb{display:block;width:100%;min-height:74px;padding:34px 8px 4px 0;border:0;background:none;color:inherit;font-size:12.5px;text-align:start}.jr.ds button.sb{cursor:pointer}.jr.ds button.sb:hover b{color:var(--orf);text-decoration:underline}.jr.ds button.sb:disabled{cursor:default}.jr.ds button.sb:disabled:hover b{color:inherit;text-decoration:none}
+.list.des .row.go{position:relative;cursor:default;grid-template-columns:minmax(160px,1.4fr) minmax(0,1fr) minmax(0,.9fr) minmax(0,.9fr) minmax(0,.7fr) 132px}.row.go .code{color:inherit;text-decoration:none}.row.go .code:after{content:'';position:absolute;inset:0;border-radius:10px}.row.go .btn{position:relative;z-index:1;width:100%;padding:7px 8px}
+#warn.said{background:var(--p);color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow)}#warn .acts2{flex:none;flex-wrap:nowrap}
+@media(max-width:760px){.jr.ds{grid-template-columns:minmax(0,1fr)}.jr.ds .sb{min-height:52px;padding:0 0 10px 34px}.bk .acts2,.bk .acts2 .btn{flex:1 1 140px;min-height:44px}
+ .list.des .row.go{grid-template-columns:minmax(0,1fr) auto}.list.des .row.go>div:nth-child(6):not(:empty){display:block;order:4;grid-column:1/-1}.row.go .btn{min-height:44px}.list.des.mine .row.go>div:nth-child(2){display:block;order:1;grid-column:1/-1}.list.des.mine .row.go>div:nth-child(3){order:0}.list.des.mine .row.go>div:nth-child(5){order:2}}
 </style>
 </head>
 <body>
@@ -267,6 +273,13 @@ async function readCopy(email) { const c = await copyDb('readonly', x => x.get('
 const pend = [];
 function put({ orders, units }, p) {
   const mine = units.filter(u => u.order_id === p.order), o = orders.find(x => x.id === p.order); if (!o || !mine.length) return;
+  if (p.design) {   // the clocks come back exact with the next fetch of this order
+    const u = mine.find(u => u.id === p.unit), stage = p.to === 'Uploaded' ? 'Batch' : !u?.designer_id ? 'Assign a designer' : ['Not Started', 'Designing'].includes(p.to) ? 'Design' : 'Approve & upload'; if (!u) return;
+    if (u.stage !== stage || p.to === 'Customer Delay') u.late_days = 0;
+    Object.assign(u, { design_status: p.to, design_since: p.at, stage });
+    o.design_statuses = [...new Set(mine.map(u => u.design_status).filter(Boolean))].sort().join(', '); o.on_hold = mine.some(u => u.design_status === 'Customer Delay');
+    return;
+  }
   mine.forEach(u => { if (!p.unit || u.id === p.unit) u.main_status = p.to; });
   const at = u => { const i = STATUSES.indexOf(u.main_status); return i < 0 ? 99 : i; };
   o.main_status = mine.reduce((a, b) => at(b) < at(a) ? b : a).main_status;
@@ -576,7 +589,7 @@ async function pOrder(id) {
   S.oc ||= {}; drawOrder(o, S.oc[id]);   // at once, with what is already here
   const got = await Promise.all([
     sb.from('events').select('*').eq('order_id', id).order('at', { ascending: false }).limit(500),
-    sb.from('orders').select('extra_public').eq('id', id).maybeSingle(), seesContacts() ? sb.rpc('customer_card', { p_order: id }) : { data: [] },
+    sb.from('orders').select('extra_public').eq('id', id).maybeSingle(), sb.rpc('customer_card', { p_order: id }),
     seesMoney() ? sb.rpc('order_money_card', { p_order: id }) : { data: null }, sb.from('units').select('id, drive_folder, assigned_at').eq('order_id', id)]);
   if (location.hash !== '#/order/' + encodeURIComponent(id)) return;   // the person already moved on
   const bad = got.find(x => x.error);
@@ -584,34 +597,35 @@ async function pOrder(id) {
   S.oc[id] = got; if (D.byId[id]) drawOrder(D.byId[id], got);
 }
 function drawOrder(o, got) {
-  const id = o.id, back = S.o ? ordersHash() : '#/orders', focus = document.activeElement?.id, none = { data: null }, [ev, full, card, cash, un] = got || [none, none, none, none, none];
+  const id = o.id, fromT = S.back === 'teams', back = fromT ? '#/teams' : S.o ? ordersHash() : '#/orders', focus = document.activeElement?.id, none = { data: null }, [ev, full, card, cash, un] = got || [none, none, none, none, none];
   const x = full.data?.extra_public || {}, c = card.data?.[0] || { phone: o.phone }, cx = c.extra || {}, m = cash.data || {}, units = o.units, more = Object.fromEntries((un.data || []).map(u => [u.id, u]));
   const evs = ev.data || [], when = re => { const e = [...evs].reverse().find(e => e.what === 'Status' && re.test(e.to_value || '')); return e ? ft(e.at) : ''; };
   const at = stepOf(o.main_status);
   // canceled or returned: show how far it got, from what was recorded
   const far = at >= 0 ? at : Math.max(o.clock_start ? 2 : 0, o.batches.length ? 3 : 0, o.delivered_on ? 6 : 0, ...evs.filter(e => e.what === 'Status').flatMap(e => [stepOf(e.from_value), stepOf(e.to_value)]));
   const printer = [...new Set(units.map(u => u.printer).filter(Boolean))].join(', ');
+  const solo = me.scope === 'own' && units.length > 0 && units.every(u => u.main_status === 'Designing');   // the Design panel already shows a designer everything here
   const steps = [[fd(o.order_date)], [when(/photo received/i), at === 0 ? 'Waiting for the photos' : ''], [when(/^designing/i) || (o.clock_start ? fd(o.clock_start) : ''), o.designers.join(', '), at === 2 ? o.design_statuses : ''], [when(/^sent to/i), o.batches.join(', ') || printer], [when(/^printed/i)],
     [when(/ship|delivery/i), o.boxy_status ? 'Boxy: ' + o.boxy_status : ''], [o.delivered_on ? fd(o.delivered_on) : when(/^delivered/i), o.door > 0 ? `${o.door} days from Designing` : '']];
   const kv = obj => { const r = Object.entries(obj).filter(([, v]) => v !== '' && v != null && v !== '—'); return r.length ? `<dl class="kv">${r.map(([k, v]) => `<dt>${esc(k)}</dt><dd dir="auto">${v}</dd>`).join('')}</dl>` : '<p class="msg">Nothing recorded.</p>'; };
   const links = t => esc(t || '').replace(/MS-\d+/g, k => D.byId[k] ? `<a class="olink" href="#/order/${k}">${k}</a>` : k), day = v => /^\d{4}-/.test(v || '') ? fd(v) : esc(v || '');
-  const list = S.list?.some(r => r.id === id) ? S.list : [...D.orders].sort((a, b) => a.num - b.num), i = list.findIndex(r => r.id === id), go = (r, t) => r ? `<a class="btn" href="#/order/${encodeURIComponent(r.id)}">${t} ${esc(r.id)}</a>` : '';
+  const list = fromT && S.tlist?.some(r => r.id === id) ? S.tlist : S.list?.some(r => r.id === id) ? S.list : [...D.orders].sort((a, b) => a.num - b.num), i = list.findIndex(r => r.id === id), go = (r, t) => r ? `<a class="btn" href="#/order/${encodeURIComponent(r.id)}">${t} ${esc(r.id)}</a>` : '';
   const up = readUpsells(seesMoney() && o.upsells ? o.upsells : o.upsell_items), others = o.customer_id ? D.orders.filter(r => r.customer_id === o.customer_id && r.id !== id).sort((a, b) => a.num - b.num) : [];
   const shown = S.allEv ? evs : evs.slice(0, 12);
-  $('#page').innerHTML = `<div id="op"><div class="onav"><a class="back" href="${esc(back)}">Back to orders</a><span class="mut">${(i + 1).toLocaleString('en')} of ${list.length.toLocaleString('en')}</span>${go(list[i - 1], 'Previous:')}${go(list[i + 1], 'Next:')}</div>
+  $('#page').innerHTML = `<div id="op"><div class="onav"><a class="back" href="${esc(back)}">Back to ${fromT ? (me.scope === 'own' ? 'my designs' : me.scope === 'team' ? 'my team' : 'teams') : 'orders'}</a><span class="mut">${(i + 1).toLocaleString('en')} of ${list.length.toLocaleString('en')}</span>${go(list[i - 1], 'Previous:')}${go(list[i + 1], 'Next:')}</div>
   <div class="panel"><div class="op-top" style="margin:0"><div><h2 style="text-transform:none;letter-spacing:0">${esc(o.id)} <span dir="auto" style="font-weight:500">${esc(o.customer_name || '')}</span></h2>
     <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">${st(o.main_status)}${o.on_hold ? '<span class="tag">Waiting on customer</span>' : ''}${o.left != null && o.open ? `<span class="tag ${o.left < 0 ? 'late' : o.left <= 3 ? 'soon' : 'ok'}">${o.left < 0 ? -o.left + ' days late' : o.left === 0 ? 'Due today' : 'Due ' + fd(o.due_date)}</span>` : ''}${o.age != null && o.open ? `<span class="tag ${o.age > TARGET ? 'late' : ''}">Day ${o.age} of ${TARGET}</span>` : ''}${o.ups.map(u => `<span class="tag">${esc(u)}</span>`).join('')}${o.is_repeat ? '<span class="tag">Repeat customer</span>' : ''}</div></div>${canEdit() ? '<form class="chg" id="chg"></form>' : ''}</div>
-    ${at === -1 ? `<div class="warnbar" style="margin:16px 0 0">This order is ${esc(o.main_status)}. The steps below show how far it got.</div>` : ''}<ol class="jr" aria-label="Order journey">${STEPS.map((s, k) => `<li class="${k < far || at === 6 || (at === -1 && k === far) ? 'done' : k === far ? 'now' : 'todo'}"${k === at ? ' aria-current="step"' : ''}><b>${s}</b>${(k > far && !(k === 1 && at === 0) ? [] : steps[k]).filter(v => v && v !== '—').map(v => `<span>${esc(v)}</span>`).join('') || `<span>${k > got ? (at === -1 ? 'Not reached' : 'Not yet') : 'Time not recorded'}</span>`}</li>`).join('')}</ol></div>
-  <div class="op-grid"><div>
-    <div class="panel"><h2>Books</h2><p class="sub">${units.length} ${units.length === 1 ? 'book' : 'books'} in this order.</p><div class="uwrap"><table class="utable ut2"><tr><th>Book</th><th>Size</th><th>Pages</th><th>Cover</th><th>Status</th><th>Design</th><th>Designer</th><th>Stage</th><th>Batch</th></tr>
-      ${units.map(u => { const note = [u.file_name && 'File: ' + u.file_name, more[u.id]?.drive_folder && 'Folder: ' + more[u.id].drive_folder, more[u.id]?.assigned_at && 'Assigned ' + ft(more[u.id].assigned_at)].filter(Boolean); return `<tr${note.length ? ' class="wf"' : ''}><td><b>${esc(u.id)}</b></td><td>${esc(u.size)}</td><td>${esc(u.pages)}</td><td>${esc(u.cover_type)}</td><td>${st(u.main_status)}</td><td>${orDash(u.design_status)}</td><td>${orDash(u.designer)}</td>
-        <td>${esc(u.stage || '')}${Number(u.late_days) > 0 ? ` <span class="tag late">${esc(u.late_days)}d over</span>` : ''}</td><td>${orDash(u.batch_id)}</td></tr>${note.length ? `<tr class="fl"><td colspan="9">${note.map(t => `<div dir="auto">${esc(t)}</div>`).join('')}</td></tr>` : ''}`; }).join('')}</table></div></div>
+    ${at === -1 ? `<div class="warnbar" style="margin:16px 0 0">This order is ${esc(o.main_status)}. The steps below show how far it got.</div>` : ''}${solo ? '' : `<ol class="jr" aria-label="Order journey">${STEPS.map((s, k) => `<li class="${k < far || at === 6 || (at === -1 && k === far) ? 'done' : k === far ? 'now' : 'todo'}"${k === at ? ' aria-current="step"' : ''}><b>${s}</b>${(k > far && !(k === 1 && at === 0) ? [] : steps[k]).filter(v => v && v !== '—').map(v => `<span>${esc(v)}</span>`).join('') || `<span>${k > far ? (at === -1 ? 'Not reached' : 'Not yet') : 'Time not recorded'}</span>`}</li>`).join('')}</ol>`}</div>
+  ${designPanel(o, evs, c, !!got)}<div class="op-grid"><div>
+    ${solo ? '' : `<div class="panel"><h2>Books</h2><p class="sub">${units.length} ${units.length === 1 ? 'book' : 'books'} in this order.</p><div class="uwrap"><table class="utable ut2"><tr><th>Book</th><th>Size</th><th>Pages</th><th>Cover</th><th>Status</th><th>Design</th><th>Designer</th><th>Stage</th><th>Batch</th></tr>
+      ${units.map(u => { const note = [u.file_name && u.main_status !== 'Designing' && 'File: ' + u.file_name, more[u.id]?.drive_folder && 'Folder: ' + more[u.id].drive_folder, more[u.id]?.assigned_at && 'Assigned ' + ft(more[u.id].assigned_at)].filter(Boolean); return `<tr${note.length ? ' class="wf"' : ''}><td><b>${esc(u.id)}</b></td><td>${esc(u.size)}</td><td>${esc(u.pages)}</td><td>${esc(u.cover_type)}</td><td>${st(u.main_status)}</td><td>${orDash(u.design_status)}</td><td>${orDash(u.designer)}</td>
+        <td>${esc(u.stage || '')}${Number(u.late_days) > 0 ? ` <span class="tag late">${esc(u.late_days)}d over</span>` : ''}</td><td>${orDash(u.batch_id)}</td></tr>${note.length ? `<tr class="fl"><td colspan="9">${note.map(t => `<div dir="auto">${esc(t)}</div>`).join('')}</td></tr>` : ''}`; }).join('')}</table></div></div>`}
     <div class="panel"><h2>Upsells</h2>${up.lines.length ? `<div class="uwrap"><table class="utable"><tr><th>Upsell</th><th>What was added</th>${seesMoney() ? '<th class="r">Price (IQD)</th>' : ''}</tr>${up.lines.map(l => `<tr><td><b>${esc(l.id)}</b></td><td>${esc(l.items)}</td>${seesMoney() ? `<td class="r">${esc(l.price)}</td>` : ''}</tr>`).join('')}${seesMoney() && up.total ? `<tr class="sumr"><td colspan="2">Total</td><td class="r">${esc(up.total)}</td></tr>` : ''}</table></div>` : '<p class="msg">Nothing was added to this order.</p>'}</div>
     <div class="panel"><h2>History</h2><p class="sub">Every recorded change, newest first.</p>${evs.length ? `<div class="jl">${shown.map(e => `<div class="ji" style="--c:${/design/i.test(e.what) ? 'var(--or)' : /status/i.test(e.what) ? 'var(--blue)' : 'var(--mut)'}"><div class="jd"></div><div>
       <b>${e.unit_id && units.length > 1 ? esc(e.unit_id) + ', ' : ''}${esc(e.what)}: ${esc(e.to_value || '—')}</b><div class="js">${[e.from_value && 'from ' + esc(e.from_value), e.by_user && 'by ' + esc(e.by_user)].filter(Boolean).join(', ')}</div>
       <div class="jt">${ft(e.at)}${e.source ? ', ' + esc(e.source) : ''}</div></div></div>`).join('')}</div>${evs.length > shown.length ? `<button type="button" class="btn" id="evall">Show all ${evs.length} changes</button>` : ''}` : `<p class="msg">${got ? 'No changes recorded yet.' : 'Loading…'}</p>`}</div>
   </div><div>
-    <div class="panel"><h2>Customer</h2>${kv({ Name: esc(c.name || o.customer_name || ''), Phone: c.phone ? `<a class="olink" href="tel:${esc(c.phone)}">${esc(c.phone)}</a>` : '', 'Phone 2': esc(cx['Phone 2'] || ''), Telegram: esc(c.telegram_user || ''), Instagram: esc(cx['Instagram'] || ''), Governorate: esc(cx['Governorate'] || o.governorate || ''), Address: esc(cx['Address'] || ''), Client: esc(o.b2b_client || '') })}
+    <div class="panel"><h2>Customer</h2>${kv({ Name: esc(c.name || o.customer_name || ''), Phone: c.phone ? `<a class="olink" href="tel:${esc(c.phone)}">${esc(c.phone)}</a>` : '', 'Phone 2': esc(cx['Phone 2'] || ''), Telegram: tg(c.telegram_user) ? `<a class="olink" href="${tg(c.telegram_user)}" target="_blank" rel="noopener">${esc(c.telegram_user)}</a>` : esc(c.telegram_user || ''), Instagram: esc(cx['Instagram'] || ''), Governorate: esc(cx['Governorate'] || o.governorate || ''), Address: esc(cx['Address'] || ''), Client: esc(o.b2b_client || '') })}
       ${others.length ? `<p class="sub" style="margin:16px 0 0">Other orders from this customer</p><div class="olist">${others.map(r => `<a class="tag" href="#/order/${encodeURIComponent(r.id)}">${esc(r.id)}, ${esc(r.main_status)}</a>`).join('')}</div>` : ''}</div>
     ${seesMoney() ? `<div class="panel"><h2>Money (IQD)</h2>${kv({ Total: money(o.total_price), 'Down payment': money(o.down_payment), 'Final payment': money(o.final_payment), Remaining: `<b>${money(o.remaining)}</b>`, 'Collected by Boxy': esc(m.collected || ''), 'Production cost': esc(m.cost || ''), Promotion: esc(m.promotion || '') })}</div>` : ''}
     <div class="panel"><h2>Delivery</h2>${kv({ 'Boxy code': esc(o.boxy_id || ''), 'Boxy status': esc(o.boxy_status || ''), 'Sent to Boxy': day(x['Sent to Boxy']), Delivered: o.delivered_on ? fd(o.delivered_on) : '', 'Date comes from': esc(x['Delivered On Source'] || '') })}</div>
@@ -619,11 +633,47 @@ function drawOrder(o, got) {
   </div></div></div>`;
   $('#evall') && ($('#evall').onclick = () => { S.allEv = true; drawOrder(o, got); });
   if (canEdit()) drawChange(o);
-  if (['cu', 'ct', 'evall'].includes(focus)) $('#' + focus)?.focus({ preventScroll: true });
+  $$('#page [data-step]').forEach(b => b.onclick = () => setDesign(b.dataset.u, b.dataset.step));
+  $$('#page [data-copy]').forEach(b => b.onclick = async () => { const ok = await navigator.clipboard.writeText(b.dataset.copy).then(() => true, () => false); b.textContent = ok ? 'Copied' : "Couldn't copy"; setTimeout(() => { b.textContent = 'Copy'; }, 2000); });
+  if (focus && (['cu', 'ct', 'evall'].includes(focus) || focus.startsWith('d-'))) document.getElementById(focus)?.focus({ preventScroll: true });
 }
-function warn(text) {
-  $('#warn')?.remove(); document.body.insertAdjacentHTML('beforeend', `<div id="warn" class="warnbar" role="alert"><span>${esc(text)}</span><button type="button" class="btn">Close</button></div>`);
-  $('#warn button').onclick = () => $('#warn').remove();
+const tg = t => /^@?\w{4,}$/.test(t || '') ? 'https://t.me/' + t.replace('@', '') : '';
+
+/* ---------- DESIGN STEPS: what a designer does with a book, here and in the list ---------- */
+const DSTEPS = ['Not Started', 'Designing', 'Design Sent', 'Customer Edits', 'Approved', 'Uploaded'];
+const DNEXT = { 'Not Started': ['Designing', 'Start design'], Designing: ['Design Sent', 'Mark as sent'], 'Design Sent': ['Approved', 'Mark approved'], 'Customer Edits': ['Design Sent', 'Mark as sent'], Approved: ['Uploaded', 'Mark uploaded'] };
+const canDesign = () => !!D?.link.design && (canEdit() || !seesAll());
+function designPanel(o, evs, c, loaded) {
+  const books = o.units.filter(u => u.main_status === 'Designing'), can = canDesign(), chat = tg(c.telegram_user); if (!books.length) return '';
+  return `<div class="panel"><h2>Design</h2><p class="sub" style="margin-bottom:0">${can ? 'Press the next step, or any step in the line to correct it.' : D.link.design ? 'Where the design is now.' : 'Where the design is now. Change it in the designer app for now.'}</p>${books.map(u => {
+    const ds = u.design_status || 'Not Started', hold = ds === 'Customer Delay', mine = evs.filter(e => e.what === 'Design status' && (e.unit_id === u.id || (!e.unit_id && o.units.length === 1)));   // newest first
+    const was = hold ? mine.find(e => e.to_value === 'Customer Delay')?.from_value : null, real = hold ? (DSTEPS.includes(was) ? was : '') : ds, cur = DSTEPS.indexOf(real), next = DNEXT[ds], off = can && !pend.some(p => p.design && p.unit === u.id) ? '' : ' disabled', key = u.id.replace(/\W/g, '');
+    const time = s => s === ds && u.design_since ? u.design_since : mine.find(e => e.to_value === s)?.at, btn = (to, label, pri, id) => `<button type="button" class="btn${pri ? ' pri' : ''}" id="d-${key}-${id}" data-u="${esc(u.id)}" data-step="${esc(to)}"${off}>${label}</button>`;
+    return `<div class="bk"><div class="ph"><div><b>${esc(o.units.length > 1 ? u.id + ', ' : '')}${esc([u.size, u.cover_type, u.pages && u.pages + ' pages', u.designer || 'no designer yet'].filter(Boolean).join(', '))}</b>${hold ? ` <span class="tag">Waiting on customer${u.design_since ? ' since ' + ft(bagh(u.design_since)) : ''}</span>` : ''}${Number(u.late_days) > 0 ? ` <span class="tag late">${days(u.late_days)} over the limit</span>` : ''}</div>
+      <div class="acts2">${chat ? `<a class="btn" href="${chat}" target="_blank" rel="noopener">Message on Telegram</a>` : ''}${can ? (hold ? btn(real || 'Design Sent', `Customer answered`, true, 'n') : (ds === 'Uploaded' ? '' : btn('Customer Delay', 'Waiting on customer', false, 'w')) + (next ? btn(next[0], next[1], true, 'n') : '')) : ''}</div></div>
+      <ol class="jr ds" aria-label="Design steps of ${esc(u.id)}">${DSTEPS.map((s, k) => { const t = time(s), now = k === cur, done = k < cur && (s !== 'Customer Edits' || t), text = `<b>${s}</b><span>${k <= cur && t ? ft(bagh(t)) : k < cur ? (s === 'Customer Edits' ? 'Not needed' : loaded ? 'Time not recorded' : '') : now ? 'Now' : cur < 0 ? (t ? ft(bagh(t)) : '') : 'Not yet'}</span>`;
+        return `<li class="${done ? 'done' : now ? (s === 'Uploaded' ? 'done' : 'now') : 'todo'}"${now ? ' aria-current="step"' : ''}>${can ? `<button type="button" class="sb" id="d-${key}-${k}" data-u="${esc(u.id)}" data-step="${s}"${now && !hold ? ' disabled' : off}>${text}</button>` : `<div class="sb">${text}</div>`}</li>`; }).join('')}</ol>
+      ${u.file_name ? `<div class="fnm"><span class="mut">File name</span><b dir="auto">${esc(u.file_name)}</b><button type="button" class="btn" data-copy="${esc(u.file_name)}">Copy</button></div>` : ''}</div>`; }).join('')}</div>`;
+}
+const bagh = t => /^\d{4}-\d\d-\d\d \d\d:\d\d$/.test(t) ? t.replace(' ', 'T') + ':00+03:00' : t;   // "design since" is written in Baghdad time
+async function setDesign(id, to) {
+  const u = D.units.find(x => x.id === id); if (!u || pend.some(p => p.design && p.unit === id)) return;
+  const seen = u.design_status, p = { order: u.order_id, unit: id, to, design: true, at: new Date(Date.now() + 108e5).toISOString().slice(0, 16).replace('T', ' ') };
+  const show = () => { build(); if (location.hash === '#/order/' + encodeURIComponent(p.order) && D.byId[p.order]) drawOrder(D.byId[p.order], S.oc[p.order]); else draw(); };
+  $('#warn')?.remove(); pend.push(p); show();   // shown at once
+  const { error } = await sb.rpc('set_design_step', { p_order: p.order, p_unit: id, p_status: to, p_seen: seen || null }).then(r => r, x => ({ error: x }));
+  pend.splice(pend.indexOf(p), 1); if (!me) return;
+  if (!error) put(RAW, p); show();
+  if (error) warn(`${id} was not changed to ${to}. ${/fetch|network/i.test(error.message) ? "Couldn't reach the Hub. Try again." : error.message}`);
+  else warn(`${id} is now ${to}.`, () => setDesign(id, seen || 'Not Started'));
+  refresh(false, [p.order]);
+}
+let saidT = null;
+function warn(text, undo) {   // with undo: good news, which leaves by itself
+  clearTimeout(saidT);
+  $('#warn')?.remove(); document.body.insertAdjacentHTML('beforeend', `<div id="warn" class="warnbar${undo ? ' said' : ''}" role="${undo ? 'status' : 'alert'}"><span>${esc(text)}</span><div class="acts2">${undo ? '<button type="button" class="btn" id="undo">Undo</button>' : ''}<button type="button" class="btn" id="wx">Close</button></div></div>`);
+  $('#wx').onclick = () => $('#warn').remove();
+  if (undo) { $('#undo').onclick = undo; saidT = setTimeout(() => $('#warn')?.remove(), 8000); }
 }
 addEventListener('beforeunload', e => { if (pend.length) e.preventDefault(); });   // a save is still on its way
 const STATUSES = ['Waiting for Photos', 'In Review', 'Photo Received', 'Designing', 'Sent to Halab', 'Sent to Anas', 'Printed', 'Ship Today', 'Shipped', 'In Delivery', 'Delivered', 'Returned', 'Canceled', 'Refund'];
@@ -704,15 +754,17 @@ function designs() {
       since: u.design_since ? Math.max(0, dd(D.today, u.design_since)) : null };
   });
 }
-const TF = [['late', 'Late', r => r.late], ['soon', 'Promised within 3 days', r => r.soon], ['hold', 'Waiting on customer', r => r.hold], ['ns', 'Not started', r => r.ns], ['all', 'All', () => true]];
+const TFA = [['late', 'Late', r => r.late], ['soon', 'Promised within 3 days', r => r.soon], ['hold', 'Waiting on customer', r => r.hold], ['ns', 'Not started', r => r.ns], ['all', 'All', () => true]];
+// a designer's own list: what to work on, what waits for a customer, what is uploaded and waits for a batch
+const TFO = [['active', 'To do', r => !r.hold && r.ds !== 'Uploaded'], ['hold', 'Waiting on customer', r => r.hold], ['done', 'Uploaded', r => r.ds === 'Uploaded']];
 function pTeams() {
-  const own = me.scope === 'own', all = designs();
+  const own = me.scope === 'own', all = designs(), TF = own ? TFO : TFA;
   $('#pt').textContent = own ? 'My designs' : me.scope === 'team' ? 'My team' : 'Teams';
   const teams = [...new Set(D.designers.filter(d => d.team).map(d => d.team))].sort().filter(t => seesAll() || (me.scope === 'team' && t === D.designers.find(d => d.id === me.designer_id)?.team));
   const none = all.filter(r => !r.u.designer_id), T = S.team, W = S.who;
   const scope = all.filter(r => W ? r.u.designer_id === W : T === '-' ? !r.u.designer_id : T ? r.u.team === T : true);
-  if (!S.tf) S.tf = scope.some(r => r.late) ? 'late' : 'all';
-  const c = (rs, k) => rs.filter(TF.find(f => f[0] === k)[2]).length;
+  if (!TF.some(f => f[0] === S.tf)) S.tf = own ? 'active' : scope.some(r => r.late) ? 'late' : 'all';
+  const c = (rs, k) => rs.filter((TF.find(f => f[0] === k) || TFA.find(f => f[0] === k))[2]).length;
   const nums = rs => `<div class="tnums"><div class="${c(rs, 'late') ? 'late' : ''}"><b>${c(rs, 'late')}</b>Late</div><div><b>${c(rs, 'soon')}</b>Promised within 3 days</div><div><b>${c(rs, 'hold')}</b>Waiting on customer</div><div><b>${rs.length}</b>Active designs</div></div>
     ${rs.length ? `<div class="pbar">${DS.map(([k, col]) => { const n = rs.filter(r => r.ds === k).length; return n ? `<i style="flex:${n};background:${col}" title="${k}: ${n}"></i>` : ''; }).join('')}</div>
     <div class="legend" style="margin-top:8px">${DS.map(([k, col]) => { const n = rs.filter(r => r.ds === k).length; return n ? `<span><i class="sw" style="background:${col}"></i>${k} ${n}</span>` : ''; }).join('')}</div>` : ''}`;
@@ -722,7 +774,7 @@ function pTeams() {
       ${mem.map(({ d, rs }) => `<tr class="click${W === d.id ? ' sel' : ''}" data-who="${d.id}" tabindex="0"><td><b>${esc(d.name)}</b></td><td class="n" style="color:${c(rs, 'late') ? 'var(--late)' : 'var(--mut)'}">${c(rs, 'late')}</td><td class="n">${c(rs, 'ns')}</td><td class="n hm">${c(rs, 'hold')}</td><td class="n">${rs.length}</td></tr>`).join('')}</table></div>`; };
   const noneLate = c(none, 'late');
   $('#page').innerHTML = (seesAll() && none.length ? `<div class="panel ph"><div><h2>${none.length} designs need a designer</h2><p class="sub" style="margin:0">${noneLate ? `<b style="color:var(--late)">${noneLate} are past the ${days(D.limit['Assign a designer'])} limit.</b> ` : ''}Assign them in Main.</p></div><button class="btn pri" id="tn">Show them</button></div>` : '')
-    + (own ? `<div class="panel"><h2>Right now</h2>${nums(all)}</div>` : `<div class="${teams.length > 1 ? 'grid2' : ''}">${teams.map(card).join('')}</div>`)
+    + (own ? '' : `<div class="${teams.length > 1 ? 'grid2' : ''}">${teams.map(card).join('')}</div>`)
     + `<div class="panel" id="tl"></div>`;
   const draw = () => {
     const f = TF.find(x => x[0] === S.tf), q = (S.tq || '').trim().toLowerCase(), wait = S.tf === 'hold';
@@ -730,15 +782,20 @@ function pTeams() {
       .sort((a, b) => wait ? (b.since ?? -1) - (a.since ?? -1) : b.over - a.over || (a.o.left ?? 1e9) - (b.o.left ?? 1e9));
     const who = W ? D.designers.find(d => d.id === W)?.name : T === '-' ? 'No designer yet' : T || (own ? 'My designs' : seesAll() ? 'All designs' : 'Team designs'), old = wait ? rows.filter(r => r.since >= 7).length : 0;
     const prom = r => r.hold ? '<span class="tag">On hold</span>' : r.o.left == null ? '<span class="mut">—</span>' : `<span class="tag ${r.o.left < 0 ? 'late' : r.o.left <= 3 ? 'soon' : ''}">${r.o.left < 0 ? -r.o.left + 'd late' : r.o.left === 0 ? 'Today' : fd(r.o.due_date)}</span>`;
-    const name = r => `<div><span class="code">${esc(r.o.unit_count > 1 ? r.u.id : r.u.order_id)}</span> <span dir="auto">${esc(r.u.customer_name || '')}</span>${own ? '' : `<span class="pm mut">${esc(r.u.designer || 'No designer yet')}</span>`}</div>`;
-    $('#tr').innerHTML = `<p class="sub">${wait ? `Each of these needs a message to the customer. Longest wait first.${old ? ` <b style="color:var(--late)">${old} waited a week or more.</b>` : ''}` : S.tf === 'late' ? 'Over the time limit of the stage they are in. Most overdue first.' : 'Late first, then by promised date.'} ${rows.length} ${rows.length === 1 ? 'design' : 'designs'}${rows.length > 300 ? ', showing 300' : ''}.</p>` + (!rows.length ? `<p class="msg">${q ? 'No design matches that search.' : S.tf === 'late' ? 'Nothing is late here.' : 'No designs here right now.'}</p>` : wait
-      ? `<div class="list wait"><div class="row head"><div>Design</div><div>Contact</div><div>Waiting</div><div>Designer</div><div>Promised</div></div>${rows.slice(0, 300).map(r => `<a class="row" href="#/order/${encodeURIComponent(r.u.order_id)}">${name(r)}<div class="mut">${esc(r.o.phone || '—')}</div><div>${r.since == null ? '<span class="mut">Not recorded</span>' : `<span class="tag ${r.since >= 7 ? 'late' : ''}">${days(r.since)}</span>`}</div><div>${esc(r.u.designer || '—')}</div><div class="mut">${fd(r.o.due_date)}</div></a>`).join('')}</div>`
-      : `<div class="list des"><div class="row head"><div>Design</div><div>Designer</div><div>Design status</div><div>Over the limit</div><div>Promised</div><div>In this status</div></div>${rows.slice(0, 300).map(r => `<a class="row" href="#/order/${encodeURIComponent(r.u.order_id)}">${name(r)}<div>${esc(r.u.designer || '—')}</div><div><span class="st s-design">${esc(r.ds)}</span></div><div>${r.over ? `<span class="tag late">${days(r.over)}</span>` : '<span class="mut">—</span>'}</div><div>${prom(r)}</div><div class="mut">${r.since == null ? '—' : days(r.since)}</div></a>`).join('')}</div>`);
+    const u1 = r => r.o.unit_count > 1 ? r.u.id : r.u.order_id, href = r => `#/order/${encodeURIComponent(r.u.order_id)}`, book = r => [r.u.size, r.u.cover_type, r.u.pages && r.u.pages + ' pages'].filter(Boolean).join(', ');
+    const btn = r => { const n = canDesign() && DNEXT[r.ds], k = r.u.id; return n ? `<button type="button" class="btn" id="d-${k.replace(/\W/g, '')}" data-u="${esc(k)}" data-step="${n[0]}" aria-label="${n[1]}: ${esc(k)}"${pend.some(p => p.design && p.unit === k) ? ' disabled' : ''}>${n[1]}</button>` : ''; };
+    const time = r => r.over ? `<span class="tag late">${days(r.over)} over</span>` : r.since == null ? '<span class="mut">—</span>' : r.hold ? `<span class="tag ${r.since >= 7 ? 'late' : ''}">${days(r.since)}</span>` : `<span class="mut">${days(r.since)}</span>`;
+    const nl = c(rows, 'late'), ns = rows.filter(r => r.soon).length, od = own && S.tf === 'active' ? `${nl ? `<b style="color:var(--late)">${nl} over the time limit.</b> ` : ''}${ns ? `${ns} promised within 3 days. ` : ''}Most urgent first.` : '';
+    S.tlist = [...new Set(rows.map(r => r.o))];
+    $('#tr').innerHTML = `<p class="sub">${wait ? `Each of these needs a message to the customer. Longest wait first.${old ? ` <b style="color:var(--late)">${old} waited a week or more.</b>` : ''}` : od || (S.tf === 'done' ? 'Finished, waiting for a batch.' : S.tf === 'late' ? 'Over the time limit of the stage they are in. Most overdue first.' : 'Late first, then by promised date.')} ${rows.length} ${rows.length === 1 ? 'design' : 'designs'}${rows.length > 300 ? ', showing 300' : ''}.</p>` + (!rows.length ? `<p class="msg">${q ? 'No design matches that search.' : S.tf === 'late' ? 'Nothing is late here.' : own && S.tf === 'active' ? 'Nothing to do right now. New designs show up here when they are given to you.' : 'No designs here right now.'}</p>`
+      : `<div class="list des${own ? ' mine' : ''}"><div class="row go head"><div>Design</div><div>${own ? 'Book' : wait ? 'Contact' : 'Designer'}</div><div>Design status</div><div>${wait ? 'Waiting' : 'In this status'}</div><div>Promised</div><div></div></div>${rows.slice(0, 300).map(r => `<div class="row go"><div><a class="code" href="${href(r)}">${esc(u1(r))}</a> <span dir="auto">${esc(r.u.customer_name || '')}</span>${own ? '' : `<span class="pm mut">${esc(r.u.designer || 'No designer yet')}</span>`}</div>
+        <div class="mut">${esc(own ? book(r) : wait ? r.o.phone || r.u.designer || '—' : r.u.designer || '—')}</div><div><span class="st s-design">${esc(r.ds)}</span></div><div>${time(r)}</div><div>${prom(r)}</div><div>${btn(r)}</div></div>`).join('')}</div>`);
+    $$('#tr [data-step]').forEach(b => b.onclick = () => setDesign(b.dataset.u, b.dataset.step));
     $('#tw').textContent = who;
   };
-  $('#tl').innerHTML = `<div class="ph"><h2 id="tw"></h2>${T || W ? '<button class="btn" id="tx">Show everyone</button>' : ''}</div>
-    <div class="segs" style="margin-top:8px">${TF.map(([k, l]) => `<button class="btn${S.tf === k ? ' on' : ''}" data-tf="${k}">${l} · ${c(scope, k)}</button>`).join('')}</div>
-    <input class="search" id="tq" type="search" placeholder="Search MS code, customer or designer" aria-label="Search designs" value="${esc(S.tq || '')}" autocomplete="off"><div id="tr"></div>`;
+  $('#tl').innerHTML = `<div class="ph"${own ? ' hidden' : ''}><h2 id="tw"></h2>${T || W ? '<button class="btn" id="tx">Show everyone</button>' : ''}</div>
+    <div class="segs"${own ? '' : ' style="margin-top:8px"'}>${TF.map(([k, l]) => `<button class="btn${S.tf === k ? ' on' : ''}" data-tf="${k}">${l} · ${c(scope, k)}</button>`).join('')}</div>
+    <input class="search" id="tq" type="search" placeholder="${own ? 'Search MS code or customer' : 'Search MS code, customer or designer'}" aria-label="Search designs" value="${esc(S.tq || '')}" autocomplete="off"><div id="tr"></div>`;
   const pick = (t, w) => { S.team = t; S.who = w; S.tf = null; pTeams(); $('#tl').scrollIntoView({ block: 'start' }); };
   $$('#page [data-tf]').forEach(b => b.onclick = () => { S.tf = b.dataset.tf; $$('#page [data-tf]').forEach(x => x.classList.toggle('on', x === b)); draw(); });
   $$('#page [data-who]').forEach(el => { const go = () => W === +el.dataset.who ? pick(null, null) : pick(null, +el.dataset.who); el.onclick = go; el.onkeydown = e => { if (e.key === 'Enter') go(); }; });
@@ -995,8 +1052,9 @@ function route() {
   if (!/^#\/settings(\/limits)?$/.test(location.hash)) S.limDirty = false;
   let [, page = '', arg] = location.hash.split('?')[0].split('/');
   if (!['order', 'more'].includes(page) && !pages().some(p => p[0] === page)) page = pages()[0][0];
-  const inMore = !$(`.bottom [data-r="${page === 'order' ? 'orders' : page}"]`);
-  $$('.nav').forEach(a => a.classList.toggle('on', a.dataset.r === page || (page === 'order' && a.dataset.r === 'orders') || (inMore && a.dataset.r === 'more')));
+  if (page !== 'order') S.back = page === 'teams' ? 'teams' : '';
+  const inMore = !$(`.bottom [data-r="${page === 'order' ? S.back || 'orders' : page}"]`);
+  $$('.nav').forEach(a => a.classList.toggle('on', a.dataset.r === page || (page === 'order' && a.dataset.r === (S.back === 'teams' ? 'teams' : 'orders')) || (inMore && a.dataset.r === 'more')));
   if (loadErr && !D) { $('#page').innerHTML = `<div class="warnbar">Couldn't load the data: ${esc(loadErr)}</div><button class="btn pri" onclick="refresh(true)">Try again</button>`; return; }
   if (!D) { $('#page').innerHTML = `<div class="sk" style="height:160px;margin-bottom:14px"></div><div class="sk" style="height:320px"></div>`; return; }
   if (page === 'orders') return pOrders();
@@ -1013,8 +1071,8 @@ let busy = false, want = null;   // want: nothing, a set of order codes, or 'all
 function draw(show) {
   setLive(!loadErr && S.live !== false);
   if ($('#set') && location.hash.startsWith('#/settings') && (S.limDirty || (!show && S.sub !== 'limits'))) return; // keep what is being edited
-  const tid = ['q', 'tq', 'sq'].find(id => document.activeElement?.id === id);
-  if (!tid || show) route(); else { const v = $('#' + tid).value; route(); const q = $('#' + tid); if (q) { q.focus(); q.setSelectionRange(v.length, v.length); } }
+  const dk = document.activeElement?.id, tid = ['q', 'tq', 'sq'].find(id => document.activeElement?.id === id);
+  if (!tid || show) { route(); if (dk?.startsWith('d-')) document.getElementById(dk)?.focus({ preventScroll: true }); } else { const v = $('#' + tid).value; route(); const q = $('#' + tid); if (q) { q.focus(); q.setSelectionRange(v.length, v.length); } }
 }
 async function refresh(show, ids) {
   want = !ids || want === 'all' || !RAW || D?.old ? 'all' : new Set([...(want || []), ...ids]);
