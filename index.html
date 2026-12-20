@@ -14,8 +14,8 @@
 /* Hallmark · shape: app screen · theme: Thikra Production dashboard (pinned by request) · posture: restrained · nav: sidebar, bottom bar on phones · footer: none · signature: the 10-day goal panel · data: live */
 /* Hallmark · critique: answers what needs attention first (late, stuck, cleanup), then the goal, then the flow; figures are the business's own */
 /* Hallmark · waive 24b · spacing copied from the Thikra Production dashboard · the user asked for the old dashboard's design */
-:root{--or:#ff6a2d;--or2:#e2531a;--ch1:#e2531a;--ch2:#3f74e0;--ch3:#16998a;--vio:#7c5cf0;--blue:#3f74e0;--teal:#16998a;--amber:#e0a03a;--peach:#ffb48e;--bg:#f3f2ef;--side:#fff;--p:#fff;--p2:#f6f4f1;--line:#ebe6e0;--ink:#1f1a16;--mut:#7d7369;--late:#d93d3d;--lateb:#fdeceb;--soon:#b7791f;--soonb:#fff3dc;--ok:#2f9e6b;--okb:rgba(47,158,107,.13);--tint:#fff0e8;--sel:#fff4ee;--onor:#fffaf6;--orf:#c94a12;--t-photos:rgba(224,160,58,.18);--t-design:rgba(255,106,45,.16);--t-print:rgba(124,92,240,.16);--t-printed:rgba(22,153,138,.16);--t-ship:rgba(63,116,224,.16);--shadow:0 1px 3px rgba(31,26,22,.06),0 1px 1px rgba(31,26,22,.03);--font:'DM Sans','Segoe UI',system-ui,-apple-system,'Geeza Pro','Noto Sans Arabic',sans-serif;color-scheme:light}
-[data-theme=dark]{--ch2:#4f86f0;--bg:#120e0b;--side:#0c0907;--p:#1c1612;--p2:#251d18;--line:#33281f;--ink:#f7efe8;--mut:#a2948a;--late:#ff6b66;--lateb:#3a1715;--soon:#f4b740;--soonb:#3a2a10;--ok:#3ccf8e;--okb:rgba(60,207,142,.15);--tint:#33190d;--sel:#2d1a10;--vio:#8b6cff;--blue:#4f86f0;--teal:#22b3a0;--shadow:none;color-scheme:dark}
+:root{--or:#ff6a2d;--or2:#e2531a;--ch1:#e2531a;--ch2:#3f74e0;--ch3:#16998a;--vio:#7c5cf0;--blue:#3f74e0;--teal:#16998a;--amber:#e0a03a;--peach:#ffb48e;--bg:#f3f2ef;--side:#fff;--p:#fff;--p2:#f6f4f1;--line:#ebe6e0;--ink:#1f1a16;--mut:#6d645b;--late:#d93d3d;--late-t:#b02a2a;--soon-t:#875308;--ok-t:#1d7049;--dis:#b5aca3;--dim:rgba(31,26,22,.34);--lift:0 12px 36px rgba(31,26,22,.18);--lateb:#fdeceb;--soon:#b7791f;--soonb:#fff3dc;--ok:#2f9e6b;--okb:rgba(47,158,107,.13);--tint:#fff0e8;--sel:#fff4ee;--onor:#fffaf6;--orf:#c94a12;--t-photos:rgba(224,160,58,.18);--t-design:rgba(255,106,45,.16);--t-print:rgba(124,92,240,.16);--t-printed:rgba(22,153,138,.16);--t-ship:rgba(63,116,224,.16);--shadow:0 1px 3px rgba(31,26,22,.06),0 1px 1px rgba(31,26,22,.03);--font:'DM Sans','Segoe UI',system-ui,-apple-system,'Geeza Pro','Noto Sans Arabic',sans-serif;color-scheme:light}
+[data-theme=dark]{--ch2:#4f86f0;--bg:#120e0b;--side:#0c0907;--p:#1c1612;--p2:#251d18;--line:#33281f;--ink:#f7efe8;--mut:#a2948a;--late:#ff6b66;--late-t:#ff8a85;--soon-t:#f4b740;--ok-t:#3ccf8e;--dis:#6b6058;--dim:rgba(0,0,0,.6);--lift:0 12px 36px rgba(0,0,0,.5);--lateb:#3a1715;--soon:#f4b740;--soonb:#3a2a10;--ok:#3ccf8e;--okb:rgba(60,207,142,.15);--tint:#33190d;--sel:#2d1a10;--vio:#8b6cff;--blue:#4f86f0;--teal:#22b3a0;--shadow:none;color-scheme:dark}
 *{box-sizing:border-box}html,body{overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:14px;font-variant-numeric:tabular-nums}
 button,input,select{font:inherit;color:inherit}
@@ -24,7 +24,7 @@ h1,h2{text-wrap:balance}
 .btn:active,.pill:active,.tile:active,.folder:active,.nav:active{transform:translateY(1px)}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 ::selection{background:var(--tint)}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after,dialog::backdrop{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 .app{display:grid;grid-template-columns:210px minmax(0,1fr);min-height:100vh}
 .side{background:var(--side);border:1px solid var(--line);box-shadow:var(--shadow);margin:14px;border-radius:22px;padding:22px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:14px;height:calc(100vh - 28px)}
 .brand{display:flex;gap:10px;align-items:center;margin:0 6px 18px}.logo{width:34px;height:34px;border-radius:10px;background:var(--or);display:grid;place-items:center;flex:none}.logo svg{width:22px;height:22px;fill:var(--onor)}.lockup{display:block;height:52px;fill:var(--or);margin-bottom:20px}
@@ -67,10 +67,10 @@ h1,h2{text-wrap:balance}
 .list .head{cursor:default;font-size:11px;color:var(--mut);font-weight:600}.list .head:hover{background:none}
 .code{font-weight:700}.mut{color:var(--mut);font-size:12px}.r{text-align:right}
 .tag{display:inline-block;border-radius:99px;padding:3px 9px;font-size:12px;font-weight:600;background:var(--p2);white-space:nowrap}
-.tag.late{background:var(--lateb);color:var(--late)}.tag.soon{background:var(--soonb);color:var(--soon)}.tag.ok{background:var(--okb);color:var(--ok)}
+.tag.late{background:var(--lateb);color:var(--late-t)}.tag.soon{background:var(--soonb);color:var(--soon-t)}.tag.ok{background:var(--okb);color:var(--ok-t)}
 .st{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:600;background:var(--p2);white-space:nowrap}
-.s-photos{background:var(--t-photos);color:var(--amber)}.s-design{background:var(--t-design);color:var(--or)}.s-print{background:var(--t-print);color:var(--vio)}
-.s-printed{background:var(--t-printed);color:var(--teal)}.s-ship{background:var(--t-ship);color:var(--blue)}.s-done{background:var(--okb);color:var(--ok)}.s-bad{background:var(--lateb);color:var(--late)}
+.s-photos{background:var(--t-photos);color:color-mix(in srgb,var(--amber) 45%,var(--ink))}.s-design{background:var(--t-design);color:color-mix(in srgb,var(--or) 45%,var(--ink))}.s-print{background:var(--t-print);color:color-mix(in srgb,var(--vio) 45%,var(--ink))}
+.s-printed{background:var(--t-printed);color:color-mix(in srgb,var(--teal) 45%,var(--ink))}.s-ship{background:var(--t-ship);color:color-mix(in srgb,var(--blue) 45%,var(--ink))}.s-done{background:var(--okb);color:color-mix(in srgb,var(--ok) 45%,var(--ink))}.s-bad{background:var(--lateb);color:color-mix(in srgb,var(--late) 45%,var(--ink))}
 .dtable{width:100%;border-collapse:collapse}.dtable td,.dtable th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}
 .dtable th{font-size:12px;color:var(--mut);font-weight:600}.dtable td.n,.dtable th.n{text-align:right}.dtable td.n{font-weight:700;font-size:17px}
 .dtable tr.click{cursor:pointer}.dtable tr.click:hover{background:var(--p2)}.dtable tr.sel{background:var(--tint)}
@@ -129,10 +129,6 @@ h1,h2{text-wrap:balance}
 .chk{display:flex;gap:8px;align-items:flex-start;cursor:pointer;min-height:32px}.chk input{width:20px;height:20px;margin:0;accent-color:var(--orf);flex:none}.chk small{display:block;color:var(--mut);font-size:12.5px}
 .hl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.hl p{margin:4px 0 0;font-size:13px;color:var(--mut)}
 .main:has(.mt){max-width:none}
-.vw{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 10px;margin:-2px -2px 0;scrollbar-width:thin}.vw .btn{white-space:nowrap;flex:none}.vw .btn b{margin-left:6px;font-weight:600;color:var(--mut)}.vw .btn.on b{color:inherit}
-.find{display:flex;gap:8px;margin-bottom:8px}.find .search{margin:0;flex:1;min-width:0;padding:10px 16px}.find .ftog{display:none}
-.fs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.fs select{border:1px solid var(--line);background:var(--p);color:var(--ink);border-radius:12px;padding:0 10px;height:38px;flex:1 1 112px;min-width:0;max-width:190px;cursor:pointer}.fs select:hover{border-color:var(--or)}.fs select.on{background:var(--tint);border-color:var(--or);font-weight:600}.fs .so{display:none}
-.res{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:baseline;margin:0 4px 8px;font-size:13px;color:var(--mut)}.res b{color:var(--ink)}
 .lnk{border:0;background:none;padding:4px 0;color:var(--orf);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}[data-theme=dark] .lnk,[data-theme=dark] .olink{color:var(--or)}
 .mt{overflow:auto;background:var(--p);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overscroll-behavior:contain}
 .mt table{border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:13.5px}
@@ -182,13 +178,10 @@ h1,h2{text-wrap:balance}
  .mem,.mem.role{grid-template-columns:minmax(0,1fr) auto}.mem>.tags,.mem:not(.role)>.mut{grid-column:1/-1;order:1}
  .ship{grid-template-columns:minmax(0,1fr)}.days{grid-template-columns:repeat(7,minmax(0,1fr))}.day.far{display:none}
  .bkrow{grid-template-columns:repeat(2,minmax(0,1fr))}.dr tr:first-child{display:none}.dr tbody,.dr tr,.dr td{display:block}.dr tr{padding:10px 0;border-bottom:1px solid var(--line)}.dr td,.dr td.r{display:flex;justify-content:space-between;gap:14px;align-items:center;text-align:right;height:auto;min-height:32px;padding:4px 2px;border:0;white-space:normal}.dr td:before{content:attr(data-l);color:var(--mut);font-size:12px;text-align:left;flex:none}.dr td:first-child{justify-content:flex-start;text-align:left;font-size:15px}.dr td:first-child:before,.dr td[data-l=""]:before{content:none}.dr .btn,.dr select,.segs a.btn,.ph>.btn{min-height:44px;display:inline-flex;align-items:center}.dr .chk{min-height:44px}.dr select{font-size:16px}.dr .acts2 a.btn{display:inline-flex;align-items:center}.note~.panel .pill b{font-size:22px}.note~.panel .acts .btn,#addb,.bkrow .btn{min-height:44px}.pickbar{bottom:72px}.hero .v.sm{font-size:40px}
- .find .ftog{display:block;min-height:44px}.find .search{font-size:16px}.fs{display:none}.fs.open{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.fs select{height:44px;max-width:none;width:100%;font-size:16px}.fs .so{display:block}.vw .btn{min-height:40px}
- .mt thead{display:none}.mt table{width:100%!important;table-layout:auto}.mt td.card{height:96px;padding:10px 14px;white-space:normal}.mt tbody .o td:first-child{position:static;border-right:0}
+ .mt thead{display:none}.mt table{width:100%!important;table-layout:auto}.mt td.card{padding:12px 14px;white-space:normal}.mt tbody .o td:first-child{position:static;border-right:0}
  .pc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center}.pc>*{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.onav .back{flex:1 0 100%}.onav .mut{display:none}.pc>:last-child{justify-self:end}.pc .jm{grid-column:1/-1;width:100%;margin:4px 0}
  .jr{grid-template-columns:minmax(0,1fr)}.jr li{padding:0 0 18px 34px;min-height:44px}.jr li:before{left:8px;top:0;width:4px;height:100%}.jr li:last-child:before{display:none}
  .bottom .nav{flex-direction:column;gap:4px;font-size:11.5px;font-weight:600;padding:8px 2px;justify-content:center;flex:1}.bottom .nav.on{background:var(--tint);color:var(--or)}}
-.chg{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}.chg label{font-size:12.5px;font-weight:600;color:var(--mut)}.chg select{display:block;margin-top:4px;height:40px;min-width:170px;border:1px solid var(--line);background:var(--p);color:var(--ink);border-radius:12px;padding:0 10px;cursor:pointer}.chg select:hover{border-color:var(--or)}.chg select:disabled{opacity:.55;cursor:not-allowed}.chg .btn{min-height:40px}.chg p{flex:1 0 100%;margin:0;font-size:13px;color:var(--mut);min-height:1lh}
-@media(max-width:760px){.chg{width:100%}.chg label{flex:1 1 140px}.chg select{width:100%;min-width:0;height:44px;font-size:16px}.chg .btn{min-height:44px}}
 .ph[hidden]{display:none}.bk{padding:16px 0 0}.bk+.bk{margin-top:18px;border-top:1px solid var(--line)}.bk .ph{align-items:center}.acts2{display:flex;flex-wrap:wrap;gap:8px}.acts2 a.btn{text-decoration:none;color:var(--ink)}.acts2 .btn{min-height:40px;display:inline-flex;align-items:center;justify-content:center;text-align:center}
 .fnm{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:14px;font-size:13px;overflow-wrap:anywhere}.fnm .btn{padding:5px 12px}
 .jr.ds{grid-template-columns:repeat(6,minmax(0,1fr))}.jr.ds li{padding:0}.jr.ds li:before,.jr.ds li:after{pointer-events:none}.jr.ds .sb{display:block;width:100%;min-height:74px;padding:34px 8px 4px 0;border:0;background:none;color:inherit;font-size:12.5px;text-align:start}.jr.ds button.sb{cursor:pointer}.jr.ds button.sb:hover b{color:var(--orf);text-decoration:underline}.jr.ds button.sb:disabled{cursor:default}.jr.ds button.sb:disabled:hover b{color:inherit;text-decoration:none}
@@ -203,6 +196,38 @@ h1,h2{text-wrap:balance}
 .tkr{border-bottom:1px solid var(--line)}.tkr summary{display:grid;grid-template-columns:minmax(150px,1.2fr) minmax(0,1.5fr) minmax(0,.7fr) minmax(0,.7fr) 96px;gap:10px;align-items:center;padding:12px 10px;cursor:pointer;border-radius:10px;list-style:none}.tkr summary::-webkit-details-marker{display:none}.tkr summary:hover{background:var(--p2)}.tkr[open] summary{background:var(--sel)}.tkr .tk{padding:6px 10px 16px}
 .tk+.tk{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}.tk p{margin:6px 0;max-width:75ch;white-space:pre-wrap;overflow-wrap:anywhere}.tk .acts2{margin-top:10px}.tnote{display:flex;gap:8px;margin-top:10px;max-width:640px}.tnote input{margin:0;min-width:0}.tnotes{list-style:none;margin:10px 0 0;padding:0;font-size:13px}.tnotes li{padding:6px 0;overflow-wrap:anywhere}
 @media(max-width:760px){.tform{grid-template-columns:minmax(0,1fr)}.tform select,.tform input,.tform textarea,.tnote input,.tkf select,.tkf .search{font-size:16px;min-height:44px}.tkf select{flex:1 1 140px}.tkr summary{grid-template-columns:minmax(0,1fr) auto}.tkr summary>:nth-child(2){grid-row:2}.tkr summary>:nth-child(3){grid-row:2;text-align:end}.tkr summary>:nth-child(4){display:none}.tk .btn,#op .btn{min-height:44px}}
+/* Orders: lanes, list, drawer */
+.find{display:flex;gap:10px;margin-bottom:12px}.find>.btn,.cmenu summary{border-radius:14px;min-height:44px;padding:0 18px;display:flex;align-items:center}.find .btn.sel{border-color:var(--orf);background:var(--tint);font-weight:600}
+.sx{position:relative;flex:1;min-width:0}.sx .search{margin:0;padding:0 16px 0 42px;height:44px}.sx>svg{position:absolute;left:15px;top:13px;width:18px;height:18px;fill:none;stroke:var(--mut);stroke-width:1.8;stroke-linecap:round;pointer-events:none}
+.sug{position:absolute;z-index:8;left:0;top:50px;width:min(480px,100%);background:var(--p);border-radius:14px;box-shadow:var(--lift);padding:8px}.sug p{margin:6px 10px 4px;font-size:12.5px;font-weight:600;color:var(--mut)}.sug div{padding:10px;border-radius:10px;display:flex;justify-content:space-between;gap:12px;cursor:pointer}.sug div>*{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sug b{flex:none;max-width:60%}.sug span{color:var(--mut)}.sug div:hover,.sug [aria-selected=true]{background:var(--tint)}
+.cmenu{position:relative}.cmenu summary{list-style:none;cursor:pointer}.cmenu summary::-webkit-details-marker{display:none}.cbox{position:absolute;right:0;top:50px;z-index:8;width:220px;background:var(--p);border-radius:14px;box-shadow:var(--lift);padding:10px}.cbox p{margin:4px 8px 6px;font-size:12.5px;font-weight:600;color:var(--mut)}.cbox label{display:flex;gap:10px;align-items:center;padding:8px;border-radius:10px;cursor:pointer}.cbox label:hover{background:var(--p2)}.cbox input{width:18px;height:18px;margin:0;accent-color:var(--orf)}
+.lanes{display:flex;gap:2px;background:var(--p);border:1px solid var(--line);border-radius:14px;padding:4px;box-shadow:var(--shadow);overflow-x:auto;scrollbar-width:none}.lanes button{flex:1 1 auto;border:0;background:none;border-radius:10px;padding:9px 12px;min-height:38px;cursor:pointer;white-space:nowrap;transition:background-color .15s,color .15s}.lanes button:hover{background:var(--p2)}.lanes b{display:inline-block;margin-left:7px;color:var(--mut);font-weight:600}.lanes .on,.lanes .on:hover{background:var(--orf);color:var(--onor);font-weight:600}.lanes .on b{color:inherit}.lanes button:focus-visible{outline-offset:-2px}
+.why{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;min-height:36px;margin:8px 0;font-size:13.5px}.wy{border:0;background:none;border-radius:99px;padding:6px 10px;color:var(--mut);cursor:pointer}.wy b{color:var(--ink);margin-right:5px}.wy:hover{background:var(--p)}.wy[aria-pressed=true]{background:var(--tint);color:var(--ink);box-shadow:inset 0 0 0 1px var(--orf)}.wy.old{margin-left:auto;font-weight:600}.why .cnt{margin-left:auto;color:var(--mut);padding:6px 4px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--tint);border:1px solid var(--orf);border-radius:99px;padding:5px 10px 5px 12px;font-size:13px;cursor:pointer}.chip svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}.chip.in{animation:grow .18s cubic-bezier(.22,1,.36,1)}@keyframes grow{from{opacity:0;transform:scale(.8)}}
+.mt td{height:60px}.mt td small,.go small,.gi small{display:block;font-size:12.5px;font-weight:400;color:var(--mut);margin-top:2px;overflow:hidden;text-overflow:ellipsis}.mt td small[dir]{text-align:left}.mt .olink{font-size:14.5px}.mt .jm{width:136px;margin:0 0 6px}.mt .grp td{height:40px;background:var(--p2);font-size:13px;font-weight:600}.grp span{font-weight:400;color:var(--mut);margin-left:8px}
+.go{display:block;width:100%;max-width:230px;border:1px solid var(--line);background:var(--p);border-radius:12px;padding:5px 12px;min-height:44px;text-align:left;font-weight:600;font-size:13.5px;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:border-color .15s}.go:hover{border-color:var(--or)}.mt .go:focus-visible{outline-offset:-2px}.gi{padding-left:13px;overflow:hidden;text-overflow:ellipsis}
+dialog.dw{position:fixed;inset:0 0 0 auto;margin:0;width:620px;max-width:100vw;height:100dvh;max-height:none;border:0;padding:0;background:var(--bg);color:var(--ink);border-radius:22px 0 0 22px;box-shadow:var(--lift);overflow:hidden;animation:dwin .2s cubic-bezier(.22,1,.36,1)}dialog.dw::backdrop{background:var(--dim);animation:dim .2s ease-out}dialog.dw.out{transform:translateX(100%);transition:transform .18s ease-in}dialog.dw.out::backdrop{opacity:0;transition:opacity .18s ease-in}@keyframes dwin{from{transform:translateX(100%)}}@keyframes dim{from{opacity:0}}
+.dwi{height:100%;display:flex;flex-direction:column}.dh{padding:16px 24px 14px;background:var(--p);border-bottom:1px solid var(--line)}.dl{display:flex;gap:6px;align-items:center}.dl>:first-child{margin-right:auto}.dh h2{margin:12px 0 0;font-size:22px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;overflow-wrap:anywhere}.dh h2 span[dir]{font-weight:500}.dl h2{margin:0 auto 0 0}.dh p{margin:6px 0 0;color:var(--mut)}
+.ib{width:38px;height:38px;flex:none;border-radius:99px;border:1px solid var(--line);background:var(--p);display:grid;place-items:center;cursor:pointer;padding:0;transition:border-color .15s}.ib:hover{border-color:var(--or)}.ib:disabled,.ib:disabled:hover{background:var(--p2);color:var(--dis);cursor:default;border-color:var(--line)}.ib svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.db{flex:1;min-height:0;overflow-y:auto;padding:14px;overscroll-behavior:contain}.db .panel{margin-bottom:12px;padding:16px 20px}.db h3,.db .panel h2{margin:0 0 10px;font-size:14px;font-weight:700;text-transform:none;letter-spacing:0}.db .sub{margin-bottom:4px}.nx{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}.nx b{font-size:16px}.nx p{margin:3px 0 0;color:var(--mut)}.rw{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.rw:first-of-type{border:0;padding-top:0}.rw .mut{text-align:right}
+.ft{background:var(--p);border-top:1px solid var(--line);padding:14px 24px;display:flex;justify-content:space-between;gap:10px;align-items:center}.ft .btn{min-height:42px;padding-inline:20px}
+.jr.j7{grid-template-columns:repeat(7,minmax(0,1fr))}.db .jr.j7{margin-top:4px}.db .jr b{font-size:13px;line-height:1.25;overflow-wrap:normal}.db .jr .sb{font-size:12px;padding-right:6px}.jr.can li.next:after{border:3px dashed var(--orf)}.jr.can li.next b{color:var(--orf);font-weight:700}[data-theme=dark] .jr.can li.next b{color:var(--or)}.jr .sb:focus-visible{outline-offset:2px;border-radius:8px}
+.jr li.fill:before{background:linear-gradient(var(--or),var(--or)) 0 0/100% 100% no-repeat var(--line);animation:fill .38s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--d,0ms)}@keyframes fill{from{background-size:0 100%}}
+.jf{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;align-items:center;margin-top:8px;font-size:13px;color:var(--mut)}.jf .lnk{margin-left:auto;font-weight:500;color:var(--mut)}.jf .lnk:hover{color:var(--orf)}
+.ask{margin-top:14px;background:var(--p2);border-radius:14px;padding:12px 14px;display:flex;gap:10px 12px;align-items:center;flex-wrap:wrap}.ask.in{animation:askin .16s ease-out}@keyframes askin{from{opacity:0;transform:translateY(-4px)}}.ask>b{margin-right:auto;font-size:14.5px}.ask .acts2{margin-left:auto}.ask p{margin:0;flex:1 1 100%}.sg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:18px;background:var(--p);padding:3px}.sg button{border:0;background:none;border-radius:99px;padding:6px 12px;cursor:pointer}.sg [aria-pressed=true]{background:var(--tint);font-weight:600;box-shadow:inset 0 0 0 1px var(--orf)}
+.why2{flex:1 1 100%;font-size:12.5px;font-weight:600;color:var(--mut)}.why2 input{display:block;width:100%;margin-top:4px;height:42px;border:1px solid var(--line);background:var(--p);color:var(--ink);border-radius:12px;padding:0 12px;font-size:14px}.tips,.ops{display:flex;flex-wrap:wrap;gap:6px}.op{border:1px solid var(--line);background:var(--p);border-radius:99px;padding:6px 13px;font-size:13.5px;cursor:pointer;transition:border-color .15s,background-color .15s}.op:hover{border-color:var(--or)}.op b{color:var(--mut);font-weight:500;margin-left:6px}.op[aria-pressed=true]{background:var(--tint);border-color:var(--orf);font-weight:600}
+.fg+.fg{margin-top:14px}.fl{display:block;font-size:12.5px;font-weight:600;color:var(--mut);margin-bottom:6px}.db select{height:34px;border:1px solid var(--line);background:var(--p);color:var(--ink);border-radius:12px;padding:0 10px;max-width:100%}.db [data-sort]{height:42px;width:100%}
+.ghost{position:fixed;z-index:70;display:flex;align-items:center;width:120px;padding:0 14px;background:var(--p);border:1px solid var(--orf);border-radius:12px;font-weight:700;pointer-events:none}
+#warn{animation:up .2s cubic-bezier(.22,1,.36,1)}@keyframes up{from{opacity:0;transform:translateY(16px)}}#warn.said{box-shadow:var(--lift)}
+.asb{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;background:var(--tint);border:1px solid var(--orf);border-radius:14px;padding:10px 12px 10px 16px;margin-bottom:12px}.vas{height:36px;max-width:190px;border:1px solid var(--line);background:var(--p);color:var(--ink);border-radius:99px;padding:0 12px;cursor:pointer}.vas:hover{border-color:var(--or)}
+.side .nav em{margin-left:auto;font-style:normal;font-size:11.5px}.side .nav .nb+em{margin-left:6px}.fold summary{list-style:none;cursor:pointer;font-size:12px;font-weight:600;color:var(--mut);padding:8px 14px;border-radius:12px}.fold summary::-webkit-details-marker{display:none}.fold summary:hover{background:var(--p2);color:var(--ink)}.fold summary:after{content:' (' attr(data-n) ')';font-weight:400}
+@media(max-width:1180px){.side .nav em{display:none}}
+.jr.ds .sb{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start}.acts2 a.btn.pri{color:var(--onor)}.side .nav:has(em){padding-right:10px}
+.side{overflow-y:auto;scrollbar-width:none}.side>*{flex:none}
+@media(max-width:760px){.cmenu{display:none}.sx .search{font-size:16px}.lanes button{min-height:44px;flex:none}.why{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:6px 0}.why>*{flex:none;white-space:nowrap}.wy,.chip{min-height:40px}.why .cnt,.wy.old{margin-left:0}
+ .mt td.card{height:142px}.pc>:nth-child(2){justify-self:end}.db .kv a{display:inline-block;padding:11px 0}.mt .grp td{height:40px;display:table-cell}.mt tbody .grp td:first-child{position:static}.pc .go{grid-column:1/-1;max-width:none;justify-self:stretch;white-space:nowrap}.pc .gi{grid-column:1/-1;justify-self:start!important;min-height:44px}.pc .jm{width:100%}.mt .card small{margin-top:1px}
+ dialog.dw{width:100%;height:calc(100dvh - 28px);inset:28px 0 0 0;border-radius:22px 22px 0 0}@keyframes dwin{from{transform:translateY(100%)}}dialog.dw.out{transform:translateY(100%)}.dh{padding:12px 16px}.db{padding:12px}.db .panel{padding:14px 16px}.ib,.ask .btn,.ft .btn,.nx .btn{min-height:44px}.ib{width:44px;height:44px}.sg button,.op,.db select,.jf .lnk,.dl .lnk{min-height:44px}.nx .acts2{width:100%}.nx .btn{flex:1}.why2 input,.db select{font-size:16px;height:44px}.ask .acts2{flex:1 1 100%}.ask .btn{flex:1}
+ .jr.j7{grid-template-columns:minmax(0,1fr)}.jr.j7 .sb{flex-direction:row;flex-wrap:wrap;gap:0 12px;align-items:baseline;align-content:flex-start;min-height:44px;padding:0 0 8px 34px}.db .jr .sb{font-size:13px;padding-right:0}.jr.j7 .sb b{margin-right:auto}.jr li.fill:before{animation-name:filly}@keyframes filly{from{background-size:100% 0}}.ft{padding:12px 16px calc(12px + env(safe-area-inset-bottom))}.asb .btn{min-height:44px}.vas{height:44px;font-size:16px}.top .vas{display:none}}
 </style>
 </head>
 <body>
@@ -303,7 +328,7 @@ const copyDb = (mode, f) => new Promise((ok, no) => { const q = indexedDB.open('
   q.onsuccess = () => { const t = q.result.transaction('copy', mode), a = f(t.objectStore('copy')); t.oncomplete = () => { q.result.close(); ok(a.result); }; t.onabort = t.onerror = () => { q.result.close(); no(t.error); }; }; });
 let copyT = null;
 const dropCopy = () => { clearTimeout(copyT); return copyDb('readwrite', x => x.clear()).catch(() => {}); };
-function keepCopy() { clearTimeout(copyT); copyT = setTimeout(() => { if (me && RAW) copyDb('readwrite', x => x.put({ me, at: Date.now(), raw: { ...RAW, cash: [], tel: [] } }, 'hub')).catch(() => {}); }, 3000); }   // no copy only means a slower start
+function keepCopy() { clearTimeout(copyT); if (S.as) return; copyT = setTimeout(() => { if (me && RAW) copyDb('readwrite', x => x.put({ me, at: Date.now(), raw: { ...RAW, cash: [], tel: [] } }, 'hub')).catch(() => {}); }, 3000); }   // no copy only means a slower start
 async function readCopy(email) { const c = await copyDb('readonly', x => x.get('hub')).catch(() => null); if (!c) return null; if (c.me.email !== email || Date.now() - c.at > 3 * 864e5) { await dropCopy(); return null; } return c; }
 // statuses saved here but not confirmed yet are shown at once; the order shows the book that is furthest behind, as in set_order_status
 const pend = [];
@@ -321,7 +346,9 @@ function put({ orders, units }, p) {
   o.main_status = mine.reduce((a, b) => at(b) < at(a) ? b : a).main_status;
 }
 function build(copyAt) {
-  const orders = RAW.orders.map(o => ({ ...o })), units = RAW.units.map(u => ({ ...u })), { cash, tel } = RAW;
+  let orders = RAW.orders.map(o => ({ ...o })), units = RAW.units.map(u => ({ ...u })), { cash, tel } = RAW;
+  if (S.as) { if (!me.money) cash = []; if (!me.contacts) tel = [];
+    if (me.scope !== 'all') { const d = RAW.designers.find(x => x.id === me.designer_id), ids = new Set(me.scope === 'own' ? [me.designer_id] : RAW.designers.filter(x => x.team && x.team === d?.team).map(x => x.id)); units = units.filter(u => ids.has(u.designer_id)); const keep = new Set(units.map(u => u.order_id)); orders = orders.filter(o => keep.has(o.id)); } }
   pend.forEach(p => put({ orders, units }, p));
   const today = todayStr(), cashOf = Object.fromEntries(cash.map(m => [m.id, m])), telOf = Object.fromEntries(tel.map(c => [c.id, c.phone]));
   orders.forEach(o => {
@@ -344,8 +371,9 @@ function build(copyAt) {
     o.ups = ['Magnets', 'Postcards', 'Extra pages'].filter(k => (o.upsell_items || '').includes(k));
     o.hay = plain([o.id, o.customer_name, o.governorate, GOV[o.governorate], o.main_status, o.design_statuses, o.designers, o.batches, o.covers, o.sizes, o.ups, o.boxy_id, o.b2b_client].flat().filter(Boolean).join(' '));
     o.tel = String(o.phone || '').replace(/\D/g, '');
+    o.lane = laneOf(o); o.waited = waited(o); o.why = whyOf(o);
   });
-  D = { orders, units, designers: RAW.designers, mainAt, link, batches: RAW.batches, limits: RAW.limits, limit: Object.fromEntries(RAW.limits.map(x => [x.stage, x.days])), today, at: new Date(copyAt || Date.now()), old: !!copyAt, byId: Object.fromEntries(orders.map(o => [o.id, o])) };
+  D = { orders, units, back: new Set(orders.filter(o => o.main_status === 'Returned' && o.customer_id).map(o => o.customer_id)), designers: RAW.designers, mainAt, link, batches: RAW.batches, limits: RAW.limits, limit: Object.fromEntries(RAW.limits.map(x => [x.stage, x.days])), today, at: new Date(copyAt || Date.now()), old: !!copyAt, byId: Object.fromEntries(orders.map(o => [o.id, o])) };
 }
 const F = {
   late: o => o.open && !o.on_hold && o.left != null && o.left < 0,
@@ -375,17 +403,33 @@ const LISTNAME = { late: 'Late (past the promised date)', soon: 'Due in the next
   stagelate: 'Over a stage time limit', door_over: `Open, already past ${TARGET} days since Designing`, door_risk: `Will pass ${TARGET} days within 3 days` };
 
 /* ---------- shell ---------- */
+const MENU = [['Work', ['now', 'orders', 'tickets', 'shipping']], ['Production', ['teams', 'production', 'batches']], ['Business', ['customers', 'sales', 'money', 'finance', 'reports']], ['', ['settings']]], FOLD = ['intake', 'boxy', 'follow'];
 function shell() {
-  const navs = pages();
-  const n = list => list.map(([k, l, i]) => `${k === 'intake' ? '<p class="navh">Draft, only you</p>' : ''}<a class="nav" data-r="${k}" href="#/${k}">${i}<span>${l}</span></a>`).join('');
+  const navs = pages(), by = Object.fromEntries(navs.map(p => [p[0], p])), link = ([k, l, i]) => `<a class="nav" data-r="${k}" href="#/${k}">${i}<span>${l}</span>${DRAFTS[k] && !FOLD.includes(k) ? '<em>Draft</em>' : ''}</a>`, n = list => list.map(link).join('');
+  const fold = FOLD.filter(k => by[k]), side = !seesAll() ? n(navs) : MENU.map(([h, ks]) => { const l = ks.filter(k => by[k]).map(k => by[k]); return l.length ? `${h ? `<p class="navh">${h}</p>` : '<p class="navh"></p>'}${n(l)}` : ''; }).join('') + (fold.length ? `<details class="fold"${fold.some(onPage) ? ' open' : ''}><summary data-n="${fold.length}">More drafts</summary>${n(fold.map(k => by[k]))}</details>` : '');
   $('#root').innerHTML = `<div class="app"><aside class="side"><div class="brand">${MARK}<div><b>Thikra Hub</b><span>Production, live</span></div></div>
-    ${n(navs)}<div class="me"><b>${esc(me.name || me.email)}</b><br>${esc(me.role_name || '')}<br><button class="btn" id="th">${theme === 'dark' ? 'Light mode' : 'Dark mode'}</button> <button class="btn" id="so">Sign out</button></div></aside>
-    <main class="main"><div class="top"><h1 id="pt"></h1><div class="sync"><span class="dot" id="ld"></span><span id="lt">connecting…</span><button class="btn" id="rf">Refresh</button></div></div><div id="page"></div></main></div>
+    ${side}<div class="me"><b>${esc(me.name || me.email)}</b><br>${esc(me.role_name || '')}<br><button class="btn" id="th">${theme === 'dark' ? 'Light mode' : 'Dark mode'}</button> <button class="btn" id="so">Sign out</button></div></aside>
+    <main class="main">${S.as ? `<div class="asb" role="status"><span>You see the Hub as <b>${esc(S.as.name)}</b>. Nothing you press here is saved.</span><button type="button" class="btn" id="asx">Back to Owner</button></div>` : ''}<div class="top"><h1 id="pt"></h1><div class="sync"><span class="dot" id="ld"></span><span id="lt">connecting…</span>${viewAs('as')}<button class="btn" id="rf">Refresh</button></div></div><div id="page"></div></main></div>
     <nav class="bottom">${n([...navs.slice(0, navs.length > 4 ? 4 : 3), ['more', 'More', ICON.more]])}</nav>`;
+  $('#as') && ($('#as').onchange = e => asRole(e.target.value)); $('#asx') && ($('#asx').onclick = () => asRole(''));
   $('#so').onclick = signOut; badge();
   $('#rf').onclick = () => refresh(true);
   $('#th').onclick = flipTheme;
 }
+let me0 = null, ROLES = null;   // me0: who is really signed in
+const viewAs = id => { if (me0?.role !== 'owner' || !D || !ROLES) return ''; const v = S.as?.v || '', o = (val, l) => opt(val, l, v), ds = RAW.designers.filter(d => d.active && d.team);
+  return `<select class="vas" id="${id}" aria-label="View the Hub as">${o('', 'View as: Owner')}<optgroup label="Roles">${ROLES.filter(r => r.scope === 'all' && r.key !== 'owner').map(r => o(r.key, r.name)).join('')}</optgroup><optgroup label="Team leaders">${ds.filter(d => d.is_leader).map(d => o('lead:' + d.id, `${d.name}, ${d.team}`)).join('')}</optgroup><optgroup label="Designers">${ds.map(d => o('designer:' + d.id, d.name)).join('')}</optgroup></select>`; };
+function asRole(v) {
+  const [key, id] = v.split(':'), r = ROLES.find(x => x.key === key), d = RAW.designers.find(x => x.id === +id);
+  S.as = r ? { v, name: d ? `${d.name} (${r.name})` : r.name } : null;
+  me = r ? { ...me0, role: r.key, role_name: r.name, name: d?.name || me0.name, scope: r.scope, money: r.money, contacts: r.contacts, edit: r.can_edit, pages: r.pages, designer_id: d?.id || null } : me0;
+  Object.assign(S, { oc: {}, mv: null, o: null, top: 0, team: null, who: null, tf: null, nt: null, dx: null, uOf: null, back: '', backTo: '' }); leaveDrawer(true); $('#warn')?.remove();
+  build(); shell(); if (!pages().some(p => onPage(p[0]))) history.replaceState(null, '', '#/' + pages()[0][0]); route(); setLive(!loadErr && S.live !== false); loadTickets();
+}
+const ASK = /^(hub_(data|events|me|link_state)|customer_card|order_money_card|is_dashboard_user)$/, rpc0 = sb.rpc.bind(sb);
+sb.rpc = (n, a) => S.as && !ASK.test(n) ? Promise.resolve({ data: null, error: { message: `You are looking as ${S.as.name}, so nothing is saved.` } }) : rpc0(n, a);
+async function loadRoles() { if (me0?.role !== 'owner' || ROLES) return; const { data } = await sb.from('hub_roles').select('key,name,scope,money,contacts,can_edit,pages,sort').order('sort').then(r => r, () => ({})); if (data && me) { ROLES = data; putAs(); } }
+function putAs() { if (ROLES && D && !$('#as')) { $('#rf')?.insertAdjacentHTML('beforebegin', viewAs('as')); $('#as') && ($('#as').onchange = e => asRole(e.target.value)); } }
 function flipTheme() { theme = theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = theme; try { localStorage.setItem('hub-theme', theme); } catch (e) {} $$('#th, #th2').forEach(b => b.textContent = theme === 'dark' ? 'Light mode' : 'Dark mode'); }
 function pages() {
   const all = { now: ['Now', ICON.now], orders: ['Orders', ICON.orders], teams: [me.scope === 'own' ? 'My designs' : me.scope === 'team' ? 'My team' : 'Teams', ICON.teams], tickets: ['Tickets', ICON.tickets], shipping: ['Shipping', ICON.shipping], production: ['Production', ICON.prod], reports: ['Reports', ICON.reports] };
@@ -394,9 +438,9 @@ function pages() {
 }
 function pMore() {
   $('#pt').textContent = 'More';
-  $('#page').innerHTML = `<div class="panel">${pages().slice(pages().length > 4 ? 4 : 3).map(([k, l, i]) => `${k === 'intake' ? '<p class="navh">Draft, only you</p>' : ''}<a class="nav" href="#/${k}">${i}<span>${l}</span></a>`).join('')}
+  $('#page').innerHTML = `<div class="panel">${viewAs('as2')}${pages().slice(pages().length > 4 ? 4 : 3).map(([k, l, i]) => `<a class="nav" href="#/${k}">${i}<span>${l}${DRAFTS[k] ? ' <span class="mut">(draft)</span>' : ''}</span></a>`).join('')}
     <div class="acts"><button class="btn" id="th2">${theme === 'dark' ? 'Light mode' : 'Dark mode'}</button><button class="btn" id="so2">Sign out</button></div><p class="mut">Signed in as ${esc(me.email)}</p></div>`;
-  $('#th2').onclick = flipTheme; $('#so2').onclick = signOut;
+  $('#th2').onclick = flipTheme; $('#so2').onclick = signOut; $('#as2') && ($('#as2').onchange = e => asRole(e.target.value));
 }
 // Until Main's own edits reach the database, say how far the statuses go.
 function freshNote() {
@@ -495,29 +539,60 @@ function pNow() {
   $('#hlx') && ($('#hlx').onclick = () => { S.homeK = null; pNow(); });
 }
 
-/* ---------- ORDERS: the master table ---------- */
-const VIEWS = [['all', 'All orders', () => true], ['open', 'Open', o => o.open], ['late', 'Late', F.late], ['soon', 'Due in 3 days', F.soon], ['hold', 'Waiting on customer', F.hold], ['stuck', 'Over a stage limit', F.stagelate],
-  ['ship', 'Ship Today', o => o.main_status === 'Ship Today'], ['ups', 'With upsells', o => !!o.upsell_items], ['again', 'Repeat customers', o => o.is_repeat], ['back', 'Returned', o => o.main_status === 'Returned'],
-  ['owed', 'Delivered, money still due', o => o.main_status === 'Delivered' && o.owed > 0, () => seesMoney()]];
+/* ---------- ORDERS: where every order lives ---------- */
+// The journey: each step and the statuses the team uses for it
+const FLOW = [['Waiting for Photos'], ['Photo Received', 'In Review'], ['Designing'], ['Sent to Halab', 'Sent to Anas'], ['Printed'], ['Ship Today', 'Shipped', 'In Delivery'], ['Delivered']], STOPS = ['Canceled', 'Returned', 'Refund'];
 const STEPS = ['Ordered', 'Photos', 'Designing', 'At the printer', 'Printed', 'Shipping', 'Delivered'];
 const stepOf = s => { s = String(s || '').toLowerCase();   // how many of STEPS are reached; -1 = the order stopped
   return /cancel|refund|return/.test(s) ? -1 : /^delivered/.test(s) ? 6 : /ship|delivery/.test(s) ? 5 : /^printed/.test(s) ? 4 : /sent to/.test(s) ? 3 : /designing/.test(s) ? 2 : /photo received|review/.test(s) ? 1 : 0; };
 const meter = o => { const n = stepOf(o.main_status); return n < 0 ? '' : `<span class="jm${n === 6 ? ' all' : ''}" aria-hidden="true">${[1, 2, 3, 4, 5, 6].map(i => `<i${i <= n ? ' class="on"' : ''}></i>`).join('')}</span>`; };
 const dash = '<span class="mut">—</span>', mon = d => `${MON[Number(d.slice(5, 7)) - 1]} ${d.slice(0, 4)}`;
-const promised = o => !o.due_date ? dash : !o.open ? fd(o.due_date) : o.on_hold ? '<span class="tag">On hold</span>' : `<span class="tag ${o.left < 0 ? 'late' : o.left <= 3 ? 'soon' : ''}">${o.left < 0 ? -o.left + 'd late' : o.left === 0 ? 'Today' : fd(o.due_date)}</span>`;
+const nearDay = o => o.left < 0 ? -o.left + 'd late' : o.left === 0 ? 'Today' : o.left < 7 ? `${DOW[pd(o.due_date).getUTCDay()]} ${pd(o.due_date).getUTCDate()}` : fd(o.due_date);
+const promised = o => !o.due_date ? dash : !o.open ? fd(o.due_date) : o.on_hold ? '<span class="tag">On hold</span>' : `<span class="tag ${o.left < 0 ? 'late' : o.left <= 3 ? 'soon' : ''}">${nearDay(o)}</span>`;
 const books = o => o.units.length ? `${o.units.length} × ${esc(o.sizes.join(', ') || '?')} ${esc(o.covers.map(c => c.replace('cover', '')).join(' + ').toLowerCase())}` : dash;
 const orDash = v => esc(v) || dash;
-// key, heading, width, value to sort by, cell, who sees it ('n' = number column)
+
+const LANES = [['attention', 'Needs attention'], ['photos', 'Photos & payment'], ['design', 'Design'], ['print', 'Printing'], ['ship', 'Shipping'], ['done', 'Done'], ['all', 'All']];
+const WHY = [['late', 'Late', 'most late first'], ['soon', 'Due in 3 days', 'nearest date first'], ['wait', 'Waiting on customer', 'over 3 days, longest first'], ['stage', 'Over a stage limit', 'longest first'], ['data', 'Fix the data', 'the status is probably wrong']];
+const laneOf = o => !o.open ? 'done' : o.main_status === 'Returned' ? 'ship' : ['photos', 'photos', 'design', 'print', 'print', 'ship', 'done'][Math.max(0, stepOf(o.main_status))];
+const waited = o => !o.open ? 0 : Math.max(0, ...o.units.filter(u => u.design_status === 'Customer Delay' && u.design_since).map(u => dd(todayStr(), u.design_since)), o.main_status === 'Waiting for Photos' ? o.inStatus ?? (o.order_date ? dd(todayStr(), o.order_date) : 0) : 0);
+// why an order needs someone now: one reason each, the most pressing one. Over 30 days late is its own pile ("old"), or it would fill the top of the list for good.
+const whyOf = o => !o.open ? '' : o.main_status === 'Returned' ? 'data' : o.left != null && o.left < -30 ? 'old' : F.late(o) ? 'late' : F.soon(o) ? 'soon' : o.waited > 3 ? 'wait' : F.stagelate(o) ? 'stage' : F.nodate(o) || F.cl_boxy(o) || F.cl_return(o) || F.cl_printed(o) || F.cl_nobatch(o) ? 'data' : '';
+// the next thing to do, who does it, and (when it can be done here) the change itself
+function nextStep(o) {
+  const s = stepOf(o.main_status), mv = (step, to) => canEdit() && D.link.alive ? { step, to } : null, boxy = 'Shipping', ops = 'Operations';
+  if (o.main_status === 'Returned') return { t: 'Decide: reship, refund or cancel', w: ops, a: mv('stop', 'Refund') };
+  if (!o.open) return o.main_status === 'Delivered' && seesMoney() && o.owed > 0 ? { t: `Collect ${money(o.remaining)}`, w: 'Delivered, not paid yet' } : { t: '', w: '' };
+  if (F.cl_boxy(o)) return { t: 'Boxy says delivered', w: ops, a: mv(6, 'Delivered') };
+  if (F.cl_return(o)) return { t: 'Boxy says returned', w: ops, a: mv('stop', 'Returned') };
+  if (s === 0) return { t: o.waited ? `Waiting for photos ${days(o.waited)}` : 'Waiting for photos', w: 'Message the customer', a: {} };
+  if (s === 1) return { t: seesMoney() && !toNum(o.down_payment) ? 'Check the down payment' : 'Start the design', w: ops, a: mv(2, 'Designing') };
+  if (s === 2) {
+    if (o.on_hold) return { t: `Waiting on customer${o.waited ? ' ' + days(o.waited) : ''}`, w: 'Message the customer', a: {} };
+    const us = o.units.filter(u => u.main_status === 'Designing'); if (us.some(u => !u.designer_id)) return { t: 'Assign a designer', w: 'Team leader' };
+    const at = u => DSTEPS.indexOf(u.design_status || 'Not Started'), u = us.reduce((a, b) => !a || at(b) < at(a) ? b : a, null), ds = u?.design_status || 'Not Started';
+    if (!u || ds === 'Uploaded') return { t: 'Send to the printer', w: ops, a: mv(3, '') };
+    return { t: { 'Not Started': 'Start the design', Designing: 'Finish the design', 'Design Sent': "Get the customer's answer", 'Customer Edits': "Finish the customer's edits", Approved: 'Upload the design' }[ds] || 'Check the design', w: me.scope === 'own' ? 'You' : u.designer || 'Designer', a: canDesign() && DNEXT[ds] ? { unit: u.id, to: DNEXT[ds][0], design: true } : null };
+  }
+  if (s === 3) { const b = o.batches.join(', '); return F.stagelate(o) ? { t: `Ask the printer${b ? ' about ' + b : ''}`, w: `${ops}, ${days(o.max_late_days)} over the limit` } : { t: 'At the printer', w: b || 'No batch yet' }; }
+  if (s === 4) return { t: 'Get it ready to ship', w: boxy, a: mv(5, 'Ship Today') };
+  if (o.main_status === 'Ship Today') return { t: 'Ship today', w: boxy, a: mv(5, 'Shipped') };
+  return { t: seesMoney() && o.owed > 0 ? `Collect ${money(o.remaining)} on delivery` : 'On its way', w: 'Boxy' };
+}
+const nextCell = o => { const n = nextStep(o); return !n.t ? dash : n.a ? `<button type="button" class="go" data-next="${esc(o.id)}">${esc(n.t)}<small>${esc(n.w)}</small></button>` : `<div class="gi">${esc(n.t)}<small>${esc(n.w)}</small></div>`; };
+const statusWord = o => esc([o.main_status || 'No status', stepOf(o.main_status) === 2 && o.design_statuses && o.design_statuses !== 'Designing' ? String(o.design_statuses).toLowerCase() : ''].filter(Boolean).join(', '));
+
+// key, heading, width, value to sort by, cell, who sees it, number column. The first seven are always there, the others are added in "Columns".
 const COLS = [
-  ['id', 'Order', 104, o => o.num, o => `<a class="olink" href="#/order/${encodeURIComponent(o.id)}">${esc(o.id)}</a>`],
-  ['name', 'Customer', 190, o => o.customer_name, o => `<span dir="auto">${esc(o.customer_name || '')}</span>`],
-  ['status', 'Status', 164, o => stepOf(o.main_status), o => st(o.main_status) + meter(o)],
+  ['id', 'Order', 168, o => o.num, o => `<a class="olink" href="#/order/${encodeURIComponent(o.id)}">${esc(o.id)}</a><small dir="auto">${esc(o.customer_name || '')}</small>`],
+  ['status', 'Journey', 170, o => stepOf(o.main_status), o => `${meter(o)}<span class="w">${statusWord(o)}</span>`],
+  ['due', 'Promised', 98, o => o.due_date, promised],
+  ['next', 'Next step', 236, o => nextStep(o).t, nextCell],
+  ['designer', 'Designer', 108, o => o.designers[0], o => o.designers.length ? esc(o.designers.join(', ')) : o.open ? '<span class="mut">Nobody yet</span>' : dash],
+  ['books', 'Books', 132, o => o.units.length, books],
+  ['owed', 'Remaining', 100, o => o.owed, o => o.owed ? money(o.remaining) : dash, () => seesMoney(), 'n'],
   ['ordered', 'Ordered', 96, o => o.order_date, o => fd(o.order_date)],
-  ['due', 'Promised', 104, o => o.due_date, promised],
-  ['books', 'Books', 136, o => o.units.length, books],
   ['ups', 'Upsells', 178, o => o.ups.length || null, o => orDash(o.ups.join(', '))],
-  ['designer', 'Designer', 124, o => o.designers[0], o => orDash(o.designers.join(', '))],
-  ['design', 'Design', 136, o => o.design_statuses, o => orDash(o.design_statuses)],
   ['batch', 'Batch', 108, o => o.batches[0], o => orDash(o.batches.join(', '))],
   ['gov', 'Governorate', 124, o => o.governorate, o => `<span dir="auto">${orDash(o.governorate)}</span>`],
   ['phone', 'Phone', 136, o => o.tel, o => orDash(o.phone), () => seesContacts()],
@@ -525,92 +600,327 @@ const COLS = [
   ['delivered', 'Delivered', 104, o => o.delivered_on, o => o.delivered_on ? fd(o.delivered_on) : dash],
   ['total', 'Total', 100, o => toNum(o.total_price), o => money(o.total_price), () => seesMoney(), 'n'],
   ['down', 'Down payment', 124, o => toNum(o.down_payment), o => money(o.down_payment) || dash, () => seesMoney(), 'n'],
-  ['final', 'Final payment', 124, o => toNum(o.final_payment), o => money(o.final_payment) || dash, () => seesMoney(), 'n'],
-  ['owed', 'Remaining', 110, o => o.owed, o => o.owed ? `<b>${money(o.remaining)}</b>` : dash, () => seesMoney(), 'n']];
+  ['final', 'Final payment', 124, o => toNum(o.final_payment), o => money(o.final_payment) || dash, () => seesMoney(), 'n']];
+const BASE = 7, colKey = () => 'hub-cols:' + me.email;   // shortcut: remembered per person on each device; move it to the database if someone asks for the same columns everywhere
+const myCols = () => { try { return JSON.parse(localStorage.getItem(colKey())) || []; } catch { return []; } };
+const cols = () => { const more = myCols(); return COLS.filter((c, i) => (!c[5] || c[5]()) && (i < BASE || more.includes(c[0]))); };
 const byNum = (a, b) => b.localeCompare(a, undefined, { numeric: true });
-// key, "all" label, values of an order, how values are ordered, how they read
+const PROM = ['Already past', 'Next 7 days', '7 days after that', 'Later', 'No date'];
+// key, name, question, values of an order, how values are ordered, how they read, who sees it
 const FACETS = [
-  ['st', 'All statuses', o => [o.main_status || 'No status'], (a, b) => stepOf(a) - stepOf(b) || a.localeCompare(b)],
-  ['ds', 'All designers', o => o.designers.length ? o.designers : ['No designer']],
-  ['mo', 'All months', o => [o.order_date ? o.order_date.slice(0, 7) : 'No date'], byNum, v => /^\d/.test(v) ? mon(v) : v],
-  ['gv', 'All governorates', o => [o.governorate || 'Not recorded']],
-  ['cv', 'All covers', o => o.covers],
-  ['sz', 'All sizes', o => o.sizes],
-  ['up', 'All upsells', o => o.ups],
-  ['bt', 'All batches', o => o.batches, byNum]];
-const ROWH = () => S.phone ? 96 : 52;
-const ordersHash = () => { const p = new URLSearchParams(Object.entries(S.o).filter(([k, v]) => v && !(k === 'v' && v === 'all') && !(k === 'sort' && v === 'id'))); return '#/orders' + (String(p) ? '?' + p : ''); };
+  ['ds', 'Designer', 'Who', o => o.designers.length ? o.designers : ['Nobody yet']],
+  ['tm', 'Team', 'Who', o => [...new Set(o.units.map(u => u.team).filter(Boolean))], null, null, () => seesAll()],
+  ['cv', 'Cover', 'What', o => o.covers],
+  ['sz', 'Size', 'What', o => o.sizes],
+  ['up', 'Upsells', 'What', o => o.ups],
+  ['st', 'Status', 'What', o => [o.main_status || 'No status'], (a, b) => stepOf(a) - stepOf(b) || a.localeCompare(b)],
+  ['pr', 'Promised', 'When', o => !o.open ? [] : [PROM[o.left == null ? 4 : o.left < 0 ? 0 : o.left < 7 ? 1 : o.left < 14 ? 2 : 3]], (a, b) => PROM.indexOf(a) - PROM.indexOf(b)],
+  ['mo', 'Ordered in', 'When', o => [o.order_date ? o.order_date.slice(0, 7) : 'No date'], byNum, v => /^\d/.test(v) ? mon(v) : v],
+  ['gv', 'Governorate', 'Where', o => [o.governorate || 'Not recorded']],
+  ['bt', 'Batch', 'Where', o => o.batches, byNum],
+  ['cu', 'Customer', 'Customer', o => [o.is_repeat && 'Repeat', o.customer_id && D.back.has(o.customer_id) && 'Returned before'].filter(Boolean)],
+  ['ow', 'Money', 'Money', o => o.owed > 0 && !dead(o) ? ['Still to collect'] : [], null, null, () => seesMoney()]];
+const facets = () => FACETS.filter(f => !f[6] || f[6]()), chosen = k => S.o[k] ? S.o[k].split('|') : [], sayF = (f, v) => f[5] ? f[5](v) : v;
+const ROWH = () => S.phone ? 142 : 60, GRPH = 40;
+const ordersHash = open => { const p = new URLSearchParams(Object.entries(S.o).filter(([k, v]) => v && k !== 'o' && !(k === 'v' && v === 'attention'))); if (open) p.set('o', open); return '#/orders' + (String(p) ? '?' + p : ''); };
+const moves = () => !matchMedia('(prefers-reduced-motion:reduce)').matches;
+const X = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 
 function pOrders() {
   $('#pt').textContent = 'Orders';
-  S.o = { v: 'all', q: '', sort: 'id', ...Object.fromEntries(new URLSearchParams(location.hash.split('?')[1] || '')) };
-  if (!VIEWS.some(v => v[0] === S.o.v && (!v[3] || v[3]()))) S.o.v = 'all';
+  S.o = { v: 'attention', q: '', ...Object.fromEntries(new URLSearchParams(location.hash.split('?')[1] || '')) };
+  if (!LANES.some(l => l[0] === S.o.v)) S.o.v = 'attention';
   S.phone = matchMedia('(max-width:760px)').matches;
   if (!$('#mt')) {
-    $('#page').innerHTML = `${freshNote()}<div class="vw" id="vw" role="group" aria-label="Ready-made filters"></div>
-      <div class="find"><input class="search" id="q" name="q" type="search" aria-label="Search orders" placeholder="Search by code, name, ${seesContacts() ? 'phone, ' : ''}city, designer, batch or status" autocomplete="off"><button class="btn ftog" type="button" id="ftog" aria-expanded="false" aria-controls="fs">Filters</button></div>
-      <div class="fs" id="fs">${FACETS.map(f => `<select data-f="${f[0]}" aria-label="${f[1].replace('All ', 'Filter by ')}"></select>`).join('')}
-        <select class="so" data-so aria-label="Sort by">${COLS.filter(c => !c[5] || c[5]()).flatMap(c => [`<option value="${c[0]}">Sort: ${c[1]}, up</option>`, `<option value="-${c[0]}">Sort: ${c[1]}, down</option>`]).join('')}</select></div>
-      <div class="res" id="res" role="status"></div><div class="mt" id="mt" tabindex="-1"></div>`;
-    $('#q').oninput = e => setO({ q: e.target.value });
-    $('#vw').onclick = e => { const b = e.target.closest('[data-v]'); if (b) setO({ v: b.dataset.v }); };
-    $('#fs').onchange = e => setO(e.target.dataset.f ? { [e.target.dataset.f]: e.target.value } : { sort: e.target.value });
-    $('#ftog').onclick = e => e.target.setAttribute('aria-expanded', $('#fs').classList.toggle('open'));
-    $('#mt').onscroll = e => { const m = e.currentTarget; if (!m.isConnected) return; S.top = m.scrollTop; S.left = m.scrollLeft; drawRows(); };
-    $('#mt').onclick = e => {
-      const h = e.target.closest('[data-c]'); if (h) return setO({ sort: (S.o.sort === h.dataset.c ? '-' : '') + h.dataset.c });
-      if (e.target.closest('[data-clear]')) return clearO();
-      const tr = e.target.closest('tr.o'); if (tr && !e.target.closest('a') && !String(getSelection())) location.hash = '#/order/' + encodeURIComponent(tr.dataset.id); };
-    $('#res').onclick = e => { if (e.target.closest('[data-clear]')) clearO(); if (e.target.closest('[data-flip]')) setO({ sort: S.o.sort[0] === '-' ? S.o.sort.slice(1) : '-' + S.o.sort }); };
-    drawOrders(true);
-  } else drawOrders(S.listHash !== location.hash);
+    S.laneN = null; S.chips = null;
+    $('#page').innerHTML = `${freshNote()}<div class="find"><div class="sx"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+        <input class="search" id="q" name="q" type="search" role="combobox" aria-expanded="false" aria-controls="sg" aria-autocomplete="list" aria-label="Search orders" placeholder="${S.phone ? `Code, name${seesContacts() ? ' or phone' : ''}` : `Code, name, ${seesContacts() ? 'phone, ' : ''}designer, batch or city`}" autocomplete="off"><div class="sug" id="sg" role="listbox" aria-label="Suggestions" hidden></div></div>
+        <button class="btn" type="button" id="ftog">Filters</button><details class="cmenu" id="cm"><summary class="btn">Columns</summary><div class="cbox" id="cb"></div></details></div>
+      <div class="lanes" id="vw" role="group" aria-label="Where the orders are"></div>
+      <div class="why" id="res"></div><div class="mt" id="mt" tabindex="-1"></div>`;
+    wireList(); drawOrders(true);
+  } else drawOrders(S.listHash !== ordersHash());
+  syncDrawer();
 }
-function setO(p) { Object.assign(S.o, p); history.replaceState(null, '', ordersHash()); S.top = 0; drawOrders(true); }
-function clearO() { const s = S.o.sort; S.o = { v: 'all', q: '', sort: s }; $('#q').value = ''; setO({}); $('#q').focus(); }
-function findOrders(skip) {   // skip: a filter to leave out, so its own list shows every choice
-  const words = plain(S.o.q).split(/\s+/).filter(Boolean), v = VIEWS.find(x => x[0] === S.o.v)[2], fs = FACETS.filter(f => S.o[f[0]] && f[0] !== skip);
-  const hit = (o, w) => { const n = w.replace(/^ms-?0*/, ''); return /^\d{1,4}$/.test(n) ? String(o.num).startsWith(n.replace(/^0+/, '')) : /^\d{5,}$/.test(w) ? o.tel.includes(w) || o.hay.includes(w) : o.hay.includes(w); };
-  return D.orders.filter(o => v(o) && fs.every(f => f[2](o).includes(S.o[f[0]])) && words.every(w => hit(o, w)));
+function wireList() {
+  const q = $('#q'), sg = $('#sg');
+  q.oninput = () => { const v = q.value;   // a search looks in every order, then goes back to the lane it started from
+    if (v && !S.o.q) { S.was = S.o.v; S.o.v = 'all'; } else if (!v && S.was) { S.o.v = S.was; S.was = null; }
+    setO({ q: v }); suggest(); };
+  q.onfocus = () => q.value && suggest(); q.onblur = () => setTimeout(hideSug, 150);
+  q.onkeydown = e => {
+    const n = S.sug?.length || 0, open = !sg.hidden;
+    if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && n) { e.preventDefault(); S.sugAt = open ? (S.sugAt + (e.key === 'ArrowDown' ? 1 : -1) + n + 1) % (n + 1) : 0; drawSug(); }   // the last stop is "nothing chosen"
+    else if (e.key === 'Enter') { e.preventDefault(); if (open && S.sug[S.sugAt]) takeSug(S.sug[S.sugAt]); else if (S.list.length === 1) openOrder(S.list[0].id); hideSug(); }
+    else if (e.key === 'Escape' && open) { e.preventDefault(); hideSug(); } };
+  sg.onmousedown = e => { const b = e.target.closest('[data-s]'); if (b) { e.preventDefault(); takeSug(S.sug[+b.dataset.s]); hideSug(); } };
+  $('#vw').onclick = e => { const b = e.target.closest('[data-v]'); if (b) { S.was = null; setO({ v: b.dataset.v, w: '', sort: '' }); } };
+  $('#ftog').onclick = openFilters;
+  $('#res').onclick = e => {
+    const w = e.target.closest('[data-w]'), c = e.target.closest('[data-f]');
+    if (w) return setO({ w: S.o.w === w.dataset.w ? '' : w.dataset.w, sort: '' });
+    if (c) { const go = () => { dropF(c.dataset.f, c.dataset.x); ($('#res [data-f]') || $('#ftog')).focus(); }; return moves() ? c.animate({ opacity: [1, 0], transform: ['none', 'scale(.8)'] }, { duration: 120, easing: 'ease-out' }).onfinish = go : go(); }
+    if (e.target.closest('[data-clear]')) clearO(); };
+  const mt = $('#mt');
+  mt.onscroll = () => { if (!mt.isConnected) return; S.top = mt.scrollTop; S.left = mt.scrollLeft; drawRows(); };
+  mt.onclick = e => {
+    const h = e.target.closest('[data-c]'); if (h) { const k = h.dataset.c; return setO({ sort: S.o.sort === k ? '-' + k : S.o.sort === '-' + k ? '' : k }); }   // up, down, then back to most urgent first
+    if (e.target.closest('[data-all]')) return setO({ v: 'all', w: '' });
+    if (e.target.closest('[data-clear]')) return clearO();
+    const tr = e.target.closest('tr.o'); if (!tr || e.metaKey || e.ctrlKey || e.shiftKey || String(getSelection())) return;
+    e.preventDefault(); openOrder(tr.dataset.id, e.target.closest('[data-next]') && nextStep(D.byId[tr.dataset.id]).a); };
+  $('#cb').onchange = e => { const k = e.target.value, l = myCols().filter(x => x !== k); if (e.target.checked) l.push(k); try { localStorage.setItem(colKey(), JSON.stringify(l)); } catch { /* private window: lasts until the page closes */ } S.left = 0; drawOrders(true); };
+  $('#cm').onkeydown = e => { if (e.key === 'Escape') { $('#cm').open = false; $('#cm summary').focus(); } };
 }
+document.addEventListener('pointerdown', e => { const c = $('#cm[open]'); if (c && !c.contains(e.target)) c.open = false; });
+function setO(p) { Object.assign(S.o, p); history.replaceState(history.state, '', ordersHash(S.o.o)); S.top = 0; drawOrders(true); }
+function dropF(k, v) { setO({ [k]: chosen(k).filter(x => x !== v).join('|') }); }
+function clearO() { S.o = { v: S.was || S.o.v, q: '', o: S.o.o }; S.was = null; $('#q').value = ''; setO({}); }
+function findOrders(skip, lane) {   // skip: a filter to leave out, so its own list shows every choice. lane: null = every lane
+  const words = plain(S.o.q).split(/\s+/).filter(Boolean), fs = facets().filter(f => S.o[f[0]] && f[0] !== skip).map(f => [f[3], chosen(f[0])]), w = lane === 'attention' && S.o.w;
+  const hit = (o, t) => { const n = t.replace(/^ms-?0*/, ''); return /^\d{1,4}$/.test(n) ? String(o.num).startsWith(n.replace(/^0+/, '')) : /^\d{5,}$/.test(t) ? o.tel.includes(t) || o.hay.includes(t) : o.hay.includes(t); };
+  return D.orders.filter(o => (!lane || inLane(o, lane)) && (!w || o.why === w) && fs.every(([get, want]) => get(o).some(v => want.includes(v))) && words.every(t => hit(o, t)));
+}
+const inLane = (o, l) => l === 'all' || (l === 'attention' ? !!o.why && (o.why !== 'old' || S.o.w === 'old') : o.lane === l);
+// most late first, then the nearest date; on hold, then long forgotten, then finished orders come after
+const urgent = (a, b) => { const r = o => !o.open ? 3 : o.why === 'old' ? 2 : o.on_hold ? 1 : 0; return r(a) - r(b) || (a.open ? (a.left ?? 1e4) - (b.left ?? 1e4) : String(b.delivered_on || b.order_date || '').localeCompare(String(a.delivered_on || a.order_date || ''))) || b.num - a.num; };
 function drawOrders(fresh) {
-  const desc = S.o.sort[0] === '-', key = S.o.sort.replace('-', ''), col = COLS.find(c => c[0] === key && (!c[5] || c[5]())) || COLS[0], val = col[3], sg = desc ? -1 : 1;
-  const empty = v => v == null || v === '';
-  S.list = findOrders().sort((a, b) => { const x = val(a), y = val(b);   // orders without a value stay at the end either way
-    return empty(x) || empty(y) ? empty(x) - empty(y) || a.num - b.num : sg * (typeof x === 'number' ? x - y : String(x).localeCompare(String(y), undefined, { numeric: true })) || a.num - b.num; });
-  S.listHash = location.hash;
+  const spot = focusNow();
+  const desc = S.o.sort?.[0] === '-', col = COLS.find(c => c[0] === (S.o.sort || '').replace('-', '') && (!c[5] || c[5]())), val = col?.[3], sg = desc ? -1 : 1, empty = v => v == null || v === '', lane = S.o.v;
+  const base = findOrders(null, null), list = findOrders(null, lane), wi = o => WHY.findIndex(w => w[0] === o.why), long = o => o.why === 'wait' ? -o.waited : o.why === 'stage' ? -o.max_late_days : 0;
+  S.list = list.sort(col ? (a, b) => { const x = val(a), y = val(b);   // orders without a value stay at the end either way
+    return empty(x) || empty(y) ? empty(x) - empty(y) || a.num - b.num : sg * (typeof x === 'number' ? x - y : String(x).localeCompare(String(y), undefined, { numeric: true })) || a.num - b.num; }
+    : lane === 'attention' ? (a, b) => wi(a) - wi(b) || long(a) - long(b) || urgent(a, b) : urgent);
+  const n = k => S.list.filter(o => o.why === k).length, group = lane === 'attention' && !col && !S.o.w;
+  S.items = []; let last = null, y = 0; const h = ROWH();
+  S.list.forEach(o => { if (group && o.why !== last) { last = o.why; const w = WHY.find(x => x[0] === last); S.items.push({ g: w, n: n(last), y }); y += GRPH; } S.items.push({ o, y }); y += h; });
+  S.tall = y; S.listHash = ordersHash();
   if (document.activeElement !== $('#q')) $('#q').value = S.o.q;
-  $('#vw').innerHTML = VIEWS.filter(v => !v[3] || v[3]()).map(([k, l, f]) => `<button type="button" class="btn${S.o.v === k ? ' on' : ''}" aria-pressed="${S.o.v === k}" data-v="${k}">${l}<b>${D.orders.filter(f).length.toLocaleString('en')}</b></button>`).join('');
-  FACETS.forEach(([k, all, get, cmp, say = v => v]) => {
-    const el = $(`[data-f=${k}]`), cur = S.o[k] || ''; if (!fresh && el === document.activeElement) return;   // a live update must not close an open list
-    const n = {}; findOrders(k).forEach(o => get(o).forEach(v => n[v] = (n[v] || 0) + 1)); if (cur && !n[cur]) n[cur] = 0;
-    el.innerHTML = `<option value="">${all}</option>` + Object.keys(n).sort(cmp || ((a, b) => a.localeCompare(b))).map(v => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(say(v))} (${n[v]})</option>`).join('');
-    el.classList.toggle('on', !!cur); });
-  $('[data-so]').value = S.o.sort;
-  const on = FACETS.filter(f => S.o[f[0]]).length, any = on || S.o.q || S.o.v !== 'all', sum = k => S.list.reduce((t, o) => t + (o.main_status === 'Canceled' || o.main_status === 'Refund' ? 0 : toNum(o[k])), 0).toLocaleString('en');
-  $('#ftog').textContent = on ? `Filters (${on})` : 'Filters';
-  $('#res').innerHTML = `<span><b>${S.list.length.toLocaleString('en')}</b> ${S.list.length === 1 ? 'order' : 'orders'}${any ? ` of ${D.orders.length.toLocaleString('en')}` : ''}</span>${seesMoney() && S.list.length ? `<span>Total <b>${sum('total_price')}</b> IQD</span><span>Remaining <b>${sum('remaining')}</b> IQD</span><span>Canceled and refunded orders aren't in these sums</span>` : ''}
-    ${key === 'id' && S.list.length > 1 ? `<button type="button" class="lnk" data-flip>${desc ? 'Start from the first order' : 'Start from the newest order'}</button>` : ''}${any ? '<button type="button" class="lnk" data-clear>Clear filters</button>' : ''}`;
-  const cols = COLS.filter(c => !c[5] || c[5]()), mt = $('#mt'), top = S.top || 0, left = S.left || 0;
-  mt.innerHTML = !S.list.length ? `<div class="none"><p>${D.orders.length ? 'No order matches these filters.' : 'There are no orders for you here yet.'}</p>${any ? '<button type="button" class="btn" data-clear>Clear filters</button>' : ''}</div>`
-    : `<table style="width:${cols.reduce((w, c) => w + c[2], 0)}px;min-width:100%" aria-rowcount="${S.list.length + 1}"><colgroup>${S.phone ? '' : cols.map(c => `<col style="width:${c[2]}px">`).join('')}</colgroup><thead><tr>${cols.map(c => `<th scope="col"${c[6] ? ' class="n"' : ''}${c === col ? ` aria-sort="${desc ? 'descending' : 'ascending'}"` : ''}><button type="button" data-c="${c[0]}">${c[1]}${c === col ? `<svg viewBox="0 0 10 10" aria-hidden="true"><path d="${desc ? 'M0 2h10L5 9z' : 'M0 8h10L5 1z'}"/></svg>` : ''}</button></th>`).join('')}</tr></thead><tbody><tr class="gap"><td colspan="${cols.length}" style="height:${S.list.length * ROWH()}px"></td></tr></tbody></table>`;   // full height first, so the scroll position survives a redraw
+  // lanes: how many orders are in each, counted inside the chosen filters
+  const on = facets().flatMap(f => chosen(f[0]).map(v => [f, v])), any = on.length || S.o.q, was = S.laneN, now = {};
+  LANES.forEach(([k]) => now[k] = base.filter(o => k === 'attention' ? o.why && o.why !== 'old' : inLane(o, k)).length);
+  $('#vw').innerHTML = LANES.map(([k, l]) => `<button type="button" id="v-${k}" class="${lane === k ? 'on' : ''}" aria-pressed="${lane === k}" data-v="${k}">${l}${any || !['done', 'all'].includes(k) ? `<b>${now[k].toLocaleString('en')}</b>` : ''}</button>`).join('');
+  if (was && was.key === S.listHash && moves()) LANES.forEach(([k]) => was.n[k] !== now[k] && $(`#v-${k} b`)?.animate({ transform: [`translateY(${now[k] > was.n[k] ? 9 : -9}px)`, 'none'], opacity: [0, 1] }, { duration: 260, easing: 'ease-out' }));
+  S.laneN = { key: S.listHash, n: now };
+  if (S.phone && fresh) { const b = $('#vw .on'); if (b) $('#vw').scrollLeft = b.offsetLeft - 60; }
+  $('#ftog').textContent = on.length ? `Filters (${on.length})` : 'Filters'; $('#ftog').classList.toggle('sel', !!on.length);
+  const cnt = k => base.filter(o => o.why === k).length, old = cnt('old'), had = S.chips || new Set();
+  S.chips = new Set(on.map(([f, v]) => f[0] + v));
+  $('#res').innerHTML = on.map(([f, v]) => `<button type="button" class="chip${had.has(f[0] + v) ? '' : ' in'}" data-f="${f[0]}" data-x="${esc(v)}" aria-label="Remove filter ${esc(f[1])}: ${esc(sayF(f, v))}">${esc(f[1])}: <span dir="auto">${esc(sayF(f, v))}</span>${X}</button>`).join('')
+    + (any ? '<button type="button" class="lnk" data-clear>Clear all</button>' : '')
+    + (lane === 'attention' ? WHY.map(([k, l]) => cnt(k) || S.o.w === k ? `<button type="button" class="wy" id="w-${k}" data-w="${k}" aria-pressed="${S.o.w === k}"><b>${cnt(k)}</b>${l}</button>` : '').join('') + (old || S.o.w === 'old' ? `<button type="button" class="wy old" id="w-old" data-w="old" aria-pressed="${S.o.w === 'old'}">${S.o.w === 'old' ? 'Back to what is urgent' : `Review ${old} over 30 days late`}</button>` : '')
+      : `<span class="cnt" role="status">${S.list.length.toLocaleString('en')} ${S.list.length === 1 ? 'order' : 'orders'}</span>`);
+  $('#cb').innerHTML = `<p>Add to the table</p>${COLS.slice(BASE).filter(c => !c[5] || c[5]()).map(c => `<label><input type="checkbox" id="c-${c[0]}" value="${c[0]}"${myCols().includes(c[0]) ? ' checked' : ''}>${c[1]}</label>`).join('')}`;
+  const cs = cols(), mt = $('#mt'), top = S.top || 0, left = S.left || 0;
+  mt.innerHTML = !S.list.length ? `<div class="none"><p>${!D.orders.length ? 'There are no orders for you here yet.' : any ? 'No order matches this.' : lane === 'attention' ? (S.o.w ? 'Nothing left here.' : 'Nothing needs you right now.') : 'No orders here right now.'}</p>${any ? `${lane !== 'all' && base.length ? `<button type="button" class="btn pri" data-all>Show the ${base.length.toLocaleString('en')} in other lanes</button> ` : ''}<button type="button" class="btn" data-clear>Clear all</button>` : ''}</div>`
+    : `<table style="width:${cs.reduce((w, c) => w + c[2], 0)}px;min-width:100%" aria-rowcount="${S.items.length + 1}"><colgroup>${S.phone ? '' : cs.map(c => `<col style="width:${c[2]}px">`).join('')}</colgroup><thead><tr>${cs.map(c => `<th scope="col"${c[6] ? ' class="n"' : ''}${c === col ? ` aria-sort="${desc ? 'descending' : 'ascending'}"` : ''}><button type="button" id="h-${c[0]}" data-c="${c[0]}">${c[1]}${c === col ? `<svg viewBox="0 0 10 10" aria-hidden="true"><path d="${desc ? 'M0 2h10L5 9z' : 'M0 8h10L5 1z'}"/></svg>` : ''}</button></th>`).join('')}</tr></thead><tbody><tr class="gap"><td colspan="${cs.length}" style="height:${S.tall}px"></td></tr></tbody></table>`;   // full height first, so the scroll position survives a redraw
   S.win = null; sizeTable(); mt.scrollTop = top; mt.scrollLeft = left; drawRows();
+  keepFocus(spot); if ($('#fd')) drawFilters();
 }
 function sizeTable() { const mt = $('#mt'); if (mt) mt.style.height = Math.max(340, innerHeight - mt.getBoundingClientRect().top - scrollY - (S.phone ? 84 : 20)) + 'px'; }
 function drawRows() {   // only the rows near the screen exist, so thousands of orders stay fast
   const mt = $('#mt'), tb = $('#mt tbody'); if (!tb) return;
-  const h = ROWH(), n = S.list.length, first = Math.floor(mt.scrollTop / h), seen = Math.ceil(mt.clientHeight / h);
-  if (S.win && first >= S.win[0] + (S.win[0] ? 4 : 0) && first + seen <= S.win[1] - (S.win[1] < n ? 4 : 0)) return;
-  const a = Math.max(0, first - 15), b = Math.min(n, first + seen + 15), cols = COLS.filter(c => !c[5] || c[5]()), keep = document.activeElement?.closest?.('#mt tr.o')?.dataset.id;
-  const gap = k => k ? `<tr class="gap" aria-hidden="true"><td colspan="${cols.length}" style="height:${k * h}px"></td></tr>` : '';
-  tb.innerHTML = gap(a) + S.list.slice(a, b).map((o, i) => `<tr class="o${o.id === S.lastOrder ? ' seen' : ''}" data-id="${esc(o.id)}" aria-rowindex="${a + i + 2}">${S.phone
-    ? `<td class="card"><div class="pc"><span>${COLS[0][4](o)} ${COLS[1][4](o)}</span>${st(o.main_status)}${meter(o)}<span class="mut">${books(o)}${o.designers.length ? ', ' + esc(o.designers.join(', ')) : ''}</span><span>${o.open ? promised(o) : `<span class="mut">${fd(o.delivered_on || o.order_date)}</span>`}</span></div></td>`
-    : cols.map(c => `<td${c[6] ? ' class="n"' : ''}>${c[4](o)}</td>`).join('')}</tr>`).join('') + gap(n - b);
+  const it = S.items, n = it.length, at = y => { let lo = 0, hi = n - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (it[m].y <= y) lo = m; else hi = m - 1; } return lo; }, first = at(mt.scrollTop), end = at(mt.scrollTop + mt.clientHeight) + 1;
+  if (S.win && first >= S.win[0] + (S.win[0] ? 4 : 0) && end <= S.win[1] - (S.win[1] < n ? 4 : 0)) return;
+  const a = Math.max(0, first - 12), b = Math.min(n, end + 12), cs = cols(), keep = document.activeElement?.closest?.('#mt tr.o')?.dataset.id, here = S.o.o || S.lastOrder;
+  const gap = k => k > 0 ? `<tr class="gap" aria-hidden="true"><td colspan="${cs.length}" style="height:${k}px"></td></tr>` : '';
+  tb.innerHTML = gap(it[a]?.y) + it.slice(a, b).map((r, i) => r.g ? `<tr class="grp" aria-rowindex="${a + i + 2}"><td colspan="${cs.length}">${r.g[1]}, ${r.n}<span>${r.g[2]}</span></td></tr>` : (o => `<tr class="o${o.id === here ? ' seen' : ''}" data-id="${esc(o.id)}" aria-rowindex="${a + i + 2}">${S.phone
+    ? `<td class="card"><div class="pc"><span><a class="olink" href="#/order/${encodeURIComponent(o.id)}">${esc(o.id)}</a> <span dir="auto">${esc(o.customer_name || '')}</span></span><span>${o.open ? promised(o) : `<span class="mut">${fd(o.delivered_on || o.order_date)}</span>`}</span>${meter(o)}<span class="mut">${statusWord(o)}</span><span class="mut">${books(o)}</span>${nextCell(o)}</div></td>`
+    : cs.map(c => `<td class="c-${c[0]}${c[6] ? ' n' : ''}">${c[4](o)}</td>`).join('')}</tr>`)(r.o)).join('') + gap(b < n ? S.tall - it[b].y : 0);
   S.win = [a, b];
   if (keep) tb.querySelector(`tr[data-id="${CSS.escape(keep)}"] a`)?.focus({ preventScroll: true });
 }
 addEventListener('resize', () => { if (!$('#mt')) return; const p = matchMedia('(max-width:760px)').matches; if (p !== S.phone) { S.phone = p; S.top = 0; drawOrders(true); } else { sizeTable(); S.win = null; drawRows(); } });
 
+// suggestions while typing: filters first, then orders
+function suggest() {
+  const t = plain($('#q').value).trim(), out = []; if (!t) return hideSug();
+  if (!/^(ms-?)?\d+$/.test(t)) {
+    WHY.concat([['old', 'Over 30 days late']]).forEach(([k, l]) => plain(l).startsWith(t) && out.push({ t: l, n: D.orders.filter(o => o.why === k).length, set: { v: 'attention', w: k } }));
+    ['ds', 'bt', 'gv', 'tm', 'up', 'cv', 'sz', 'cu', 'st'].forEach(k => { const f = facets().find(x => x[0] === k); if (!f) return; const c = {}; D.orders.forEach(o => f[3](o).forEach(v => c[v] = (c[v] || 0) + 1));
+      Object.keys(c).filter(v => plain(v + ' ' + (GOV[v] || '')).split(/[\s-]+/).some(w => w.startsWith(t)) || plain(v).startsWith(t)).sort(k === 'bt' ? byNum : (a, b) => c[b] - c[a]).slice(0, 3).forEach(v => out.push({ t: `${f[1]}: ${sayF(f, v)}`, n: c[v], k, val: v })); });
+  }
+  const some = out.filter(x => x.n).slice(0, 5); S.sug = some.concat(S.list.slice(0, 5).map(o => ({ o }))); S.sugAt = S.sug.length; drawSug();
+}
+function drawSug() {
+  const sg = $('#sg'), q = $('#q'), i0 = S.sug.findIndex(x => x.o); if (!S.sug.length) return hideSug();
+  sg.innerHTML = S.sug.map((x, i) => `${i === 0 && !x.o ? '<p aria-hidden="true">Filter by</p>' : ''}${i === i0 ? '<p aria-hidden="true">Orders</p>' : ''}<div role="option" id="s-${i}" data-s="${i}" aria-selected="${i === S.sugAt}"><b dir="auto">${esc(x.o ? x.o.id : x.t)}</b><span dir="auto">${x.o ? `${esc(x.o.customer_name || '')}${x.o.customer_name ? ', ' : ''}${esc(x.o.main_status || '')}` : x.n.toLocaleString('en') + (x.n === 1 ? ' order' : ' orders')}</span></div>`).join('');
+  sg.hidden = false; q.setAttribute('aria-expanded', 'true'); S.sug[S.sugAt] ? q.setAttribute('aria-activedescendant', 's-' + S.sugAt) : q.removeAttribute('aria-activedescendant');
+}
+function hideSug() { const sg = $('#sg'); if (!sg) return; sg.hidden = true; $('#q').setAttribute('aria-expanded', 'false'); $('#q').removeAttribute('aria-activedescendant'); }
+function takeSug(x) {
+  if (x.o) return openOrder(x.o.id);
+  S.was = null; $('#q').value = ''; setO({ q: '', sort: '', ...(x.set || { v: 'all', w: '', [x.k]: [...new Set([...chosen(x.k), x.val])].join('|') }) });
+}
+
+/* Side sheets: the browser's own dialog keeps the keyboard inside and Esc closes it */
+function sheet(id, label, close) {
+  let d = $('#' + id); if (d) return d;
+  document.body.insertAdjacentHTML('beforeend', `<dialog class="dw" id="${id}" aria-label="${esc(label)}"><div class="dwi"></div></dialog>`); d = $('#' + id);
+  d.addEventListener('cancel', e => { e.preventDefault(); close(); }); d.addEventListener('mousedown', e => { if (e.target === d) close(); });
+  d.showModal(); if ($('#warn')) d.append($('#warn')); return d;
+}
+function shut(id, now, focus) {   // focus: where the keyboard goes next; only possible once the sheet is really closed
+  const d = $('#' + id); if (!d || d.going) return; d.going = true; d.id = id + '-going';
+  const w = $('#warn', d); if (w) document.body.append(w);   // a message outlives its sheet
+  const end = () => { d.close(); d.remove(); if (!now && !$('dialog[open]')) $(focus)?.focus({ preventScroll: true }); };
+  if (now || !moves()) end(); else { d.classList.add('out'); setTimeout(end, 180); }
+}
+function openFilters() { sheet('fd', 'Filters', () => shut('fd', false, '#ftog')); drawFilters(); $('#fx').focus(); }
+function drawFilters() {
+  const d = $('#fd'), had = focusNow(), at = $('.db', d)?.scrollTop || 0, qs = [...new Set(facets().map(f => f[2]))];
+  const block = f => { const n = {}, cur = chosen(f[0]); findOrders(f[0], S.o.v).forEach(o => f[3](o).forEach(v => n[v] = (n[v] || 0) + 1)); cur.forEach(v => n[v] ||= 0);
+    const all = Object.keys(n).sort(f[4] || ((a, b) => n[b] - n[a] || a.localeCompare(b))), few = all.length <= 9, show = few ? all : [...new Set([...cur, ...all.slice(0, 5)])], rest = all.filter(v => !show.includes(v));
+    if (!all.length) return '';
+    return `<div class="fg" role="group" aria-label="${f[1]}"><span class="fl">${f[1]}</span><div class="ops">${show.map(v => `<button type="button" class="op" id="f-${f[0]}-${esc(v)}" data-k="${f[0]}" data-x="${esc(v)}" aria-pressed="${cur.includes(v)}"><span dir="auto">${esc(sayF(f, v))}</span><b>${n[v]}</b></button>`).join('')}${rest.length ? `<select id="f-more-${f[0]}" data-k="${f[0]}" aria-label="More: ${f[1]}"><option value="">More</option>${[...rest].sort(f[4] || ((a, b) => a.localeCompare(b))).map(v => `<option value="${esc(v)}">${esc(sayF(f, v))} (${n[v]})</option>`).join('')}</select>` : ''}</div></div>`; };
+  const any = facets().some(f => S.o[f[0]]);
+  $('.dwi', d).innerHTML = `<div class="dh"><div class="dl"><h2>Filters</h2><button type="button" class="ib" id="fx" aria-label="Close filters">${X}</button></div></div>
+    <div class="db">${qs.map(q => { const b = facets().filter(f => f[2] === q).map(block).join(''); return b && `<section class="panel"><h3>${q}</h3>${b}</section>`; }).join('')}
+      <section class="panel"><h3>Order of the list</h3><select id="f-sort" data-sort aria-label="Order of the list">${opt('', 'Most urgent first', S.o.sort || '')}${COLS.filter(c => !c[5] || c[5]()).flatMap(c => [opt(c[0], `${c[1]}, up`, S.o.sort), opt('-' + c[0], `${c[1]}, down`, S.o.sort)]).join('')}</select></section></div>
+    <div class="ft">${any ? '<button type="button" class="lnk" id="f-clear">Clear all</button>' : '<span></span>'}<button type="button" class="btn pri" id="f-go">Show ${S.list.length.toLocaleString('en')} ${S.list.length === 1 ? 'order' : 'orders'}</button></div>`;
+  $('.db', d).scrollTop = at; keepFocus(had);
+  const flip = (k, v) => setO({ [k]: chosen(k).includes(v) ? chosen(k).filter(x => x !== v).join('|') : [...chosen(k), v].join('|') }), done = () => shut('fd', false, '#ftog');
+  d.onclick = e => { const b = e.target.closest('.op'); if (b) flip(b.dataset.k, b.dataset.x); else if (e.target.closest('#fx,#f-go')) done(); else if (e.target.closest('#f-clear')) { setO(Object.fromEntries(FACETS.map(f => [f[0], '']))); $('#f-go')?.focus(); } };
+  d.onchange = e => { const t = e.target; if (t.dataset.sort != null) setO({ sort: t.value }); else if (t.value) flip(t.dataset.k, t.value); };
+}
+
+/* The order beside the list. The address keeps it, so Back, Refresh and a shared link work. */
+function openOrder(id, act) {
+  S.mv = null; if (act?.to != null) S.mv = { order: id, kind: act.design ? 'design' : 'order', unit: act.unit || '', step: act.step, to: act.to, note: '' };
+  const had = S.o.o; S.o.o = id; history[had ? 'replaceState' : 'pushState']({ dw: had ? !!history.state?.dw : true }, '', ordersHash(id));
+  syncDrawer(); if (S.mv) focusAsk();
+}
+function closeOrder() { S.mv = null; if (history.state?.dw) return history.back(); S.o.o = ''; history.replaceState(null, '', ordersHash()); syncDrawer(); }
+function syncDrawer() {
+  const id = S.o.o; if (!id) return leaveDrawer();
+  const was = $('#dw')?.dataset.id, d = sheet('dw', 'Order ' + id, closeOrder); d.dataset.id = id; d.setAttribute('aria-label', 'Order ' + id);
+  if (was !== id) { if (S.mv?.order !== id) S.mv = null; S.allEv = false; S.lastOrder = id; S.win = null; drawRows(); showRow(id); }
+  drawDrawer(); if (!was) $('#dwx').focus();
+  const key = id + D.at.getTime(); if (S.dwKey === key || D.old) return; S.dwKey = key;
+  loadOrder(id).then(got => { S.oc[id] = got; if ($('#dw')?.dataset.id === id) drawDrawer(); }, e => { if (S.dwKey === key) S.dwKey = null; if ($('#dw')?.dataset.id === id && !S.oc[id]) { S.dwErr = { id, text: e.message }; drawDrawer(); } });
+}
+function leaveDrawer(now) { const id = $('#dw')?.dataset.id; if (!id) return; shut('dw', now, `#mt tr[data-id="${CSS.escape(id)}"] a`); S.dwKey = null; S.win = null; drawRows(); }
+function showRow(id) { const r = S.items.find(x => x.o?.id === id), mt = $('#mt'); if (!r || !mt) return; const h = ROWH(), pad = S.phone ? 0 : 42; if (r.y < mt.scrollTop) mt.scrollTop = r.y; else if (r.y + h + pad > mt.scrollTop + mt.clientHeight) mt.scrollTop = r.y + h + pad - mt.clientHeight; }
+function drawDrawer() {
+  const d = $('#dw'), id = d.dataset.id, o = D.byId[id], had = focusNow(), same = $('.dwi', d).dataset.id === id, at = same ? $('.db', d)?.scrollTop || 0 : 0;
+  const i = S.list.findIndex(r => r.id === id); if (i >= 0) S.dwAt = i; const prev = S.list[(i < 0 ? S.dwAt ?? 0 : i) - 1], next = S.list[i < 0 ? S.dwAt ?? 0 : i + 1];   // an order that just left this list keeps its place
+  const ib = (r, k, t, p) => `<button type="button" class="ib" id="dw-${k}" aria-label="${t}${r ? ': ' + esc(r.id) : ''}"${r ? '' : ' disabled'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg></button>`;
+  const head = body => `<div class="dh"><div class="dl"><a class="lnk" id="dw-full" href="#/order/${encodeURIComponent(id)}">Open full page</a>${ib(prev, 'up', 'Previous order', 'M6 15l6-6 6 6')}${ib(next, 'dn', 'Next order', 'M6 9l6 6 6-6')}<button type="button" class="ib" id="dwx" aria-label="Close">${X}</button></div>${body}</div>`;
+  $('.dwi', d).dataset.id = id;
+  if (!o) $('.dwi', d).innerHTML = head(`<h2>${esc(id)}</h2>`) + `<div class="db"><section class="panel"><p class="msg">This order isn't here, or your role can't see it.</p></section></div>`;
+  else {
+    const got = S.oc?.[id], none = { data: null }, [ev, full, card, cash] = got || [none, none, none, none], evs = ev.data || [], c = card.data?.[0] || { phone: o.phone }, m = cash.data || {}, n = nextStep(o), up = readUpsells(seesMoney() && o.upsells ? o.upsells : o.upsell_items), few = S.allEv ? evs : evs.slice(0, 5), tk = hasTk() ? openTk(id).length : 0;
+    const sk = '<div class="sk" style="height:56px"></div>', acts = [];
+    if (n.a && n.a.to != null && !n.a.design && !(S.mv?.order === id)) acts.push(`<button type="button" class="btn pri" id="dw-do">${n.a.step === 'stop' ? 'Decide' : 'Move it'}</button>`);   // a design step has its button in the Design panel just below
+    if (/customer/i.test(n.t + n.w) || n.a && n.a.to == null) { if (tg(c.telegram_user)) acts.push(`<a class="btn${acts.length ? '' : ' pri'}" href="${tg(c.telegram_user)}" target="_blank" rel="noopener">Message on Telegram</a>`); if (c.phone) acts.push(`<a class="btn" href="tel:${esc(c.phone)}">Call</a>`); }
+    $('.dwi', d).innerHTML = head(`<h2>${esc(id)} <span dir="auto">${esc(o.customer_name || '')}</span>${o.due_date && o.open ? promised(o) : ''}${tk ? `<span class="tag soon">${tk === 1 ? 'Open ticket' : tk + ' open tickets'}</span>` : ''}</h2><p>${[esc(o.governorate || ''), books(o), o.is_repeat && 'repeat customer', o.b2b_client && esc(o.b2b_client)].filter(x => x && x !== dash).join(', ')}</p>`)
+      + `<div class="db"><section class="panel"><h3>Journey</h3>${journey(o, evs, !!got, true)}</section>
+        ${n.t ? `<section class="panel nx"><div><b>${esc(n.t)}</b><p>${esc(n.w)}</p></div>${acts.length ? `<div class="acts2">${acts.join('')}</div>` : ''}</section>` : ''}
+        ${designPanel(o, evs, {}, !!got)}
+        <section class="panel"><h3>Books</h3>${o.units.length ? o.units.map(u => `<div class="rw"><span><b>${esc(u.id)}</b> ${esc([u.size, u.cover_type, u.pages && u.pages + ' pages'].filter(Boolean).join(', '))}</span><span class="mut">${esc([o.units.length > 1 && u.main_status, u.batch_id, u.designer].filter(Boolean).join(', '))}</span></div>`).join('') : '<p class="msg">No books recorded.</p>'}${up.lines.map(l => `<div class="rw"><span>${esc(l.items)}</span><span class="mut">${seesMoney() && l.price ? esc(l.price) + ' IQD' : 'Upsell'}</span></div>`).join('')}</section>
+        ${me.scope === 'own' && !c.phone && !c.telegram_user ? '' : `<section class="panel"><h3>${seesMoney() ? 'Customer and money' : 'Customer'}</h3>${!got && !S.dwErr ? sk : kvs({ Phone: c.phone ? `<a class="olink" href="tel:${esc(c.phone)}">${esc(c.phone)}</a>` : '', Telegram: tg(c.telegram_user) ? `<a class="olink" href="${tg(c.telegram_user)}" target="_blank" rel="noopener">${esc(c.telegram_user)}</a>` : esc(c.telegram_user || ''), Address: esc(c.extra?.Address || ''), ...(me.scope === 'own' ? {} : { Boxy: esc([o.boxy_id, o.boxy_status].filter(Boolean).join(', ')) }), ...(seesMoney() ? { Total: money(o.total_price), 'Down payment': money(o.down_payment), Remaining: `<b>${money(o.remaining)}</b>`, 'Collected by Boxy': esc(m.collected || '') } : {}) })}</section>`}
+        <section class="panel"><h3>History</h3>${S.dwErr?.id === id && !got ? `<p class="msg">Couldn't load the rest of this order: ${esc(S.dwErr.text)}</p><button type="button" class="btn" id="dw-again">Try again</button>` : !got ? sk + sk : histRows(few, o.units) + (evs.length > few.length ? `<button type="button" class="btn" id="evall">Show all ${evs.length}</button>` : '')}</section></div>`;
+    wireOrder(d, o);
+    $('#dw-do') && ($('#dw-do').onclick = () => { S.mv = { order: id, kind: 'order', unit: '', step: n.a.step, to: n.a.to, note: '' }; drawDrawer(); focusAsk(); });
+    $('#dw-again') && ($('#dw-again').onclick = () => { S.dwErr = null; S.dwKey = null; syncDrawer(); });
+  }
+  $('.db', d).scrollTop = at; keepFocus(had);
+  const go = r => r && openOrder(r.id);
+  $('#dw-up').onclick = () => go(prev); $('#dw-dn').onclick = () => go(next); $('#dwx').onclick = closeOrder;
+  d.onkeydown = e => { if (!/^Arrow(Up|Down)$/.test(e.key) || e.altKey || e.metaKey || e.target.closest('input,select,textarea')) return; e.preventDefault(); go(e.key === 'ArrowUp' ? prev : next); };
+}
+const focusAsk = () => { const f = $('#mv-note') || $('#mv-go'); if (!f) return; f.focus({ preventScroll: true }); f.closest('.ask').scrollIntoView({ block: 'nearest' }); };
+
 /* ---------- ORDER ---------- */
+const kvs = obj => { const r = Object.entries(obj).filter(([, v]) => v !== '' && v != null && v !== '—'); return r.length ? `<dl class="kv">${r.map(([k, v]) => `<dt>${esc(k)}</dt><dd dir="auto">${v}</dd>`).join('')}</dl>` : '<p class="msg">Nothing recorded.</p>'; };
+const histRows = (evs, units) => evs.length ? `<div class="jl">${evs.map(e => `<div class="ji" style="--c:${/design/i.test(e.what) ? 'var(--or)' : /status/i.test(e.what) ? 'var(--blue)' : 'var(--mut)'}"><div class="jd"></div><div>
+      <b>${e.unit_id && units.length > 1 ? esc(e.unit_id) + ', ' : ''}${esc(e.what)}: ${esc(e.to_value || '—')}</b><div class="js">${[e.from_value && 'from ' + esc(e.from_value), e.by_user && 'by ' + esc(e.by_user)].filter(Boolean).join(', ')}</div>${e.note ? `<div class="js" dir="auto">Reason: ${esc(e.note)}</div>` : ''}
+      <div class="jt">${ft(e.at)}${e.source ? ', ' + esc(e.source) : ''}</div></div></div>`).join('')}</div>` : '<p class="msg">No changes recorded yet.</p>';
+async function loadOrder(id) {   // what the list doesn't carry: history, contacts, money details, folders
+  S.oc ||= {};
+  const got = await Promise.all([
+    sb.from('events').select('*').eq('order_id', id).order('at', { ascending: false }).limit(500),
+    sb.from('orders').select('extra_public').eq('id', id).maybeSingle(), seesContacts() || !S.as ? sb.rpc('customer_card', { p_order: id }) : { data: null },
+    seesMoney() ? sb.rpc('order_money_card', { p_order: id }) : { data: null }, sb.from('units').select('id, drive_folder, assigned_at').eq('order_id', id)]);
+  const bad = got.find(x => x.error); if (bad) throw bad.error; return got;
+}
+/* ---------- MOVING AN ORDER: press a step, confirm, undo ---------- */
+// the 7 steps. canceled or returned: how far it got, from what was recorded
+function journey(o, evs, loaded, small) {
+  const at = stepOf(o.main_status), units = o.units, when = re => { const e = [...evs].reverse().find(e => e.what === 'Status' && re.test(e.to_value || '')); return e ? ft(e.at) : ''; };
+  const far = at >= 0 ? at : Math.max(o.clock_start ? 2 : 0, o.batches.length ? 3 : 0, o.delivered_on ? 6 : 0, ...evs.filter(e => e.what === 'Status').flatMap(e => [stepOf(e.from_value), stepOf(e.to_value)]));
+  const printer = [...new Set(units.map(u => u.printer).filter(Boolean))].join(', ');
+  const info = [[fd(o.order_date)], [when(/photo received/i), at === 0 ? 'Waiting for the photos' : ''], [when(/^designing/i) || (o.clock_start ? fd(o.clock_start) : ''), o.designers.join(', '), at === 2 ? o.design_statuses : ''], [when(/^sent to/i), o.batches.join(', ') || printer], [when(/^printed/i)],
+    [when(/ship|delivery/i), at === 5 ? o.main_status : '', o.boxy_status ? 'Boxy: ' + o.boxy_status : ''], [o.delivered_on ? fd(o.delivered_on) : when(/^delivered/i), o.door > 0 && !small ? `${o.door} days from Designing` : '']];
+  const can = canEdit() && D.link.alive && units.length > 0, busy = pend.some(p => p.order === o.id && !p.design), m = S.mv?.kind === 'order' && S.mv.order === o.id ? S.mv : null, next = at >= 0 && at < 6 ? at + 1 : -1;
+  const mine = canEdit() ? D.link.open.filter(x => x.order_id === o.id) : [], bad = mine.filter(x => x.state === 'refused').pop(), wait = mine.some(x => x.state === 'waiting');
+  const said = !canEdit() || !units.length ? '' : !D.link.alive ? "Paused: the link with Main isn't running, so change the status in Main for now." : wait ? 'Saved. It reaches Main within about 5 minutes.' : bad ? `<span class="err">The change to ${esc(bad.to)} wasn't kept. ${esc(bad.note)}</span>` : '';
+  const run = S.fill?.key === o.id && Date.now() - S.fill.t < 420 ? S.fill : null;   // the line fills to the new step, also when a live update redraws it halfway
+  return `${at === -1 ? `<div class="warnbar">This order is ${esc(o.main_status)}. The steps show how far it got.</div>` : ''}<ol class="jr ds j7${can ? ' can' : ''}" aria-label="Order journey">${STEPS.map((s, k) => {
+    const text = `<b>${s}</b>${(k > far && !(k === 1 && at === 0) ? [] : info[k]).filter(v => v && v !== '—').map(v => `<span>${esc(v)}</span>`).join('') || `<span>${k > far ? (at === -1 ? 'Not reached' : k === next && can ? 'Next' : small ? '' : 'Not yet') : small || !loaded ? '' : 'Time not recorded'}</span>`}`;
+    return `<li class="${k < far || at === 6 || (at === -1 && k === far) ? 'done' : k === far ? 'now' : 'todo'}${k === next && can ? ' next' : ''}${run && k >= run.from && k < run.to ? ' fill' : ''}"${run ? ` style="--d:${run.t - Date.now()}ms"` : ''}${k === at ? ' aria-current="step"' : ''}>${can ? `<button type="button" class="sb" id="mv-s${k}" data-mv="${k}" aria-label="${k === at ? `Now: ${esc(o.main_status || s)}. Change it` : `Move to ${s}`}"${busy ? ' disabled' : ''}>${text}</button>` : `<div class="sb">${text}</div>`}</li>`; }).join('')}</ol>
+    ${m ? askPanel(o, m) : can || said ? `<div class="jf"><span role="status">${said}</span>${can ? `<button type="button" class="lnk" id="mv-stop" data-mv="stop"${busy ? ' disabled' : ''}>${at === -1 ? 'Change to canceled, returned or refund' : 'Cancel or return this order'}</button>` : ''}</div>` : ''}`;
+}
+const isSoft = u => /soft/i.test(u.cover_type || '');
+// what would change, book by book, and whether it needs a reason: going back, skipping a step, stopping or reviving an order
+function movePlan(o, m) {
+  if (m.kind === 'design') { const u = o.units.find(u => u.id === m.unit), from = u?.design_status || 'Not Started', a = DSTEPS.indexOf(from), b = DSTEPS.indexOf(m.to), easy = from === 'Customer Delay' || m.to === 'Customer Delay' || DNEXT[from]?.[0] === m.to || (b === a + 1 && a >= 0) || (from === 'Customer Edits' && m.to === 'Approved');
+    return { list: u && from !== m.to ? [{ unit: u.id, from, to: m.to }] : [], why: !easy, back: b < a }; }
+  const list = o.units.filter(u => !m.unit || u.id === m.unit).map(u => ({ unit: u.id, from: u.main_status, to: m.to || (m.step === 3 ? (isSoft(u) ? 'Sent to Anas' : 'Sent to Halab') : '') })).filter(x => x.to && x.from !== x.to), rank = s => FLOW[5].indexOf(s);
+  const odd = list.map(x => { const a = stepOf(x.from), b = stepOf(x.to); return a < 0 || b < 0 ? 'stop' : b < a || (a === 5 && b === 5 && rank(x.to) < rank(x.from)) ? 'back' : b > a + 1 ? 'skip' : ''; });
+  return { list, why: odd.some(Boolean), stop: odd.includes('stop'), back: odd.includes('back') };
+}
+function askPanel(o, m) {
+  const p = movePlan(o, m), des = m.kind === 'design', many = !des && o.units.length > 1, busy = pend.some(x => x.order === o.id && !!x.design === des), choices = des ? [] : m.step === 'stop' ? STOPS : FLOW[m.step], mixed = m.step === 3 && new Set(o.units.map(isSoft)).size > 1 && !m.unit;
+  const seg = (name, list, cur) => `<span class="sg" role="group" aria-label="${name}">${list.map(([v, l], i) => `<button type="button" id="mv-${name[0]}${i}" data-pick="${name}" data-x="${esc(v)}" aria-pressed="${v === cur}">${esc(l)}</button>`).join('')}</span>`;
+  const now = m.to || (m.step === 3 && !mixed ? p.list[0]?.to || '' : ''), tips = p.stop && m.step === 'stop' ? ['Customer canceled', 'No answer from the customer', 'Came back from Boxy'] : p.back ? ['Marked by mistake', 'Customer asked for a change', 'Problem with the book'] : ['Already done', 'Marked late', 'Marked by mistake'];
+  const title = des ? (m.to === 'Customer Delay' ? 'Waiting on the customer?' : `Move the design to ${m.to}?`) : m.step === 'stop' ? 'Stop this order?' : `Move to ${STEPS[m.step]}?`;
+  const first = !m.shown; m.shown = true;
+  return `<form class="ask${first ? ' in' : ''}" id="ask" aria-label="${esc(title)}"><b>${esc(title)}</b>${many ? seg('Books', [['', `All ${o.units.length} books`], ...o.units.map(u => [u.id, 'Book ' + u.unit_no])], m.unit) : ''}${choices.length > 1 ? seg('Status', [...(mixed ? [['', 'By cover']] : []), ...choices.map(c => [c, c.replace('Sent to ', '')])], now) : ''}
+    ${p.why && p.list.length ? `<label class="why2">Why?<input id="mv-note" maxlength="200" dir="auto" autocomplete="off" required value="${esc(m.note)}"></label><span class="tips">${tips.map((t, i) => `<button type="button" class="op" id="mv-t${i}" data-tip="${esc(t)}">${t}</button>`).join('')}</span>` : ''}
+    ${m.err ? `<p class="err" role="alert">${esc(m.err)}</p>` : !p.list.length ? `<p class="mut">Already there.</p>` : ''}
+    <span class="acts2"><button type="button" class="btn" id="mv-no">Cancel</button><button class="btn pri" id="mv-go"${p.list.length && !busy ? '' : ' disabled'}>${busy ? 'Saving…' : m.step === 'stop' ? `Set ${esc(now || 'it')}` : 'Move it'}</button></span></form>`;
+}
+function wireOrder(el, o) {   // the same buttons in the drawer and on the full page
+  const again = () => { redraw(); focusAsk(); };
+  $$('[data-mv]', el).forEach(b => b.onclick = () => { const step = b.dataset.mv === 'stop' ? 'stop' : +b.dataset.mv, list = step === 'stop' ? STOPS : FLOW[step], i = list.indexOf(o.main_status);
+    S.mv = { order: o.id, kind: 'order', unit: '', step, to: step === 3 ? '' : list[i < 0 ? 0 : Math.min(i + 1, list.length - 1)], note: '' }; again(); });
+  $$('[data-step]', el).forEach(b => b.onclick = () => { S.mv = { order: o.id, kind: 'design', unit: b.dataset.u, to: b.dataset.step, note: '' }; again(); });
+  $$('[data-copy]', el).forEach(b => b.onclick = async () => { const ok = await navigator.clipboard.writeText(b.dataset.copy).then(() => true, () => false); b.textContent = ok ? 'Copied' : "Couldn't copy"; setTimeout(() => { b.textContent = 'Copy'; }, 2000); });
+  $('#evall', el) && ($('#evall', el).onclick = () => { S.allEv = true; redraw(); });
+  const f = $('#ask', el), m = S.mv; if (!f) return;
+  $('#mv-note') && ($('#mv-note').oninput = e => { m.note = e.target.value; });
+  f.onclick = e => { const p = e.target.closest('[data-pick]'), t = e.target.closest('[data-tip]');
+    if (p) { m[p.dataset.pick === 'Books' ? 'unit' : 'to'] = p.dataset.x; m.err = ''; redraw(); $('#' + p.id)?.focus(); } else if (t) { m.note = t.dataset.tip; redraw(); $('#mv-go').focus(); } else if (e.target.closest('#mv-no')) { S.mv = null; redraw(); ($(`#mv-s${m.step}`) || $('#mv-stop') || $('#dwx'))?.focus(); } };
+  f.onsubmit = e => { e.preventDefault(); const p = movePlan(o, m); if (!p.list.length) return; if (p.why && !m.note.trim()) { m.err = 'Say in a few words why.'; redraw(); $('#mv-note').focus(); return; } saveMoves(o.id, p.list, m.note.trim(), m); };
+}
+// shown at once, saved book by book. If a book isn't saved it goes back to what it was, with a message.
+async function saveMoves(id, list, note, m) {
+  const des = m?.kind === 'design', rpc = des ? 'set_design_step' : 'set_order_status', was = D.byId[id], from = stepOf(was?.main_status), lane = was?.lane, ghost = rowGhost(id);
+  const mine = list.map(x => ({ order: id, unit: x.unit, to: x.to, from: x.from, design: des, at: new Date(Date.now() + 108e5).toISOString().slice(0, 16).replace('T', ' ') }));
+  if (m) { m.err = ''; m.saving = true; } $('#warn')?.remove(); pend.push(...mine); S.mv = null; build();
+  const o = D.byId[id], to = stepOf(o?.main_status); if (!des && to > from && from >= 0) S.fill = { key: id, from, to, t: Date.now() };
+  redraw(); if (o && o.lane !== lane) flyRow(ghost, o.lane); if ($('#dw')) $('#dwx').focus();
+  let error = null; const done = [];
+  for (const p of mine) {
+    if (!error) { const raw = RAW.units.find(u => u.id === p.unit), r = await sb.rpc(rpc, { p_order: id, p_unit: p.unit, p_status: p.to, p_seen: (des ? raw?.design_status : raw?.main_status) ?? null, p_note: note || null }).then(r => r, x => ({ error: x })); if (!me) return; error = r.error; if (!error) { done.push(p); put(RAW, p); } }
+    pend.splice(pend.indexOf(p), 1);
+  }
+  build(); if (error) { S.fill = null; if (m && !done.length && !S.mv && (S.o?.o === id || location.hash === '#/order/' + encodeURIComponent(id))) S.mv = { ...m, saving: false, err: whyNot(error) }; }
+  redraw();
+  const name = list.length === 1 && (D.byId[id]?.units.length > 1 || des) ? list[0].unit : id, to1 = [...new Set(list.map(x => x.to))].join(' and ');
+  if (error && !S.mv?.err) warn(`${mine.find(p => !done.includes(p))?.unit || id} was not changed to ${to1}. ${whyNot(error)}`);
+  else if (!error) { const back = done.every(p => (des ? DSTEPS.concat('Customer Delay') : STATUSES).includes(p.from)); warn(note === 'Undone' ? `${name} is back to ${to1}.` : `${name} moved to ${to1}.`, back && note !== 'Undone' ? () => saveMoves(id, done.map(p => ({ unit: p.unit, from: p.to, to: p.from })), 'Undone', { kind: m?.kind }) : null, true); }
+  refresh(false, [id]);
+}
+const whyNot = e => /fetch|network/i.test(e.message) ? "Couldn't reach the Hub, so this wasn't saved. Try again." : e.message;
+// the row leaves for its new lane
+const rowGhost = id => { const tr = $(`#mt tr[data-id="${CSS.escape(id)}"]`); if (!tr || !moves()) return null; const r = tr.getBoundingClientRect(); return r.bottom < 0 || r.top > innerHeight ? null : { r, html: $('.olink', tr).textContent }; };
+function flyRow(g, lane) {
+  const to = $('#v-' + lane)?.getBoundingClientRect(); if (!g || !to) return;
+  const el = document.createElement('div'); el.className = 'ghost'; el.textContent = g.html; el.setAttribute('aria-hidden', 'true'); Object.assign(el.style, { left: g.r.left + 'px', top: g.r.top + 'px', height: g.r.height + 'px' }); ($('#dw') || document.body).append(el);
+  el.animate({ transform: ['none', `translate(${to.left + to.width / 2 - g.r.left - 60}px,${to.top - g.r.top}px) scale(.6)`], opacity: [1, .2] }, { duration: 380, easing: 'cubic-bezier(.22,1,.36,1)' }).onfinish = () => el.remove();
+}
 // "MS-1-UP1: Magnets ×3, Extra pages ×8 = 21,500  |  MS-1-UP2: ...  →  Total 29,000 IQD"
 function readUpsells(text) {
   const [list, tot] = String(text || '').split('→');
@@ -622,44 +932,29 @@ async function pOrder(id) {
   if (!o) { $('#page').innerHTML = `<a class="back" href="${esc(back)}">Back to orders</a><div class="panel"><p class="msg">Order ${esc(id)} isn't in the database.</p></div>`; return; }
   const same = S.lastOrder === id && $('#op'); S.lastOrder = id;
   if (!same) { S.allEv = false; scrollTo(0, 0); }
-  S.oc ||= {}; drawOrder(o, S.oc[id]);   // at once, with what is already here
-  const got = await Promise.all([
-    sb.from('events').select('*').eq('order_id', id).order('at', { ascending: false }).limit(500),
-    sb.from('orders').select('extra_public').eq('id', id).maybeSingle(), sb.rpc('customer_card', { p_order: id }),
-    seesMoney() ? sb.rpc('order_money_card', { p_order: id }) : { data: null }, sb.from('units').select('id, drive_folder, assigned_at').eq('order_id', id)]);
-  if (location.hash !== '#/order/' + encodeURIComponent(id)) return;   // the person already moved on
-  const bad = got.find(x => x.error);
-  if (bad) { $('#page').innerHTML = `<div class="warnbar">Couldn't load this order: ${esc(bad.error.message)}. Try Refresh.</div>`; return; }
-  S.oc[id] = got; if (D.byId[id]) drawOrder(D.byId[id], got);
+  S.oc ||= {}; if (!same && S.mv?.order !== id) S.mv = null; drawOrder(o, S.oc[id]);   // at once, with what is already here
+  let got; try { got = await loadOrder(id); } catch (e) { if (location.hash === '#/order/' + encodeURIComponent(id)) $('#page').innerHTML = `<div class="warnbar">Couldn't load this order: ${esc(e.message)}. Try Refresh.</div>`; return; }
+  S.oc[id] = got; if (D.byId[id] && location.hash === '#/order/' + encodeURIComponent(id)) drawOrder(D.byId[id], got);
 }
 function drawOrder(o, got) {
   const id = o.id, fromT = S.back === 'teams', back = S.backTo || (S.back ? '#/' + S.back : '') || (S.o ? ordersHash() : '#/orders'), had = focusNow(), none = { data: null }, [ev, full, card, cash, un] = got || [none, none, none, none, none];
   const x = full.data?.extra_public || {}, c = card.data?.[0] || { phone: o.phone }, cx = c.extra || {}, m = cash.data || {}, units = o.units, more = Object.fromEntries((un.data || []).map(u => [u.id, u]));
-  const evs = ev.data || [], when = re => { const e = [...evs].reverse().find(e => e.what === 'Status' && re.test(e.to_value || '')); return e ? ft(e.at) : ''; };
-  const at = stepOf(o.main_status);
-  // canceled or returned: show how far it got, from what was recorded
-  const far = at >= 0 ? at : Math.max(o.clock_start ? 2 : 0, o.batches.length ? 3 : 0, o.delivered_on ? 6 : 0, ...evs.filter(e => e.what === 'Status').flatMap(e => [stepOf(e.from_value), stepOf(e.to_value)]));
-  const printer = [...new Set(units.map(u => u.printer).filter(Boolean))].join(', ');
+  const evs = ev.data || [], kv = kvs;
   const solo = me.scope === 'own' && units.length > 0 && units.every(u => u.main_status === 'Designing');   // the Design panel already shows a designer everything here
-  const steps = [[fd(o.order_date)], [when(/photo received/i), at === 0 ? 'Waiting for the photos' : ''], [when(/^designing/i) || (o.clock_start ? fd(o.clock_start) : ''), o.designers.join(', '), at === 2 ? o.design_statuses : ''], [when(/^sent to/i), o.batches.join(', ') || printer], [when(/^printed/i)],
-    [when(/ship|delivery/i), o.boxy_status ? 'Boxy: ' + o.boxy_status : ''], [o.delivered_on ? fd(o.delivered_on) : when(/^delivered/i), o.door > 0 ? `${o.door} days from Designing` : '']];
-  const kv = obj => { const r = Object.entries(obj).filter(([, v]) => v !== '' && v != null && v !== '—'); return r.length ? `<dl class="kv">${r.map(([k, v]) => `<dt>${esc(k)}</dt><dd dir="auto">${v}</dd>`).join('')}</dl>` : '<p class="msg">Nothing recorded.</p>'; };
   const links = t => esc(t || '').replace(/MS-\d+/g, k => D.byId[k] ? `<a class="olink" href="#/order/${k}">${k}</a>` : k), day = v => /^\d{4}-/.test(v || '') ? fd(v) : esc(v || '');
   const list = fromT && S.tlist?.some(r => r.id === id) ? S.tlist : S.list?.some(r => r.id === id) ? S.list : [...D.orders].sort((a, b) => a.num - b.num), i = list.findIndex(r => r.id === id), go = (r, t) => r ? `<a class="btn" href="#/order/${encodeURIComponent(r.id)}">${t} ${esc(r.id)}</a>` : '';
   const up = readUpsells(seesMoney() && o.upsells ? o.upsells : o.upsell_items), others = o.customer_id ? D.orders.filter(r => r.customer_id === o.customer_id && r.id !== id).sort((a, b) => a.num - b.num) : [];
   const shown = S.allEv ? evs : evs.slice(0, 12);
   $('#page').innerHTML = `<div id="op"><div class="onav"><a class="back" href="${esc(back)}">Back to ${S.back === 'finance' ? 'finance' : DRAFTS[S.back] ? DRAFTS[S.back].replace(/^[A-Z](?!oxy)/, c => c.toLowerCase()) : S.back === 'tickets' ? 'tickets' : fromT ? (me.scope === 'own' ? 'my designs' : me.scope === 'team' ? 'my team' : 'teams') : 'orders'}</a><span class="mut">${(i + 1).toLocaleString('en')} of ${list.length.toLocaleString('en')}</span>${go(list[i - 1], 'Previous:')}${go(list[i + 1], 'Next:')}${isOwner() ? `<a class="btn" href="#/intake/${esc(id)}">Edit order (draft)</a>` : ''}</div>
   <div class="panel"><div class="op-top" style="margin:0"><div><h2 style="text-transform:none;letter-spacing:0">${esc(o.id)} <span dir="auto" style="font-weight:500">${esc(o.customer_name || '')}</span></h2>
-    <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">${st(o.main_status)}${o.on_hold ? '<span class="tag">Waiting on customer</span>' : ''}${o.left != null && o.open ? `<span class="tag ${o.left < 0 ? 'late' : o.left <= 3 ? 'soon' : 'ok'}">${o.left < 0 ? -o.left + ' days late' : o.left === 0 ? 'Due today' : 'Due ' + fd(o.due_date)}</span>` : ''}${o.age != null && o.open && me.scope !== 'own' ? `<span class="tag ${o.age > TARGET ? 'late' : ''}">Day ${o.age} of ${TARGET}</span>` : ''}${o.ups.map(u => `<span class="tag">${esc(u)}</span>`).join('')}${o.is_repeat ? '<span class="tag">Repeat customer</span>' : ''}</div></div>${canEdit() ? '<form class="chg" id="chg"></form>' : ''}</div>
-    ${at === -1 ? `<div class="warnbar" style="margin:16px 0 0">This order is ${esc(o.main_status)}. The steps below show how far it got.</div>` : ''}${solo ? '' : `<ol class="jr" aria-label="Order journey">${STEPS.map((s, k) => `<li class="${k < far || at === 6 || (at === -1 && k === far) ? 'done' : k === far ? 'now' : 'todo'}"${k === at ? ' aria-current="step"' : ''}><b>${s}</b>${(k > far && !(k === 1 && at === 0) ? [] : steps[k]).filter(v => v && v !== '—').map(v => `<span>${esc(v)}</span>`).join('') || `<span>${k > far ? (at === -1 ? 'Not reached' : 'Not yet') : 'Time not recorded'}</span>`}</li>`).join('')}</ol>`}</div>
+    <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">${st(o.main_status)}${o.on_hold ? '<span class="tag">Waiting on customer</span>' : ''}${o.left != null && o.open ? `<span class="tag ${o.left < 0 ? 'late' : o.left <= 3 ? 'soon' : 'ok'}">${o.left < 0 ? -o.left + ' days late' : o.left === 0 ? 'Due today' : 'Due ' + fd(o.due_date)}</span>` : ''}${o.age != null && o.open && me.scope !== 'own' ? `<span class="tag ${o.age > TARGET ? 'late' : ''}">Day ${o.age} of ${TARGET}</span>` : ''}${o.ups.map(u => `<span class="tag">${esc(u)}</span>`).join('')}${o.is_repeat ? '<span class="tag">Repeat customer</span>' : ''}</div></div></div>
+    ${solo ? '' : journey(o, evs, !!got)}</div>
   ${designPanel(o, evs, c, !!got)}${ticketPanel(o)}<div class="op-grid"><div>
     ${solo ? '' : `<div class="panel"><h2>Books</h2><p class="sub">${units.length} ${units.length === 1 ? 'book' : 'books'} in this order.</p><div class="uwrap"><table class="utable ut2"><tr><th>Book</th><th>Size</th><th>Pages</th><th>Cover</th><th>Status</th><th>Design</th><th>Designer</th><th>Stage</th><th>Batch</th></tr>
       ${units.map(u => { const note = [u.file_name && u.main_status !== 'Designing' && 'File: ' + u.file_name, more[u.id]?.drive_folder && 'Folder: ' + more[u.id].drive_folder, more[u.id]?.assigned_at && 'Assigned ' + ft(more[u.id].assigned_at)].filter(Boolean); return `<tr${note.length ? ' class="wf"' : ''}><td><b>${esc(u.id)}</b></td><td>${esc(u.size)}</td><td>${esc(u.pages)}</td><td>${esc(u.cover_type)}</td><td>${st(u.main_status)}</td><td>${orDash(u.design_status)}</td><td>${orDash(u.designer)}</td>
         <td>${esc(u.stage || '')}${Number(u.late_days) > 0 ? ` <span class="tag late">${esc(u.late_days)}d over</span>` : ''}</td><td>${orDash(u.batch_id)}</td></tr>${note.length ? `<tr class="fl"><td colspan="9">${note.map(t => `<div dir="auto">${esc(t)}</div>`).join('')}</td></tr>` : ''}`; }).join('')}</table></div></div>`}
     ${me.scope === 'own' && !up.lines.length ? '' : `<div class="panel"><h2>Upsells</h2>${up.lines.length ? `<div class="uwrap"><table class="utable"><tr><th>Upsell</th><th>What was added</th>${seesMoney() ? '<th class="r">Price (IQD)</th>' : ''}</tr>${up.lines.map(l => `<tr><td><b>${esc(l.id)}</b></td><td>${esc(l.items)}</td>${seesMoney() ? `<td class="r">${esc(l.price)}</td>` : ''}</tr>`).join('')}${seesMoney() && up.total ? `<tr class="sumr"><td colspan="2">Total</td><td class="r">${esc(up.total)}</td></tr>` : ''}</table></div>` : '<p class="msg">Nothing was added to this order.</p>'}</div>`}
-    <div class="panel"><h2>History</h2><p class="sub">Every recorded change, newest first.</p>${evs.length ? `<div class="jl">${shown.map(e => `<div class="ji" style="--c:${/design/i.test(e.what) ? 'var(--or)' : /status/i.test(e.what) ? 'var(--blue)' : 'var(--mut)'}"><div class="jd"></div><div>
-      <b>${e.unit_id && units.length > 1 ? esc(e.unit_id) + ', ' : ''}${esc(e.what)}: ${esc(e.to_value || '—')}</b><div class="js">${[e.from_value && 'from ' + esc(e.from_value), e.by_user && 'by ' + esc(e.by_user)].filter(Boolean).join(', ')}</div>
-      <div class="jt">${ft(e.at)}${e.source ? ', ' + esc(e.source) : ''}</div></div></div>`).join('')}</div>${evs.length > shown.length ? `<button type="button" class="btn" id="evall">Show all ${evs.length} changes</button>` : ''}` : `<p class="msg">${got ? 'No changes recorded yet.' : 'Loading…'}</p>`}</div>
+    <div class="panel"><h2>History</h2><p class="sub">Every recorded change, newest first.</p>${got ? histRows(shown, units) + (evs.length > shown.length ? `<button type="button" class="btn" id="evall">Show all ${evs.length} changes</button>` : '') : '<p class="msg">Loading…</p>'}</div>
   </div><div>
     <div class="panel"><h2>Customer</h2>${kv({ Name: esc(c.name || o.customer_name || ''), Phone: c.phone ? `<a class="olink" href="tel:${esc(c.phone)}">${esc(c.phone)}</a>` : '', 'Phone 2': esc(cx['Phone 2'] || ''), Telegram: tg(c.telegram_user) ? `<a class="olink" href="${tg(c.telegram_user)}" target="_blank" rel="noopener">${esc(c.telegram_user)}</a>` : esc(c.telegram_user || ''), Instagram: esc(cx['Instagram'] || ''), Governorate: esc(cx['Governorate'] || o.governorate || ''), Address: esc(cx['Address'] || ''), Client: esc(o.b2b_client || '') })}
       ${others.length ? `<p class="sub" style="margin:16px 0 0">Other orders from this customer</p><div class="olist">${others.map(r => `<a class="tag" href="#/order/${encodeURIComponent(r.id)}">${esc(r.id)}, ${esc(r.main_status)}</a>`).join('')}</div>` : ''}</div>
@@ -667,10 +962,7 @@ function drawOrder(o, got) {
     ${me.scope === 'own' ? '' : `<div class="panel"><h2>Delivery</h2>${kv({ 'Boxy code': esc(o.boxy_id || ''), 'Boxy status': esc(o.boxy_status || ''), 'Sent to Boxy': day(x['Sent to Boxy']), Delivered: o.delivered_on ? fd(o.delivered_on) : '', 'Date comes from': esc(x['Delivered On Source'] || '') })}</div>`}
     <div class="panel"><h2>Dates and links</h2>${kv({ Ordered: fd(o.order_date), 'Clock started': o.clock_start ? fd(o.clock_start) : '', Promised: o.due_date ? fd(o.due_date) : '', 'Planned delivery': o.planned_delivery ? fd(o.planned_delivery) : '', Source: links(x['Source']), 'Linked orders': links(x['Linked Orders']), 'Original order': links(x['Original Order']) })}</div>
   </div></div></div>`;
-  $('#evall') && ($('#evall').onclick = () => { S.allEv = true; drawOrder(o, got); });
-  if (canEdit()) drawChange(o);
-  $$('#page [data-step]').forEach(b => b.onclick = () => setDesign(b.dataset.u, b.dataset.step));
-  $$('#page [data-copy]').forEach(b => b.onclick = async () => { const ok = await navigator.clipboard.writeText(b.dataset.copy).then(() => true, () => false); b.textContent = ok ? 'Copied' : "Couldn't copy"; setTimeout(() => { b.textContent = 'Copy'; }, 2000); });
+  wireOrder($('#page'), o);
   wireTickets(); keepFocus(had);
 }
 const tg = t => /^@?\w{4,}$/.test(t || '') ? 'https://t.me/' + t.replace('@', '') : '';
@@ -689,58 +981,23 @@ function designPanel(o, evs, c, loaded) {
       <div class="acts2">${chat ? `<a class="btn" href="${chat}" target="_blank" rel="noopener">Message on Telegram</a>` : ''}${can ? (hold ? btn(real || 'Design Sent', `Customer answered`, true, 'n') : (ds === 'Uploaded' ? '' : btn('Customer Delay', 'Waiting on customer', false, 'w')) + (next ? btn(next[0], next[1], true, 'n') : '')) : ''}</div></div>
       <ol class="jr ds" aria-label="Design steps of ${esc(u.id)}">${DSTEPS.map((s, k) => { const t = time(s), now = k === cur, done = k < cur && (s !== 'Customer Edits' || t), text = `<b>${s}</b><span>${k <= cur && t ? ft(bagh(t)) : k < cur ? (s === 'Customer Edits' ? 'Not needed' : loaded ? 'Time not recorded' : '') : now ? 'Now' : cur < 0 ? (t ? ft(bagh(t)) : '') : 'Not yet'}</span>`;
         return `<li class="${done ? 'done' : now ? (s === 'Uploaded' ? 'done' : 'now') : 'todo'}"${now ? ' aria-current="step"' : ''}>${can ? `<button type="button" class="sb" id="d-${key}-${k}" data-u="${esc(u.id)}" data-step="${s}"${now && !hold ? ' disabled' : off}>${text}</button>` : `<div class="sb">${text}</div>`}</li>`; }).join('')}</ol>
-      ${u.file_name ? `<div class="fnm"><span class="mut">File name</span><b dir="auto">${esc(u.file_name)}</b><button type="button" class="btn" data-copy="${esc(u.file_name)}">Copy</button></div>` : ''}</div>`; }).join('')}</div>`;
+      ${u.file_name ? `<div class="fnm"><span class="mut">File name</span><b dir="auto">${esc(u.file_name)}</b><button type="button" class="btn" data-copy="${esc(u.file_name)}">Copy</button></div>` : ''}${S.mv?.kind === 'design' && S.mv.unit === u.id ? askPanel(o, S.mv) : ''}</div>`; }).join('')}</div>`;
 }
 const bagh = t => /^\d{4}-\d\d-\d\d \d\d:\d\d$/.test(t) ? t.replace(' ', 'T') + ':00+03:00' : t;   // "design since" is written in Baghdad time
-async function setDesign(id, to) {
+function setDesign(id, to) {   // the button in the Teams list names the step itself, so one press is enough; Undo takes it back
   const u = D.units.find(x => x.id === id); if (!u || pend.some(p => p.design && p.unit === id)) return;
-  const seen = u.design_status, p = { order: u.order_id, unit: id, to, design: true, at: new Date(Date.now() + 108e5).toISOString().slice(0, 16).replace('T', ' ') };
-  const show = () => { build(); if (location.hash === '#/order/' + encodeURIComponent(p.order) && D.byId[p.order]) drawOrder(D.byId[p.order], S.oc[p.order]); else draw(); };
-  $('#warn')?.remove(); pend.push(p); show();   // shown at once
-  const { error } = await sb.rpc('set_design_step', { p_order: p.order, p_unit: id, p_status: to, p_seen: seen || null }).then(r => r, x => ({ error: x }));
-  pend.splice(pend.indexOf(p), 1); if (!me) return;
-  if (!error) put(RAW, p); show();
-  if (error) warn(`${id} was not changed to ${to}. ${/fetch|network/i.test(error.message) ? "Couldn't reach the Hub. Try again." : error.message}`);
-  else warn(`${id} is now ${to}.`, () => setDesign(id, seen || 'Not Started'));
-  refresh(false, [p.order]);
+  saveMoves(u.order_id, [{ unit: id, from: u.design_status || 'Not Started', to }], '', { kind: 'design' });
 }
 let saidT = null;
 function warn(text, undo, good = !!undo) {   // good news leaves by itself
   clearTimeout(saidT);
-  $('#warn')?.remove(); document.body.insertAdjacentHTML('beforeend', `<div id="warn" class="warnbar${good ? ' said' : ''}" role="${good ? 'status' : 'alert'}"><span>${esc(text)}</span><div class="acts2">${undo ? '<button type="button" class="btn" id="undo">Undo</button>' : ''}<button type="button" class="btn" id="wx">Close</button></div></div>`);
+  $('#warn')?.remove(); ($('dialog[open]:not(.out)') || document.body).insertAdjacentHTML('beforeend', `<div id="warn" class="warnbar${good ? ' said' : ''}" role="${good ? 'status' : 'alert'}"><span>${esc(text)}</span><div class="acts2">${undo ? '<button type="button" class="btn" id="undo">Undo</button>' : ''}<button type="button" class="btn" id="wx">Close</button></div></div>`);
   $('#wx').onclick = () => $('#warn').remove();
-  if (undo) $('#undo').onclick = undo;
-  if (good) { saidT = setTimeout(() => $('#warn')?.remove(), 8000); }
+  if (undo) $('#undo').onclick = () => { $('#warn')?.remove(); undo(); };
+  if (good) { const w = $('#warn'), go = () => { clearTimeout(saidT); saidT = setTimeout(() => w.matches(':hover,:focus-within') ? go() : w.remove(), undo ? 6000 : 4000); }; go(); }
 }
 addEventListener('beforeunload', e => { if (pend.length) e.preventDefault(); });   // a save is still on its way
 const STATUSES = ['Waiting for Photos', 'In Review', 'Photo Received', 'Designing', 'Sent to Halab', 'Sent to Anas', 'Printed', 'Ship Today', 'Shipped', 'In Delivery', 'Delivered', 'Returned', 'Canceled', 'Refund'];
-function drawChange(o) {
-  const c = S.chg?.id === o.id ? S.chg : (S.chg = { id: o.id, unit: '', to: '' }), alive = D.link.alive, many = o.units.length > 1;   // what is being chosen survives a live update
-  const now = c.unit ? o.units.find(u => u.id === c.unit)?.main_status : o.main_status, ready = c.to && (c.to !== now || (!c.unit && o.units.some(u => u.main_status !== c.to)));
-  const mine = D.link.open.filter(x => x.order_id === o.id), bad = mine.filter(x => x.state === 'refused').pop(), wait = mine.some(x => x.state === 'waiting');
-  const what = c.unit || (many ? `all ${o.units.length} books of ${o.id}` : o.id);
-  $('#chg').innerHTML = `${many ? `<label>Change<select id="cu"${alive ? '' : ' disabled'}>${opt('', 'Whole order', c.unit)}${o.units.map(u => opt(u.id, `Only ${u.id}`, c.unit)).join('')}</select></label>` : ''}
-    <label>New status<select id="ct"${alive ? '' : ' disabled'}>${opt('', 'Choose a status', c.to)}${STATUSES.map(x => opt(x, x, c.to)).join('')}</select></label>
-    <button class="btn${ready ? ' pri' : ''}"${ready && alive && !c.busy ? '' : ' disabled'}>${c.busy ? 'Saving…' : 'Save'}</button>
-    <p role="status">${c.busy ? 'Saving…' : c.err ? `<span class="err">${esc(c.err)}</span>` : !alive ? "Paused: the link with Main isn't running, so change the status in Main for now." : ready ? `Changes ${esc(what)} from ${esc(now || 'no status')} to ${esc(c.to)}.`
-      : wait ? 'Saved. It reaches Main within about 5 minutes.' : bad ? `<span class="err">The change to ${esc(bad.to)} wasn't kept. ${esc(bad.note)}</span>` : c.ok ? 'Saved.' : ''}</p>`;
-  const set = v => { Object.assign(c, v, { err: '', ok: false }); drawChange(o); };
-  $('#cu') && ($('#cu').onchange = e => { set({ unit: e.target.value }); $('#cu').focus(); });
-  $('#ct').onchange = e => { set({ to: e.target.value }); $('#ct').focus(); };
-  $('#chg').onsubmit = async e => {
-    e.preventDefault(); if (!ready || c.busy) return;
-    c.busy = true; c.err = ''; drawChange(o);
-    const p = { order: o.id, unit: c.unit, to: c.to }; pend.push(p); build();   // shown at once
-    const here = () => S.chg === c && location.hash === '#/order/' + encodeURIComponent(p.order), show = () => here() ? drawOrder(D.byId[p.order], S.oc[p.order]) : draw();
-    show();
-    const { error } = await sb.rpc('set_order_status', { p_order: o.id, p_status: p.to, p_seen: now, p_unit: p.unit || null }).then(r => r, x => ({ error: x }));
-    c.busy = false; pend.splice(pend.indexOf(p), 1); if (!me) return;
-    if (error) c.err = /fetch|network/i.test(error.message) ? "Couldn't reach the Hub, so this wasn't saved. Try again." : error.message; else { put(RAW, p); Object.assign(c, { to: '', unit: '', ok: true }); }
-    build(); show();
-    if (error && !here()) warn(`${p.unit || p.order} was not changed to ${p.to}. ${c.err}`);
-    refresh(false, [p.order]);
-  };
-}
 
 /* ---------- DRAFT SECTIONS: only the owner sees them. They read the live orders and save nothing. ---------- */
 const DRAFTS = { intake: 'New orders', batches: 'Batches', boxy: 'Boxy', customers: 'Customers', follow: 'Follow-up', sales: 'Sales', money: 'Money' };
@@ -1653,6 +1910,7 @@ function route() {
   let [, page = '', arg] = location.hash.split('?')[0].split('/');
   if (!['order', 'more'].includes(page) && !pages().some(p => p[0] === page)) page = pages()[0][0];
   if (page !== 'order') { S.back = ['teams', 'tickets'].includes(page) || ((DRAFTS[page] || page === 'finance') && isOwner()) ? page : ''; S.backTo = DRAFTS[page] || page === 'finance' ? location.hash : ''; }
+  if (page !== 'orders') { leaveDrawer(true); shut('fd', true); }
   const inMore = !$(`.bottom [data-r="${page === 'order' ? S.back || 'orders' : page}"]`);
   $$('.nav').forEach(a => a.classList.toggle('on', a.dataset.r === page || (page === 'order' && a.dataset.r === (S.back || 'orders')) || (inMore && a.dataset.r === 'more')));
   if (loadErr && !D) { $('#page').innerHTML = `<div class="warnbar">Couldn't load the data: ${esc(loadErr)}</div><button class="btn pri" onclick="refresh(true)">Try again</button>`; return; }
@@ -1673,7 +1931,7 @@ function route() {
 }
 const focusNow = () => { const a = document.activeElement; return a?.id ? { id: a.id, at: a.selectionStart, to: a.selectionEnd } : null; };
 function keepFocus(f) {   // after a redraw: back to the same field or button
-  if (!f || !/^(cu|ct|evall|[dt]-.+)$/.test(f.id)) return; const el = document.getElementById(f.id); if (!el) return;
+  if (!f || !/^(evall|dwx|(d|t|mv|f|v|w|h|c|dw)-.+)$/.test(f.id)) return; const el = document.getElementById(f.id); if (!el) return;
   el.focus({ preventScroll: true }); if (f.at != null && el.setSelectionRange) try { el.setSelectionRange(f.at, f.to); } catch { /* not a text field */ }
 }
 let busy = false, want = null;   // want: nothing, a set of order codes, or 'all'
@@ -1696,6 +1954,7 @@ async function refresh(show, ids) {
     if (!me) break;
     const open = location.hash.match(/^#\/order\/([^?]+)/)?.[1];
     if (show || w === 'all' || !open || w.has(decodeURIComponent(open))) draw(show); else setLive(!loadErr && S.live !== false);   // an open order is only redrawn when it changed
+    if (!loadErr) { loadRoles(); putAs(); }
     if (w === 'all' && !loadErr && ['reports', 'shipping'].some(k => me.pages?.includes(k) && !onPage(k))) syncEv(evFrom()).catch(() => {});   // ready before the page is opened
   }
   busy = false; if (!me) want = null;
@@ -1708,9 +1967,9 @@ async function loadTickets() {
     sb.from('ticket_notes').select('id,ticket_id,at,by_user,note').order('id', { ascending: false }).limit(1000), sb.from('ticket_people').select('name').order('name'), sb.from('ticket_alerts').select('ticket_id').is('read_at', null).limit(1000)]).catch(e => [{ error: e }]);
   if (me?.email !== who) return;
   tkErr = got.find(x => x.error)?.error.message || null;
-  if (!tkErr) TK = { list: [...new Map([...got[0].data, ...got[1].data].map(t => [t.id, t])).values()], notes: got[2].data.reverse(), people: got[3].data.map(p => p.name), unread: new Set(got[4].data.map(a => a.ticket_id)) };
+  if (!tkErr) TK = { list: [...new Map([...got[0].data, ...got[1].data].map(t => [t.id, t])).values()].filter(t => !S.as || !D || D.byId[t.order_id]), notes: got[2].data.reverse(), people: got[3].data.map(p => p.name), unread: new Set(got[4].data.map(a => a.ticket_id)) };
   badge();
-  if (D && (onPage('tickets') || onPage('order') || onPage('teams'))) redraw();
+  if (D && (onPage('tickets') || onPage('order') || onPage('teams'))) redraw(); else if ($('#dw')) drawDrawer();
 }
 function badge() {   // how many tickets have something new for this person
   const n = TK?.unread.size || 0; $$('.nav[data-r=tickets]').forEach(a => { a.querySelector('.nb')?.remove(); if (n) a.insertAdjacentHTML('beforeend', `<b class="nb">${n}<span class="sr"> new</span></b>`); });
@@ -1754,7 +2013,7 @@ async function boot(session) {
   if (!session) return loginView();
   const email = session.user.email; if (booting === email) return; booting = email;
   const asked = Promise.all([sb.rpc('is_dashboard_user'), sb.rpc('hub_me')]);
-  const begin = m => { me = m; shell(); route(); if (!started) { started = true; window.addEventListener('hashchange', route); live(); } loadTickets(); initPush(); };
+  const begin = m => { me = me0 = m; S.as = null; shell(); loadRoles(); route(); if (!started) { started = true; window.addEventListener('hashchange', route); live(); } loadTickets(); initPush(); };
   const [copy, ev] = await Promise.all([readCopy(email), copyDb('readonly', x => x.get('ev')).catch(() => null)]);
   if (copy) { EV = ev?.email === email ? ev : null; me = copy.me; RAW = copy.raw; build(copy.at); begin(copy.me); refresh(); }
   const [{ data: ok, error }, { data: mine, error: e2 }] = await asked;
@@ -1766,7 +2025,7 @@ async function boot(session) {
   EV = null; begin(now); if (!copy) refresh(true);
 }
 sb.auth.onAuthStateChange((ev, session) => {
-  if (ev === 'SIGNED_OUT') { booting = me = D = RAW = EV = TK = null; S.nt = null; S.note = {}; S.oc = {}; dropCopy(); return loginView('Signed out.'); }
+  if (ev === 'SIGNED_OUT') { booting = me = D = RAW = EV = TK = null; S.nt = null; S.note = {}; S.oc = {}; S.as = me0 = ROLES = S.o = S.mv = null; $$('dialog.dw').forEach(d => d.remove()); dropCopy(); return loginView('Signed out.'); }
   if (ev === 'INITIAL_SESSION' || ev === 'SIGNED_IN') setTimeout(() => boot(session), 0);
 });
 </script>
