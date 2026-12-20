@@ -204,10 +204,10 @@ h1,h2{text-wrap:balance}
 .lanes{display:flex;gap:2px;background:var(--p);border:1px solid var(--line);border-radius:14px;padding:4px;box-shadow:var(--shadow);overflow-x:auto;scrollbar-width:none}.lanes button{flex:1 1 auto;border:0;background:none;border-radius:10px;padding:9px 12px;min-height:38px;cursor:pointer;white-space:nowrap;transition:background-color .15s,color .15s}.lanes button:hover{background:var(--p2)}.lanes b{display:inline-block;margin-left:7px;color:var(--mut);font-weight:600}.lanes .on,.lanes .on:hover{background:var(--orf);color:var(--onor);font-weight:600}.lanes .on b{color:inherit}.lanes button:focus-visible{outline-offset:-2px}
 .why{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;min-height:36px;margin:8px 0;font-size:13.5px}.wy{border:0;background:none;border-radius:99px;padding:6px 10px;color:var(--mut);cursor:pointer}.wy b{color:var(--ink);margin-right:5px}.wy:hover{background:var(--p)}.wy[aria-pressed=true]{background:var(--tint);color:var(--ink);box-shadow:inset 0 0 0 1px var(--orf)}.wy.old{margin-left:auto;font-weight:600}.why .cnt{margin-left:auto;color:var(--mut);padding:6px 4px}
 .chip{display:inline-flex;align-items:center;gap:8px;background:var(--tint);border:1px solid var(--orf);border-radius:99px;padding:5px 10px 5px 12px;font-size:13px;cursor:pointer}.chip svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}.chip.in{animation:grow .18s cubic-bezier(.22,1,.36,1)}@keyframes grow{from{opacity:0;transform:scale(.8)}}
-.mt td{height:60px}.mt td small,.go small,.gi small{display:block;font-size:12.5px;font-weight:400;color:var(--mut);margin-top:2px;overflow:hidden;text-overflow:ellipsis}.mt td small[dir]{text-align:left}.mt .olink{font-size:14.5px}.mt .jm{width:136px;margin:0 0 6px}.mt .grp td{height:40px;background:var(--p2);font-size:13px;font-weight:600}.grp span{font-weight:400;color:var(--mut);margin-left:8px}
-.go{display:block;width:100%;max-width:230px;border:1px solid var(--line);background:var(--p);border-radius:12px;padding:5px 12px;min-height:44px;text-align:left;font-weight:600;font-size:13.5px;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:border-color .15s}.go:hover{border-color:var(--or)}.mt .go:focus-visible{outline-offset:-2px}.gi{padding-left:13px;overflow:hidden;text-overflow:ellipsis}
+.mt td{height:60px}.mt td small,.nxb small,.gi small{display:block;font-size:12.5px;font-weight:400;color:var(--mut);margin-top:2px;overflow:hidden;text-overflow:ellipsis}.mt td small[dir]{text-align:left}.mt .olink{font-size:14.5px}.mt .jm{width:136px;margin:0 0 6px}.mt .grp td{height:40px;background:var(--p2);font-size:13px;font-weight:600}.grp span{font-weight:400;color:var(--mut);margin-left:8px}
+.nxb{display:block;width:100%;max-width:230px;border:1px solid var(--line);background:var(--p);border-radius:12px;padding:5px 12px;min-height:44px;text-align:left;font-weight:600;font-size:13.5px;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:border-color .15s}.nxb:hover{border-color:var(--or)}.mt .nxb:focus-visible{outline-offset:-2px}.gi{padding-left:13px;overflow:hidden;text-overflow:ellipsis}
 dialog.dw{position:fixed;inset:0 0 0 auto;margin:0;width:620px;max-width:100vw;height:100dvh;max-height:none;border:0;padding:0;background:var(--bg);color:var(--ink);border-radius:22px 0 0 22px;box-shadow:var(--lift);overflow:hidden;animation:dwin .2s cubic-bezier(.22,1,.36,1)}dialog.dw::backdrop{background:var(--dim);animation:dim .2s ease-out}dialog.dw.out{transform:translateX(100%);transition:transform .18s ease-in}dialog.dw.out::backdrop{opacity:0;transition:opacity .18s ease-in}@keyframes dwin{from{transform:translateX(100%)}}@keyframes dim{from{opacity:0}}
-.dwi{height:100%;display:flex;flex-direction:column}.dh{padding:16px 24px 14px;background:var(--p);border-bottom:1px solid var(--line)}.dl{display:flex;gap:6px;align-items:center}.dl>:first-child{margin-right:auto}.dh h2{margin:12px 0 0;font-size:22px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;overflow-wrap:anywhere}.dh h2 span[dir]{font-weight:500}.dl h2{margin:0 auto 0 0}.dh p{margin:6px 0 0;color:var(--mut)}
+.dwi{height:100%;display:flex;flex-direction:column}.dh{padding:16px 24px 14px;background:var(--p);border-bottom:1px solid var(--line)}.dl{display:flex;gap:6px;align-items:center}.dl>:first-child{margin-right:auto}.dh h2{margin:12px 0 0;font-size:22px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;overflow-wrap:anywhere}.dl h2{margin:0 auto 0 0}.dh p{margin:6px 0 0;color:var(--mut)}
 .ib{width:38px;height:38px;flex:none;border-radius:99px;border:1px solid var(--line);background:var(--p);display:grid;place-items:center;cursor:pointer;padding:0;transition:border-color .15s}.ib:hover{border-color:var(--or)}.ib:disabled,.ib:disabled:hover{background:var(--p2);color:var(--dis);cursor:default;border-color:var(--line)}.ib svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .db{flex:1;min-height:0;overflow-y:auto;padding:14px;overscroll-behavior:contain}.db .panel{margin-bottom:12px;padding:16px 20px}.db h3,.db .panel h2{margin:0 0 10px;font-size:14px;font-weight:700;text-transform:none;letter-spacing:0}.db .sub{margin-bottom:4px}.nx{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}.nx b{font-size:16px}.nx p{margin:3px 0 0;color:var(--mut)}.rw{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.rw:first-of-type{border:0;padding-top:0}.rw .mut{text-align:right}
 .ft{background:var(--p);border-top:1px solid var(--line);padding:14px 24px;display:flex;justify-content:space-between;gap:10px;align-items:center}.ft .btn{min-height:42px;padding-inline:20px}
@@ -232,9 +232,11 @@ dialog.dw{position:fixed;inset:0 0 0 auto;margin:0;width:620px;max-width:100vw;h
 .flds.two{grid-template-columns:repeat(2,minmax(0,1fr))}.flds.three{grid-template-columns:repeat(3,minmax(0,1fr))}.flds+.flds{margin-top:12px}.db .flds select{height:44px;font-size:16px}.flds [aria-invalid=true]{border-color:var(--late)}.flds :disabled{color:var(--mut);background:var(--p2)}.stp .chk{margin:14px 0 4px}.bkn{margin-bottom:14px}.stp p{margin:10px 0}.warnbar.soon{background:var(--soonb);color:var(--soon-t);font-weight:500}
 .dys{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}.dys button{display:grid;gap:3px;justify-items:center;padding:10px 2px;border:1px solid var(--line);border-radius:14px;background:var(--p);cursor:pointer;font-size:13px;transition:border-color .15s}.dys button:hover{border-color:var(--or)}.dys b{font-size:17px}.dys small{color:var(--mut);font-size:12.5px}.dys [aria-pressed=true]{background:var(--tint);border-color:var(--orf)}
 .cmg{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-top:8px;padding:10px 16px;background:var(--p);border:1px solid var(--line);border-radius:14px}.cmg small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}.cmg.bad small{color:var(--late-t)}[data-theme=dark] .cmg.bad small{color:var(--late)}
+.cn{margin:4px 0 0!important;font-size:15px;color:var(--ink)!important;text-align:left}.code+span[dir],.olink+span[dir]{display:block;font-size:12.5px;font-weight:400;color:var(--mut);text-align:left;overflow:hidden;text-overflow:ellipsis}
+.dts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0;padding:12px 16px;background:var(--p2);border-radius:14px}.dts div{min-width:0}.dts dt{font-size:12.5px;color:var(--mut)}.dts dd{margin:2px 0 0;font-size:16px;font-weight:700}.dts small{display:block;font-size:12.5px;font-weight:400;color:var(--mut)}.db .dts{margin:8px 0 16px}
 @media(max-width:760px){.find:has(#no-new:not([hidden])){flex-wrap:wrap}.find:has(#no-new:not([hidden])) .sx{flex:1 1 100%}.find:has(#no-new:not([hidden]))>.btn{flex:1;justify-content:center}.pc label.ck{display:inline-grid;width:40px;min-height:44px;height:auto;margin:-10px 0 -10px -10px;vertical-align:middle}.bb{bottom:88px;margin:-120px 8px 8px;padding:10px 12px}.mt.on{padding-bottom:130px}.bb .btn{min-height:44px;flex:1;padding-inline:10px;white-space:nowrap}.bb .acts2{width:100%}.bb>b{margin:0 auto 0 4px}.ft .acts2 .btn{min-height:44px}.flds.two{grid-template-columns:minmax(0,1fr)}.dys{grid-template-columns:repeat(4,minmax(0,1fr))}body:has(.bb:not([hidden])) #warn{bottom:196px}.stp>b{flex:none;max-width:60%}.ft .acts2 .btn{padding-inline:16px}.lnk.sa{min-height:40px}.cmg .btn{min-height:44px}}
 @media(max-width:760px){.cmenu{display:none}.sx .search{font-size:16px}.lanes button{min-height:44px;flex:none}.why{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:6px 0}.why>*{flex:none;white-space:nowrap}.wy,.chip{min-height:40px}.why .cnt,.wy.old{margin-left:0}
- .mt td.card{height:142px}.pc>:nth-child(2){justify-self:end}.db .kv a{display:inline-block;padding:11px 0}.mt .grp td{height:40px;display:table-cell}.mt tbody .grp td:first-child{position:static}.pc .go{grid-column:1/-1;max-width:none;justify-self:stretch;white-space:nowrap}.pc .gi{grid-column:1/-1;justify-self:start!important;min-height:44px}.pc .jm{width:100%}.mt .card small{margin-top:1px}
+ .mt td.card{height:160px}.pc>:nth-child(2){text-align:right}.pc label.ck~span[dir]{margin-left:32px}.pc>:nth-child(2){justify-self:end}.db .kv a{display:inline-block;padding:11px 0}.mt .grp td{height:40px;display:table-cell}.mt tbody .grp td:first-child{position:static}.pc .nxb{grid-column:1/-1;max-width:none;justify-self:stretch;white-space:nowrap}.pc .gi{grid-column:1/-1;justify-self:start!important;min-height:44px}.pc .jm{width:100%}.mt .card small{margin-top:1px}
  dialog.dw{width:100%;height:calc(100dvh - 28px);inset:28px 0 0 0;border-radius:22px 22px 0 0}@keyframes dwin{from{transform:translateY(100%)}}dialog.dw.out{transform:translateY(100%)}.dh{padding:12px 16px}.db{padding:12px}.db .panel{padding:14px 16px}.ib,.ask .btn,.ft .btn,.nx .btn{min-height:44px}.ib{width:44px;height:44px}.sg button,.op,.db select,.jf .lnk,.dl .lnk{min-height:44px}.nx .acts2{width:100%}.nx .btn{flex:1}.why2 input,.db select{font-size:16px;height:44px}.ask .acts2{flex:1 1 100%}.ask .btn{flex:1}
  .jr.j7{grid-template-columns:minmax(0,1fr)}.jr.j7 .sb{flex-direction:row;flex-wrap:wrap;gap:0 12px;align-items:baseline;align-content:flex-start;min-height:44px;padding:0 0 8px 34px}.db .jr .sb{font-size:13px;padding-right:0}.jr.j7 .sb b{margin-right:auto}.jr li.fill:before{animation-name:filly}@keyframes filly{from{background-size:100% 0}}.ft{padding:12px 16px calc(12px + env(safe-area-inset-bottom))}.asb .btn{min-height:44px}.vas{height:44px;font-size:16px}.top .vas{display:none}}
 </style>
@@ -389,6 +391,7 @@ function build(copyAt) {
     o.lane = laneOf(o); o.waited = waited(o); o.why = whyOf(o);
   });
   D = { orders, units, back: new Set(orders.filter(o => o.main_status === 'Returned' && o.customer_id).map(o => o.customer_id)), designers: RAW.designers, mainAt, link, batches: RAW.batches, limits: RAW.limits, limit: Object.fromEntries(RAW.limits.map(x => [x.stage, x.days])), today, at: new Date(copyAt || Date.now()), old: !!copyAt, byId: Object.fromEntries(orders.map(o => [o.id, o])) };
+  const per = {}; orders.forEach(o => { if (o.delivered_on) per[o.delivered_on] = (per[o.delivered_on] || 0) + 1; }); D.bulk = new Set(Object.keys(per).filter(d => per[d] > 100));   // dates typed in later, in one go: delivered by then, the exact day is not known
   clearTimeout(linkT); if (!copyAt && canEdit() && [...(link.open || []), ...(link.new || [])].some(x => x.state !== 'refused')) linkT = setTimeout(() => refresh(false, []), 6e4);   // whether it reached Main
 }
 let linkT = null;
@@ -566,6 +569,13 @@ const meter = o => { const n = stepOf(o.main_status); return n < 0 ? '' : `<span
 const dash = '<span class="mut">—</span>', mon = d => `${MON[Number(d.slice(5, 7)) - 1]} ${d.slice(0, 4)}`;
 const nearDay = o => o.left < 0 ? -o.left + 'd late' : o.left === 0 ? 'Today' : o.left < 7 ? `${DOW[pd(o.due_date).getUTCDay()]} ${pd(o.due_date).getUTCDate()}` : fd(o.due_date);
 const promised = o => !o.due_date ? dash : !o.open ? fd(o.due_date) : o.on_hold ? '<span class="tag">On hold</span>' : `<span class="tag ${o.left < 0 ? 'late' : o.left <= 3 ? 'soon' : ''}">${nearDay(o)}</span>`;
+const arrived = o => o.delivered_on ? (D.bulk.has(o.delivered_on) ? 'by ' : '') + fd(o.delivered_on) : '';
+const dueCell = o => promised(o) + (o.delivered_on || o.main_status === 'Delivered' ? `<small>Delivered${o.delivered_on ? ' ' + arrived(o) : ', no date'}</small>` : '');
+function dateStrip(o) {
+  const n = o.delivered_on && o.due_date && !D.bulk.has(o.delivered_on) ? dd(o.delivered_on, o.due_date) : null, long = d => `${DOW[pd(d).getUTCDay()]} ${fd(d)}`;
+  const got = o.delivered_on ? [D.bulk.has(o.delivered_on) ? 'By ' + fd(o.delivered_on) : long(o.delivered_on), D.bulk.has(o.delivered_on) ? 'exact day not recorded' : n == null ? '' : n > 0 ? `<b class="err">${days(n)} late</b>` : n < 0 ? days(-n) + ' early' : 'on the promised day'] : o.main_status === 'Delivered' ? ['Yes', 'day not recorded'] : [o.main_status === 'Canceled' ? 'Canceled' : 'Not yet', ''];
+  return `<dl class="dts">${[['Ordered', o.order_date ? long(o.order_date) : 'No date', ''], ['Promised', o.due_date ? long(o.due_date) : 'No date yet', ''], ['Delivered', ...got]].map(([k, v, t]) => `<div><dt>${k}</dt><dd>${v}${t ? `<small>${t}</small>` : ''}</dd></div>`).join('')}</dl>`;
+}
 const books = o => o.units.length ? `${o.units.length} × ${esc(o.sizes.join(', ') || '?')} ${esc(o.covers.map(c => c.replace('cover', '')).join(' + ').toLowerCase())}` : dash;
 const orDash = v => esc(v) || dash;
 
@@ -596,25 +606,25 @@ function nextStep(o) {
   if (o.main_status === 'Ship Today') return { t: 'Ship today', w: boxy, a: mv(5, 'Shipped') };
   return { t: seesMoney() && o.owed > 0 ? `Collect ${money(o.remaining)} on delivery` : 'On its way', w: 'Boxy' };
 }
-const nextCell = o => { const n = nextStep(o); return !n.t ? dash : n.a ? `<button type="button" class="go" data-next="${esc(o.id)}">${esc(n.t)}<small>${esc(n.w)}</small></button>` : `<div class="gi">${esc(n.t)}<small>${esc(n.w)}</small></div>`; };
+const nextCell = o => { const n = nextStep(o); return !n.t ? dash : n.a ? `<button type="button" class="nxb" data-next="${esc(o.id)}">${esc(n.t)}<small>${esc(n.w)}</small></button>` : `<div class="gi">${esc(n.t)}<small>${esc(n.w)}</small></div>`; };
 const statusWord = o => esc([o.main_status || 'No status', stepOf(o.main_status) === 2 && o.design_statuses && o.design_statuses !== 'Designing' ? String(o.design_statuses).toLowerCase() : ''].filter(Boolean).join(', '));
 
 // key, heading, width, value to sort by, cell, who sees it, number column. The first seven are always there, the others are added in "Columns".
 const COLS = [
-  ['id', 'Order', 168, o => o.num, o => `<a class="olink" href="#/order/${encodeURIComponent(o.id)}">${esc(o.id)}</a><small dir="auto">${esc(o.customer_name || '')}</small>`],
-  ['status', 'Journey', 170, o => stepOf(o.main_status), o => `${meter(o)}<span class="w">${statusWord(o)}</span>`],
-  ['due', 'Promised', 98, o => o.due_date, promised],
-  ['next', 'Next step', 236, o => nextStep(o).t, nextCell],
-  ['designer', 'Designer', 108, o => o.designers[0], o => o.designers.length ? esc(o.designers.join(', ')) : o.open ? '<span class="mut">Nobody yet</span>' : dash],
-  ['books', 'Books', 132, o => o.units.length, books],
-  ['owed', 'Remaining', 100, o => o.owed, o => o.owed ? money(o.remaining) : dash, () => seesMoney(), 'n'],
+  ['id', 'Order', 146, o => o.num, o => `<a class="olink" href="#/order/${encodeURIComponent(o.id)}">${esc(o.id)}</a><small dir="auto">${esc(o.customer_name || '')}</small>`],
+  ['status', 'Journey', 168, o => stepOf(o.main_status), o => `${meter(o)}<span class="w">${statusWord(o)}</span>`],
+  ['due', 'Promised', 126, o => o.due_date, dueCell],
+  ['next', 'Next step', 228, o => nextStep(o).t, nextCell],
+  ['designer', 'Designer', 102, o => o.designers[0], o => o.designers.length ? esc(o.designers.join(', ')) : o.open ? '<span class="mut">Nobody yet</span>' : dash],
+  ['books', 'Books', 116, o => o.units.length, books],
+  ['owed', 'Remaining', 94, o => o.owed, o => o.owed ? money(o.remaining) : dash, () => seesMoney(), 'n'],
   ['ordered', 'Ordered', 96, o => o.order_date, o => fd(o.order_date)],
   ['ups', 'Upsells', 178, o => o.ups.length || null, o => orDash(o.ups.join(', '))],
   ['batch', 'Batch', 108, o => o.batches[0], o => orDash(o.batches.join(', '))],
   ['gov', 'Governorate', 124, o => o.governorate, o => `<span dir="auto">${orDash(o.governorate)}</span>`],
   ['phone', 'Phone', 136, o => o.tel, o => orDash(o.phone), () => seesContacts()],
   ['boxy', 'Boxy', 160, o => o.boxy_id, o => orDash(o.boxy_id)],
-  ['delivered', 'Delivered', 104, o => o.delivered_on, o => o.delivered_on ? fd(o.delivered_on) : dash],
+  ['delivered', 'Delivered', 104, o => o.delivered_on, o => arrived(o) || dash],
   ['total', 'Total', 100, o => toNum(o.total_price), o => money(o.total_price), () => seesMoney(), 'n'],
   ['down', 'Down payment', 124, o => toNum(o.down_payment), o => money(o.down_payment) || dash, () => seesMoney(), 'n'],
   ['final', 'Final payment', 124, o => toNum(o.final_payment), o => money(o.final_payment) || dash, () => seesMoney(), 'n']];
@@ -638,7 +648,7 @@ const FACETS = [
   ['cu', 'Customer', 'Customer', o => [o.is_repeat && 'Repeat', o.customer_id && D.back.has(o.customer_id) && 'Returned before'].filter(Boolean)],
   ['ow', 'Money', 'Money', o => o.owed > 0 && !dead(o) ? ['Still to collect'] : [], null, null, () => seesMoney()]];
 const facets = () => FACETS.filter(f => !f[6] || f[6]()), chosen = k => S.o[k] ? S.o[k].split('|') : [], sayF = (f, v) => f[5] ? f[5](v) : v;
-const ROWH = () => S.phone ? 142 : 60, GRPH = 40;
+const ROWH = () => S.phone ? 160 : 60, GRPH = 40;
 const ordersHash = open => { const p = new URLSearchParams(Object.entries(S.o).filter(([k, v]) => v && k !== 'o' && !(k === 'v' && v === 'attention'))); if (open) p.set('o', open); return '#/orders' + (String(p) ? '?' + p : ''); };
 const moves = () => !matchMedia('(prefers-reduced-motion:reduce)').matches;
 const X = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
@@ -751,7 +761,7 @@ function drawRows() {   // only the rows near the screen exist, so thousands of 
   const a = Math.max(0, first - 12), b = Math.min(n, end + 12), cs = cols(), can = canPick(), ck = can && !S.phone, keep = document.activeElement?.closest?.('#mt tr.o')?.dataset.id, sub = document.activeElement?.type === 'checkbox' ? '.ck input' : 'a', here = S.o.o || S.lastOrder;
   const gap = k => k > 0 ? `<tr class="gap" aria-hidden="true"><td colspan="${cs.length + ck}" style="height:${k}px"></td></tr>` : '';
   tb.innerHTML = gap(it[a]?.y) + it.slice(a, b).map((r, i) => r.g ? `<tr class="grp" aria-rowindex="${a + i + 2}"><td colspan="${cs.length + ck}">${r.g[1]}, ${r.n}<span>${r.g[2]}</span></td></tr>` : (o => `<tr class="o${o.id === here ? ' seen' : ''}${S.sel.has(o.id) ? ' sel' : ''}" data-id="${esc(o.id)}" aria-rowindex="${a + i + 2}">${S.phone
-    ? `<td class="card"><div class="pc"><span>${can ? box(o) : ''}<a class="olink" href="#/order/${encodeURIComponent(o.id)}">${esc(o.id)}</a> <span dir="auto">${esc(o.customer_name || '')}</span></span><span>${o.open ? promised(o) : `<span class="mut">${fd(o.delivered_on || o.order_date)}</span>`}</span>${meter(o)}<span class="mut">${statusWord(o)}</span><span class="mut">${books(o)}</span>${nextCell(o)}</div></td>`
+    ? `<td class="card"><div class="pc"><span>${can ? box(o) : ''}<a class="olink" href="#/order/${encodeURIComponent(o.id)}">${esc(o.id)}</a> <span dir="auto">${esc(o.customer_name || '')}</span></span><span>${o.open ? promised(o) : dueCell(o)}</span>${meter(o)}<span class="mut">${statusWord(o)}</span><span class="mut">${books(o)}</span>${nextStep(o).t ? nextCell(o) : ''}</div></td>`
     : (ck ? `<td class="ck">${box(o)}</td>` : '') + cs.map(c => `<td class="c-${c[0]}${c[6] ? ' n' : ''}">${c[4](o)}</td>`).join('')}</tr>`)(r.o)).join('') + gap(b < n ? S.tall - it[b].y : 0);
   S.win = [a, b];
   if (keep) tb.querySelector(`tr[data-id="${CSS.escape(keep)}"] ${sub}`)?.focus({ preventScroll: true });
@@ -840,8 +850,8 @@ function drawDrawer() {
     if (n.a && n.a.to != null && !n.a.design && !(S.mv?.order === id)) acts.push(`<button type="button" class="btn pri" id="dw-do">${n.a.step === 'stop' ? 'Decide' : 'Move it'}</button>`);   // a design step has its button in the Design panel just below
     if (n.a?.pick) acts.push(`<button type="button" class="btn pri" id="dw-pk">${{ designer: 'Choose a designer', batch: 'Choose a batch', deposit: 'Write the amount' }[n.a.pick]}</button>`, ...(n.a.pick === 'deposit' ? ['<button type="button" class="btn" id="dw-skip">Start without it</button>'] : []));
     else if (/customer/i.test(n.t + n.w) || n.a && n.a.to == null) { if (tg(c.telegram_user)) acts.push(`<a class="btn${acts.length ? '' : ' pri'}" href="${tg(c.telegram_user)}" target="_blank" rel="noopener">Message on Telegram</a>`); if (c.phone) acts.push(`<a class="btn" href="tel:${esc(c.phone)}">Call</a>`); }
-    $('.dwi', d).innerHTML = head(`<h2>${esc(id)} <span dir="auto">${esc(o.customer_name || '')}</span>${o.due_date && o.open ? promised(o) : ''}${tk ? `<span class="tag soon">${tk === 1 ? 'Open ticket' : tk + ' open tickets'}</span>` : ''}</h2><p>${[esc(o.governorate || ''), books(o), o.is_repeat && 'repeat customer', o.b2b_client && esc(o.b2b_client)].filter(x => x && x !== dash).join(', ')}</p>`)
-      + `<div class="db"><section class="panel"><h3>Journey</h3>${journey(o, evs, !!got, true)}</section>
+    $('.dwi', d).innerHTML = head(`<h2>${esc(id)}${o.due_date && o.open ? promised(o) : ''}${tk ? `<span class="tag soon">${tk === 1 ? 'Open ticket' : tk + ' open tickets'}</span>` : ''}</h2><p class="cn" dir="auto">${esc(o.customer_name || 'No name')}</p><p>${[esc(o.governorate || ''), books(o), o.is_repeat && 'repeat customer', o.b2b_client && esc(o.b2b_client)].filter(x => x && x !== dash).join(', ')}</p>`)
+      + `<div class="db"><section class="panel"><h3>Journey</h3>${dateStrip(o)}${journey(o, evs, !!got, true)}</section>
         ${n.t ? `<section class="panel nx"><div><b>${esc(n.t)}</b><p>${esc(n.w)}</p></div>${acts.length ? `<div class="acts2">${acts.join('')}</div>` : ''}</section>` : ''}
         ${designPanel(o, evs, {}, !!got)}
         <section class="panel"><h3>Books</h3>${o.units.length ? o.units.map(u => `<div class="rw"><span><b>${esc(u.id)}</b> ${esc([u.size, u.cover_type, u.pages && u.pages + ' pages'].filter(Boolean).join(', '))}</span><span class="mut">${esc([o.units.length > 1 && u.main_status, u.batch_id, u.designer].filter(Boolean).join(', '))}</span></div>`).join('') : '<p class="msg">No books recorded.</p>'}${up.lines.map(l => `<div class="rw"><span>${esc(l.items)}</span><span class="mut">${seesMoney() && l.price ? esc(l.price) + ' IQD' : 'Upsell'}</span></div>`).join('')}</section>
@@ -879,7 +889,7 @@ function journey(o, evs, loaded, small) {
   const far = at >= 0 ? at : Math.max(o.clock_start ? 2 : 0, o.batches.length ? 3 : 0, o.delivered_on ? 6 : 0, ...evs.filter(e => e.what === 'Status').flatMap(e => [stepOf(e.from_value), stepOf(e.to_value)]));
   const printer = [...new Set(units.map(u => u.printer).filter(Boolean))].join(', ');
   const info = [[fd(o.order_date)], [when(/photo received/i), at === 0 ? 'Waiting for the photos' : ''], [when(/^designing/i) || (o.clock_start ? fd(o.clock_start) : ''), o.designers.join(', '), at === 2 ? o.design_statuses : ''], [when(/^sent to/i), o.batches.join(', ') || printer], [when(/^printed/i)],
-    [when(/ship|delivery/i), at === 5 ? o.main_status : '', o.boxy_status ? 'Boxy: ' + o.boxy_status : ''], [o.delivered_on ? fd(o.delivered_on) : when(/^delivered/i), o.door > 0 && !small ? `${o.door} days from Designing` : '']];
+    [when(/ship|delivery/i), at === 5 ? o.main_status : '', o.boxy_status ? 'Boxy: ' + o.boxy_status : ''], [o.delivered_on ? arrived(o) : when(/^delivered/i), o.door > 0 && !small ? `${o.door} days from Designing` : '']];
   const can = canEdit() && D.link.alive && units.length > 0, busy = pend.some(p => p.order === o.id && !p.design), m = S.mv?.kind === 'order' && S.mv.order === o.id ? S.mv : null, next = at >= 0 && at < 6 ? at + 1 : -1;
   const mine = canEdit() || canAssign() ? D.link.open.filter(x => x.order_id === o.id) : [], bad = mine.filter(x => x.state === 'refused').pop(), wait = mine.some(x => x.state === 'waiting');
   const said = !canEdit() || !units.length ? '' : !D.link.alive ? "Paused: the link with Main isn't running, so change the status in Main for now." : wait ? 'Saved. It reaches Main within about 5 minutes.' : bad ? `<span class="err">${bad.field === 'deposit' ? 'The down payment' : `The change to ${esc(bad.to || 'nobody')}`} wasn't kept. ${esc(bad.note)}</span>` : '';
@@ -975,9 +985,9 @@ function drawOrder(o, got) {
   const up = readUpsells(seesMoney() && o.upsells ? o.upsells : o.upsell_items), others = o.customer_id ? D.orders.filter(r => r.customer_id === o.customer_id && r.id !== id).sort((a, b) => a.num - b.num) : [];
   const shown = S.allEv ? evs : evs.slice(0, 12);
   $('#page').innerHTML = `<div id="op"><div class="onav"><a class="back" href="${esc(back)}">Back to ${S.back === 'finance' ? 'finance' : DRAFTS[S.back] ? DRAFTS[S.back].replace(/^[A-Z](?!oxy)/, c => c.toLowerCase()) : S.back === 'tickets' ? 'tickets' : fromT ? (me.scope === 'own' ? 'my designs' : me.scope === 'team' ? 'my team' : 'teams') : 'orders'}</a><span class="mut">${(i + 1).toLocaleString('en')} of ${list.length.toLocaleString('en')}</span>${go(list[i - 1], 'Previous:')}${go(list[i + 1], 'Next:')}${isOwner() ? `<a class="btn" href="#/intake/${esc(id)}">Edit order (draft)</a>` : ''}</div>
-  <div class="panel"><div class="op-top" style="margin:0"><div><h2 style="text-transform:none;letter-spacing:0">${esc(o.id)} <span dir="auto" style="font-weight:500">${esc(o.customer_name || '')}</span></h2>
+  <div class="panel"><div class="op-top" style="margin:0"><div><h2 style="text-transform:none;letter-spacing:0">${esc(o.id)}</h2><p class="cn" dir="auto">${esc(o.customer_name || 'No name')}</p>
     <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">${st(o.main_status)}${o.on_hold ? '<span class="tag">Waiting on customer</span>' : ''}${o.left != null && o.open ? `<span class="tag ${o.left < 0 ? 'late' : o.left <= 3 ? 'soon' : 'ok'}">${o.left < 0 ? -o.left + ' days late' : o.left === 0 ? 'Due today' : 'Due ' + fd(o.due_date)}</span>` : ''}${o.age != null && o.open && me.scope !== 'own' ? `<span class="tag ${o.age > TARGET ? 'late' : ''}">Day ${o.age} of ${TARGET}</span>` : ''}${o.ups.map(u => `<span class="tag">${esc(u)}</span>`).join('')}${o.is_repeat ? '<span class="tag">Repeat customer</span>' : ''}</div></div></div>
-    ${solo ? '' : journey(o, evs, !!got)}</div>
+    ${dateStrip(o)}${solo ? '' : journey(o, evs, !!got)}</div>
   ${designPanel(o, evs, c, !!got)}${ticketPanel(o)}<div class="op-grid"><div>
     ${solo ? '' : `<div class="panel"><h2>Books</h2><p class="sub">${units.length} ${units.length === 1 ? 'book' : 'books'} in this order.</p><div class="uwrap"><table class="utable ut2"><tr><th>Book</th><th>Size</th><th>Pages</th><th>Cover</th><th>Status</th><th>Design</th><th>Designer</th><th>Stage</th><th>Batch</th></tr>
       ${units.map(u => { const note = [u.file_name && u.main_status !== 'Designing' && 'File: ' + u.file_name, more[u.id]?.drive_folder && 'Folder: ' + more[u.id].drive_folder, more[u.id]?.assigned_at && 'Assigned ' + ft(more[u.id].assigned_at)].filter(Boolean); return `<tr${note.length ? ' class="wf"' : ''}><td><b>${esc(u.id)}</b></td><td>${esc(u.size)}</td><td>${esc(u.pages)}</td><td>${esc(u.cover_type)}</td><td>${st(u.main_status)}</td><td>${orDash(u.design_status)}</td><td>${orDash(u.designer)}</td>
@@ -988,7 +998,7 @@ function drawOrder(o, got) {
     <div class="panel"><h2>Customer</h2>${kv({ Name: esc(c.name || o.customer_name || ''), Phone: c.phone ? `<a class="olink" href="tel:${esc(c.phone)}">${esc(c.phone)}</a>` : '', 'Phone 2': esc(cx['Phone 2'] || ''), Telegram: tg(c.telegram_user) ? `<a class="olink" href="${tg(c.telegram_user)}" target="_blank" rel="noopener">${esc(c.telegram_user)}</a>` : esc(c.telegram_user || ''), Instagram: esc(cx['Instagram'] || ''), Governorate: esc(cx['Governorate'] || o.governorate || ''), Address: esc(cx['Address'] || ''), Client: esc(o.b2b_client || '') })}
       ${others.length ? `<p class="sub" style="margin:16px 0 0">Other orders from this customer</p><div class="olist">${others.map(r => `<a class="tag" href="#/order/${encodeURIComponent(r.id)}">${esc(r.id)}, ${esc(r.main_status)}</a>`).join('')}</div>` : ''}</div>
     ${seesMoney() ? `<div class="panel"><h2>Money (IQD)</h2>${kv({ Total: money(o.total_price), 'Down payment': money(o.down_payment), 'Final payment': money(o.final_payment), Remaining: `<b>${money(o.remaining)}</b>`, 'Collected by Boxy': esc(m.collected || ''), 'Production cost': esc(m.cost || ''), Promotion: esc(m.promotion || '') })}</div>` : ''}
-    ${me.scope === 'own' ? '' : `<div class="panel"><h2>Delivery</h2>${kv({ 'Boxy code': esc(o.boxy_id || ''), 'Boxy status': esc(o.boxy_status || ''), 'Sent to Boxy': day(x['Sent to Boxy']), Delivered: o.delivered_on ? fd(o.delivered_on) : '', 'Date comes from': esc(x['Delivered On Source'] || '') })}</div>`}
+    ${me.scope === 'own' ? '' : `<div class="panel"><h2>Delivery</h2>${kv({ 'Boxy code': esc(o.boxy_id || ''), 'Boxy status': esc(o.boxy_status || ''), 'Sent to Boxy': day(x['Sent to Boxy']), Delivered: arrived(o), 'Date comes from': esc(x['Delivered On Source'] || '') })}</div>`}
     <div class="panel"><h2>Dates and links</h2>${kv({ Ordered: fd(o.order_date), 'Clock started': o.clock_start ? fd(o.clock_start) : '', Promised: o.due_date ? fd(o.due_date) : '', 'Planned delivery': o.planned_delivery ? fd(o.planned_delivery) : '', Source: links(x['Source']), 'Linked orders': links(x['Linked Orders']), 'Original order': links(x['Original Order']) })}</div>
   </div></div></div>`;
   wireOrder($('#page'), o);
@@ -1132,17 +1142,10 @@ function openNew() {
   sheet('nd', 'New order', shutNew); drawNew(); ($('#no-q') || $('#nd [name]') || $('#no-x')).focus();
 }
 const shutNew = () => shut('nd', false, '#no-new');
-// how long orders really take, from order to delivery: 8 of 10 in the last 30 days were done within this. Days with over 100 deliveries were typed in later.
-function usual(soft) {
-  const from = shift(D.today, -30), per = {}; D.orders.forEach(o => { if (o.delivered_on) per[o.delivered_on] = (per[o.delivered_on] || 0) + 1; });
-  const t = D.orders.filter(o => o.delivered_on >= from && per[o.delivered_on] <= 100 && o.order_date && !!o.any_soft === soft && o.main_status === 'Delivered').map(o => dd(o.delivered_on, o.order_date)).filter(x => x > 0 && x < 90).sort((a, b) => a - b);
-  return { n: t.length < 10 ? (soft ? 18 : 27) : t[Math.ceil(t.length * .8) - 1], real: t.length >= 10 };
-}
+const promiseDays = soft => D.limit['Promise, ' + (soft ? 'softcover' : 'hardcover')] ?? (soft ? 14 : 21);   // set in Settings, only new orders use it
 function suggestDay(n) {
-  const soft = n.books.every(isSoftB), u = usual(soft), taken = {}; D.orders.forEach(o => { if (o.open && o.due_date) taken[o.due_date] = (taken[o.due_date] || 0) + 1; }); (D.link.new || []).forEach(x => { if (x.promised) taken[x.promised] = (taken[x.promised] || 0) + 1; });
-  const full = Math.max(10, Math.ceil(D.orders.filter(o => o.order_date >= shift(D.today, -30)).length / 30 * 1.5)), first = [shift(n.date || D.today, u.n), D.today].sort()[1];   // a day is full at one and a half times the orders of a usual day
-  let day = first; for (let i = 0; i < 4 && (taken[day] || 0) >= full; i++) day = shift(day, 1);
-  return { day, first, taken, full, u, soft };
+  const soft = n.books.every(isSoftB), u = promiseDays(soft), taken = {}; D.orders.forEach(o => { if (o.open && o.due_date) taken[o.due_date] = (taken[o.due_date] || 0) + 1; }); (D.link.new || []).forEach(x => { if (x.promised) taken[x.promised] = (taken[x.promised] || 0) + 1; });
+  return { day: [shift(n.date || D.today, u), D.today].sort()[1], taken, u, soft };
 }
 const isSoftB = b => b.cover === 'Softcover', longDay = d => pd(d).toLocaleDateString('en-GB', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long' });
 // what is still missing in a step, in words; the field to go to
@@ -1176,9 +1179,9 @@ function drawNew() {
   () => '<p class="mut">Leave it empty if there are none.</p>' + EXTRAS.map(t => `<div class="flds two">${inp('qty' + t, `${t}, how many`, `data-e="${t}" data-f="qty" ${num}`, n.extras[t]?.qty)}${inp('price' + t, `Price for all ${t.toLowerCase()}, IQD`, `data-e="${t}" data-f="price" ${num}`, n.extras[t]?.price)}</div>`).join(''),
   () => `<div class="flds two">${inp('price', 'Price of the books, IQD', num)}${inp('down', 'Down payment, IQD', num + ' placeholder="Empty if not paid yet"')}</div><p class="mut" id="no-sum" role="status">${sumNew(n)}</p>`,
   () => { const s = suggestDay(n); n.promised ||= s.day; const days7 = [...Array(7)].map((_, i) => shift(s.day < shift(D.today, 3) ? D.today : shift(s.day, -3), i));
-    return `<p><b>Suggested: ${longDay(s.day)}.</b> <span class="mut">${s.u.real ? `In the last 30 days, 8 of 10 ${s.soft ? 'softcover' : 'hardcover'} orders arrived within ${days(s.u.n)}.` : `${s.soft ? 'Softcover' : 'Hardcover'} orders usually take up to ${days(s.u.n)}.`}${s.day !== s.first ? ` ${longDay(s.first)} is already full.` : ''}</span></p>
-      <div class="dys" role="group" aria-label="Promised date">${days7.map(x => `<button type="button" id="no-d${x}" data-day="${x}" aria-pressed="${x === n.promised}" aria-label="${longDay(x)}, ${some(s.taken[x] || 0, 'order')} promised"><span>${DOW[pd(x).getUTCDay()]}</span><b>${pd(x).getUTCDate()}</b><small>${s.taken[x] || 0}${(s.taken[x] || 0) >= s.full ? ' full' : ''}</small></button>`).join('')}</div><p class="mut">Small figures: orders already promised for that day.</p>
-      <div class="flds two">${inp('promised', 'Or another day', `type="date" min="${D.today}" max="${shift(D.today, 180)}"`)}${inp('date', 'Ordered on', `type="date" max="${D.today}" min="${shift(D.today, -60)}"`)}</div>${n.promised < s.first ? `<p class="warnbar soon">Earlier than usual, so it is marked urgent in Main.</p>` : ''}`; }][k]();
+    return `<p><b>Suggested: ${longDay(s.day)}.</b> <span class="mut">${days(s.u)} after the order date, as set for ${s.soft ? 'softcover' : 'hardcover'} orders.</span></p>
+      <div class="dys" role="group" aria-label="Promised date">${days7.map(x => `<button type="button" id="no-d${x}" data-day="${x}" aria-pressed="${x === n.promised}" aria-label="${longDay(x)}, ${some(s.taken[x] || 0, 'order')} promised"><span>${DOW[pd(x).getUTCDay()]}</span><b>${pd(x).getUTCDate()}</b><small>${s.taken[x] || 0}</small></button>`).join('')}</div><p class="mut">Small figures: orders already promised for that day.</p>
+      <div class="flds two">${inp('promised', 'Or another day', `type="date" min="${D.today}" max="${shift(D.today, 180)}"`)}${inp('date', 'Ordered on', `type="date" max="${D.today}" min="${shift(D.today, -60)}"`)}</div>${n.promised < s.day ? `<p class="warnbar soon">Earlier than ${days(s.u)}, so it is marked urgent in Main.</p>` : ''}`; }][k]();
   $('.dwi', d).innerHTML = `<div class="dh"><div class="dl"><h2>New order</h2><button type="button" class="ib" id="no-x" aria-label="Close">${X}</button></div></div><div class="db">${NEW.map((t, i) => i === k ? `<section class="panel stp on"><h3><small>${i + 1}</small>${t}</h3>${body}${n.err ? `<p class="err" role="alert" id="no-err">${esc(n.err)}</p>` : ''}</section>` : i <= n.far ? `<button type="button" class="panel stp" id="no-s${i}" data-go="${i}"><small class="ok">${i + 1}</small><b>${t}</b><span>${holeIn(n, i) ? '' : doneNew(n, i)}</span></button>` : `<div class="panel stp off"><small>${i + 1}</small><b>${t}</b></div>`).join('')}</div>
     <div class="ft">${k < 4 ? '<span class="mut">Kept in this tab as you type</span>' : `<span><b>${iqd(totalOf(n) - toNum(n.down))} IQD</b> left to collect</span>`}<div class="acts2">${k ? '<button type="button" class="btn" id="no-prev">Back</button>' : '<button type="button" class="btn" id="no-cancel">Cancel</button>'}${k || n.form ? `<button type="button" class="btn pri" id="no-go"${n.busy ? ' disabled' : ''}>${n.busy ? 'Saving…' : k < 4 ? 'Next' : 'Create order'}</button>` : ''}</div></div>`;
   $('.db', d).scrollTop = top; keepFocus(had);
@@ -1212,7 +1215,7 @@ function nextNew() {
 async function saveNew(n) {
   n.busy = true; n.err = ''; drawNew();
   const { data, error } = await sb.rpc('add_order', { p_key: n.key, p: { name: n.name.trim(), phone: mobile(n.phone), city: n.city, address: n.address || '', telegram: (n.telegram || '').trim().replace(/^@/, ''), instagram: (n.instagram || '').trim(), women: !!n.women, what: n.what || '', books: n.books.map(b => ({ cover: b.cover, size: b.size, pages: toNum(b.pages) })),
-    extras: extrasOf(n), price: toNum(n.price), down: toNum(n.down), date: n.date, promised: n.promised, urgent: n.promised < suggestDay(n).first } }).then(r => r, x => ({ error: x }));
+    extras: extrasOf(n), price: toNum(n.price), down: toNum(n.down), date: n.date, promised: n.promised, urgent: n.promised < suggestDay(n).day } }).then(r => r, x => ({ error: x }));
   n.busy = false; if (!me) return;
   if (error) { n.err = whyNot(error); if ($('#nd')) drawNew(); else warn(`${n.name}'s order wasn't saved. ${n.err}`); return; }
   S.nd = null; try { sessionStorage.removeItem(newKey()); } catch { /* nothing was kept */ }
@@ -1963,7 +1966,7 @@ async function pReports() {
 }
 
 /* ---------- SETTINGS (owner only; the database refuses changes from anyone else) ---------- */
-const SET = [['limits', 'Time limits'], ['members', 'Members'], ['roles', 'Roles'], ['health', 'Health check']];
+const SET = [['limits', 'Dates and limits'], ['members', 'Members'], ['roles', 'Roles'], ['health', 'Health check']];
 const PG = [['now', 'Now'], ['orders', 'Orders'], ['teams', 'Teams'], ['tickets', 'Tickets'], ['shipping', 'Shipping'], ['production', 'Production'], ['reports', 'Reports']];
 const SCOPE = { all: 'All orders', team: 'Only their team\'s designs', own: 'Only their own designs' };
 function pSettings(sub) {
@@ -2099,11 +2102,15 @@ function pLimits() {
   const act = D.units.filter(u => u.stage !== 'Done'), timed = k => act.filter(u => u.stage === k && u.stage_due);
   const lateAt = (k, days) => timed(k).filter(u => u.design_status !== 'Customer Delay' && new Date(u.stage_due.replace(' ', 'T') + '+03:00').getTime() + (days - u.stage_limit) * 864e5 < Date.now()).length;
   const last = D.limits.reduce((m, l) => l.updated_at > m.updated_at ? l : m, D.limits[0]);
-  $('#set').innerHTML = `<form class="panel" id="lmf" novalidate style="max-width:820px"><h2>Stage time limits</h2>
+  const isProm = l => l.stage.startsWith('Promise, '), name = l => isProm(l) ? l.stage[9].toUpperCase() + l.stage.slice(10) : l.stage;
+  const line = (l, i) => `<div class="lim"><div><label for="lm${i}">${esc(name(l))}</label><p>${esc(l.meaning)}</p></div>
+      <div class="set"><input id="lm${i}" data-i="${i}" type="number" inputmode="numeric" min="1" max="60" step="1" required value="${l.days}" aria-describedby="fx${i}"><span class="mut">days</span></div><p class="fx" id="fx${i}"></p></div>`;
+  $('#set').innerHTML = `<form class="panel" id="lmf" novalidate style="max-width:820px"><h2>Promised date for new orders</h2>
+    <p class="sub">How many days after the order date a new order is promised. Orders already made keep their date.</p>
+    ${D.limits.map((l, i) => isProm(l) ? line(l, i) : '').join('')}<h2 style="margin-top:32px">Stage time limits</h2>
     <p class="sub">How many days a book may stay in each stage before the Hub marks it late. Saving updates the Hub for everyone; it doesn't change the Rules tab in the sheet.</p>
-    ${D.limits.map((l, i) => `<div class="lim"><div><label for="lm${i}">${esc(l.stage)}</label><p>${esc(l.meaning)}</p></div>
-      <div class="set"><input id="lm${i}" data-i="${i}" type="number" inputmode="numeric" min="1" max="60" step="1" required value="${l.days}" aria-describedby="fx${i}"><span class="mut">days</span></div><p class="fx" id="fx${i}"></p></div>`).join('')}
-    <div class="acts"><button class="btn pri" id="lms" disabled>Save limits</button><button class="btn" type="button" id="lmu" disabled>Undo changes</button><span class="mut" id="lmm" role="status">${esc(S.limMsg || `Last changed ${ft(last.updated_at)}`)}</span></div></form>`;
+    ${D.limits.map((l, i) => isProm(l) ? '' : line(l, i)).join('')}
+    <div class="acts"><button class="btn pri" id="lms" disabled>Save changes</button><button class="btn" type="button" id="lmu" disabled>Undo changes</button><span class="mut" id="lmm" role="status">${esc(S.limMsg || `Last changed ${ft(last.updated_at)}`)}</span></div></form>`;
   S.limMsg = null;
   const ins = $$('#lmf input'), val = el => /^\d+$/.test(el.value) && +el.value >= 1 && +el.value <= 60 ? +el.value : null;
   const draw = () => {
@@ -2112,7 +2119,7 @@ function pLimits() {
       const l = D.limits[el.dataset.i], v = val(el), n = timed(l.stage).length;
       el.setAttribute('aria-invalid', v == null); if (v == null) bad = true; if (v !== l.days) dirty = true;
       $('#fx' + el.dataset.i).innerHTML = v == null ? '<span class="err">Enter a whole number from 1 to 60.</span>'
-        : `${n} ${n === 1 ? 'book' : 'books'} timed in this stage, ${lateAt(l.stage, l.days)} late` + (v !== l.days ? `. <b style="color:var(--ink)">With ${v} ${v === 1 ? 'day' : 'days'}: ${lateAt(l.stage, v)} late</b>` : '');
+        : isProm(l) ? `An order made today is promised for ${longDay(shift(D.today, v))}.` : `${n} ${n === 1 ? 'book' : 'books'} timed in this stage, ${lateAt(l.stage, l.days)} late` + (v !== l.days ? `. <b style="color:var(--ink)">With ${v} ${v === 1 ? 'day' : 'days'}: ${lateAt(l.stage, v)} late</b>` : '');
     });
     $('#lms').disabled = !dirty || bad; $('#lmu').disabled = !dirty; S.limDirty = dirty;
   };
@@ -2124,8 +2131,8 @@ function pLimits() {
     $('#lms').disabled = true; $('#lmm').textContent = 'Saving…';
     const res = await Promise.all(ch.map(x => sb.from('stage_limits').update({ days: x.v }).eq('stage', x.l.stage).select('stage')));
     const fail = ch.filter((x, i) => res[i].error || !res[i].data.length);
-    if (fail.length) { $('#lms').disabled = false; $('#lmm').innerHTML = `<span class="err">Couldn't save ${esc(fail.map(x => x.l.stage).join(', '))}. Check your connection and save again.</span>`; return; }
-    S.limDirty = false; S.limMsg = 'Saved: ' + ch.map(x => `${x.l.stage} ${x.l.days} → ${x.v}`).join(', '); refresh(true);
+    if (fail.length) { $('#lms').disabled = false; $('#lmm').innerHTML = `<span class="err">Couldn't save ${esc(fail.map(x => name(x.l)).join(', '))}. Check your connection and save again.</span>`; return; }
+    S.limDirty = false; S.limMsg = 'Saved: ' + ch.map(x => `${name(x.l)} ${x.l.days} → ${x.v}`).join(', '); refresh(true);
   };
   draw();
 }
