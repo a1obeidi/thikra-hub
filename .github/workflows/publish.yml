@@ -1,5 +1,5 @@
 name: Publish Thikra Hub
-# Every push to main publishes index.html to GitHub Pages.
+# Every push to main publishes the page (and its icons and notification worker) to GitHub Pages.
 on:
   push:
     branches: [main]
@@ -23,7 +23,7 @@ jobs:
         run: |
           test -s index.html
           mkdir site
-          cp index.html site/index.html
+          cp index.html sw.js manifest.webmanifest icon-192.png icon-512.png site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
