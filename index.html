@@ -241,8 +241,8 @@ dialog.dw{position:fixed;inset:0 0 0 auto;margin:0;width:620px;max-width:100vw;h
  .jr.j7{grid-template-columns:minmax(0,1fr)}.jr.j7 .sb{flex-direction:row;flex-wrap:wrap;gap:0 12px;align-items:baseline;align-content:flex-start;min-height:44px;padding:0 0 8px 34px}.db .jr .sb{font-size:13px;padding-right:0}.jr.j7 .sb b{margin-right:auto}.jr li.fill:before{animation-name:filly}@keyframes filly{from{background-size:100% 0}}.ft{padding:12px 16px calc(12px + env(safe-area-inset-bottom))}.asb .btn{min-height:44px}.vas{height:44px;font-size:16px}.top .vas{display:none}}
 /* the designer's pages */
 .mwh{margin-bottom:14px;align-items:center}.mwh p{margin:0;font-size:15px}.must{background:var(--lateb)}.must h2{color:var(--late-t);font-size:18px;text-transform:none;letter-spacing:0}.must h2 b{margin-left:6px;font-size:22px}.must .mut,.must .sub{color:var(--ink)}
-.mw{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:8px 16px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.must .mw{border-color:color-mix(in srgb,var(--late) 18%,transparent)}.mw .code{color:inherit;text-decoration:none}.mw .code:hover{text-decoration:underline}.mwa,.mwb{min-width:0;overflow-wrap:anywhere}.mw .mut{font-size:13px;margin-top:3px}.mw a.tag{text-decoration:none;color:inherit}.mwc{display:flex;gap:8px}.mwc .btn{min-height:40px}.mw>.nst,.mw>.ask,.mw>.tform{grid-column:1/-1;margin:0}.must .ask,.must .nst{background:var(--p)}.nst{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border-radius:14px;background:var(--p2)}.nst .btn{min-height:40px}.nst .btn[aria-current]{display:inline-flex;align-items:center;justify-content:center;background:var(--p2);color:var(--mut);cursor:default;border-color:var(--p2)}.tl .st{vertical-align:middle}.mwt{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.mwt>*{margin:0}.must .tag{background:var(--p)}
-.tkl{grid-column:1/-1;font-size:13px;overflow-wrap:anywhere}
+.mw{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:8px 16px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.must .mw{border-color:color-mix(in srgb,var(--late) 18%,transparent)}.mw .code{color:inherit;text-decoration:none}.mw .code:hover{text-decoration:underline}.mwa,.mwb{min-width:0;overflow-wrap:anywhere}.mw .mut{font-size:13px;margin-top:3px}.mw a.tag{text-decoration:none;color:inherit}.mwc{display:flex;gap:8px}.mwc .btn{min-height:40px}.mw>.nst,.mw>.ask,.mw>.tform{grid-column:1/-1;margin:0}.must .ask,.must .nst{background:var(--p)}.nst{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border-radius:14px;background:var(--p2)}.nst .btn{min-height:40px}.nst .btn[aria-current]{display:inline-flex;align-items:center;justify-content:center;background:var(--p2);color:var(--mut);cursor:default;border-color:var(--p2)}.tl .st{vertical-align:middle}.shr b{color:var(--orf)}[data-theme=dark] .shr b{color:var(--or)}.mwt{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.mwt>*{margin:0}.must .tag{background:var(--p)}
+.tkl{grid-column:1/-1;font-size:13px;overflow-wrap:anywhere}.stpr{display:flex;gap:8px;align-items:center}.stpr .btn{width:48px;height:48px;font-size:20px;padding:0}.stpr input{width:88px;height:48px;text-align:center;font-size:22px;font-weight:700;border:1px solid var(--line);border-radius:12px;background:var(--p);color:var(--ink)}
 .rpn{margin:12px 0 0}.rpg{align-items:start}
 @media(max-width:760px){.mw{grid-template-columns:minmax(0,1fr)}.mwc .btn,.nst .btn{flex:1 1 140px;min-height:44px}.mwh .btn,.segs .btn{min-height:44px}.rpg .lnk{min-height:44px;text-align:left;white-space:nowrap}.rpg .dtable th,.rpg .dtable td{padding-inline:5px}}
 </style>
@@ -276,6 +276,7 @@ const TILES = [['Waiting for Photos', '#e0a03a'], ['Photo Received', '#c9b8a8'],
   ['Printed', '#16998a'], ['Ship Today', '#3f74e0'], ['Shipped', '#6d97ea'], ['In Delivery', '#6d97ea'], ['Returned', '#d93d3d']];
 const STAGES = ['Waiting for photos', 'Before Designing (payment or review)', 'Assign a designer', 'Design', 'Approve & upload', 'Batch', 'Print', 'Ship', 'With Boxy', 'Other'];
 const ICON = {
+  upsells: '<svg viewBox="0 0 24 24"><path d="M4 11V4h7l9 9-7 7zM8 8h.01"/></svg>',
   finance: '<svg viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11M4 20h16M9 20v-6h6v6"/></svg>',
   intake: '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
   batches: '<svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg>',
@@ -449,17 +450,18 @@ function asRole(v) {
   const [key, id] = v.split(':'), r = ROLES.find(x => x.key === key), d = RAW.designers.find(x => x.id === +id);
   S.as = r ? { v, name: d ? `${d.name} (${r.name})` : r.name } : null;
   me = r ? { ...me0, role: r.key, role_name: r.name, name: d?.name || me0.name, scope: r.scope, money: r.money, contacts: r.contacts, edit: r.can_edit, pages: r.pages, designer_id: d?.id || null } : me0;
-  Object.assign(S, { oc: {}, mv: null, o: null, top: 0, team: null, who: null, tf: null, nt: null, dx: null, uOf: null, back: '', backTo: '' }); leaveDrawer(true); $('#warn')?.remove();
+  Object.assign(S, { ups: null, upErr: '', upAt: null, rq: null, oc: {}, mv: null, o: null, top: 0, team: null, who: null, tf: null, nt: null, dx: null, uOf: null, back: '', backTo: '' }); leaveDrawer(true); $('#warn')?.remove();
   build(); shell(); if (!pages().some(p => onPage(p[0]))) history.replaceState(null, '', '#/' + pages()[0][0]); route(); setLive(!loadErr && S.live !== false); loadTickets();
 }
-const ASK = /^(hub_(data|events|me|link_state)|customer_card|order_money_card|is_dashboard_user)$/, rpc0 = sb.rpc.bind(sb);
+const ASK = /^(hub_(data|events|me|link_state)|designs_waiting|my_upsells|customer_card|order_money_card|is_dashboard_user)$/, rpc0 = sb.rpc.bind(sb);
 sb.rpc = (n, a) => S.as && !ASK.test(n) ? Promise.resolve({ data: null, error: { message: `You are looking as ${S.as.name}, so nothing is saved.` } }) : rpc0(n, a);
 async function loadRoles() { if (me0?.role !== 'owner' || ROLES) return; const { data } = await sb.from('hub_roles').select('key,name,scope,money,contacts,can_edit,pages,sort').order('sort').then(r => r, () => ({})); if (data && me) { ROLES = data; putAs(); } }
 function putAs() { if (ROLES && D && !$('#as')) { $('#rf')?.insertAdjacentHTML('beforebegin', viewAs('as')); $('#as') && ($('#as').onchange = e => asRole(e.target.value)); } }
 function flipTheme() { theme = theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = theme; try { localStorage.setItem('hub-theme', theme); } catch (e) {} $$('#th, #th2').forEach(b => b.textContent = theme === 'dark' ? 'Light mode' : 'Dark mode'); }
+const canAsk = () => ['own', 'team'].includes(me?.scope) && !!me.designer_id, look = () => S.as ? { p_look: me.designer_id } : {};   // the owner sees a designer's real numbers with View as
 function pages() {
   const all = { now: ['Now', ICON.now], orders: ['Orders', ICON.orders], teams: [me.scope === 'own' ? 'My work' : me.scope === 'team' ? 'My team' : 'Teams', ICON.teams], tickets: ['Tickets', ICON.tickets], shipping: ['Shipping', ICON.shipping], production: ['Production', ICON.prod], reports: [me.scope === 'own' ? 'My report' : 'Reports', ICON.reports] };
-  if (me.scope === 'own') return ['teams', 'tickets', 'reports', 'orders'].filter(k => (me.pages || []).includes(k)).map(k => [k, ...all[k]]);
+  if (canAsk()) { all.upsells = ['Upsells', ICON.upsells]; return ['teams', 'tickets', 'upsells', 'reports', 'orders'].filter(k => k === 'upsells' || (me.pages || []).includes(k)).map(k => [k, ...all[k]]); }
   const keys = Object.keys(all).filter(k => (me.pages || []).includes(k)); if (!seesAll()) keys.sort((a, b) => (b === 'teams') - (a === 'teams') || (b === 'tickets') - (a === 'tickets'));
   return [...keys.map(k => [k, ...all[k]]), ...(isOwner() ? [['finance', 'Finance', ICON.finance]] : []), ...(isOwner() ? Object.entries(DRAFTS).map(([k, l]) => [k, l, ICON[k]]) : []), ...(isOwner() ? [['settings', 'Settings', ICON.settings]] : [])];
 }
@@ -1751,9 +1753,10 @@ function pTeams() {
       <table class="dtable sm" style="margin-top:12px"><tr><th>Designer</th><th class="n">Late</th><th class="n">Not started</th><th class="n hm">Waiting</th><th class="n">Active</th></tr>
       ${mem.map(({ d, rs }) => `<tr class="click${W === d.id ? ' sel' : ''}" data-who="${d.id}" tabindex="0"><td><b>${esc(d.name)}</b></td><td class="n" style="color:${c(rs, 'late') ? 'var(--late)' : 'var(--mut)'}">${c(rs, 'late')}</td><td class="n">${c(rs, 'ns')}</td><td class="n hm">${c(rs, 'hold')}</td><td class="n">${rs.length}</td></tr>`).join('')}</table></div>`; };
   const noneLate = c(none, 'late');
-  $('#page').innerHTML = (seesAll() && none.length ? `<div class="panel ph"><div><h2>${none.length} designs need a designer</h2><p class="sub" style="margin:0">${noneLate ? `<b style="color:var(--late)">${noneLate} are past the ${days(D.limit['Assign a designer'])} limit.</b> ` : ''}Assign them in Main.</p></div><button class="btn pri" id="tn">Show them</button></div>` : '')
+  $('#page').innerHTML = (canAsk() ? '<div class="ph mwh"><p>Designs you request come to you, not to the team.</p><button type="button" class="btn pri" id="w-ask">Request designs</button></div>' : '') + (seesAll() && none.length ? `<div class="panel ph"><div><h2>${none.length} designs need a designer</h2><p class="sub" style="margin:0">${noneLate ? `<b style="color:var(--late)">${noneLate} are past the ${days(D.limit['Assign a designer'])} limit.</b> ` : ''}Assign them in Main.</p></div><button class="btn pri" id="tn">Show them</button></div>` : '')
     + (own ? '' : `<div class="${teams.length > 1 ? 'grid2' : ''}">${teams.map(card).join('')}</div>`)
     + `<div class="panel" id="tl"></div>`;
+  $('#w-ask') && ($('#w-ask').onclick = openAsk);
   const draw = () => {
     const f = TF.find(x => x[0] === S.tf), q = (S.tq || '').trim().toLowerCase(), wait = S.tf === 'hold';
     const rows = scope.filter(r => f[2](r) && (!q || [r.u.id, r.u.customer_name, r.u.designer].join(' ').toLowerCase().includes(q)))
@@ -1798,12 +1801,12 @@ function pMyWork() {
       <div class="mwb"><div class="mwt"><span class="st s-design">${esc(r.ds)}</span>${when(r)}</div>${why(r) ? `<div class="mut">${why(r)}</div>` : ''}</div>
       <div class="mwc">${canDesign() ? `<button type="button" class="btn${open ? ' on' : ''}" id="d-${key}" data-mw="${esc(k)}" aria-expanded="${open}"${busy ? ' disabled' : ''}>${busy ? 'Saving…' : 'Change status'}</button>` : ''}${hasTk() ? `<button type="button" class="btn${tk ? ' on' : ''}" id="t-m${key}" data-mt="${esc(k)}" aria-expanded="${tk}">Create a ticket</button>` : ''}</div>
       ${open && !busy ? stepPick(r) : ''}${tk ? ticketForm(r.u.order_id) : ''}</div>`; };
-  $('#page').innerHTML = `<div class="ph mwh"><p>${some(now.length + by.next.length, 'book')} to design, ${by.hold.length} waiting on customers.</p></div>
+  $('#page').innerHTML = `<div class="ph mwh"><p>${some(now.length + by.next.length, 'book')} to design, ${by.hold.length} waiting on customers.</p>${canAsk() ? '<button type="button" class="btn pri" id="w-ask">Request designs</button>' : ''}</div>
     ${now.length ? `<section class="panel must" aria-labelledby="must"><h2 id="must">Must be done today <b>${now.length}</b></h2><p class="sub">Every design is uploaded within 48 hours of getting it. ${late ? `${late} ${late === 1 ? 'is' : 'are'} past that. Start at the top.` : ''}</p>${top.map(row).join('') || '<p class="msg">None of these match the search.</p>'}</section>` : `<section class="panel"><p class="msg">Nothing has to be finished today.</p></section>`}
     <section class="panel"><div class="segs">${MWT.map(([k, l]) => `<button type="button" class="btn${k === v ? ' on' : ''}" id="w-t${k}" data-tb="${k}" aria-pressed="${k === v}">${l} ${by[k].length}</button>`).join('')}</div><input class="search" id="tq" type="search" placeholder="Search MS code or customer" aria-label="Search my work" value="${esc(S.mq || '')}" autocomplete="off">
-      ${rows.slice(0, 200).map(row).join('') || `<p class="msg">${q ? 'No book matches that search.' : { next: 'Nothing else is waiting for you.', hold: 'No customer is keeping you waiting.', done: 'Nothing uploaded is waiting for a batch.' }[v]}</p>`}</section>`;
+      ${rows.slice(0, 200).map(row).join('') || `<p class="msg">${q ? 'No book matches that search.' : { next: 'Nothing else is waiting for you. Request designs when you have time.', hold: 'No customer is keeping you waiting.', done: 'Nothing uploaded is waiting for a batch.' }[v]}</p>`}</section>`;
   wireTickets();
-  $('#tq').oninput = e => { S.mq = e.target.value; redraw(); };
+  $('#w-ask') && ($('#w-ask').onclick = openAsk); $('#tq').oninput = e => { S.mq = e.target.value; redraw(); };
   $$('#page [data-tb]').forEach(b => b.onclick = () => { S.mt = b.dataset.tb; S.mw = null; redraw(); });
   $$('#page [data-mw]').forEach(b => b.onclick = () => { S.mw = S.mw === b.dataset.mw ? null : b.dataset.mw; S.nt = S.mv = null; redraw(); });
   $$('#page [data-mt]').forEach(b => b.onclick = () => { const u = b.dataset.mt; S.nt = S.nt?.unit === u ? null : { order: D.units.find(x => x.id === u).order_id, unit: u }; S.mw = S.mv = null; redraw(); if (S.nt) $('#t-issue')?.focus(); });
@@ -1816,6 +1819,47 @@ function stepPick(r) {
   return `<div class="nst" role="group" aria-label="New status of ${esc(r.u.id)}">${DSTEPS.concat('Customer Delay').map((s, i) => { const l = s === 'Customer Delay' ? 'Waiting on customer' : s; return s === r.ds ? `<span class="btn" aria-current="step">${l} (now)</span>` : `<button type="button" class="btn${s === next ? ' pri' : ''}" id="d-${key}-${i}" data-u="${esc(r.u.id)}" data-step="${s}">${l}</button>`; }).join('')}</div>`;
 }
 
+/* Request designs: how many books, then the Hub hands out whole orders from the ones without a designer */
+async function openAsk() {
+  S.rq = { n: 3 }; sheet('rq', 'Request designs', shutAsk); drawAsk(); $('#rq-n').focus(); $('#rq-n').select(); const p = S.rq;
+  const { data, error } = await sb.rpc('designs_waiting', look()).then(r => r, x => ({ error: x })); if (S.rq !== p) return; p.free = data?.books; p.small = data?.smallest; p.ferr = error && whyNot(error).replace(', so this wasn\'t saved', ''); drawAsk();
+}
+function shutAsk() { S.rq = null; shut('rq', false, '#w-ask'); }
+function drawAsk() {
+  const d = $('#rq'), p = S.rq; if (!d || !p) return; const had = document.activeElement?.id, got = p.got;
+  const body = got ? (got.length ? `<p>${some(got.length, 'book')} in ${nOrders(got)}. They are in ${me.scope === 'own' ? 'My work' : 'your list'} now.${got.length < p.n ? ` You asked for ${p.n}; ${p.left ? 'the orders left are bigger than what remained.' : 'there were no more to give.'}` : ''}</p>${got.map(g => `<div class="rw"><span><b>${esc(got.filter(x => x.order_id === g.order_id).length > 1 ? g.unit : g.order_id)}</b> <span dir="auto">${esc(g.name || '')}</span></span><span class="mut">${esc(g.book)}</span></div>`).join('')}` : `<p class="msg">Nothing was given. ${p.left ? `The smallest order waiting has more than ${some(p.n, 'book')}. Ask for more, or ask your team leader.` : 'No design is waiting for you right now.'}</p>`)
+    : `<label class="fl" for="rq-n">How many books do you want?</label><div class="stpr"><button type="button" class="btn" id="rq-less" aria-label="One fewer"${p.n <= 1 ? ' disabled' : ''}>−</button><input id="rq-n" inputmode="numeric" autocomplete="off" value="${esc(p.n)}"><button type="button" class="btn" id="rq-more" aria-label="One more">+</button></div>
+      <p class="mut" role="status">${p.ferr ? esc(p.ferr) : p.free == null ? 'Counting what is waiting…' : p.free ? `${some(p.free, 'book')} you can take ${p.free === 1 ? 'is' : 'are'} waiting, oldest first.` : 'No design is waiting for you right now.'}</p><p class="mut">You get whole orders. One order with 3 books counts as 3.</p>`;
+  $('.dwi', d).innerHTML = `<div class="dh"><div class="dl"><h2>${got?.length ? 'These are yours' : 'Request designs'}</h2><button type="button" class="ib" id="rqx" aria-label="Close">${X}</button></div></div><div class="db"><section class="panel">${body}${p.err ? `<p class="err" role="alert">${esc(p.err)}</p>` : ''}</section></div><div class="ft">${got ? '<span></span><button type="button" class="btn pri" id="rq-ok">Close</button>' : `<button type="button" class="btn" id="rq-no">Cancel</button><button type="button" class="btn pri" id="rq-go"${p.busy || p.free === 0 ? ' disabled' : ''}>${p.busy ? 'Asking…' : 'Give me ' + some(Number(p.n) || 0, 'book')}</button>`}</div>`;
+  if (had) document.getElementById(had)?.focus();
+  const set = n => { p.n = n; p.err = ''; drawAsk(); };
+  ['rqx', 'rq-no', 'rq-ok'].forEach(i => $('#' + i) && ($('#' + i).onclick = shutAsk)); if (got) return $('#rq-ok').focus();
+  $('#rq-less').onclick = () => set(Math.max(1, (Number(p.n) || 1) - 1)); $('#rq-more').onclick = () => set(Math.min(20, (Number(p.n) || 0) + 1));
+  $('#rq-n').oninput = e => { p.n = plain(e.target.value).replace(/\D/g, '').slice(0, 2); $('#rq-go').textContent = 'Give me ' + some(Number(p.n) || 0, 'book'); e.target.value = p.n; };
+  $('#rq-go').onclick = async () => {
+    const n = Number(p.n); if (p.busy) return; if (!(n >= 1 && n <= 20)) { p.err = 'Write a number from 1 to 20.'; return drawAsk(); }
+    p.busy = true; p.err = ''; drawAsk(); const { data, error } = await sb.rpc('ask_designs', { p_n: n }).then(r => r, x => ({ error: x })); p.busy = false; if (!me) return;
+    if (error) { p.err = whyNot(error).replace("so this wasn't saved", 'so nothing was given'); if (S.rq === p) drawAsk(); return; }
+    p.n = n; p.got = data.books; p.left = data.left; if (S.rq === p) drawAsk(); else if (p.got.length) warn(`${some(p.got.length, 'book')} added to your work.`, null, true);
+    if (p.got.length) refresh(false, [...new Set(p.got.map(g => g.order_id))]);
+  };
+}
+
+/* Upsells: what a designer sold, month by month, with their share. Main is still where they are written. */
+const UP_SHARE = 0.2;
+const upText = x => /^Extra (book|mag)/.test(x.type) ? [x.type, x.size, x.pages && x.pages + ' pages'].filter(Boolean).join(', ') : `${x.qty || 1} ${x.type.toLowerCase()}`;
+async function loadUps() { const m = me, { data, error } = await sb.rpc('my_upsells', look()).then(r => r, x => ({ error: x })); if (me !== m) return; S.ups = error ? S.ups : data; S.upErr = error?.message; if (onPage('upsells')) redraw(); }
+function pUpsells() {
+  $('#pt').textContent = 'Upsells'; if (S.upAt !== D) { S.upAt = D; loadUps(); }
+  const l = S.ups, cur = D.today.slice(0, 7), of = m => (l || []).filter(x => x.day.slice(0, 7) === m), cnt = m => of(m).filter(x => x.state !== 'refused'), sold = m => sumOf(cnt(m), x => x.price), share = m => Math.round(sold(m) * UP_SHARE), mn = m => m === cur ? 'This month' : fd(m + '-01').replace(/^\d+ /, '') + ' ' + m.slice(0, 4);
+  const ms = [...new Set([cur, ...(l || []).map(x => x.day.slice(0, 7))])].sort().reverse(); if (!ms.includes(S.um)) S.um = cur;
+  $('#page').innerHTML = `<div class="ph mwh"><p>You get 20% of everything you sell.</p></div>
+    ${S.upErr && !l ? `<div class="warnbar">Couldn't load your upsells: ${esc(S.upErr)}</div><button type="button" class="btn pri" id="w-again">Try again</button>` : !l ? '<div class="sk" style="height:260px"></div>' : `<div class="panel hero"><div style="min-width:150px"><div class="k">My sales</div><div style="font-size:26px;font-weight:700">${mn(S.um)}</div></div><div class="pills"><div class="pill static shr"><b>${iqd(share(S.um))}</b><span>Your 20%, IQD</span></div><div class="pill static"><b>${iqd(sold(S.um))}</b><span>Sold, IQD</span></div><div class="pill static"><b>${cnt(S.um).length}</b><span>Upsells</span></div></div></div>
+    <div class="panel"><h2>${mn(S.um)}</h2>${grid(['Date', 'Order', 'Upsell', '>Price, IQD', 'Status'], of(S.um).map(x => [fd(x.day), `<a class="olink" href="#/order/${encodeURIComponent(x.order_id)}">${esc(x.code)}</a> <span dir="auto">${esc(x.name || '')}</span>`, esc(upText(x)), iqd(x.price), x.state === 'written' ? '<span class="tag ok">In Main</span>' : x.state === 'refused' ? `<span class="tag late">Not counted</span> ${esc(x.note || '')}` : '<span class="tag">On its way to Main</span>']), 'No upsells in this month.')}</div>
+    <div class="panel rpg"><h2>By month</h2><table class="dtable sm"><tr><th>Month</th><th class="n">Sold, IQD</th><th class="n">Your 20%, IQD</th></tr>${ms.slice(0, 12).map((m, i) => `<tr class="${m === S.um ? 'sel' : ''}"><td><button type="button" class="lnk" id="w-m${i}" data-um="${m}" aria-pressed="${m === S.um}">${mn(m)}</button></td><td class="n">${iqd(sold(m))}</td><td class="n"><b>${iqd(share(m))}</b></td></tr>`).join('')}</table><p class="sub rpn">Counted by the date of the upsell. Canceled and refunded orders don't count.</p></div>`}`;
+  $$('#page [data-um]').forEach(b => b.onclick = () => { S.um = b.dataset.um; redraw(); });
+  $('#w-again') && ($('#w-again').onclick = loadUps);
+}
 /* ---------- TICKETS: a problem with an order, given to one person, discussed and solved here ---------- */
 const ISSUES = ['Customer not responding', 'Customer asked for a change in type/number of pages', 'Customer asked about delivery time', 'Customer asked for more edits', 'Design Problem', 'Others'];
 const openTk = order => (TK?.list || []).filter(t => t.order_id === order && !t.solved_at), hasTk = () => !!me?.pages?.includes('tickets');
@@ -2222,7 +2266,7 @@ function route() {
   if (!/^#\/settings(\/limits)?$/.test(location.hash)) S.limDirty = false;
   let [, page = '', arg] = location.hash.split('?')[0].split('/');
   if (!['order', 'more'].includes(page) && !pages().some(p => p[0] === page)) page = pages()[0][0];
-  if (page !== 'order') { S.back = ['teams', 'tickets', 'reports'].includes(page) || ((DRAFTS[page] || page === 'finance') && isOwner()) ? page : ''; S.backTo = DRAFTS[page] || page === 'finance' ? location.hash : ''; }
+  if (page !== 'order') { S.back = ['teams', 'tickets', 'upsells', 'reports'].includes(page) || ((DRAFTS[page] || page === 'finance') && isOwner()) ? page : ''; S.backTo = DRAFTS[page] || page === 'finance' ? location.hash : ''; }
   if (page !== 'orders') { leaveDrawer(true); shut('fd', true); }
   const inMore = !$(`.bottom [data-r="${page === 'order' ? S.back || 'orders' : page}"]`);
   $$('.nav').forEach(a => a.classList.toggle('on', a.dataset.r === page || (page === 'order' && a.dataset.r === (S.back || 'orders')) || (inMore && a.dataset.r === 'more')));
@@ -2238,6 +2282,7 @@ function route() {
   if (page === 'tickets') return pTickets(arg);
   if (page === 'shipping') return pShipping();
   if (page === 'reports') return me.scope === 'own' ? pMyReport() : pReports();
+  if (page === 'upsells') return pUpsells();
   if (page === 'more') return pMore();
   if (page === 'settings') return pSettings(arg);
   return pNow();
