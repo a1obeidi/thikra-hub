@@ -1747,15 +1747,16 @@ addEventListener('resize', () => { if ($('#c1 svg') && S.finDraw && $('#c1').cli
 /* ---------- PRODUCTION ---------- */
 function pProduction() {
   $('#pt').textContent = 'Production';
-  const act = D.units.filter(u => u.stage && u.stage !== 'Done' && !DONE.includes(u.main_status));
-  const keys = [...STAGES.filter(s => act.some(u => u.stage === s)), ...[...new Set(act.map(u => u.stage))].filter(s => !STAGES.includes(s))];
+  const WAIT = 'Waiting on customer', order = STAGES.flatMap(s => s === 'Approve & upload' ? [s, WAIT] : [s]);   // a design the customer hasn't answered is nobody's work, so it has its own row
+  const act = D.units.filter(u => u.stage && u.stage !== 'Done' && !DONE.includes(u.main_status)).map(u => u.main_status === 'Designing' && u.design_status === 'Customer Delay' ? { ...u, stage: WAIT, stage_since: u.design_since || u.stage_since } : u);
+  const keys = [...order.filter(s => act.some(u => u.stage === s)), ...[...new Set(act.map(u => u.stage))].filter(s => !order.includes(s))];
   const rows = keys.map(k => { const a = act.filter(u => u.stage === k); return { k, n: a.length, late: a.filter(u => Number(u.late_days) > 0).length }; });
   const mx = Math.max(1, ...rows.map(r => r.n));
   const ready = readyUnits();
   const byCover = {}; ready.forEach(u => { const k = (u.cover_type || 'Unknown cover') + ', ' + (u.size || '?'); (byCover[k] = byCover[k] || []).push(u); });
   const oldest = ready.reduce((m, u) => !m || (u.order_date && u.order_date < m) ? u.order_date : m, null);
   const recentB = D.batches.slice(0, 12);
-  const sel = S.stage ? act.filter(u => u.stage === S.stage).sort((a, b) => (Number(b.late_days) || 0) - (Number(a.late_days) || 0)) : null;
+  const sel = S.stage ? act.filter(u => u.stage === S.stage).sort((a, b) => (Number(b.late_days) || 0) - (Number(a.late_days) || 0) || (S.stage === WAIT ? String(a.stage_since || '').localeCompare(String(b.stage_since || '')) : 0)) : null;
   const bsel = S.batch ? D.units.filter(u => u.batch_id === S.batch) : null;
   const ulist = (us) => `<div class="uwrap"><table class="utable"><tr><th>Book</th><th>Customer</th><th>Size</th><th>Cover</th><th>Status</th><th>Design</th><th>Designer</th><th>In stage since</th><th>Over</th></tr>
     ${us.slice(0, 300).map(u => `<tr class="click" style="cursor:pointer" data-o="${esc(u.order_id)}"><td><a class="olink" href="#/order/${encodeURIComponent(u.order_id)}">${esc(u.id)}</a></td><td dir="auto">${esc(u.customer_name)}</td><td>${esc(u.size)}</td><td>${esc(u.cover_type)}</td><td>${st(u.main_status)}</td>
@@ -1764,7 +1765,7 @@ function pProduction() {
     ${rows.map(r => `<button class="fr${S.stage === r.k ? ' sel' : ''}" data-st="${esc(r.k)}" aria-pressed="${S.stage === r.k}"><span class="lab">${esc(r.k)}</span><b class="fn1" data-n="f${esc(r.k)}">${r.n}</b><span class="track"><span class="fb" style="width:${Math.max(2, r.n / mx * 100)}%">${r.late ? `<i class="bad" style="flex:${r.late}"></i>` : ''}${r.n > r.late ? `<i style="flex:${r.n - r.late}"></i>` : ''}</span></span>
       <span class="meta">${D.limit[r.k] == null ? 'No time limit' : r.late ? `<b class="err">${r.late} over ${days(D.limit[r.k])}</b>` : `All within ${days(D.limit[r.k])}`}</span></button>`).join('')}
       <div class="legend" style="margin-top:12px"><span><i class="sw" style="background:var(--late)"></i>Over the stage's time limit</span><span><i class="sw" style="background:var(--peach)"></i>Within it, or no limit</span></div></div>
-    ${sel ? `<div class="panel" id="sl"><div style="display:flex;justify-content:space-between;gap:10px"><div><h2>${esc(S.stage)}</h2><p class="sub">${some(sel.length, 'book')}, most overdue first</p></div><button class="btn" id="slx">Close</button></div>${ulist(sel)}</div>` : ''}
+    ${sel ? `<div class="panel" id="sl"><div style="display:flex;justify-content:space-between;gap:10px"><div><h2>${esc(S.stage)}</h2><p class="sub">${some(sel.length, 'book')}, ${S.stage === WAIT ? 'waiting longest first. These days are not counted as ours' : 'most overdue first'}</p></div><button class="btn" id="slx">Close</button></div>${ulist(sel)}</div>` : ''}
     <div class="panel"><h2>Ready for a batch</h2><p class="sub">${ready.length ? `${ready.length} designs are uploaded but not in a batch yet${oldest ? `. The oldest order is from ${fd(oldest)} (${dd(D.today, oldest)} days ago)` : ''}.` : 'Nothing waiting. Every uploaded design is in a batch.'}</p>
       ${ready.length ? `<div class="tnums">${Object.entries(byCover).sort((a, b) => b[1].length - a[1].length).map(([k, us]) => `<div><b>${us.length}</b>${esc(k)}</div>`).join('')}</div>
       <details style="margin-top:12px"><summary class="btn" style="display:inline-block">Show the ${ready.length} designs</summary><div style="margin-top:10px">${ulist(ready)}</div></details>` : ''}</div>
