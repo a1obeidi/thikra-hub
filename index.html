@@ -14,7 +14,7 @@
 /* Hallmark · shape: app screen · theme: Thikra Production dashboard (pinned by request) · posture: restrained · nav: sidebar, bottom bar on phones · footer: none · signature: the 10-day goal panel · data: live */
 /* Hallmark · critique: answers what needs attention first (late, stuck, cleanup), then the goal, then the flow; figures are the business's own */
 /* Hallmark · waive 24b · spacing copied from the Thikra Production dashboard · the user asked for the old dashboard's design */
-:root{--or:#ff6a2d;--or2:#e2531a;--ch1:#e2531a;--ch2:#3f74e0;--ch3:#16998a;--vio:#7c5cf0;--blue:#3f74e0;--teal:#16998a;--amber:#e0a03a;--peach:#ffb48e;--bg:#f3f2ef;--side:#fff;--p:#fff;--p2:#f6f4f1;--line:#ebe6e0;--ink:#1f1a16;--mut:#6d645b;--late:#d93d3d;--late-t:#b02a2a;--soon-t:#875308;--ok-t:#1d7049;--dis:#b5aca3;--dim:rgba(31,26,22,.34);--lift:0 12px 36px rgba(31,26,22,.18);--lateb:#fdeceb;--soon:#b7791f;--soonb:#fff3dc;--ok:#2f9e6b;--okb:rgba(47,158,107,.13);--tint:#fff0e8;--sel:#fff4ee;--onor:#fffaf6;--orf:#c94a12;--t-photos:rgba(224,160,58,.18);--t-design:rgba(255,106,45,.16);--t-print:rgba(124,92,240,.16);--t-printed:rgba(22,153,138,.16);--t-ship:rgba(63,116,224,.16);--shadow:0 1px 3px rgba(31,26,22,.06),0 1px 1px rgba(31,26,22,.03);--font:'DM Sans','Segoe UI',system-ui,-apple-system,'Geeza Pro','Noto Sans Arabic',sans-serif;color-scheme:light}
+:root{--or:#ff6a2d;--or2:#e2531a;--ch1:#e2531a;--ch2:#3f74e0;--ch3:#16998a;--vio:#7c5cf0;--blue:#3f74e0;--teal:#16998a;--amber:#e0a03a;--peach:#ffb48e;--bg:#f3f2ef;--side:#fff;--p:#fff;--p2:#f6f4f1;--line:#ebe6e0;--ink:#1f1a16;--mut:#6d645b;--late:#d03434;--late-t:#b02a2a;--soon-t:#875308;--ok-t:#1d7049;--dis:#b5aca3;--dim:rgba(31,26,22,.34);--lift:0 12px 36px rgba(31,26,22,.18);--lateb:#fdeceb;--soon:#b7791f;--soonb:#fff3dc;--ok:#2f9e6b;--okb:rgba(47,158,107,.13);--tint:#fff0e8;--sel:#fff4ee;--onor:#fffaf6;--orf:#bd4410;--t-photos:rgba(224,160,58,.18);--t-design:rgba(255,106,45,.16);--t-print:rgba(124,92,240,.16);--t-printed:rgba(22,153,138,.16);--t-ship:rgba(63,116,224,.16);--shadow:0 1px 3px rgba(31,26,22,.06),0 1px 1px rgba(31,26,22,.03);--font:'DM Sans','Segoe UI',system-ui,-apple-system,'Geeza Pro','Noto Sans Arabic',sans-serif;color-scheme:light}
 [data-theme=dark]{--ch2:#4f86f0;--bg:#120e0b;--side:#0c0907;--p:#1c1612;--p2:#251d18;--line:#33281f;--ink:#f7efe8;--mut:#a2948a;--late:#ff6b66;--late-t:#ff8a85;--soon-t:#f4b740;--ok-t:#3ccf8e;--dis:#6b6058;--dim:rgba(0,0,0,.6);--lift:0 12px 36px rgba(0,0,0,.5);--lateb:#3a1715;--soon:#f4b740;--soonb:#3a2a10;--ok:#3ccf8e;--okb:rgba(60,207,142,.15);--tint:#33190d;--sel:#2d1a10;--vio:#8b6cff;--blue:#4f86f0;--teal:#22b3a0;--shadow:none;color-scheme:dark}
 *{box-sizing:border-box}html,body{overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:14px;font-variant-numeric:tabular-nums}
@@ -25,7 +25,7 @@ h1,h2{text-wrap:balance}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 ::selection{background:var(--tint)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after,dialog::backdrop{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
-.app{display:grid;grid-template-columns:210px minmax(0,1fr);min-height:100vh}
+.app{display:grid;grid-template-columns:222px minmax(0,1fr);min-height:100vh}
 .side{background:var(--side);border:1px solid var(--line);box-shadow:var(--shadow);margin:14px;border-radius:22px;padding:22px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:14px;height:calc(100vh - 28px)}
 .brand{display:flex;gap:10px;align-items:center;margin:0 6px 18px}.logo{width:34px;height:34px;border-radius:10px;background:var(--or);display:grid;place-items:center;flex:none}.logo svg{width:22px;height:22px;fill:var(--onor)}.lockup{display:block;height:52px;fill:var(--or);margin-bottom:20px}
 .brand b{display:block}.brand span{font-size:11px;color:var(--mut)}
@@ -48,7 +48,7 @@ h1,h2{text-wrap:balance}
 .pill{border-radius:12px;padding:10px 14px;min-width:120px;background:var(--p2);border:1px solid transparent;text-align:left;cursor:pointer}
 .pill.static{cursor:default}.pill b{display:block;font-size:28px}.pill span{font-size:12px;color:var(--mut)}
 .pill.late{background:var(--lateb)}.pill.late b{color:var(--late)}.pill.soon{background:var(--soonb)}.pill.soon b{color:var(--soon)}.pill.good b{color:var(--ok)}
-.pill.sel,.tile.sel{border-color:var(--or)}
+.pill{transition:border-color .15s}button.pill:hover,.pill.sel,.tile.sel{border-color:var(--or)}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:14px}
 .tile{background:var(--p);box-shadow:var(--shadow);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;text-align:left}.tile:hover{border-color:var(--or)}
 .tile .k{display:flex;gap:7px;align-items:center}.tile .k i{width:8px;height:8px;border-radius:50%;display:inline-block}.tile .v{font-size:40px;font-weight:700;margin-top:4px}
@@ -56,11 +56,11 @@ h1,h2{text-wrap:balance}
 .bars{display:flex;align-items:flex-end;gap:6px;height:180px;padding-top:18px}
 .bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
 .bar .stack{width:100%;max-width:44px;display:flex;flex-direction:column-reverse;border-radius:5px;overflow:hidden}
-.bar .n{font-size:12px;font-weight:700;margin-bottom:3px}.bar .d{font-size:10.5px;color:var(--mut);margin-top:5px;text-align:center;white-space:nowrap}.bar .d.t{color:var(--or);font-weight:700}
+.bar .n{font-size:12px;font-weight:700;margin-bottom:3px}.bar .d{font-size:10.5px;color:var(--mut);margin-top:5px;text-align:center;white-space:nowrap}.bar .d.t{color:var(--ink);font-weight:700}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11.5px;color:var(--mut)}.sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 .hist2{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-items:end;height:150px;margin-top:8px}
 .hist2 .c{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
-.hist2 .c i{display:block;width:100%;border-radius:6px 6px 0 0;background:var(--line)}.hist2 .c.in i{background:var(--or)}
+.hist2 .c i{display:block;width:100%;border-radius:6px 6px 0 0;background:var(--dis)}.hist2 .c.in i{background:var(--or)}
 .hist2 .c b{font-size:13px;margin-bottom:4px}.hist2 .c span{font-size:11px;color:var(--mut);margin-top:6px;text-align:center}
 .list .row{display:grid;grid-template-columns:minmax(150px,1.4fr) minmax(0,.9fr) minmax(0,1.2fr) minmax(0,.8fr) minmax(0,.8fr) 90px 100px;gap:10px;align-items:center;padding:10px;border-bottom:1px solid var(--line);cursor:pointer;border-radius:10px;text-decoration:none;color:inherit}
 .list .row:hover{background:var(--p2)}.list .row>div{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -77,16 +77,14 @@ h1,h2{text-wrap:balance}
 .utable{width:100%;border-collapse:collapse;font-size:12.5px}.utable td,.utable th{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}.utable th{color:var(--mut);font-weight:600}
 .uwrap{overflow-x:auto}
 .search{width:100%;border:1px solid var(--line);background:var(--p);border-radius:14px;padding:13px 16px;margin-bottom:12px;font-size:15px}
-.fun .fr{display:grid;grid-template-columns:170px minmax(0,1fr) 120px;gap:10px;align-items:center;margin-bottom:8px;cursor:pointer;border:0;background:none;width:100%;padding:0;text-align:left}
-.fun .lab{text-align:right;font-size:13px}.fun .track{display:flex}
-.fb{height:34px;border-radius:9px;background:var(--orf);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--onor);min-width:44px;position:relative;overflow:hidden}
-.fb i{position:absolute;right:0;top:0;bottom:0;background:var(--late)}.fb span{position:relative}
-.fun .meta{font-size:12px}.fun .meta small{display:block;color:var(--mut)}.fun .fr.sel .fb{outline:2px solid var(--ink)}
+.fun .fr{display:grid;grid-template-columns:220px 40px minmax(0,1fr) 150px;gap:12px;align-items:center;min-height:40px;border-radius:10px;cursor:pointer;border:0;background:none;width:100%;padding:0;text-align:left}
+.fun .lab{font-size:14px;font-weight:600}.fn1{font-size:17px;text-align:right}.fun .track{display:block}.fun .fr:hover{background:var(--p2)}.fun .fr.sel{background:var(--tint)}
+.fb{display:flex;gap:2px;height:20px}.fb i{display:block;min-width:4px;background:var(--peach);border-radius:4px}.fb i.bad{background:var(--late)}.fun .meta{font-size:12.5px;color:var(--mut)}
 .folders{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
 .folder{text-align:left;box-shadow:var(--shadow);background:var(--p);border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;display:flex;flex-direction:column;gap:8px}
 .folder:hover{border-color:var(--or)}.folder.sel{border-color:var(--or);background:var(--sel)}
 .fn{font-weight:700;font-size:16px;display:flex;justify-content:space-between;gap:8px}
-.fstate{font-size:11px;font-weight:600;background:var(--tint);color:var(--or);border-radius:99px;padding:3px 8px}.fstate.done{background:var(--okb);color:var(--ok)}
+.fstate{font-size:12px;font-weight:600;background:var(--p2);color:var(--mut);border-radius:99px;padding:3px 8px}.fstate.done{background:var(--okb);color:var(--ok-t)}
 .pbar{display:flex;height:8px;border-radius:99px;overflow:hidden;background:var(--line);gap:1px}.pbar i{display:block}
 .ff{display:flex;justify-content:space-between;font-size:12px;color:var(--mut)}
 .op-top{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between;margin-bottom:16px}.op-top h2{margin:0;font-size:26px}
@@ -114,7 +112,7 @@ h1,h2{text-wrap:balance}
 .ph{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:flex-start;justify-content:space-between}
 .list.nomoney .row{grid-template-columns:minmax(150px,1.4fr) minmax(0,.9fr) minmax(0,1.2fr) minmax(0,.8fr) minmax(0,.8fr) 90px}
 .list.des .row{grid-template-columns:minmax(160px,1.5fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,.8fr)}
-.tnums{display:flex;flex-wrap:wrap;gap:8px 24px;margin:12px 0}.tnums div{font-size:12px;color:var(--mut)}.tnums b{display:block;font-size:28px;line-height:1.1;color:var(--ink)}.tnums .late b{color:var(--late)}
+.tnums{display:flex;flex-wrap:wrap;gap:8px 24px;margin:12px 0}.tnums div{font-size:12px;color:var(--mut)}.tnums b{display:block;font-size:28px;line-height:1.1;color:var(--ink)}.tnums .late b{color:var(--late)}.tnums .good b{color:var(--ok)}
 .dtable.sm td,.dtable.sm th{padding:8px}.dtable.sm td.n{font-size:15px}.dtable tr.z td{color:var(--mut)}.dtable td .btn{padding:4px 12px}
 .ship{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.6fr) 176px;gap:4px 16px;align-items:center;padding:12px 8px;border-bottom:1px solid var(--line);border-radius:10px;text-decoration:none;color:inherit}
 .ship:hover{background:var(--p2)}.ship .tags{display:flex;flex-wrap:wrap;gap:8px}.gh{display:flex;gap:8px;align-items:baseline;margin:16px 0 4px;font-size:14px;font-weight:700}.gh span{font-weight:400}.gh.late{color:var(--late)}
@@ -163,14 +161,14 @@ h1,h2{text-wrap:balance}
 @media (max-width:760px){.kpis{gap:8px}.kpi{padding:14px}.kpi>b{font-size:20px}.finbar select,.finbar input{height:44px;font-size:16px;max-width:none;width:100%}.finbar label{flex:1 1 130px}.finend{margin:0;width:100%}.finend .btn,.tw,.grid3 summary,#fv .btn{min-height:44px}.rep th,.rep td{padding:8px}.rep tr>:first-child{white-space:normal;min-width:128px;max-width:170px}.rep.led tr>:first-child{min-width:0}.sprow{grid-template-columns:76px minmax(0,1fr) 84px 34px;min-height:44px}.je summary,.dcs{grid-template-columns:minmax(0,1fr) auto}.je summary>span:nth-child(2){grid-column:1/-1;order:3}.dcs{grid-template-columns:minmax(0,1fr)}}
 @media print{.side,.bottom,.top .sync,.segs,.finbar,#warn{display:none!important}.app{display:block}.main{padding:0;max-width:none}.panel{border:0;box-shadow:none;padding:0}.uwrap{overflow:visible}.rep th,.rep td{padding:4px 6px;font-size:10px}}
 .navh{margin:14px 14px 4px;font-size:12px;font-weight:600;color:var(--mut)}.side{overflow-y:auto;scrollbar-width:thin}.side .nav,.side .navh,.side .brand,.side .me{flex:none}.side:has(.navh){gap:0;padding-block:16px}.side:has(.navh) .nav{padding:8px 14px}.side:has(.navh) .brand{margin-bottom:10px}.hero .v.sm{font-size:48px}
-.segs a.btn b{margin-left:6px;font-weight:600;color:var(--mut)}.segs a.btn.on b{color:inherit}.utable.dr{font-size:13.5px}.dr td,.dr th{padding:10px 8px}.dr td{height:48px}.dr a.btn{text-decoration:none;color:var(--ink);display:inline-block}.dr .btn{padding:5px 12px}.dr .chk{min-height:0;align-items:center}.dr select{height:38px;border:1px solid var(--line);background:var(--p);color:var(--ink);border-radius:12px;padding:0 10px}
+.segs .btn b{margin-left:4px;font-weight:600;color:var(--mut)}.segs .btn.on b{color:inherit}.utable.dr{font-size:13.5px}.dr td,.dr th{padding:10px 8px}.dr td{height:48px}.dr a.btn{text-decoration:none;color:var(--ink);display:inline-block}.dr .btn{padding:5px 12px}.dr .chk{min-height:0;align-items:center}.dr select{height:38px;border:1px solid var(--line);background:var(--p);color:var(--ink);border-radius:12px;padding:0 10px}
 .ph>a.btn.pri{text-decoration:none}.mform2 fieldset{border:0;border-top:1px solid var(--line);margin:16px 0 0;padding:16px 0 0;min-width:0}.mform2 legend{padding:0;float:left;width:100%;font-weight:700;margin-bottom:10px}.mform2 legend+*{clear:both}.mform2 .sub{margin:8px 0 0}.mform2 .out{display:block;margin-top:4px;padding:9px 0;font-size:16px}.bkrow{margin-bottom:12px;align-items:end;grid-template-columns:repeat(3,minmax(0,1fr)) auto}.bkrow .btn{justify-self:start;min-height:40px}.mform2 [aria-invalid=true]{border-color:var(--late)}
 .pickbar{position:sticky;bottom:0;background:var(--p);border-top:1px solid var(--line);padding:12px 0;margin-top:0;justify-content:space-between}
 @media (max-width:900px){.grid2,.op-grid{grid-template-columns:minmax(0,1fr)}.op-side{position:static;order:-1}}
 @media (max-width:760px){.app{grid-template-columns:minmax(0,1fr)}.side{display:none}.main{padding:14px 12px 100px}.hero{display:block}.hero .v{font-size:58px;margin-bottom:12px}
  .pills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pill{min-width:0}
  .list .head{display:none}.list .row{grid-template-columns:minmax(0,1fr) auto}.list .row>div:nth-child(n+3):not(:nth-child(6)){display:none}
- .fun .fr{grid-template-columns:96px minmax(0,1fr) 84px}.hm{display:none}
+ .fun .fr{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:8px 0}.fun .meta{grid-row:2;grid-column:1}.fun .track{grid-row:3;grid-column:1/-1}.fn1{grid-row:1/3;grid-column:2}.fb{height:12px}.hm{display:none}
  .bottom{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--side);border-top:1px solid var(--line);z-index:10;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
  .list.nomoney .row,.list.des .row{grid-template-columns:minmax(0,1fr) auto}.list.des .row>div:nth-child(6){display:none}
  .list.des .row>div:nth-child(2){display:none}.list.des .row>div:nth-child(n+3):nth-child(-n+5){display:block}
@@ -181,7 +179,7 @@ h1,h2{text-wrap:balance}
  .mt thead{display:none}.mt table{width:100%!important;table-layout:auto}.mt td.card{padding:12px 14px;white-space:normal}.mt tbody .o td:first-child{position:static;border-right:0}
  .pc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center}.pc>*{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.onav .back{flex:1 0 100%}.onav .mut{display:none}.pc>:last-child{justify-self:end}.pc .jm{grid-column:1/-1;width:100%;margin:4px 0}
  .jr{grid-template-columns:minmax(0,1fr)}.jr li{padding:0 0 18px 34px;min-height:44px}.jr li:before{left:8px;top:0;width:4px;height:100%}.jr li:last-child:before{display:none}
- .bottom .nav{flex-direction:column;gap:4px;font-size:11.5px;font-weight:600;padding:8px 2px;justify-content:center;flex:1}.bottom .nav.on{background:var(--tint);color:var(--or)}}
+ .bottom .nav{flex-direction:column;gap:4px;font-size:11.5px;font-weight:600;padding:8px 2px;justify-content:center;flex:1}.bottom .nav.on{background:var(--tint);color:color-mix(in srgb,var(--or) 45%,var(--ink))}}
 .ph[hidden]{display:none}.bk{padding:16px 0 0}.bk+.bk{margin-top:18px;border-top:1px solid var(--line)}.bk .ph{align-items:center}.acts2{display:flex;flex-wrap:wrap;gap:8px}.acts2 a.btn{text-decoration:none;color:var(--ink)}.acts2 .btn{min-height:40px;display:inline-flex;align-items:center;justify-content:center;text-align:center}
 .fnm{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:14px;font-size:13px;overflow-wrap:anywhere}.fnm .btn{padding:5px 12px}
 .jr.ds{grid-template-columns:repeat(6,minmax(0,1fr))}.jr.ds li{padding:0}.jr.ds li:before,.jr.ds li:after{pointer-events:none}.jr.ds .sb{display:block;width:100%;min-height:74px;padding:34px 8px 4px 0;border:0;background:none;color:inherit;font-size:12.5px;text-align:start}.jr.ds button.sb{cursor:pointer}.jr.ds button.sb:hover b{color:var(--orf);text-decoration:underline}.jr.ds button.sb:disabled{cursor:default}.jr.ds button.sb:disabled:hover b{color:inherit;text-decoration:none}
@@ -245,6 +243,25 @@ dialog.dw{position:fixed;inset:0 0 0 auto;margin:0;width:620px;max-width:100vw;h
 .tkl{grid-column:1/-1;font-size:13px;overflow-wrap:anywhere}.stpr{display:flex;gap:8px;align-items:center}.stpr .btn{width:48px;height:48px;font-size:20px;padding:0}.stpr input{width:88px;height:48px;text-align:center;font-size:22px;font-weight:700;border:1px solid var(--line);border-radius:12px;background:var(--p);color:var(--ink)}
 .upr{border:0;border-top:1px solid var(--line);margin:0;padding:6px 0;min-width:0}.upr:first-of-type{border-top:0}.upc{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:600;cursor:pointer}.upc input{width:20px;height:20px;accent-color:var(--orf)}.upc .mut{font-weight:400}.upr .flds{margin:2px 0 10px}.rpn{margin:12px 0 0}.rpg{align-items:start}
 @media(max-width:760px){.mw{grid-template-columns:minmax(0,1fr)}.mwc .btn,.nst .btn{flex:1 1 140px;min-height:44px}.mwh .btn,.segs .btn{min-height:44px}.rpg .lnk{min-height:44px;text-align:left;white-space:nowrap}.rpg .dtable th,.rpg .dtable td{padding-inline:5px}}
+/* Now: the line every order travels */
+.hero .pill{flex:1 1 auto}
+.ln{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:14px 0 0;padding:0;list-style:none}.ln li{position:relative;min-width:0;padding-right:10px}.ln li:not(.end):before{content:'';position:absolute;left:18px;right:-18px;top:21px;height:4px;background:var(--line)}
+.lb{position:relative;display:grid;justify-items:start;width:100%;padding:4px 8px 6px;border:1px solid transparent;border-radius:12px;background:none;text-align:left;cursor:pointer;transition:border-color .15s,background-color .15s}.lb:hover{border-color:var(--or)}.lb.sel{background:var(--tint);border-color:var(--orf)}.lb b{font-size:28px;line-height:1.15;margin-top:6px}.lb span{font-weight:600}.lb small{font-size:12.5px;color:var(--mut)}.lb small.err{color:var(--late-t)}
+.ld{display:block;width:20px;height:20px;margin:7px 0 0;border-radius:50%;background:var(--or);border:4px solid var(--p);box-sizing:content-box;margin-left:-4px;margin-top:3px;transform:scale(var(--s,1))}.ln .end .ld{background:var(--ok)}.ldm{position:absolute;left:0;top:0;width:12px;height:12px;border-radius:50%;background:var(--orf);box-shadow:0 0 0 3px var(--p);pointer-events:none;z-index:1}
+.lst{display:flex;flex-direction:column;align-items:flex-start}.lst .wy{padding:3px 8px;font-size:13px}.lst .wy:hover{background:var(--p2)}
+.lm{display:flex;flex-wrap:wrap;gap:4px 20px;margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}.lm span{font-weight:600}.lm a{color:inherit;text-decoration:none}.lm a:hover b{text-decoration:underline}.lm b{color:var(--ink)}
+/* Find */
+.fbt{display:inline-flex;gap:8px;align-items:center;font-size:14px;color:var(--ink)}.fbt svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}kbd{font:inherit;font-size:12px;color:var(--mut)}.main:has(#mt) #fb{display:none}
+dialog.pal{width:calc(100% - 24px);max-width:600px;margin:12vh auto auto;padding:12px;border:0;border-radius:20px;background:var(--p);color:var(--ink);box-shadow:var(--lift);animation:pal .16s cubic-bezier(.22,1,.36,1)}dialog.pal::backdrop{background:var(--dim);animation:dim .16s ease-out}@keyframes pal{from{opacity:0;transform:translateY(-8px) scale(.985)}}
+.pr{margin-top:8px;max-height:52vh;overflow-y:auto}.pr p{margin:8px 10px 4px;font-size:12.5px;font-weight:600;color:var(--mut)}.pr p.msg{font-weight:400}.pr [role=option]{display:flex;gap:12px;align-items:center;min-height:44px;padding:6px 10px;border-radius:12px;cursor:pointer}.pr [role=option]:hover{background:var(--p2)}.pr [aria-selected=true],.pr [aria-selected=true]:hover{background:var(--tint)}.pr b{flex:none}.pr .g{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mut)}.pr [dir=auto]{text-align:left}.pr svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.ph2{margin:8px 10px 0;font-size:12px;color:var(--mut)}
+/* Motion: only where you are, what changed and what was saved. The rule at the top switches all of it off when the device asks for less. */
+.side .nav,.lanes button{position:relative;z-index:1}.side .gl,.lanes .gl,.bottom .gl{z-index:0}.gl,.gl.on,.lanes .gl.on,.bottom .gl.on{background:none!important}.gl:before{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--orf);transform-origin:0 0}.bottom .gl:before{background:var(--tint)}
+.enter .fb,.enter .sprow i{transform-origin:left;animation:growx .42s cubic-bezier(.22,1,.36,1) both}@keyframes growx{from{transform:scaleX(0)}}.enter .hist2 i,.enter .bar .stack,.enter .day i{transform-origin:bottom;animation:growy .42s cubic-bezier(.22,1,.36,1) both}@keyframes growy{from{transform:scaleY(0)}}
+.jr li.land:after{animation:land .36s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--d,0ms) + 300ms)}@keyframes land{from{transform:scale(.5)}60%{transform:scale(1.2)}}.mt tr.hot td{animation:hot 1.5s ease-out both;animation-delay:var(--d,0ms)}@keyframes hot{from{background-color:var(--tint)}}
+#warn{overflow:hidden}.tm{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--or);transform-origin:left}@media(prefers-reduced-motion:reduce){.tm{visibility:hidden}}::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}
+.wal{margin-left:10px}.side:has(.navh) .nav{padding-right:8px}.onav a.btn{display:inline-flex;align-items:center}.vas+.nav{margin-top:12px}.nav svg:has(path[d="M5 12h.01M12 12h.01M19 12h.01"]){stroke-width:3.4}
+@media(max-width:760px){#lt span{display:none}.lm span{flex:1 0 100%}.hero .pill:last-child:nth-child(odd){grid-column:1/-1}.dts dd{font-size:14px;white-space:nowrap}.panel .btn,.sync .btn,.nav,.back,.lst .wy,.lm a{min-height:44px}.panel a.btn,.back,.lm a{display:inline-flex;align-items:center;gap:6px}.fbt{width:44px;padding:0;justify-content:center}.fbt span,.fbt kbd,.ph2{display:none}dialog.pal{margin-top:12px}.pr{max-height:60vh}#pq{font-size:16px}
+ .ln{grid-template-columns:minmax(0,1fr)}.ln li{padding:0 0 8px}.ln li:not(.end):before{left:16px;right:auto;top:24px;bottom:-24px;width:4px;height:auto}.lb{grid-template-columns:28px minmax(0,1fr) auto;gap:0 10px;align-items:center;min-height:48px}.lb .ld{grid-row:1/3;margin-top:0}.lb b{grid-column:3;grid-row:1/3;margin:0}.lb span{grid-column:2;grid-row:1}.lb small{grid-column:2;grid-row:2}.lst{flex-flow:row wrap;padding-left:38px}.lm{gap:0 16px}}
 </style>
 </head>
 <body>
@@ -272,8 +289,6 @@ const stCls = s => { s = String(s || '').toLowerCase();
   return /photo/.test(s) ? 's-photos' : /designing/.test(s) ? 's-design' : /sent to/.test(s) ? 's-print' : /^printed/.test(s) ? 's-printed'
     : /ship|delivery/.test(s) ? 's-ship' : /delivered/.test(s) ? 's-done' : /cancel|refund|return/.test(s) ? 's-bad' : ''; };
 const st = s => s ? `<span class="st ${stCls(s)}">${esc(s)}</span>` : '<span class="mut">—</span>';
-const TILES = [['Waiting for Photos', '#e0a03a'], ['Photo Received', '#c9b8a8'], ['Designing', '#ff6a2d'], ['Sent to Halab', '#7c5cf0'], ['Sent to Anas', '#a28af5'],
-  ['Printed', '#16998a'], ['Ship Today', '#3f74e0'], ['Shipped', '#6d97ea'], ['In Delivery', '#6d97ea'], ['Returned', '#d93d3d']];
 const STAGES = ['Waiting for photos', 'Before Designing (payment or review)', 'Assign a designer', 'Design', 'Approve & upload', 'Batch', 'Print', 'Ship', 'With Boxy', 'Other'];
 const ICON = {
   upsells: '<svg viewBox="0 0 24 24"><path d="M4 11V4h7l9 9-7 7zM8 8h.01"/></svg>',
@@ -410,6 +425,7 @@ const F = {
   stagelate: o => o.open && !o.on_hold && o.max_late_days > 0,
   door_over: o => o.open && !o.on_hold && o.age != null && o.age > TARGET && o.main_status !== 'Waiting for Photos' && o.main_status !== 'Photo Received',
   door_risk: o => o.open && !o.on_hold && o.age != null && o.age > TARGET - 3 && o.age <= TARGET && o.main_status !== 'Waiting for Photos' && o.main_status !== 'Photo Received',
+  today: o => o.main_status === 'Delivered' && o.delivered_on === D.today && !D.bulk.has(o.delivered_on),
   cl_old: o => o.open && o.order_date && dd(D.today, o.order_date) >= 60,
   cl_photos: o => o.main_status === 'Waiting for Photos' && (o.inStatus ?? dd(D.today, o.order_date)) >= 30,
   cl_boxy: o => o.open && /deliver/i.test(o.boxy_status || '') && !/delivery/i.test(o.boxy_status || ''),
@@ -419,14 +435,14 @@ const F = {
   cl_returned: o => o.main_status === 'Returned',
 };
 const CLEAN = [
-  ['cl_old', 'Open for 60+ days since the order date', 'Probably delivered, canceled or forgotten. Fix the status in Main.'],
+  ['cl_old', 'Open for 60+ days since the order date', 'Probably delivered, canceled or forgotten. Fix the status.'],
   ['cl_photos', 'Waiting for photos for 30+ days', 'Ask the customer once more, or cancel.'],
-  ['cl_boxy', 'Boxy says delivered, Main does not', 'Set Delivered in Main.'],
-  ['cl_return', 'Boxy says returned or canceled, Main does not', 'Call the customer and set the right status in Main.'],
+  ['cl_boxy', 'Boxy says delivered, the order does not', 'Set it to Delivered.'],
+  ['cl_return', 'Boxy says returned or canceled, the order does not', 'Call the customer, then set the right status.'],
   ['cl_printed', 'Printed 7+ days ago, not shipped', 'Find the book: ship it or fix the status.'],
-  ['cl_nobatch', 'At the printer with no batch', 'Add the batch in Main so printer delays are counted.'],
-  ['cl_returned', 'Returned, no decision yet', 'Decide: reship, refund or cancel, and set that status in Main.']];
-const LISTNAME = { late: 'Late (past the promised date)', soon: 'Due in the next 3 days', hold: 'Waiting on the customer', nodate: 'No promised date',
+  ['cl_nobatch', 'At the printer with no batch', 'Add the batch, so printer delays are counted.'],
+  ['cl_returned', 'Returned, no decision yet', 'Decide: reship, refund or cancel, then set that status.']];
+const LISTNAME = { today: 'Delivered today', late: 'Late (past the promised date)', soon: 'Due in the next 3 days', hold: 'Waiting on the customer', nodate: 'No promised date',
   stagelate: 'Over a stage time limit', door_over: `Open, already past ${TARGET} days since Designing`, door_risk: `Will pass ${TARGET} days within 3 days` };
 
 /* ---------- shell ---------- */
@@ -436,11 +452,11 @@ function shell() {
   const fold = FOLD.filter(k => by[k]), side = !seesAll() ? n(navs) : MENU.map(([h, ks]) => { const l = ks.filter(k => by[k]).map(k => by[k]); return l.length ? `${h ? `<p class="navh">${h}</p>` : '<p class="navh"></p>'}${n(l)}` : ''; }).join('') + (fold.length ? `<details class="fold"${fold.some(onPage) ? ' open' : ''}><summary data-n="${fold.length}">More drafts</summary>${n(fold.map(k => by[k]))}</details>` : '');
   $('#root').innerHTML = `<div class="app"><aside class="side"><div class="brand">${MARK}<div><b>Thikra Hub</b><span>Production, live</span></div></div>
     ${side}<div class="me"><b>${esc(me.name || me.email)}</b><br>${esc(me.role_name || '')}<br><button class="btn" id="th">${theme === 'dark' ? 'Light mode' : 'Dark mode'}</button> <button class="btn" id="so">Sign out</button></div></aside>
-    <main class="main">${S.as ? `<div class="asb" role="status"><span>You see the Hub as <b>${esc(S.as.name)}</b>. Nothing you press here is saved.</span><button type="button" class="btn" id="asx">Back to Owner</button></div>` : ''}<div class="top"><h1 id="pt"></h1><div class="sync"><span class="dot" id="ld"></span><span id="lt">connecting…</span>${viewAs('as')}<button class="btn" id="rf">Refresh</button></div></div><div id="page"></div></main></div>
+    <main class="main">${S.as ? `<div class="asb" role="status"><span>You see the Hub as <b>${esc(S.as.name)}</b>. Nothing you press here is saved.</span><button type="button" class="btn" id="asx">Back to Owner</button></div>` : ''}<div class="top"><h1 id="pt"></h1><div class="sync"><span class="dot" id="ld"></span><span id="lt">connecting…</span><button type="button" class="btn fbt" id="fb" aria-label="Find an order or a page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>Find</span><kbd>${/Mac|iP/.test(navigator.platform) ? '⌘' : 'Ctrl '}K</kbd></button>${viewAs('as')}<button class="btn" id="rf">Refresh</button></div></div><div id="page"></div></main></div>
     <nav class="bottom">${n([...navs.slice(0, navs.length > 4 ? 4 : 3), ['more', 'More', ICON.more]])}</nav>`;
   $('#as') && ($('#as').onchange = e => asRole(e.target.value)); $('#asx') && ($('#asx').onclick = () => asRole(''));
   $('#so').onclick = signOut; badge();
-  $('#rf').onclick = () => refresh(true);
+  $('#rf').onclick = () => refresh(true); $('#fb').onclick = openFind;
   $('#th').onclick = flipTheme;
 }
 let me0 = null, ROLES = null;   // me0: who is really signed in
@@ -457,7 +473,8 @@ const ASK = /^(hub_(data|events|me|link_state)|designs_waiting|my_upsells|custom
 sb.rpc = (n, a) => S.as && !ASK.test(n) ? Promise.resolve({ data: null, error: { message: `You are looking as ${S.as.name}, so nothing is saved.` } }) : rpc0(n, a);
 async function loadRoles() { if (me0?.role !== 'owner' || ROLES) return; const { data } = await sb.from('hub_roles').select('key,name,scope,money,contacts,can_edit,pages,sort').order('sort').then(r => r, () => ({})); if (data && me) { ROLES = data; putAs(); } }
 function putAs() { if (ROLES && D && !$('#as')) { $('#rf')?.insertAdjacentHTML('beforebegin', viewAs('as')); $('#as') && ($('#as').onchange = e => asRole(e.target.value)); } }
-function flipTheme() { theme = theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = theme; try { localStorage.setItem('hub-theme', theme); } catch (e) {} $$('#th, #th2').forEach(b => b.textContent = theme === 'dark' ? 'Light mode' : 'Dark mode'); }
+function flipTheme() { if (document.startViewTransition && moves()) document.startViewTransition(flip1); else flip1(); }
+function flip1() { theme = theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = theme; try { localStorage.setItem('hub-theme', theme); } catch (e) {} $$('#th, #th2').forEach(b => b.textContent = theme === 'dark' ? 'Light mode' : 'Dark mode'); }
 const canAsk = () => ['own', 'team'].includes(me?.scope) && !!me.designer_id, look = () => S.as ? { p_look: me.designer_id } : {};   // the owner sees a designer's real numbers with View as
 function pages() {
   const all = { now: ['Now', ICON.now], orders: ['Orders', ICON.orders], teams: [me.scope === 'own' ? 'My work' : me.scope === 'team' ? 'My team' : 'Teams', ICON.teams], tickets: ['Tickets', ICON.tickets], shipping: ['Shipping', ICON.shipping], production: ['Production', ICON.prod], reports: [me.scope === 'own' ? 'My report' : 'Reports', ICON.reports] };
@@ -477,15 +494,15 @@ function freshNote() {
   return `<p class="note"><b>Statuses from Main are up to ${ft(D.mainAt)}.</b> Orders added and changes typed in Main after that aren't in the Hub yet. Design statuses from the designer app are live.</p>`;
 }
 function setLive(ok) { const d = $('#ld'), t = $('#lt'); if (!d) return; d.className = 'dot' + (ok ? '' : ' warn');
-  t.textContent = (!ok ? 'Reconnecting' : D?.old ? 'Updating' : 'Live') + (D ? ' · data from ' + (D.old ? ft(D.at) : D.at.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })) : ''); }
+  t.innerHTML = (!ok ? 'Reconnecting' : D?.old ? 'Updating' : 'Live') + (D ? '<span>, data from</span> ' + (D.old ? ft(D.at) : D.at.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })) : ''); }
 
 function orderRows(rows, opts = {}) {
   if (!rows.length) return `<p class="msg">${esc(opts.empty || 'No orders here. That is good news.')}</p>`;
   const cash = seesMoney();
   return `<div class="list${cash ? '' : ' nomoney'}"><div class="row head"><div>Order</div><div>Status</div><div>Design / stage</div><div>Designer</div><div>Promised</div><div class="r">${esc(opts.col || 'Days open')}</div>${cash ? '<div class="r">Remaining</div>' : ''}</div>
   ${rows.map(o => `<a class="row" href="#/order/${encodeURIComponent(o.id)}"><div><span class="code">${esc(o.id)}</span> <span dir="auto">${esc(o.customer_name || '')}</span></div>
-    <div>${st(o.main_status)}</div><div class="mut">${esc(o.design_statuses || '')}${o.stage && o.stage !== 'Done' ? ' · ' + esc(o.stage) : ''}</div><div>${esc(o.designer || '')}</div>
-    <div>${o.on_hold ? '<span class="tag">On hold</span>' : o.left == null ? '<span class="mut">—</span>' : `<span class="tag ${o.left < 0 ? 'late' : o.left <= 3 ? 'soon' : ''}">${o.left < 0 ? -o.left + 'd late' : o.left === 0 ? 'Today' : fd(o.due_date)}</span>`}</div>
+    <div>${st(o.main_status)}</div><div class="mut">${esc(o.design_statuses || '')}${o.stage && o.stage !== 'Done' ? (o.design_statuses ? ', ' : '') + esc(o.stage) : ''}</div><div>${esc(o.designer || '')}</div>
+    <div>${promised(o)}</div>
     <div class="r">${opts.col === 'In status' ? (o.inStatus != null ? o.inStatus + 'd' : '—') : (o.age != null && o.open ? o.age + 'd' : '—')}</div>${cash ? `<div class="r">${money(o.remaining)}</div>` : ''}</a>`).join('')}</div>`;
 }
 
@@ -502,17 +519,33 @@ function goalPanel(open) {
   const B = [['≤ 7', 0, 7], ['8–10', 8, 10], ['11–14', 11, 14], ['15–21', 15, 21], ['22–30', 22, 30], ['30+', 31, 1e9]].map(([l, a, b]) => ({ l, n: ds.filter(x => x >= a && x <= b).length, in: b <= TARGET }));
   const mx = Math.max(1, ...B.map(x => x.n));
   const over = open.filter(F.door_over).length, risk = open.filter(F.door_risk).length;
-  return `<div class="panel"><h2>The ${TARGET}-day goal: Designing → delivered</h2>
-    <p class="sub">Days from the clock start (order set to Designing) to delivery, for the ${ds.length} orders delivered in the last 30 days.${bulk.length ? ` Leaves out ${bulk.map(fd).join(', ')}, when ${bulk.reduce((a, d) => a + perDay[d], 0)} old orders were marked delivered in one go and their dates aren't real.` : ''}</p>
-    <div class="pills" style="margin-bottom:16px">
-      <div class="pill static${med != null && med > TARGET ? ' late' : ' good'}"><b>${med ?? '—'}</b><span>Days for a typical order</span></div>
-      <div class="pill static"><b style="color:${pct(TARGET) >= 80 ? 'var(--ok)' : 'var(--late)'}">${pct(TARGET)}%</b><span>Delivered within ${TARGET} days</span></div>
-      <div class="pill static"><b>${pct(14)}%</b><span>Within 14 days</span></div>
-      <button class="pill late${S.homeK === 'door_over' ? ' sel' : ''}" data-k="door_over"><b>${over}</b><span>Open, already past ${TARGET} days</span></button>
-      <button class="pill soon${S.homeK === 'door_risk' ? ' sel' : ''}" data-k="door_risk"><b>${risk}</b><span>Pass ${TARGET} days within 3 days</span></button></div>
-    <div style="font-weight:600;font-size:13px">How long delivered orders took (days)</div>
-    <div class="hist2">${B.map(x => `<div class="c${x.in ? ' in' : ''}" title="${x.n} orders took ${x.l} days"><b>${x.n}</b><i style="height:${x.n / mx * 100}px"></i><span>${x.l}</span></div>`).join('')}</div>
-    <div class="legend" style="margin-top:10px"><span><i class="sw" style="background:var(--or)"></i>Within the ${TARGET}-day goal</span><span><i class="sw" style="background:var(--line)"></i>Over the goal</span></div></div>`;
+  const b = (k, n, t) => `<button type="button" class="btn${S.homeK === k ? ' on' : ''}" data-k="${k}"><b>${n}</b> ${t}</button>`;
+  return `<section class="panel"><h2>The ${TARGET}-day goal</h2>
+    <p class="sub">Days from Designing to delivered, for the ${ds.length} orders delivered in the last 30 days.${bulk.length ? ` ${bulk.map(fd).join(' and ')} left out: old orders were marked delivered that day.` : ''}</p>
+    <div class="tnums"><div class="${med != null && med > TARGET ? 'late' : 'good'}"><b data-n="g1">${med ?? '—'}</b>days for a typical order</div><div class="${pct(TARGET) >= 80 ? 'good' : 'late'}"><b data-n="g2">${pct(TARGET)}%</b>within ${TARGET} days</div><div><b data-n="g3">${pct(14)}%</b>within 14 days</div></div>
+    <div class="hist2" role="img" aria-label="How many days delivered orders took: ${B.map(x => `${x.l} days, ${x.n} orders`).join('; ')}">${B.map(x => `<div class="c${x.in ? ' in' : ''}"><b>${x.n}</b><i style="height:${x.n / mx * 100}px"></i><span>${x.l}</span></div>`).join('')}</div>
+    <div class="legend" style="margin-top:10px"><span><i class="sw" style="background:var(--or)"></i>Within ${TARGET} days</span><span><i class="sw" style="background:var(--dis)"></i>Over</span></div>
+    <div class="acts">${b('door_over', over, `open and past ${TARGET} days`)}${b('door_risk', risk, `pass ${TARGET} days within 3 days`)}</div></section>`;
+}
+/* The line: every open order on the same journey an order has on its own page. When someone moves an order, a dot travels to its new step. */
+const LINES = [['Photos', ['Waiting for Photos', 'Photo Received', 'In Review']], ['Designing', ['Designing']], ['At the printer', ['Sent to Halab', 'Sent to Anas']], ['Printed', ['Printed']], ['Shipping', ['Ship Today', 'Shipped', 'In Delivery', 'Returned']]];
+const lineOf = o => o.main_status === 'Delivered' ? 5 : !o.open ? -1 : o.main_status === 'Returned' ? 4 : [0, 0, 1, 2, 3, 4][Math.max(0, stepOf(o.main_status))];
+let LAST = null;   // where every order was when the line was last drawn
+function linePanel(open) {
+  const at = LINES.map(() => []); open.forEach(o => at[lineOf(o)]?.push(o));
+  const out = D.orders.filter(F.today).length, sum = open.length || 1, short = { 'Waiting for Photos': 'Waiting', 'Photo Received': 'Received', 'Sent to Halab': 'Halab', 'Sent to Anas': 'Anas' };
+  const moved = D.orders.filter(o => o.status_since && !D.bulk.has(o.delivered_on)).sort((a, b) => String(b.status_since).localeCompare(String(a.status_since))).slice(0, 4), clock = t => bday(t) === D.today ? hm(t) : fd(bday(t));
+  return `<section class="panel"><h2>Where every order is</h2><ol class="ln">${LINES.map(([name, sts], i) => { const l = at[i], late = l.filter(F.late).length, many = sts.map(k => [k, l.filter(o => o.main_status === k).length]).filter(x => x[1]);
+      return `<li><button type="button" class="lb${S.homeK === 'ln:' + i ? ' sel' : ''}" id="k-ln${i}" data-k="ln:${i}"><i class="ld" style="--s:${(.7 + 1.1 * Math.sqrt(l.length / sum)).toFixed(2)}"></i><b data-n="ln${i}">${l.length}</b><span>${name}</span>${late ? `<small class="err">${late} late</small>` : '<small>None late</small>'}</button>${many.length > 1 ? `<div class="lst">${many.map(([k, n]) => `<button type="button" class="wy" id="k-st${stepOf(k)}${k.replace(/\W/g, '')}" data-k="st:${k}" aria-pressed="${S.homeK === 'st:' + k}"><b data-n="st${k}">${n}</b>${short[k] || k}</button>`).join('')}</div>` : ''}</li>`; }).join('')}
+      <li class="end"><button type="button" class="lb${S.homeK === 'today' ? ' sel' : ''}" id="k-ln5" data-k="today"><i class="ld"></i><b data-n="ln5">${out}</b><span>Delivered today</span></button></li></ol>
+    ${moved.length ? `<p class="lm"><span>Latest moves</span>${moved.map(o => `<a href="#/order/${encodeURIComponent(o.id)}"><b>${esc(o.id)}</b> ${esc(o.main_status)} <time>${clock(o.status_since)}</time></a>`).join('')}</p>` : ''}</section>`;
+}
+function runLine() {   // after a redraw with fresh data: show who moved, at most ten at a time
+  const now = new Map(D.orders.map(o => [o.id, lineOf(o)])), was = LAST; LAST = now; const ol = $('.ln'); if (!was || !ol || !moves() || document.hidden) return;
+  const go = [...now].filter(([id, k]) => k >= 0 && was.has(id) && was.get(id) >= 0 && was.get(id) !== k); if (!go.length || go.length > 10) return;
+  const box = ol.getBoundingClientRect(), dot = $$('.ld', ol).map(d => { const b = d.getBoundingClientRect(); return [b.left + b.width / 2 - box.left - 6, b.top + b.height / 2 - box.top - 6]; });
+  go.forEach(([id, k], n) => { const [x0, y0] = dot[was.get(id)], [x1, y1] = dot[k], el = document.createElement('i'), wait = n * 90; el.className = 'ldm'; el.setAttribute('aria-hidden', 'true'); ol.append(el);
+    el.animate([{ transform: `translate(${x0}px,${y0}px)`, opacity: 0 }, { transform: `translate(${x0}px,${y0}px)`, opacity: 1, offset: .12 }, { transform: `translate(${x1}px,${y1}px)`, opacity: 1 }], { duration: 720, delay: wait, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'both' }).onfinish = () => { el.remove(); $$('.ld', ol)[k]?.animate({ boxShadow: ['0 0 0 0 var(--or)', '0 0 0 9px transparent'] }, { duration: 420, easing: 'ease-out' }); }; });
 }
 function stagePanel() {
   const all = D.units.filter(u => u.stage && u.stage !== 'Done' && !DONE.includes(u.main_status)), act = all.filter(u => u.design_status !== 'Customer Delay');
@@ -528,7 +561,7 @@ function stagePanel() {
 function cleanPanel(open) {
   const rows = CLEAN.map(c => ({ k: c[0], name: c[1], fix: c[2], n: open.concat(D.orders.filter(o => o.main_status === 'Returned' && !o.open)).filter(F[c[0]]).length })).filter(r => r.n);
   if (!rows.length) return `<div class="panel"><h2>Needs cleanup</h2><p class="sub" style="margin:0">Nothing to clean. The numbers on this page can be trusted.</p></div>`;
-  return `<div class="panel"><h2>Needs cleanup</h2><p class="sub">Orders whose status in Main is probably wrong. Until they're fixed, the counts above are too high.</p>
+  return `<div class="panel"><h2>Needs cleanup</h2><p class="sub">Orders whose status is probably wrong. Until they are fixed, the counts above are too high.</p>
   <table class="dtable"><tr><th>Problem</th><th class="hm">What to do</th><th class="n">Orders</th></tr>
   ${rows.map(r => `<tr class="click${S.homeK === r.k ? ' sel' : ''}" data-k="${r.k}" tabindex="0"><td><b>${esc(r.name)}</b></td><td class="mut hm">${esc(r.fix)}</td><td class="n" style="color:var(--late)">${r.n}</td></tr>`).join('')}</table></div>`;
 }
@@ -541,30 +574,25 @@ function pNow() {
   const shipToday = open.filter(o => o.main_status === 'Ship Today');
   let list = '';
   if (S.homeK) {
-    const f = S.homeK.startsWith('stage:') ? (o => D.units.some(u => u.order_id === o.id && u.stage === S.homeK.slice(6) && u.design_status !== 'Customer Delay')) : S.homeK.startsWith('st:') ? (o => o.main_status === S.homeK.slice(3)) : F[S.homeK];
-    const base = S.homeK === 'cl_returned' ? D.orders : open;
+    const f = S.homeK.startsWith('ln:') ? (o => lineOf(o) === +S.homeK.slice(3)) : S.homeK.startsWith('stage:') ? (o => D.units.some(u => u.order_id === o.id && u.stage === S.homeK.slice(6) && u.design_status !== 'Customer Delay')) : S.homeK.startsWith('st:') ? (o => o.main_status === S.homeK.slice(3)) : F[S.homeK];
+    const base = ['cl_returned', 'today'].includes(S.homeK) ? D.orders : open;
     const rows = base.filter(f).sort((a, b) => S.homeK.startsWith('stage') || S.homeK === 'stagelate' ? (b.max_late_days || 0) - (a.max_late_days || 0) : (b.age ?? -1) - (a.age ?? -1));
-    const name = LISTNAME[S.homeK] || (CLEAN.find(c => c[0] === S.homeK) || [])[1] || S.homeK.replace(/^(stage|st):/, '');
-    list = `<div class="panel" id="hl"><div style="display:flex;justify-content:space-between;gap:10px"><div><h2>${esc(name)}</h2><p class="sub">${rows.length} orders</p></div><button class="btn" id="hlx">Close</button></div>${orderRows(rows.slice(0, 300), { col: S.homeK.startsWith('cl_') || S.homeK.startsWith('st:') ? 'In status' : 'Days open' })}</div>`;
+    const name = LISTNAME[S.homeK] || (S.homeK.startsWith('ln:') && LINES[S.homeK.slice(3)][0]) || (CLEAN.find(c => c[0] === S.homeK) || [])[1] || S.homeK.replace(/^(stage|st):/, '');
+    list = `<div class="panel" id="hl"><div style="display:flex;justify-content:space-between;gap:10px"><div><h2>${esc(name)}</h2><p class="sub">${some(rows.length, 'order')}</p></div><div class="acts2">${S.homeK.startsWith('st:') && me.pages.includes('orders') ? `<a class="btn" href="#/orders?${new URLSearchParams({ v: 'all', st: S.homeK.slice(3) })}">Work on these in Orders</a>` : ''}<button class="btn" id="hlx">Close</button></div></div>${orderRows(rows.slice(0, 300), { col: S.homeK.startsWith('cl_') || S.homeK.startsWith('st:') ? 'In status' : 'Days open' })}</div>`;
   }
-  $('#page').innerHTML = (shipToday.length ? `<div class="panel" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between"><div><h2>Shipping today</h2>
-      <p class="sub" style="margin:0">${shipToday.length} ${shipToday.length === 1 ? 'order is' : 'orders are'} on Ship Today.</p></div><button class="btn pri" data-k="st:Ship Today">Show them</button></div>` : '')
-    + `<div class="panel hero"><div><div class="k">Open orders</div><div class="v">${open.length}</div></div><div class="pills">
-      <button class="pill late${S.homeK === 'late' ? ' sel' : ''}" data-k="late"><b>${overdue}</b><span>Late, past the promised date</span></button>
-      <button class="pill soon${S.homeK === 'soon' ? ' sel' : ''}" data-k="soon"><b>${n('soon')}</b><span>Due in 3 days</span></button>
-      <button class="pill late${S.homeK === 'stagelate' ? ' sel' : ''}" data-k="stagelate"><b>${n('stagelate')}</b><span>Over a stage limit</span></button>
-      <button class="pill${S.homeK === 'hold' ? ' sel' : ''}" data-k="hold"><b>${n('hold')}</b><span>Waiting on the customer</span></button>
-      ${n('nodate') ? `<button class="pill${S.homeK === 'nodate' ? ' sel' : ''}" data-k="nodate"><b>${n('nodate')}</b><span>No promised date</span></button>` : ''}</div></div>`
-    + list + goalPanel(open)
-    + `<div class="grid2"><div>${stagePanel()}</div><div>${cleanPanel(open)}</div></div>`
-    + `<div class="tiles">${TILES.map(([s, c]) => { const k = open.filter(o => o.main_status === s).length; return k ? `<button class="tile${S.homeK === 'st:' + s ? ' sel' : ''}" data-k="st:${s}"><div class="k"><i style="background:${c}"></i>${s}</div><div class="v">${k}</div></button>` : ''; }).join('')}</div>`
-    + `<div class="panel"><h2>Promised to customers, next 14 days</h2><p class="sub">Open orders by promised date, leaving out orders waiting on the customer.${overdue ? ` <b style="color:var(--late)">${overdue} more are already past their date.</b>` : ''}</p>
+  const pill = (k, n, t, c = '') => `<button type="button" class="pill${c}${S.homeK === k ? ' sel' : ''}" id="k-p${k.replace(/\W/g, '')}" data-k="${k}"><b data-n="p${k}">${n}</b><span>${t}</span></button>`;
+  $('#page').innerHTML = `<div class="panel hero"><div><div class="k">Open orders</div><div class="v" data-n="open">${open.length}</div></div><div class="pills">
+      ${pill('late', overdue, 'Late, past the promised date', ' late')}${pill('soon', n('soon'), 'Due in 3 days', ' soon')}${pill('st:Ship Today', shipToday.length, 'To ship today')}${pill('stagelate', n('stagelate'), 'Over a stage limit')}${pill('hold', n('hold'), 'Waiting on the customer')}${n('nodate') ? pill('nodate', n('nodate'), 'No promised date') : ''}</div></div>`
+    + linePanel(open) + list
+    + `<div class="grid2"><div>${stagePanel()}</div><div>${cleanPanel(open)}${goalPanel(open)}</div></div>`
+    + `<section class="panel"><h2>Promised, next 14 days</h2><p class="sub">Open orders by promised date, leaving out orders waiting on the customer.${overdue ? ` <b style="color:var(--late)">${overdue} more are already past their date.</b>` : ''}</p>
       <div class="legend"><span><i class="sw" style="background:var(--or)"></i>Hardcover</span><span><i class="sw" style="background:var(--peach)"></i>Softcover</span></div>
       <div class="bars">${days.map((d, i) => `<div class="bar" title="${fd(d.day)}: ${d.t - d.soft} hard, ${d.soft} soft"><div class="n">${d.t || ''}</div>
         <div class="stack" style="height:${d.t / max * 130}px"><i style="height:${d.t ? (d.t - d.soft) / d.t * 100 : 0}%;background:var(--or);display:block"></i><i style="height:${d.t ? d.soft / d.t * 100 : 0}%;background:var(--peach);display:block"></i></div>
-        <div class="d${i === 0 ? ' t' : ''}">${i === 0 ? 'Today' : DOW[pd(d.day).getUTCDay()]}<br>${pd(d.day).getUTCDate()}</div></div>`).join('')}</div></div>`;
-  $$('#page [data-k]').forEach(el => { const go = () => { S.homeK = S.homeK === el.dataset.k ? null : el.dataset.k; pNow(); if (S.homeK) $('#hl')?.scrollIntoView({ block: 'start' }); };
-    el.onclick = go; el.onkeydown = e => { if (e.key === 'Enter') go(); }; });
+        <div class="d${i === 0 ? ' t' : ''}">${i === 0 ? 'Today' : DOW[pd(d.day).getUTCDay()]}<br>${pd(d.day).getUTCDate()}</div></div>`).join('')}</div></section>`;
+  runLine();
+  $$('#page [data-k]').forEach(el => { const go = () => { S.homeK = S.homeK === el.dataset.k ? null : el.dataset.k; const f = focusNow(); pNow(); keepFocus(f); if (S.homeK) showUp('#hl'); };
+    el.onclick = go; el.onkeydown = e => { if (e.key === 'Enter' && el.tagName !== 'BUTTON') go(); }; });
   $('#hlx') && ($('#hlx').onclick = () => { S.homeK = null; pNow(); });
 }
 
@@ -660,6 +688,14 @@ const facets = () => FACETS.filter(f => !f[6] || f[6]()), chosen = k => S.o[k] ?
 const ROWH = () => S.phone ? 160 : 60, GRPH = 40;
 const ordersHash = open => { const p = new URLSearchParams(Object.entries(S.o).filter(([k, v]) => v && k !== 'o' && !(k === 'v' && v === 'attention'))); if (open) p.set('o', open); return '#/orders' + (String(p) ? '?' + p : ''); };
 const moves = () => !matchMedia('(prefers-reduced-motion:reduce)').matches;
+const EASE = 'cubic-bezier(.22,1,.36,1)';
+function glide(el, was) {   // the filled background slides from the old choice to the new one
+  if (!el || !was || !moves()) return; const b = el.getBoundingClientRect(); if (!b.width || !was.width || (Math.abs(b.left - was.left) < 1 && Math.abs(b.top - was.top) < 1)) return;
+  el.classList.add('gl'); el.animate({ transform: [`translate(${was.left - b.left}px,${was.top - b.top}px) scale(${was.width / b.width},${was.height / b.height})`, 'none'] }, { duration: 240, easing: EASE, pseudoElement: '::before' }).onfinish = () => el.classList.remove('gl');
+}
+const figs = () => new Map($$('#page [data-n]').map(e => [e.dataset.n, e.textContent]));
+function ticks(was) { if (moves()) $$('#page [data-n]').forEach(e => { const a = was.get(e.dataset.n), b = e.textContent; if (a != null && a !== b) e.animate({ transform: [`translateY(${parseFloat(b) > parseFloat(a) ? 9 : -9}px)`, 'none'], opacity: [0, 1] }, { duration: 280, easing: 'ease-out' }); }); }
+function showUp(s) { const e = $(s); if (!e) return; const b = e.getBoundingClientRect(); if (b.top < 0 || b.top > innerHeight - 160) e.scrollIntoView({ block: 'start', behavior: moves() ? 'smooth' : 'auto' }); if (moves()) e.animate({ opacity: [0, 1], transform: ['translateY(-6px)', 'none'] }, { duration: 200, easing: EASE }); }
 const X = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 
 function pOrders() {
@@ -717,9 +753,28 @@ document.addEventListener('pointerdown', e => { const c = $('#cm[open]'); if (c 
 function setO(p) { Object.assign(S.o, p); history.replaceState(history.state, '', ordersHash(S.o.o)); S.top = 0; drawOrders(true); }
 function dropF(k, v) { setO({ [k]: chosen(k).filter(x => x !== v).join('|') }); }
 function clearO() { S.o = { v: S.was || S.o.v, q: '', o: S.o.o }; S.was = null; $('#q').value = ''; setO({}); }
+const hit = (o, t) => { const n = t.replace(/^ms-?0*/, ''); return /^\d{1,4}$/.test(n) ? String(o.num).startsWith(n.replace(/^0+/, '')) : /^\d{5,}$/.test(t) ? o.tel.includes(t) || o.hay.includes(t) : o.hay.includes(t); };
+/* Find: the same search as the Orders page, from anywhere (Cmd or Ctrl K, or /) */
+let PAL = [], palAt = 0;
+function openFind() {
+  if ($('#pal') || !D || $('dialog[open]:not(#dw)')) return; const back = document.activeElement;
+  document.body.insertAdjacentHTML('beforeend', `<dialog class="pal" id="pal" aria-label="Find an order or a page"><div class="sx"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input class="search" id="pq" type="search" role="combobox" aria-expanded="true" aria-controls="pr" aria-autocomplete="list" aria-label="Find an order or a page" placeholder="Code, name${seesContacts() ? ', phone' : ''} or page" autocomplete="off"></div><div class="pr" id="pr" role="listbox" aria-label="Results"></div><p class="ph2">Arrow keys to choose, Enter to open, Esc to close</p></dialog>`);
+  const d = $('#pal'), q = $('#pq'), shutP = () => { d.close(); d.remove(); if (back?.isConnected) back.focus({ preventScroll: true }); };
+  const take = x => { if (!x) return; d.close(); d.remove(); if (x.o && $('#mt')) return openOrder(x.o.id); if ($('#dw')) leaveDrawer(true); location.hash = x.o ? '#/order/' + encodeURIComponent(x.o.id) : '#/' + x.p[0]; };
+  const draw = () => { const words = plain(q.value).split(/\s+/).filter(Boolean), exact = o => String(o.num) === (words[0] || '').replace(/^ms-?0*/, '');
+    const pg = pages().filter(p => words.length && plain(p[1]).split(' ').some(w => w.startsWith(words[0]))).slice(0, 4), os = words.length ? D.orders.filter(o => words.every(t => hit(o, t))) : (S.seen || []).map(id => D.byId[id]).filter(Boolean);
+    if (words.length) os.sort((a, b) => exact(b) - exact(a) || b.open - a.open || b.num - a.num);
+    PAL = [...pg.map(p => ({ p })), ...os.slice(0, 8).map(o => ({ o }))]; palAt = 0;
+    $('#pr').innerHTML = PAL.map((x, i) => `${i === 0 && x.p ? '<p aria-hidden="true">Pages</p>' : ''}${x.o && (i === 0 || PAL[i - 1].p) ? `<p aria-hidden="true">${words.length ? `Orders${os.length > 8 ? `, the first 8 of ${os.length.toLocaleString('en')}` : ''}` : 'Opened lately'}</p>` : ''}<div role="option" id="p-${i}" data-i="${i}" aria-selected="${i === 0}">${x.p ? `${x.p[2]}<b>${esc(x.p[1])}</b>` : `<b>${esc(x.o.id)}</b><span class="g" dir="auto">${esc(x.o.customer_name || '')}</span>${st(x.o.main_status)}`}</div>`).join('') || `<p class="msg">${words.length ? 'Nothing matches this.' : 'Type a code, a name or a page.'}</p>`; mark(); };
+  const mark = () => { $$('#pr [role=option]').forEach((e, i) => e.setAttribute('aria-selected', i === palAt)); PAL.length ? q.setAttribute('aria-activedescendant', 'p-' + palAt) : q.removeAttribute('aria-activedescendant'); $('#p-' + palAt)?.scrollIntoView({ block: 'nearest' }); };
+  q.oninput = draw; q.onkeydown = e => { const n = PAL.length; if (/^Arrow(Up|Down)$/.test(e.key) && n) { e.preventDefault(); palAt = (palAt + (e.key === 'ArrowDown' ? 1 : -1) + n) % n; mark(); } else if (e.key === 'Enter') { e.preventDefault(); take(PAL[palAt]); } };
+  $('#pr').onclick = e => { const x = e.target.closest('[data-i]'); if (x) take(PAL[+x.dataset.i]); };
+  d.addEventListener('cancel', e => { e.preventDefault(); shutP(); }); d.addEventListener('mousedown', e => { if (e.target === d) shutP(); }); d.showModal(); draw(); q.focus();
+}
+addEventListener('keydown', e => { if (!me || !D) return; const k = (e.metaKey || e.ctrlKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'k', typing = e.target.closest?.('input,select,textarea,[contenteditable]');
+  if (k || (e.key === '/' && !typing && !$('dialog[open]'))) { e.preventDefault(); if (!k && $('#q')) $('#q').focus(); else openFind(); } });
 function findOrders(skip, lane) {   // skip: a filter to leave out, so its own list shows every choice. lane: null = every lane
   const words = plain(S.o.q).split(/\s+/).filter(Boolean), fs = facets().filter(f => S.o[f[0]] && f[0] !== skip).map(f => [f[3], chosen(f[0])]), w = lane === 'attention' && S.o.w;
-  const hit = (o, t) => { const n = t.replace(/^ms-?0*/, ''); return /^\d{1,4}$/.test(n) ? String(o.num).startsWith(n.replace(/^0+/, '')) : /^\d{5,}$/.test(t) ? o.tel.includes(t) || o.hay.includes(t) : o.hay.includes(t); };
   return D.orders.filter(o => (!lane || inLane(o, lane)) && (!w || o.why === w) && fs.every(([get, want]) => get(o).some(v => want.includes(v))) && words.every(t => hit(o, t)));
 }
 const inLane = (o, l) => l === 'all' || (l === 'attention' ? !!o.why && (o.why !== 'old' || S.o.w === 'old') : o.lane === l);
@@ -742,9 +797,10 @@ function drawOrders(fresh) {
   // lanes: how many orders are in each, counted inside the chosen filters
   const on = facets().flatMap(f => chosen(f[0]).map(v => [f, v])), any = on.length || S.o.q, was = S.laneN, now = {};
   LANES.forEach(([k]) => now[k] = base.filter(o => k === 'attention' ? o.why && o.why !== 'old' : inLane(o, k)).length);
+  const wasOn = $('#vw .on')?.getBoundingClientRect();
   $('#vw').innerHTML = LANES.map(([k, l]) => `<button type="button" id="v-${k}" class="${lane === k ? 'on' : ''}" aria-pressed="${lane === k}" data-v="${k}">${l}${any || !['done', 'all'].includes(k) ? `<b>${now[k].toLocaleString('en')}</b>` : ''}</button>`).join('');
   if (was && was.key === S.listHash && moves()) LANES.forEach(([k]) => was.n[k] !== now[k] && $(`#v-${k} b`)?.animate({ transform: [`translateY(${now[k] > was.n[k] ? 9 : -9}px)`, 'none'], opacity: [0, 1] }, { duration: 260, easing: 'ease-out' }));
-  S.laneN = { key: S.listHash, n: now };
+  S.laneN = { key: S.listHash, n: now }; glide($('#vw .on'), wasOn);
   if (S.phone && fresh) { const b = $('#vw .on'); if (b) $('#vw').scrollLeft = b.offsetLeft - 60; }
   $('#ftog').textContent = on.length ? `Filters (${on.length})` : 'Filters'; $('#ftog').classList.toggle('sel', !!on.length);
   const cnt = k => base.filter(o => o.why === k).length, old = cnt('old'), had = S.chips || new Set();
@@ -769,7 +825,7 @@ function drawRows() {   // only the rows near the screen exist, so thousands of 
   if (S.win && first >= S.win[0] + (S.win[0] ? 4 : 0) && end <= S.win[1] - (S.win[1] < n ? 4 : 0)) return;
   const a = Math.max(0, first - 12), b = Math.min(n, end + 12), cs = cols(), can = canPick(), ck = can && !S.phone, keep = document.activeElement?.closest?.('#mt tr.o')?.dataset.id, sub = document.activeElement?.type === 'checkbox' ? '.ck input' : 'a', here = S.o.o || S.lastOrder;
   const gap = k => k > 0 ? `<tr class="gap" aria-hidden="true"><td colspan="${cs.length + ck}" style="height:${k}px"></td></tr>` : '';
-  tb.innerHTML = gap(it[a]?.y) + it.slice(a, b).map((r, i) => r.g ? `<tr class="grp" aria-rowindex="${a + i + 2}"><td colspan="${cs.length + ck}">${r.g[1]}, ${r.n}<span>${r.g[2]}</span></td></tr>` : (o => `<tr class="o${o.id === here ? ' seen' : ''}${S.sel.has(o.id) ? ' sel' : ''}" data-id="${esc(o.id)}" aria-rowindex="${a + i + 2}">${S.phone
+  tb.innerHTML = gap(it[a]?.y) + it.slice(a, b).map((r, i) => r.g ? `<tr class="grp" aria-rowindex="${a + i + 2}"><td colspan="${cs.length + ck}">${r.g[1]}, ${r.n}<span>${r.g[2]}</span></td></tr>` : (o => `<tr class="o${o.id === here ? ' seen' : ''}${S.sel.has(o.id) ? ' sel' : ''}${S.hot?.ids.has(o.id) && Date.now() - S.hot.t < 1500 ? ` hot" style="--d:${Math.min(0, S.hot.t - Date.now())}ms` : ''}" data-id="${esc(o.id)}" aria-rowindex="${a + i + 2}">${S.phone
     ? `<td class="card"><div class="pc"><span>${can ? box(o) : ''}<a class="olink" href="#/order/${encodeURIComponent(o.id)}">${esc(o.id)}</a> <span dir="auto">${esc(o.customer_name || '')}</span></span><span>${o.open ? promised(o) : dueCell(o)}</span>${meter(o)}<span class="mut">${statusWord(o)}</span><span class="mut">${books(o)}</span>${nextStep(o).t ? nextCell(o) : ''}</div></td>`
     : (ck ? `<td class="ck">${box(o)}</td>` : '') + cs.map(c => `<td class="c-${c[0]}${c[6] ? ' n' : ''}">${c[4](o)}</td>`).join('')}</tr>`)(r.o)).join('') + gap(b < n ? S.tall - it[b].y : 0);
   S.win = [a, b];
@@ -832,8 +888,9 @@ function drawFilters() {
 /* The order beside the list. The address keeps it, so Back, Refresh and a shared link work. */
 function openOrder(id, act) {
   S.mv = null; if (act?.to != null) S.mv = { order: id, kind: act.design ? 'design' : 'order', unit: act.unit || '', step: act.step, to: act.to, note: '' };
-  const had = S.o.o; S.o.o = id; history[had ? 'replaceState' : 'pushState']({ dw: had ? !!history.state?.dw : true }, '', ordersHash(id));
+  const had = S.o.o, dir = S.list ? Math.sign(S.list.findIndex(x => x.id === id) - S.list.findIndex(x => x.id === had)) : 0; S.o.o = id; history[had ? 'replaceState' : 'pushState']({ dw: had ? !!history.state?.dw : true }, '', ordersHash(id));
   syncDrawer(); if (S.mv) focusAsk();
+  if (had && had !== id && moves()) $('#dw .db')?.animate({ opacity: [0, 1], transform: [`translateY(${dir * 14}px)`, 'none'] }, { duration: 180, easing: EASE });
 }
 function closeOrder() { S.mv = null; if (history.state?.dw) return history.back(); S.o.o = ''; history.replaceState(null, '', ordersHash()); syncDrawer(); }
 function syncDrawer() {
@@ -858,13 +915,13 @@ function drawDrawer() {
     const sk = '<div class="sk" style="height:56px"></div>', acts = [];
     if (n.a && n.a.to != null && !n.a.design && !(S.mv?.order === id)) acts.push(`<button type="button" class="btn pri" id="dw-do">${n.a.step === 'stop' ? 'Decide' : 'Move it'}</button>`);   // a design step has its button in the Design panel just below
     if (n.a?.pick) acts.push(`<button type="button" class="btn pri" id="dw-pk">${{ designer: 'Choose a designer', batch: 'Choose a batch', deposit: 'Write the amount' }[n.a.pick]}</button>`, ...(n.a.pick === 'deposit' ? ['<button type="button" class="btn" id="dw-skip">Start without it</button>'] : []));
-    else if (/customer/i.test(n.t + n.w) || n.a && n.a.to == null) { if (tg(c.telegram_user)) acts.push(`<a class="btn${acts.length ? '' : ' pri'}" href="${tg(c.telegram_user)}" target="_blank" rel="noopener">Message on Telegram</a>`); if (c.phone) acts.push(`<a class="btn" href="tel:${esc(c.phone)}">Call</a>`); }
+    else if (/customer/i.test(n.t + n.w) || n.a && n.a.to == null) { if (tg(c.telegram_user)) acts.push(`<a class="btn${acts.length ? '' : ' pri'}" href="${tg(c.telegram_user)}" target="_blank" rel="noopener">Message on Telegram</a>`); if (wa(c.phone)) acts.push(`<a class="btn${acts.length ? '' : ' pri'}" href="${wa(c.phone)}" target="_blank" rel="noopener noreferrer">Message on WhatsApp</a>`); if (c.phone) acts.push(`<a class="btn" href="tel:${esc(c.phone)}">Call</a>`); }
     $('.dwi', d).innerHTML = head(`<h2>${esc(id)}${o.due_date && o.open ? promised(o) : ''}${tk ? `<span class="tag soon">${tk === 1 ? 'Open ticket' : tk + ' open tickets'}</span>` : ''}</h2><p class="cn" dir="auto">${esc(o.customer_name || 'No name')}</p><p>${[esc(o.governorate || ''), books(o), o.is_repeat && 'repeat customer', o.b2b_client && esc(o.b2b_client)].filter(x => x && x !== dash).join(', ')}</p>`)
       + `<div class="db"><section class="panel"><h3>Journey</h3>${dateStrip(o)}${journey(o, evs, !!got, true)}</section>
         ${n.t ? `<section class="panel nx"><div><b>${esc(n.t)}</b><p>${esc(n.w)}</p></div>${acts.length ? `<div class="acts2">${acts.join('')}</div>` : ''}</section>` : ''}
         ${designPanel(o, evs, {}, !!got)}
         <section class="panel"><h3>Books</h3>${o.units.length ? o.units.map(u => `<div class="rw"><span><b>${esc(u.id)}</b> ${esc([u.size, u.cover_type, u.pages && u.pages + ' pages'].filter(Boolean).join(', '))}</span><span class="mut">${esc([o.units.length > 1 && u.main_status, u.batch_id, u.designer].filter(Boolean).join(', '))}</span></div>`).join('') : '<p class="msg">No books recorded.</p>'}${up.lines.map(l => `<div class="rw"><span>${esc(l.items)}</span><span class="mut">${seesMoney() && l.price ? esc(l.price) + ' IQD' : 'Upsell'}</span></div>`).join('')}</section>
-        ${me.scope === 'own' && !c.phone && !c.telegram_user ? '' : `<section class="panel"><h3>${seesMoney() ? 'Customer and money' : 'Customer'}</h3>${!got && !S.dwErr ? sk : kvs({ Phone: c.phone ? `<a class="olink" href="tel:${esc(c.phone)}">${esc(c.phone)}</a>` : '', Telegram: tg(c.telegram_user) ? `<a class="olink" href="${tg(c.telegram_user)}" target="_blank" rel="noopener">${esc(c.telegram_user)}</a>` : esc(c.telegram_user || ''), Address: esc(c.extra?.Address || ''), ...(me.scope === 'own' ? {} : { Boxy: esc([o.boxy_id, o.boxy_status].filter(Boolean).join(', ')) }), ...(seesMoney() ? { Total: money(o.total_price), 'Down payment': money(o.down_payment), Remaining: `<b>${money(o.remaining)}</b>`, 'Collected by Boxy': esc(m.collected || '') } : {}) })}${canWrite() && o.open && n.a?.pick !== 'deposit' && !(seesMoney() && toNum(o.down_payment)) ? '<button type="button" class="btn" id="dw-dep">Add the down payment</button>' : ''}</section>`}
+        ${me.scope === 'own' && !c.phone && !c.telegram_user ? '' : `<section class="panel"><h3>${seesMoney() ? 'Customer and money' : 'Customer'}</h3>${!got && !S.dwErr ? sk : kvs({ Phone: c.phone ? `<a class="olink" href="tel:${esc(c.phone)}">${esc(c.phone)}</a>${waLink(c.phone)}` : '', Telegram: tg(c.telegram_user) ? `<a class="olink" href="${tg(c.telegram_user)}" target="_blank" rel="noopener">${esc(c.telegram_user)}</a>` : esc(c.telegram_user || ''), Address: esc(c.extra?.Address || ''), ...(me.scope === 'own' ? {} : { Boxy: esc([o.boxy_id, o.boxy_status].filter(Boolean).join(', ')) }), ...(seesMoney() ? { Total: money(o.total_price), 'Down payment': money(o.down_payment), Remaining: `<b>${money(o.remaining)}</b>`, 'Collected by Boxy': esc(m.collected || '') } : {}) })}${canWrite() && o.open && n.a?.pick !== 'deposit' && !(seesMoney() && toNum(o.down_payment)) ? '<button type="button" class="btn" id="dw-dep">Add the down payment</button>' : ''}</section>`}
         <section class="panel"><h3>History</h3>${S.dwErr?.id === id && !got ? `<p class="msg">Couldn't load the rest of this order: ${esc(S.dwErr.text)}</p><button type="button" class="btn" id="dw-again">Try again</button>` : !got ? sk + sk : histRows(few, o.units) + (evs.length > few.length ? `<button type="button" class="btn" id="evall">Show all ${evs.length}</button>` : '')}</section></div>`;
     wireOrder(d, o);
     $('#dw-do') && ($('#dw-do').onclick = () => { S.mv = { order: id, kind: 'order', unit: '', step: n.a.step, to: n.a.to, note: '' }; drawDrawer(); focusAsk(); });
@@ -884,7 +941,7 @@ const histRows = (evs, units) => evs.length ? `<div class="jl">${evs.map(e => `<
       <b>${e.unit_id && units.length > 1 ? esc(e.unit_id) + ', ' : ''}${esc(e.what)}: ${esc(e.to_value || '—')}</b><div class="js">${[e.from_value && 'from ' + esc(e.from_value), e.by_user && 'by ' + esc(e.by_user)].filter(Boolean).join(', ')}</div>${e.note ? `<div class="js" dir="auto">Reason: ${esc(e.note)}</div>` : ''}
       <div class="jt">${ft(e.at)}${e.source ? ', ' + esc(e.source) : ''}</div></div></div>`).join('')}</div>` : '<p class="msg">No changes recorded yet.</p>';
 async function loadOrder(id) {   // what the list doesn't carry: history, contacts, money details, folders
-  S.oc ||= {};
+  S.oc ||= {}; S.seen = [id, ...(S.seen || []).filter(x => x !== id)].slice(0, 8);
   const got = await Promise.all([
     sb.from('events').select('*').eq('order_id', id).order('at', { ascending: false }).limit(500),
     sb.from('orders').select('extra_public').eq('id', id).maybeSingle(), seesContacts() || !S.as ? sb.rpc('customer_card', { p_order: id }) : { data: null },
@@ -902,10 +959,10 @@ function journey(o, evs, loaded, small) {
   const can = canEdit() && D.link.alive && units.length > 0, busy = pend.some(p => p.order === o.id && !p.design), m = S.mv?.kind === 'order' && S.mv.order === o.id ? S.mv : null, next = at >= 0 && at < 6 ? at + 1 : -1;
   const mine = canEdit() || canAssign() ? D.link.open.filter(x => x.order_id === o.id) : [], bad = mine.filter(x => x.state === 'refused').pop(), wait = mine.some(x => x.state === 'waiting');
   const said = !canEdit() || !units.length ? '' : !D.link.alive ? "Paused: the link with Main isn't running, so change the status in Main for now." : wait ? 'Saved. It reaches Main within about 5 minutes.' : bad ? `<span class="err">${bad.field === 'deposit' ? 'The down payment' : `The change to ${esc(bad.to || 'nobody')}`} wasn't kept. ${esc(bad.note)}</span>` : '';
-  const run = S.fill?.key === o.id && Date.now() - S.fill.t < 420 ? S.fill : null;   // the line fills to the new step, also when a live update redraws it halfway
+  const run = S.fill?.key === o.id && Date.now() - S.fill.t < 800 ? S.fill : null;   // the line fills to the new step, also when a live update redraws it halfway
   return `${at === -1 ? `<div class="warnbar">This order is ${esc(o.main_status)}. The steps show how far it got.</div>` : ''}<ol class="jr ds j7${can ? ' can' : ''}" aria-label="Order journey">${STEPS.map((s, k) => {
     const text = `<b>${s}</b>${(k > far && !(k === 1 && at === 0) ? [] : info[k]).filter(v => v && v !== '—').map(v => `<span>${esc(v)}</span>`).join('') || `<span>${k > far ? (at === -1 ? 'Not reached' : k === next && can ? 'Next' : small ? '' : 'Not yet') : small || !loaded ? '' : 'Time not recorded'}</span>`}`;
-    return `<li class="${k < far || at === 6 || (at === -1 && k === far) ? 'done' : k === far ? 'now' : 'todo'}${k === next && can ? ' next' : ''}${run && k >= run.from && k < run.to ? ' fill' : ''}"${run ? ` style="--d:${run.t - Date.now()}ms"` : ''}${k === at ? ' aria-current="step"' : ''}>${can ? `<button type="button" class="sb" id="mv-s${k}" data-mv="${k}" aria-label="${k === at ? `Now: ${esc(o.main_status || s)}. Change it` : `Move to ${s}`}"${busy ? ' disabled' : ''}>${text}</button>` : `<div class="sb">${text}</div>`}</li>`; }).join('')}</ol>
+    return `<li class="${k < far || at === 6 || (at === -1 && k === far) ? 'done' : k === far ? 'now' : 'todo'}${k === next && can ? ' next' : ''}${run && k >= run.from && k < run.to ? ' fill' : ''}${run && k === run.to ? ' land' : ''}"${run ? ` style="--d:${run.t - Date.now()}ms"` : ''}${k === at ? ' aria-current="step"' : ''}>${can ? `<button type="button" class="sb" id="mv-s${k}" data-mv="${k}" aria-label="${k === at ? `Now: ${esc(o.main_status || s)}. Change it` : `Move to ${s}`}"${busy ? ' disabled' : ''}>${text}</button>` : `<div class="sb">${text}</div>`}</li>`; }).join('')}</ol>
     ${m ? askPanel(o, m) : can || said ? `<div class="jf"><span role="status">${said}</span>${can ? `<button type="button" class="lnk" id="mv-stop" data-mv="stop"${busy ? ' disabled' : ''}>${at === -1 ? 'Change to canceled, returned or refund' : 'Cancel or return this order'}</button>` : ''}</div>` : ''}`;
 }
 const isSoft = u => /soft/i.test(u.cover_type || '');
@@ -948,6 +1005,7 @@ async function saveMoves(id, list, note, m) {
   const mine = list.map(x => ({ order: id, unit: x.unit, to: x.to, from: x.from, design: des, at: new Date(Date.now() + 108e5).toISOString().slice(0, 16).replace('T', ' ') }));
   if (m) { m.err = ''; m.saving = true; } $('#warn')?.remove(); pend.push(...mine); S.mv = null; build();
   const o = D.byId[id], to = stepOf(o?.main_status); if (!des && to > from && from >= 0) S.fill = { key: id, from, to, t: Date.now() };
+  if (des && list.length === 1) { const a = DSTEPS.indexOf(list[0].from), b = DSTEPS.indexOf(list[0].to); if (a >= 0 && b > a) S.fill = { key: list[0].unit, from: a, to: b, t: Date.now() }; }
   redraw(); if (o && o.lane !== lane) flyRow(ghost, o.lane); if ($('#dw')) $('#dwx').focus();
   let error = null; const done = [];
   for (const p of mine) {
@@ -993,7 +1051,7 @@ function drawOrder(o, got) {
   const list = fromT && S.tlist?.some(r => r.id === id) ? S.tlist : S.list?.some(r => r.id === id) ? S.list : [...D.orders].sort((a, b) => a.num - b.num), i = list.findIndex(r => r.id === id), go = (r, t) => r ? `<a class="btn" href="#/order/${encodeURIComponent(r.id)}">${t} ${esc(r.id)}</a>` : '';
   const up = readUpsells(seesMoney() && o.upsells ? o.upsells : o.upsell_items), others = o.customer_id ? D.orders.filter(r => r.customer_id === o.customer_id && r.id !== id).sort((a, b) => a.num - b.num) : [];
   const shown = S.allEv ? evs : evs.slice(0, 12);
-  $('#page').innerHTML = `<div id="op"><div class="onav"><a class="back" href="${esc(back)}">Back to ${S.back === 'finance' ? 'finance' : DRAFTS[S.back] ? DRAFTS[S.back].replace(/^[A-Z](?!oxy)/, c => c.toLowerCase()) : S.back === 'tickets' ? 'tickets' : fromT ? (me.scope === 'own' ? 'my designs' : me.scope === 'team' ? 'my team' : 'teams') : 'orders'}</a><span class="mut">${(i + 1).toLocaleString('en')} of ${list.length.toLocaleString('en')}</span>${go(list[i - 1], 'Previous:')}${go(list[i + 1], 'Next:')}${isOwner() ? `<a class="btn" href="#/intake/${esc(id)}">Edit order (draft)</a>` : ''}</div>
+  $('#page').innerHTML = `<div id="op"><div class="onav"><a class="back" href="${esc(back)}">Back to ${S.back === 'finance' ? 'finance' : DRAFTS[S.back] ? DRAFTS[S.back].replace(/^[A-Z](?!oxy)/, c => c.toLowerCase()) : { now: 'Now', production: 'production', shipping: 'shipping', tickets: 'tickets', reports: me.scope === 'own' ? 'my report' : 'reports', upsells: 'upsells' }[S.back] || (fromT ? (me.scope === 'own' ? 'my designs' : me.scope === 'team' ? 'my team' : 'teams') : 'orders')}</a><span class="mut">${(i + 1).toLocaleString('en')} of ${list.length.toLocaleString('en')}</span>${go(list[i - 1], 'Previous:')}${go(list[i + 1], 'Next:')}${isOwner() ? `<a class="btn" href="#/intake/${esc(id)}">Edit order (draft)</a>` : ''}</div>
   <div class="panel"><div class="op-top" style="margin:0"><div><h2 style="text-transform:none;letter-spacing:0">${esc(o.id)}</h2><p class="cn" dir="auto">${esc(o.customer_name || 'No name')}</p>
     <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">${st(o.main_status)}${o.on_hold ? '<span class="tag">Waiting on customer</span>' : ''}${o.left != null && o.open ? `<span class="tag ${o.left < 0 ? 'late' : o.left <= 3 ? 'soon' : 'ok'}">${o.left < 0 ? -o.left + ' days late' : o.left === 0 ? 'Due today' : 'Due ' + fd(o.due_date)}</span>` : ''}${o.age != null && o.open && me.scope !== 'own' ? `<span class="tag ${o.age > TARGET ? 'late' : ''}">Day ${o.age} of ${TARGET}</span>` : ''}${o.ups.map(u => `<span class="tag">${esc(u)}</span>`).join('')}${o.is_repeat ? '<span class="tag">Repeat customer</span>' : ''}</div></div></div>
     ${dateStrip(o)}${solo ? '' : journey(o, evs, !!got)}</div>
@@ -1004,7 +1062,7 @@ function drawOrder(o, got) {
     ${me.scope === 'own' && !up.lines.length ? '' : `<div class="panel"><h2>Upsells</h2>${up.lines.length ? `<div class="uwrap"><table class="utable"><tr><th>Upsell</th><th>What was added</th>${seesMoney() ? '<th class="r">Price (IQD)</th>' : ''}</tr>${up.lines.map(l => `<tr><td><b>${esc(l.id)}</b></td><td>${esc(l.items)}</td>${seesMoney() ? `<td class="r">${esc(l.price)}</td>` : ''}</tr>`).join('')}${seesMoney() && up.total ? `<tr class="sumr"><td colspan="2">Total</td><td class="r">${esc(up.total)}</td></tr>` : ''}</table></div>` : '<p class="msg">Nothing was added to this order.</p>'}</div>`}
     <div class="panel"><h2>History</h2><p class="sub">Every recorded change, newest first.</p>${got ? histRows(shown, units) + (evs.length > shown.length ? `<button type="button" class="btn" id="evall">Show all ${evs.length} changes</button>` : '') : '<p class="msg">Loading…</p>'}</div>
   </div><div>
-    <div class="panel"><h2>Customer</h2>${kv({ Name: esc(c.name || o.customer_name || ''), Phone: c.phone ? `<a class="olink" href="tel:${esc(c.phone)}">${esc(c.phone)}</a>` : '', 'Phone 2': esc(cx['Phone 2'] || ''), Telegram: tg(c.telegram_user) ? `<a class="olink" href="${tg(c.telegram_user)}" target="_blank" rel="noopener">${esc(c.telegram_user)}</a>` : esc(c.telegram_user || ''), Instagram: esc(cx['Instagram'] || ''), Governorate: esc(cx['Governorate'] || o.governorate || ''), Address: esc(cx['Address'] || ''), Client: esc(o.b2b_client || '') })}
+    <div class="panel"><h2>Customer</h2>${kv({ Name: esc(c.name || o.customer_name || ''), Phone: c.phone ? `<a class="olink" href="tel:${esc(c.phone)}">${esc(c.phone)}</a>${waLink(c.phone)}` : '', 'Phone 2': esc(cx['Phone 2'] || ''), Telegram: tg(c.telegram_user) ? `<a class="olink" href="${tg(c.telegram_user)}" target="_blank" rel="noopener">${esc(c.telegram_user)}</a>` : esc(c.telegram_user || ''), Instagram: esc(cx['Instagram'] || ''), Governorate: esc(cx['Governorate'] || o.governorate || ''), Address: esc(cx['Address'] || ''), Client: esc(o.b2b_client || '') })}
       ${others.length ? `<p class="sub" style="margin:16px 0 0">Other orders from this customer</p><div class="olist">${others.map(r => `<a class="tag" href="#/order/${encodeURIComponent(r.id)}">${esc(r.id)}, ${esc(r.main_status)}</a>`).join('')}</div>` : ''}</div>
     ${seesMoney() ? `<div class="panel"><h2>Money (IQD)</h2>${kv({ Total: money(o.total_price), 'Down payment': money(o.down_payment), 'Final payment': money(o.final_payment), Remaining: `<b>${money(o.remaining)}</b>`, 'Collected by Boxy': esc(m.collected || ''), 'Production cost': esc(m.cost || ''), Promotion: esc(m.promotion || '') })}</div>` : ''}
     ${me.scope === 'own' ? '' : `<div class="panel"><h2>Delivery</h2>${kv({ 'Boxy code': esc(o.boxy_id || ''), 'Boxy status': esc(o.boxy_status || ''), 'Sent to Boxy': day(x['Sent to Boxy']), Delivered: arrived(o), 'Date comes from': esc(x['Delivered On Source'] || '') })}</div>`}
@@ -1013,6 +1071,7 @@ function drawOrder(o, got) {
   wireOrder($('#page'), o);
   wireTickets(); keepFocus(had);
 }
+const wa = p => { const m = mobile(p); return m ? 'https://wa.me/964' + m.slice(1) : ''; }, waLink = p => wa(p) ? ` <a class="olink wal" href="${wa(p)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>` : '';
 const tg = t => /^@?\w{4,}$/.test(t || '') ? 'https://t.me/' + t.replace('@', '') : '';
 
 /* ---------- DESIGN STEPS: what a designer does with a book, here and in the list ---------- */
@@ -1024,11 +1083,12 @@ function designPanel(o, evs, c, loaded) {
   return `<div class="panel"><h2>Design</h2><p class="sub" style="margin-bottom:0">${can ? 'Press the next step, or any step in the line to correct it.' : D.link.design ? 'Where the design is now.' : 'Where the design is now. Change it in the designer app for now.'}</p>${books.map(u => {
     const ds = u.design_status || 'Not Started', hold = ds === 'Customer Delay', mine = evs.filter(e => e.what === 'Design status' && (e.unit_id === u.id || (!e.unit_id && o.units.length === 1)));   // newest first
     const was = hold ? mine.find(e => e.to_value === 'Customer Delay')?.from_value : null, real = hold ? (DSTEPS.includes(was) ? was : '') : ds, cur = DSTEPS.indexOf(real), next = DNEXT[ds], off = can && !pend.some(p => p.design && p.unit === u.id) ? '' : ' disabled', key = u.id.replace(/\W/g, '');
+    const run = S.fill?.key === u.id && Date.now() - S.fill.t < 800 ? S.fill : null;
     const time = s => s === ds && u.design_since ? u.design_since : mine.find(e => e.to_value === s)?.at, btn = (to, label, pri, id) => `<button type="button" class="btn${pri ? ' pri' : ''}" id="d-${key}-${id}" data-u="${esc(u.id)}" data-step="${esc(to)}"${off}>${label}</button>`;
     return `<div class="bk"><div class="ph"><div><b>${esc(o.units.length > 1 ? u.id + ', ' : '')}${esc([u.size, u.cover_type, u.pages && u.pages + ' pages', u.designer || 'no designer yet'].filter(Boolean).join(', '))}</b>${hold ? ` <span class="tag">Waiting on customer${u.design_since ? ' since ' + ft(bagh(u.design_since)) : ''}</span>` : ''}${Number(u.late_days) > 0 ? ` <span class="tag late">${days(u.late_days)} over the limit</span>` : ''}</div>
       <div class="acts2">${canAssign() && ds !== 'Uploaded' && (u.designer_id || o.units.length > 1) ? `<button type="button" class="btn" id="d-${key}-a" data-asg="${esc(u.id)}">${u.designer_id ? 'Change designer' : 'Assign a designer'}</button>` : ''}${chat ? `<a class="btn" href="${chat}" target="_blank" rel="noopener">Message on Telegram</a>` : ''}${can ? (hold ? btn(real || 'Design Sent', `Customer answered`, true, 'n') : (ds === 'Uploaded' ? '' : btn('Customer Delay', 'Waiting on customer', false, 'w')) + (next ? btn(next[0], next[1], true, 'n') : '')) : ''}</div></div>
       <ol class="jr ds" aria-label="Design steps of ${esc(u.id)}">${DSTEPS.map((s, k) => { const t = time(s), now = k === cur, done = k < cur && (s !== 'Customer Edits' || t), text = `<b>${s}</b><span>${k <= cur && t ? ft(bagh(t)) : k < cur ? (s === 'Customer Edits' ? 'Not needed' : loaded ? 'Time not recorded' : '') : now ? 'Now' : cur < 0 ? (t ? ft(bagh(t)) : '') : 'Not yet'}</span>`;
-        return `<li class="${done ? 'done' : now ? (s === 'Uploaded' ? 'done' : 'now') : 'todo'}"${now ? ' aria-current="step"' : ''}>${can ? `<button type="button" class="sb" id="d-${key}-${k}" data-u="${esc(u.id)}" data-step="${s}"${now && !hold ? ' disabled' : off}>${text}</button>` : `<div class="sb">${text}</div>`}</li>`; }).join('')}</ol>
+        return `<li class="${done ? 'done' : now ? (s === 'Uploaded' ? 'done' : 'now') : 'todo'}${run && k >= run.from && k < run.to ? ' fill' : ''}${run && k === run.to ? ' land' : ''}"${run ? ` style="--d:${run.t - Date.now()}ms"` : ''}${now ? ' aria-current="step"' : ''}>${can ? `<button type="button" class="sb" id="d-${key}-${k}" data-u="${esc(u.id)}" data-step="${s}"${now && !hold ? ' disabled' : off}>${text}</button>` : `<div class="sb">${text}</div>`}</li>`; }).join('')}</ol>
       ${u.file_name ? `<div class="fnm"><span class="mut">File name</span><b dir="auto">${esc(u.file_name)}</b><button type="button" class="btn" data-copy="${esc(u.file_name)}">Copy</button></div>` : ''}${S.mv?.kind === 'design' && S.mv.unit === u.id ? askPanel(o, S.mv) : ''}</div>`; }).join('')}</div>`;
 }
 const bagh = t => /^\d{4}-\d\d-\d\d \d\d:\d\d$/.test(t) ? t.replace(' ', 'T') + ':00+03:00' : t;   // "design since" is written in Baghdad time
@@ -1036,13 +1096,13 @@ function setDesign(id, to) {   // the button in the Teams list names the step it
   const u = D.units.find(x => x.id === id); if (!u || pend.some(p => p.design && p.unit === id)) return;
   saveMoves(u.order_id, [{ unit: id, from: u.design_status || 'Not Started', to }], '', { kind: 'design' });
 }
-let saidT = null;
 function warn(text, undo, good = !!undo) {   // good news leaves by itself
-  clearTimeout(saidT);
-  $('#warn')?.remove(); ($('dialog[open]:not(.out)') || document.body).insertAdjacentHTML('beforeend', `<div id="warn" class="warnbar${good ? ' said' : ''}" role="${good ? 'status' : 'alert'}"><span>${esc(text)}</span><div class="acts2">${undo ? '<button type="button" class="btn" id="undo">Undo</button>' : ''}<button type="button" class="btn" id="wx">Close</button></div></div>`);
+  $('#warn')?.remove(); ($('dialog[open]:not(.out)') || document.body).insertAdjacentHTML('beforeend', `<div id="warn" class="warnbar${good ? ' said' : ''}" role="${good ? 'status' : 'alert'}"><span>${esc(text)}</span><div class="acts2">${undo ? '<button type="button" class="btn" id="undo">Undo</button>' : ''}<button type="button" class="btn" id="wx">Close</button></div>${good ? '<i class="tm" aria-hidden="true"></i>' : ''}</div>`);
   $('#wx').onclick = () => $('#warn').remove();
   if (undo) $('#undo').onclick = () => { $('#warn')?.remove(); undo(); };
-  if (good) { const w = $('#warn'), go = () => { clearTimeout(saidT); saidT = setTimeout(() => w.matches(':hover,:focus-within') ? go() : w.remove(), undo ? 6000 : 4000); }; go(); }
+  if (!good) return; const w = $('#warn'), a = $('.tm', w).animate({ transform: ['scaleX(1)', 'scaleX(0)'] }, { duration: undo ? 6000 : 4000 });
+  a.onfinish = () => { if (!moves()) return w.remove(); w.animate({ opacity: [1, 0], transform: ['none', 'translateY(10px)'] }, { duration: 160, easing: 'ease-in' }).onfinish = () => w.remove(); };
+  w.onmouseenter = w.onfocusin = () => a.pause(); w.onmouseleave = w.onfocusout = () => { if (!w.matches(':hover,:focus-within')) a.play(); };
 }
 addEventListener('beforeunload', e => { if (pend.length) e.preventDefault(); });   // a save is still on its way
 const STATUSES = ['Waiting for Photos', 'In Review', 'Photo Received', 'Designing', 'Sent to Halab', 'Sent to Anas', 'Printed', 'Ship Today', 'Shipped', 'In Delivery', 'Delivered', 'Returned', 'Canceled', 'Refund'];
@@ -1692,39 +1752,41 @@ function pProduction() {
   const rows = keys.map(k => { const a = act.filter(u => u.stage === k); return { k, n: a.length, late: a.filter(u => Number(u.late_days) > 0).length }; });
   const mx = Math.max(1, ...rows.map(r => r.n));
   const ready = readyUnits();
-  const byCover = {}; ready.forEach(u => { const k = (u.cover_type || 'Unknown cover') + ' · ' + (u.size || '?'); (byCover[k] = byCover[k] || []).push(u); });
+  const byCover = {}; ready.forEach(u => { const k = (u.cover_type || 'Unknown cover') + ', ' + (u.size || '?'); (byCover[k] = byCover[k] || []).push(u); });
   const oldest = ready.reduce((m, u) => !m || (u.order_date && u.order_date < m) ? u.order_date : m, null);
   const recentB = D.batches.slice(0, 12);
   const sel = S.stage ? act.filter(u => u.stage === S.stage).sort((a, b) => (Number(b.late_days) || 0) - (Number(a.late_days) || 0)) : null;
   const bsel = S.batch ? D.units.filter(u => u.batch_id === S.batch) : null;
-  const ulist = (us) => `<div class="uwrap"><table class="utable"><tr><th>Unit</th><th>Customer</th><th>Size</th><th>Cover</th><th>Status</th><th>Design</th><th>Designer</th><th>In stage since</th><th>Over</th></tr>
-    ${us.slice(0, 300).map(u => `<tr class="click" style="cursor:pointer" data-o="${esc(u.order_id)}"><td><b>${esc(u.id)}</b></td><td dir="auto">${esc(u.customer_name)}</td><td>${esc(u.size)}</td><td>${esc(u.cover_type)}</td><td>${st(u.main_status)}</td>
+  const ulist = (us) => `<div class="uwrap"><table class="utable"><tr><th>Book</th><th>Customer</th><th>Size</th><th>Cover</th><th>Status</th><th>Design</th><th>Designer</th><th>In stage since</th><th>Over</th></tr>
+    ${us.slice(0, 300).map(u => `<tr class="click" style="cursor:pointer" data-o="${esc(u.order_id)}"><td><a class="olink" href="#/order/${encodeURIComponent(u.order_id)}">${esc(u.id)}</a></td><td dir="auto">${esc(u.customer_name)}</td><td>${esc(u.size)}</td><td>${esc(u.cover_type)}</td><td>${st(u.main_status)}</td>
       <td>${esc(u.design_status || '—')}</td><td>${esc(u.designer || '—')}</td><td class="mut">${esc(u.stage_since || '')}</td><td>${Number(u.late_days) > 0 ? `<span class="tag late">${esc(u.late_days)}d</span>` : ''}</td></tr>`).join('')}</table></div>`;
-  $('#page').innerHTML = `<div class="panel fun"><h2>Production flow</h2><p class="sub">${act.length} units in progress, by the stage they're in now. The red part of each bar is units over that stage's time limit. Tap a stage to list its units.</p>
-    ${rows.map(r => `<button class="fr${S.stage === r.k ? ' sel' : ''}" data-st="${esc(r.k)}"><div class="lab">${esc(r.k)}</div><div class="track"><div class="fb" style="width:${Math.max(6, r.n / mx * 100)}%"><i style="width:${r.n ? r.late / r.n * 100 : 0}%"></i><span>${r.n}</span></div></div>
-      <div class="meta">${r.late ? `<b style="color:var(--late)">${r.late} over</b>` : '<span style="color:var(--ok)">On time</span>'}<small>${r.n ? Math.round(r.late / r.n * 100) : 0}% late</small></div></button>`).join('')}</div>
-    ${sel ? `<div class="panel" id="sl"><div style="display:flex;justify-content:space-between;gap:10px"><div><h2>${esc(S.stage)}</h2><p class="sub">${sel.length} units, most overdue first</p></div><button class="btn" id="slx">Close</button></div>${ulist(sel)}</div>` : ''}
+  $('#page').innerHTML = `<div class="panel fun"><h2>Production flow</h2><p class="sub">${some(act.length, 'book')} in progress, by the stage they are in now. Press a stage to list its books.</p>
+    ${rows.map(r => `<button class="fr${S.stage === r.k ? ' sel' : ''}" data-st="${esc(r.k)}" aria-pressed="${S.stage === r.k}"><span class="lab">${esc(r.k)}</span><b class="fn1" data-n="f${esc(r.k)}">${r.n}</b><span class="track"><span class="fb" style="width:${Math.max(2, r.n / mx * 100)}%">${r.late ? `<i class="bad" style="flex:${r.late}"></i>` : ''}${r.n > r.late ? `<i style="flex:${r.n - r.late}"></i>` : ''}</span></span>
+      <span class="meta">${D.limit[r.k] == null ? 'No time limit' : r.late ? `<b class="err">${r.late} over ${days(D.limit[r.k])}</b>` : `All within ${days(D.limit[r.k])}`}</span></button>`).join('')}
+      <div class="legend" style="margin-top:12px"><span><i class="sw" style="background:var(--late)"></i>Over the stage's time limit</span><span><i class="sw" style="background:var(--peach)"></i>Within it, or no limit</span></div></div>
+    ${sel ? `<div class="panel" id="sl"><div style="display:flex;justify-content:space-between;gap:10px"><div><h2>${esc(S.stage)}</h2><p class="sub">${some(sel.length, 'book')}, most overdue first</p></div><button class="btn" id="slx">Close</button></div>${ulist(sel)}</div>` : ''}
     <div class="panel"><h2>Ready for a batch</h2><p class="sub">${ready.length ? `${ready.length} designs are uploaded but not in a batch yet${oldest ? `. The oldest order is from ${fd(oldest)} (${dd(D.today, oldest)} days ago)` : ''}.` : 'Nothing waiting. Every uploaded design is in a batch.'}</p>
-      ${ready.length ? `<div class="tiles" style="margin:0">${Object.entries(byCover).sort((a, b) => b[1].length - a[1].length).map(([k, us]) => `<div class="tile" style="cursor:default"><div class="k">${esc(k)}</div><div class="v">${us.length}</div></div>`).join('')}</div>
+      ${ready.length ? `<div class="tnums">${Object.entries(byCover).sort((a, b) => b[1].length - a[1].length).map(([k, us]) => `<div><b>${us.length}</b>${esc(k)}</div>`).join('')}</div>
       <details style="margin-top:12px"><summary class="btn" style="display:inline-block">Show the ${ready.length} designs</summary><div style="margin-top:10px">${ulist(ready)}</div></details>` : ''}</div>
-    <div class="panel"><h2>Batches</h2><p class="sub">The latest ${recentB.length} batches and where their books are now. Tap one to see its units.</p>
+    <div class="panel"><h2>Batches</h2><p class="sub">The latest ${recentB.length} batches and where their books are now. Press one to see them.</p>
       <div class="folders">${recentB.map(b => { const us = D.units.filter(u => u.batch_id === b.id), dn = us.filter(u => u.main_status === 'Delivered').length;
         const seg = [['Delivered', 'var(--ok)'], ['In Delivery', 'var(--blue)'], ['Shipped', 'var(--blue)'], ['Ship Today', 'var(--blue)'], ['Printed', 'var(--teal)'], ['Sent to Halab', 'var(--vio)'], ['Sent to Anas', 'var(--vio)']];
         const other = us.length - seg.reduce((a, [s]) => a + us.filter(u => u.main_status === s).length, 0);
         return `<button class="folder${S.batch === b.id ? ' sel' : ''}" data-b="${esc(b.id)}"><div class="fn"><span>${esc(b.id)}</span><span class="fstate${us.length && dn === us.length ? ' done' : ''}">${us.length && dn === us.length ? 'All delivered' : us.length ? Math.round(dn / us.length * 100) + '% delivered' : 'Empty'}</span></div>
           <div class="pbar">${seg.map(([s, c]) => { const k = us.filter(u => u.main_status === s).length; return k ? `<i style="width:${k / us.length * 100}%;background:${c}" title="${s}: ${k}"></i>` : ''; }).join('')}${other ? `<i style="width:${other / us.length * 100}%;background:var(--mut)"></i>` : ''}</div>
-          <div class="ff"><span>${esc(b.printer)} · uploaded ${fd(b.upload_date)}</span><span>${us.length} units</span></div></button>`; }).join('')}</div>
+          <div class="ff"><span>${esc(b.printer)}, uploaded ${fd(b.upload_date)}</span><span>${some(us.length, 'book')}</span></div></button>`; }).join('')}</div>
       <div class="legend" style="margin-top:12px"><span><i class="sw" style="background:var(--vio)"></i>At the printer</span><span><i class="sw" style="background:var(--teal)"></i>Printed</span><span><i class="sw" style="background:var(--blue)"></i>Shipping</span><span><i class="sw" style="background:var(--ok)"></i>Delivered</span><span><i class="sw" style="background:var(--mut)"></i>Other</span></div></div>
-    ${bsel ? `<div class="panel" id="bl"><div style="display:flex;justify-content:space-between;gap:10px"><div><h2>${esc(S.batch)}</h2><p class="sub">${bsel.length} units</p></div><button class="btn" id="blx">Close</button></div>${ulist(bsel)}</div>` : ''}`;
-  $$('[data-st]').forEach(b => b.onclick = () => { S.stage = S.stage === b.dataset.st ? null : b.dataset.st; pProduction(); $('#sl')?.scrollIntoView({ block: 'start' }); });
-  $$('[data-b]').forEach(b => b.onclick = () => { S.batch = S.batch === b.dataset.b ? null : b.dataset.b; pProduction(); $('#bl')?.scrollIntoView({ block: 'start' }); });
-  $$('tr[data-o]').forEach(tr => tr.onclick = () => location.hash = '#/order/' + encodeURIComponent(tr.dataset.o));
+    ${bsel ? `<div class="panel" id="bl"><div style="display:flex;justify-content:space-between;gap:10px"><div><h2>${esc(S.batch)}</h2><p class="sub">${some(bsel.length, 'book')}</p></div><button class="btn" id="blx">Close</button></div>${ulist(bsel)}</div>` : ''}`;
+  $$('[data-st]').forEach(b => b.onclick = () => { S.stage = S.stage === b.dataset.st ? null : b.dataset.st; pProduction(); $(`[data-st="${CSS.escape(b.dataset.st)}"]`)?.focus({ preventScroll: true }); if (S.stage) showUp('#sl'); });
+  $$('[data-b]').forEach(b => b.onclick = () => { S.batch = S.batch === b.dataset.b ? null : b.dataset.b; pProduction(); $(`[data-b="${CSS.escape(b.dataset.b)}"]`)?.focus({ preventScroll: true }); if (S.batch) showUp('#bl'); });
+  $$('tr[data-o]').forEach(tr => tr.onclick = e => { if (!e.target.closest('a')) location.hash = '#/order/' + encodeURIComponent(tr.dataset.o); });
   $('#slx') && ($('#slx').onclick = () => { S.stage = null; pProduction(); });
   $('#blx') && ($('#blx').onclick = () => { S.batch = null; pProduction(); });
 }
 
 /* ---------- TEAMS: what is late first, then who has it, then every design ---------- */
-const DS = [['Not Started', 'var(--mut)'], ['Designing', 'var(--or)'], ['Design Sent', 'var(--vio)'], ['Customer Edits', 'var(--amber)'], ['Approved', 'var(--ok)'], ['Uploaded', 'var(--teal)'], ['Customer Delay', 'var(--line)']];
+const DS = [['Not Started', 'var(--mut)'], ['Designing', 'var(--or)'], ['Design Sent', 'var(--vio)'], ['Customer Edits', 'var(--amber)'], ['Approved', 'var(--ok)'], ['Uploaded', 'var(--teal)'], ['Customer Delay', 'var(--dis)']];
+const dst = s => `<span class="st"><i class="sw" style="background:${DS.find(d => d[0] === s)?.[1] || 'var(--mut)'}"></i>${esc(s)}</span>`;
 const days = n => n + (n === 1 ? ' day' : ' days');
 function designs() {
   return D.units.filter(u => u.main_status === 'Designing').map(u => {
@@ -1733,7 +1795,7 @@ function designs() {
       since: u.design_since ? Math.max(0, dd(D.today, u.design_since)) : null };
   });
 }
-const TFA = [['late', 'Late', r => r.late], ['soon', 'Promised within 3 days', r => r.soon], ['hold', 'Waiting on customer', r => r.hold], ['ns', 'Not started', r => r.ns], ['all', 'All', () => true]];
+const TFA = [['late', 'Over the limit', r => r.late], ['soon', 'Promised within 3 days', r => r.soon], ['hold', 'Waiting on customer', r => r.hold], ['ns', 'Not started', r => r.ns], ['all', 'All', () => true]];
 // a designer's own list: what to work on, what waits for a customer, what is uploaded and waits for a batch
 const TFO = [['active', 'To do', r => !r.hold && r.ds !== 'Uploaded'], ['hold', 'Waiting on customer', r => r.hold], ['done', 'Uploaded', r => r.ds === 'Uploaded']];
 function pTeams() {
@@ -1745,15 +1807,15 @@ function pTeams() {
   const scope = all.filter(r => W ? r.u.designer_id === W : T === '-' ? !r.u.designer_id : T ? r.u.team === T : true);
   if (!TF.some(f => f[0] === S.tf)) S.tf = own ? 'active' : scope.some(r => r.late) ? 'late' : 'all';
   const c = (rs, k) => rs.filter((TF.find(f => f[0] === k) || TFA.find(f => f[0] === k))[2]).length;
-  const nums = rs => `<div class="tnums"><div class="${c(rs, 'late') ? 'late' : ''}"><b>${c(rs, 'late')}</b>Late</div><div><b>${c(rs, 'soon')}</b>Promised within 3 days</div><div><b>${c(rs, 'hold')}</b>Waiting on customer</div><div><b>${rs.length}</b>Active designs</div></div>
+  const nums = rs => `<div class="tnums"><div class="${c(rs, 'late') ? 'late' : ''}"><b>${c(rs, 'late')}</b>Over the limit</div><div><b>${c(rs, 'soon')}</b>Promised within 3 days</div><div><b>${c(rs, 'hold')}</b>Waiting on customer</div><div><b>${rs.length}</b>Active designs</div></div>
     ${rs.length ? `<div class="pbar">${DS.map(([k, col]) => { const n = rs.filter(r => r.ds === k).length; return n ? `<i style="flex:${n};background:${col}" title="${k}: ${n}"></i>` : ''; }).join('')}</div>
     <div class="legend" style="margin-top:8px">${DS.map(([k, col]) => { const n = rs.filter(r => r.ds === k).length; return n ? `<span><i class="sw" style="background:${col}"></i>${k} ${n}</span>` : ''; }).join('')}</div>` : ''}`;
   const card = t => { const rs = all.filter(r => r.u.team === t), mem = D.designers.filter(d => d.team === t && d.active).map(d => ({ d, rs: rs.filter(r => r.u.designer_id === d.id) })).sort((a, b) => c(b.rs, 'late') - c(a.rs, 'late') || b.rs.length - a.rs.length);
-    return `<div class="panel"><h2>${esc(t)} · ${esc(D.designers.find(d => d.team === t && d.is_leader)?.name || 'no leader')}</h2>${nums(rs)}
-      <table class="dtable sm" style="margin-top:12px"><tr><th>Designer</th><th class="n">Late</th><th class="n">Not started</th><th class="n hm">Waiting</th><th class="n">Active</th></tr>
+    return `<div class="panel"><h2>${esc(t)}, ${esc(D.designers.find(d => d.team === t && d.is_leader)?.name || 'no leader')}</h2>${nums(rs)}
+      <table class="dtable sm" style="margin-top:12px"><tr><th>Designer</th><th class="n">Over limit</th><th class="n">Not started</th><th class="n hm">Waiting</th><th class="n">Active</th></tr>
       ${mem.map(({ d, rs }) => `<tr class="click${W === d.id ? ' sel' : ''}" data-who="${d.id}" tabindex="0"><td><b>${esc(d.name)}</b></td><td class="n" style="color:${c(rs, 'late') ? 'var(--late)' : 'var(--mut)'}">${c(rs, 'late')}</td><td class="n">${c(rs, 'ns')}</td><td class="n hm">${c(rs, 'hold')}</td><td class="n">${rs.length}</td></tr>`).join('')}</table></div>`; };
   const noneLate = c(none, 'late');
-  $('#page').innerHTML = (canAsk() ? '<div class="ph mwh"><p>Designs you request come to you, not to the team.</p><button type="button" class="btn pri" id="w-ask">Request designs</button></div>' : '') + (seesAll() && none.length ? `<div class="panel ph"><div><h2>${none.length} designs need a designer</h2><p class="sub" style="margin:0">${noneLate ? `<b style="color:var(--late)">${noneLate} are past the ${days(D.limit['Assign a designer'])} limit.</b> ` : ''}Assign them in Main.</p></div><button class="btn pri" id="tn">Show them</button></div>` : '')
+  $('#page').innerHTML = (canAsk() ? '<div class="ph mwh"><p>Designs you request come to you, not to the team.</p><button type="button" class="btn pri" id="w-ask">Request designs</button></div>' : '') + (seesAll() && none.length ? `<div class="panel ph"><div><h2>${none.length} designs need a designer</h2><p class="sub" style="margin:0">${noneLate ? `<b style="color:var(--late)">${noneLate} are past the ${days(D.limit['Assign a designer'])} limit.</b> ` : ''}${canAssign() ? 'Tick the orders, then choose who gets them.' : ''}</p></div>${canAssign() && me.pages.includes('orders') ? '<a class="btn pri" href="#/orders?v=design&ds=Nobody+yet">Give them to designers</a>' : '<button class="btn pri" id="tn">Show them</button>'}</div>` : '')
     + (own ? '' : `<div class="${teams.length > 1 ? 'grid2' : ''}">${teams.map(card).join('')}</div>`)
     + `<div class="panel" id="tl"></div>`;
   $('#w-ask') && ($('#w-ask').onclick = openAsk);
@@ -1768,16 +1830,16 @@ function pTeams() {
     const time = r => r.over ? `<span class="tag late">${days(r.over)} over</span>` : r.since == null ? '<span class="mut">—</span>' : r.hold ? `<span class="tag ${r.since >= 7 ? 'late' : ''}">${days(r.since)}</span>` : `<span class="mut">${days(r.since)}</span>`;
     const nl = c(rows, 'late'), ns = rows.filter(r => r.soon).length, od = own && S.tf === 'active' ? `${nl ? `<b style="color:var(--late)">${nl} over the time limit.</b> ` : ''}${ns ? `${ns} promised within 3 days. ` : ''}Most urgent first.` : '';
     S.tlist = [...new Set(rows.map(r => r.o))];
-    $('#tr').innerHTML = `<p class="sub">${wait ? `Each of these needs a message to the customer. Longest wait first.${old ? ` <b style="color:var(--late)">${old} waited a week or more.</b>` : ''}` : od || (S.tf === 'done' ? 'Finished, waiting for a batch.' : S.tf === 'late' ? 'Over the time limit of the stage they are in. Most overdue first.' : 'Late first, then by promised date.')} ${rows.length} ${rows.length === 1 ? 'design' : 'designs'}${rows.length > 300 ? ', showing 300' : ''}.</p>` + (!rows.length ? `<p class="msg">${q ? 'No design matches that search.' : S.tf === 'late' ? 'Nothing is late here.' : own && S.tf === 'active' ? 'Nothing to do right now. New designs show up here when they are given to you.' : 'No designs here right now.'}</p>`
+    $('#tr').innerHTML = `<p class="sub">${wait ? `Each of these needs a message to the customer. Longest wait first.${old ? ` <b style="color:var(--late)">${old} waited a week or more.</b>` : ''}` : od || (S.tf === 'done' ? 'Finished, waiting for a batch.' : S.tf === 'late' ? 'Over the time limit of the stage they are in. Most overdue first.' : 'Over the limit first, then by promised date.')} ${rows.length} ${rows.length === 1 ? 'design' : 'designs'}${rows.length > 300 ? ', showing 300' : ''}.</p>` + (!rows.length ? `<p class="msg">${q ? 'No design matches that search.' : S.tf === 'late' ? 'Nothing is over its limit here.' : own && S.tf === 'active' ? 'Nothing to do right now. New designs show up here when they are given to you.' : 'No designs here right now.'}</p>`
       : `<div class="list des${own ? ' mine' : ''}"><div class="row go head"><div>Design</div><div>${own ? 'Book' : wait ? 'Contact' : 'Designer'}</div><div>Design status</div><div>${wait ? 'Waiting' : 'In this status'}</div><div>Promised</div><div></div></div>${rows.slice(0, 300).map(r => `<div class="row go"><div><a class="code" href="${href(r)}">${esc(u1(r))}</a> <span dir="auto">${esc(r.u.customer_name || '')}</span>${openTk(r.u.order_id).length ? ' <span class="tag soon">Open ticket</span>' : ''}${own ? '' : `<span class="pm mut">${esc(r.u.designer || 'No designer yet')}</span>`}</div>
-        <div class="mut">${esc(own ? book(r) : wait ? r.o.phone || r.u.designer || '—' : r.u.designer || '—')}</div><div><span class="st s-design">${esc(r.ds)}</span></div><div>${time(r)}</div><div>${prom(r)}</div><div>${btn(r)}</div></div>`).join('')}</div>`);
+        <div class="mut">${esc(own ? book(r) : wait ? r.o.phone || r.u.designer || '—' : r.u.designer || '—')}</div><div>${dst(r.ds)}</div><div>${time(r)}</div><div>${prom(r)}</div><div>${btn(r)}</div></div>`).join('')}</div>`);
     $$('#tr [data-step]').forEach(b => b.onclick = () => setDesign(b.dataset.u, b.dataset.step));
     $('#tw').textContent = who;
   };
   $('#tl').innerHTML = `<div class="ph"${own ? ' hidden' : ''}><h2 id="tw"></h2>${T || W ? '<button class="btn" id="tx">Show everyone</button>' : ''}</div>
-    <div class="segs"${own ? '' : ' style="margin-top:8px"'}>${TF.map(([k, l]) => `<button class="btn${S.tf === k ? ' on' : ''}" data-tf="${k}">${l} · ${c(scope, k)}</button>`).join('')}</div>
+    <div class="segs"${own ? '' : ' style="margin-top:8px"'}>${TF.map(([k, l]) => `<button class="btn${S.tf === k ? ' on' : ''}" data-tf="${k}">${l} <b>${c(scope, k)}</b></button>`).join('')}</div>
     <input class="search" id="tq" type="search" placeholder="${own ? 'Search MS code or customer' : 'Search MS code, customer or designer'}" aria-label="Search designs" value="${esc(S.tq || '')}" autocomplete="off"><div id="tr"></div>`;
-  const pick = (t, w) => { S.team = t; S.who = w; S.tf = null; pTeams(); $('#tl').scrollIntoView({ block: 'start' }); };
+  const pick = (t, w) => { S.team = t; S.who = w; S.tf = null; pTeams(); showUp('#tl'); };
   $$('#page [data-tf]').forEach(b => b.onclick = () => { S.tf = b.dataset.tf; $$('#page [data-tf]').forEach(x => x.classList.toggle('on', x === b)); draw(); });
   $$('#page [data-who]').forEach(el => { const go = () => W === +el.dataset.who ? pick(null, null) : pick(null, +el.dataset.who); el.onclick = go; el.onkeydown = e => { if (e.key === 'Enter') go(); }; });
   $('#tn') && ($('#tn').onclick = () => pick('-', null)); $('#tx') && ($('#tx').onclick = () => pick(null, null));
@@ -1798,7 +1860,7 @@ function pMyWork() {
   const why = r => r.end ? '' : [r.u.assigned_on ? 'Assigned ' + fd(bday(r.u.assigned_on)) : 'Assign date not recorded', r.o.due_date && 'promised ' + fd(r.o.due_date)].filter(Boolean).join(', ');
   const row = r => { const k = r.u.id, key = k.replace(/\W/g, ''), busy = pend.some(p => p.design && p.unit === k), open = S.mw === k, tk = S.nt?.unit === k;
     return `<div class="mw${open || tk ? ' open' : ''}"><div class="mwa"><a class="code" href="#/order/${encodeURIComponent(r.u.order_id)}">${esc(r.o.unit_count > 1 ? k : r.u.order_id)}</a> <span dir="auto">${esc(r.u.customer_name || '')}</span>${openTk(r.u.order_id).length ? ' <a class="tag soon" href="#/tickets">Open ticket</a>' : ''}<div class="mut">${esc(book(r))}</div></div>
-      <div class="mwb"><div class="mwt"><span class="st s-design">${esc(r.ds)}</span>${when(r)}</div>${why(r) ? `<div class="mut">${why(r)}</div>` : ''}</div>
+      <div class="mwb"><div class="mwt">${dst(r.ds)}${when(r)}</div>${why(r) ? `<div class="mut">${why(r)}</div>` : ''}</div>
       <div class="mwc">${canDesign() ? `<button type="button" class="btn${open ? ' on' : ''}" id="d-${key}" data-mw="${esc(k)}" aria-expanded="${open}"${busy ? ' disabled' : ''}>${busy ? 'Saving…' : 'Change status'}</button>` : ''}${hasTk() ? `<button type="button" class="btn${tk ? ' on' : ''}" id="t-m${key}" data-mt="${esc(k)}" aria-expanded="${tk}">Create a ticket</button>` : ''}</div>
       ${open && !busy ? stepPick(r) : ''}${tk ? ticketForm(r.u.order_id) : ''}</div>`; };
   $('#page').innerHTML = `<div class="ph mwh"><p>${some(now.length + by.next.length, 'book')} to design, ${by.hold.length} waiting on customers.</p>${canAsk() ? '<button type="button" class="btn pri" id="w-ask">Request designs</button>' : ''}</div>
@@ -1957,7 +2019,7 @@ function pTickets(arg) {
   const fresh = t => TK.unread.has(t.id) || S.tkSeen?.has(t.id), nNew = TK.list.filter(t => TK.unread.has(t.id)).length; if (S.tkv === 'new' && !TK.list.some(fresh)) S.tkv = 'open';
   const own = me.scope === 'own', v = S.tkv || (own ? 'all' : 'open'), is = (t, k) => k === 'all' ? true : k === 'new' ? fresh(t) : !!t.solved_at === (k === 'solved'), q = plain(S.tkq || ''), all = TK.list.filter(t => !S.tkp || t.assigned_to === S.tkp), n = k => k === 'new' ? nNew : all.filter(t => is(t, k)).length, cust = t => D.byId[t.order_id]?.customer_name || t.customer_name || '';
   const rows = all.filter(t => is(t, v) && (!q || plain([t.order_id, cust(t), t.issue, t.details, t.created_by].join(' ')).includes(q))).sort((a, b) => v === 'all' ? !!fresh(b) - !!fresh(a) || !!a.solved_at - !!b.solved_at || b.id - a.id : v === 'open' ? a.id - b.id : v === 'new' ? b.id - a.id : a.solved_at < b.solved_at ? 1 : -1);
-  $('#page').innerHTML = `${pushLine()}<div class="panel"><div class="ph"><div class="segs">${[...(nNew || v === 'new' ? [['new', 'New for you']] : []), ...(own ? [['all', 'All']] : []), ['open', 'Open'], ['solved', 'Solved']].map(([k, l]) => `<button type="button" class="btn${v === k ? ' on' : ''}" id="t-v${k}" data-v="${k}">${l} · ${n(k)}</button>`).join('')}</div>${S.nt?.free ? '' : '<button type="button" class="btn pri" id="t-new" data-new="">New ticket</button>'}</div>${ticketForm('')}
+  $('#page').innerHTML = `${pushLine()}<div class="panel"><div class="ph"><div class="segs">${[...(nNew || v === 'new' ? [['new', 'New for you']] : []), ...(own ? [['all', 'All']] : []), ['open', 'Open'], ['solved', 'Solved']].map(([k, l]) => `<button type="button" class="btn${v === k ? ' on' : ''}" id="t-v${k}" data-v="${k}">${l} <b>${n(k)}</b></button>`).join('')}</div>${S.nt?.free ? '' : '<button type="button" class="btn pri" id="t-new" data-new="">New ticket</button>'}</div>${ticketForm('')}
     <div class="tkf"><input class="search" id="t-q" type="search" placeholder="Search MS code, customer or words" aria-label="Search tickets" value="${esc(S.tkq || '')}" autocomplete="off"><select id="t-p" aria-label="Who should solve it">${opt('', 'Given to anyone', S.tkp || '')}${TK.people.map(x => opt(x, 'Given to ' + x, S.tkp || '')).join('')}</select></div>
     <p class="sub">${v === 'all' ? 'News first, then what is still open.' : v === 'open' ? 'Longest open first.' : v === 'new' ? 'Something happened here since you last looked.' : 'Last solved first.'} ${rows.length} ${rows.length === 1 ? 'ticket' : 'tickets'}${rows.length > 300 ? ', showing 300' : ''}.</p>
     ${rows.length ? rows.slice(0, 300).map(t => `<details class="tkr" data-t="${t.id}"${S.tkOpen.has(t.id) ? ' open' : ''}><summary id="t-r${t.id}"><div><b>${esc(t.order_id || 'No order')}</b> <span dir="auto">${esc(cust(t))}</span>${TK.unread.has(t.id) ? ' <span class="tag new">New</span>' : ''}</div><div dir="auto">${esc(t.issue)}</div><div>${esc(t.assigned_to)}</div><div class="mut">${esc(t.created_by || '')}</div><div>${own ? `<span class="tag ${t.solved_at ? 'ok' : 'soon'}">${t.solved_at ? 'Solved' : 'Open, ' + (tkAge(t) ? days(tkAge(t)) : 'today')}</span>` : t.solved_at ? `<span class="mut">${fd(t.solved_at.slice(0, 10))}</span>` : `<span class="tag ${tkAge(t) >= 3 ? 'late' : ''}">${tkAge(t) ? days(tkAge(t)) : 'Today'}</span>`}</div>${own && !S.tkOpen.has(t.id) ? lastSaid(t) : ''}</summary>${S.tkOpen.has(t.id) ? ticketCard(t) : ''}</details>`).join('')
@@ -2015,15 +2077,15 @@ function pShipping() {
     if (wait.length) t.push(`<span class="tag late">Not ready: ${wait.map(u => esc(u.id) + ' (' + esc(u.main_status) + ')').join(', ')}</span>`);
     if (add.length) t.push(`<span class="tag soon">Add the ${add.join(' and ')}</span>`);
     if (us.length > 1) t.push(`<span class="tag">${us.length} books, one shipment</span>`);
-    if (o.boxy_id === null) t.push('<span class="tag soon">No Boxy ID in Main</span>');
-    if (since && since < D.today) t.push(`<span class="tag late">Waiting since ${fd(since)}</span>`);
-    return `<a class="ship" href="#/order/${encodeURIComponent(o.id)}"><div><span class="code">${esc(o.id)}</span> <span dir="auto">${esc(o.customer_name || '')}</span><div class="mut" dir="auto">${esc(o.governorate || '')}</div></div><div class="tags">${t.join('')}</div>
+    if (o.boxy_id === null) t.push('<span class="tag soon">No Boxy ID</span>');
+    
+    return `<a class="ship" href="#/order/${encodeURIComponent(o.id)}"><div><span class="code">${esc(o.id)}</span> <span dir="auto">${esc(o.customer_name || '')}</span><div class="mut"><span dir="auto">${esc(o.governorate || '')}</span>${since && since < D.today ? `${o.governorate ? ', ' : ''}on Ship Today since ${fd(since)}` : ''}</div></div><div class="tags">${t.join('')}</div>
       <div>${o.left == null ? '' : `<span class="tag ${o.left < 0 ? 'late' : o.left <= 3 ? 'soon' : ''}">${o.left < 0 ? 'Promised ' + fd(o.due_date) + ', ' + -o.left + 'd late' : o.left === 0 ? 'Promised today' : 'Promised ' + fd(o.due_date)}</span>`}</div></a>`; };
   $('#page').innerHTML = freshNote() + `<div class="panel hero"><div><div class="k">Orders to ship</div><div class="v">${ship.length}</div></div><div class="pills">
       <div class="pill static${late.length ? ' late' : ''}"><b>${late.length}</b><span>Left from an earlier day</span></div><div class="pill static"><b>${now.length}</b><span>Set today</span></div>
       <div class="pill static good"><b id="sn">…</b><span>Shipped today</span></div><div class="pill static"><b>${boxy.length}</b><span>With Boxy now</span></div></div></div>
     <div class="panel"><h2>To ship</h2><p class="sub">Orders on Ship Today, oldest first. Scanning stays on the scan page; this page only shows the orders.</p>
-      ${ship.length ? '<input class="search" id="sq" type="search" placeholder="Search MS code, name or city" aria-label="Search orders to ship" autocomplete="off"><div id="sl"></div>' : '<p class="msg">Nothing is on Ship Today. Orders appear here when their status in Main is set to Ship Today.</p>'}</div>
+      ${ship.length ? '<input class="search" id="sq" type="search" placeholder="Search MS code, name or city" aria-label="Search orders to ship" autocomplete="off"><div id="sl"></div>' : '<p class="msg">Nothing is on Ship Today. Orders appear here when their status is set to Ship Today.</p>'}</div>
     <div class="panel"><h2>With Boxy</h2><p class="sub">${boxy.length ? `${boxy.length} orders handed over and not delivered yet, longest first.` : 'No orders are with Boxy right now.'}</p>${boxy.length ? orderRows(boxy, { col: 'In status' }) : ''}</div>`;
   const draw = () => { const q = (S.sq || '').trim().toLowerCase(), m = x => !q || [x.o.id, x.o.customer_name, x.o.governorate].join(' ').toLowerCase().includes(q), a = late.filter(m), b = now.filter(m);
     $('#sl').innerHTML = (a.length ? `<div class="gh late">Left from an earlier day <span>${a.length}</span></div>${a.map(row).join('')}` : '') + (b.length ? `<div class="gh">Set today <span class="mut">${b.length}</span></div>${b.map(row).join('')}` : '') || '<p class="msg">No order matches that search.</p>'; };
@@ -2102,11 +2164,11 @@ async function pReports() {
     <div class="${all ? 'grid2' : ''}">${me.scope === 'own' ? '' : `<div class="panel"><h2>Designers</h2><p class="sub">Status changes on each designer's books. Tap a name for the full list.</p><table class="dtable sm"><tr><th>Designer</th>${COL.map(([l], i) => `<th class="n${i === 1 ? ' hm' : ''}">${l}</th>`).join('')}</tr>
       ${rows.map(x => `<tr class="click${who?.id === x.id ? ' sel' : ''}${x.es.length ? '' : ' z'}" data-rw="${x.id}" tabindex="0"><td><b>${esc(x.name)}</b></td>${x.n.map((v, i) => `<td class="n${i === 1 ? ' hm' : ''}">${v || '<span class="mut">0</span>'}</td>`).join('')}</tr>`).join('')}</table></div>`}
       ${all ? `<div class="panel"><h2>Shipping</h2>${left.length ? `<div class="gh${day === D.today ? '' : ' late'}">${day === D.today ? 'Still to ship' : 'Not shipped that day'} <span>${left.length}</span></div>${left.slice(0, 60).map(e => line({ ...e, at: null, unit_id: null }, e.at ? `<div class="mut">On Ship Today since ${ft(e.at)}</div>` : '')).join('')}` : ''}
-        <div class="gh">Shipped <span class="mut">${out.length}</span></div>${out.length ? out.map(e => line({ ...e, unit_id: null }, `<div class="mut">${esc([e.source, e.by_user].filter(Boolean).join(' · '))}</div>`)).join('') : '<p class="msg">No orders were recorded as shipped.</p>'}</div>` : ''}</div>
+        <div class="gh">Shipped <span class="mut">${out.length}</span></div>${out.length ? out.map(e => line({ ...e, unit_id: null }, `<div class="mut">${esc([e.source, e.by_user].filter(Boolean).join(', '))}</div>`)).join('') : '<p class="msg">No orders were recorded as shipped.</p>'}</div>` : ''}</div>
     ${who ? `<div class="panel" id="rt"><div class="ph"><div><h2>${me.scope === 'own' ? 'My changes' : esc(who.name)}</h2><p class="sub">Every design status change, in order.</p></div>${me.scope === 'own' ? '' : '<button class="btn" id="rx">Close</button>'}</div>${who.es.length ? who.es.map(e => line(e, `<div class="mut">${esc(e.from_value)} → <b style="color:var(--ink)">${esc(e.to_value)}</b></div>`)).join('') : '<p class="msg">No design status changes recorded on this day.</p>'}</div>` : ''}${weekPanel(all)}</div>`;
   $('#w-wk').onchange = e => { S.rw = e.target.value; pReports(); };
   $$('#page [data-d]').forEach(b => b.onclick = () => { S.day = b.dataset.d; pReports(); });
-  $$('#page [data-rw]').forEach(el => { const go = () => { S.rwho = S.rwho === +el.dataset.rw ? null : +el.dataset.rw; pReports(); if (S.rwho) $('#rt')?.scrollIntoView({ block: 'start' }); }; el.onclick = go; el.onkeydown = e => { if (e.key === 'Enter') go(); }; });
+  $$('#page [data-rw]').forEach(el => { const go = () => { S.rwho = S.rwho === +el.dataset.rw ? null : +el.dataset.rw; pReports(); if (S.rwho) showUp('#rt'); }; el.onclick = go; el.onkeydown = e => { if (e.key === 'Enter') go(); }; });
   $('#rx') && ($('#rx').onclick = () => { S.rwho = null; pReports(); });
   const step = n => { const e = shift(end, n); S.repEnd = e >= D.today ? null : e; S.day = null; pReports(); };
   $('#rb').onclick = () => step(-14); $('#rn').onclick = () => step(14);
@@ -2139,7 +2201,7 @@ function drawMembers() {
   const form = m => `<form class="mform" id="mf" novalidate><div class="flds"><label>Name<input id="mn" value="${esc(m.name || '')}" autocomplete="off" required></label>
       ${m.email ? '' : '<label>Email they sign in with<input id="me" type="email" autocomplete="off" required></label>'}
       ${m.role === 'owner' ? '' : `<label>Role<select id="mr">${S.roles.filter(x => x.key !== 'owner').map(x => opt(x.key, x.name, m.role || 'operations')).join('')}</select></label>
-      <label id="mdl">Which designer are they?<select id="md">${opt('', 'Choose a designer', m.designer_id)}${D.designers.filter(d => d.active || d.id === m.designer_id).map(d => opt(d.id, d.name + (d.team ? ' · ' + d.team : ''), m.designer_id)).join('')}</select></label>
+      <label id="mdl">Which designer are they?<select id="md">${opt('', 'Choose a designer', m.designer_id)}${D.designers.filter(d => d.active || d.id === m.designer_id).map(d => opt(d.id, d.name + (d.team ? ', ' + d.team : ''), m.designer_id)).join('')}</select></label>
       <label>Sees money<select id="mm"></select></label>`}</div>
     <p class="mut" id="mx"></p><div class="acts"><button class="btn pri">${m.email ? 'Save' : 'Add member'}</button><button class="btn" type="button" id="mc">Cancel</button>
       ${m.email && m.role !== 'owner' ? `<button class="btn" type="button" id="mo">${m.active ? 'Turn off access' : 'Turn access back on'}</button>${m.active ? '' : '<button class="btn" type="button" id="mz">Remove</button>'}` : ''}<span class="mut" id="ms" role="status"></span></div></form>`;
@@ -2287,10 +2349,18 @@ function pLimits() {
 /* ---------- routing, live, sign-in ---------- */
 function route() {
   if (!me) return;
+  const key = location.hash.split('?')[0], from = S.pg, fresh = from !== key, nav = ['.side', '.bottom'].map(q => $(q + ' .nav.on')?.getBoundingClientRect()); S.pg = key;
+  if (fresh) { (S.pos ||= {})[from] = scrollY; LAST = null; $('#page').className = 'enter'; }
+  go1(); $$('.nav').forEach(a => { if (a.classList.contains('on')) return a.setAttribute('aria-current', 'page'); a.removeAttribute('aria-current'); a.classList.remove('gl'); }); document.title = `${$('#pt').textContent}, Thikra Hub`;
+  if (!fresh) return; if (!/^#\/order\//.test(key)) scrollTo(0, from?.startsWith('#/order/') ? S.pos?.[key] || 0 : 0);   // back from an order: the same place; any other page: its top
+  ['.side', '.bottom'].forEach((q, i) => glide($(q + ' .nav.on'), nav[i])); clearTimeout(S.pgT); S.pgT = setTimeout(() => $('#page')?.classList.remove('enter'), 700);
+  if (moves()) $('#page').animate({ opacity: [.35, 1], transform: ['translateY(6px)', 'none'] }, { duration: 180, easing: EASE });
+}
+function go1() {
   if (!/^#\/settings(\/limits)?$/.test(location.hash)) S.limDirty = false;
   let [, page = '', arg] = location.hash.split('?')[0].split('/');
   if (!['order', 'more'].includes(page) && !pages().some(p => p[0] === page)) page = pages()[0][0];
-  if (page !== 'order') { S.back = ['teams', 'tickets', 'upsells', 'reports'].includes(page) || ((DRAFTS[page] || page === 'finance') && isOwner()) ? page : ''; S.backTo = DRAFTS[page] || page === 'finance' ? location.hash : ''; }
+  if (page !== 'order') { S.back = ['now', 'production', 'shipping', 'teams', 'tickets', 'upsells', 'reports'].includes(page) || ((DRAFTS[page] || page === 'finance') && isOwner()) ? page : ''; S.backTo = DRAFTS[page] || page === 'finance' ? location.hash : ''; }
   if (page !== 'orders') { leaveDrawer(true); shut('fd', true); }
   const inMore = !$(`.bottom [data-r="${page === 'order' ? S.back || 'orders' : page}"]`);
   $$('.nav').forEach(a => a.classList.toggle('on', a.dataset.r === page || (page === 'order' && a.dataset.r === (S.back || 'orders')) || (inMore && a.dataset.r === 'more')));
@@ -2322,16 +2392,18 @@ function draw(show) {
   if ($('#set') && location.hash.startsWith('#/settings') && (S.limDirty || (!show && S.sub !== 'limits'))) return; // keep what is being edited
   if ($('#nf') && !show && /^#\/intake\/(new|MS-)/.test(location.hash)) return;   // a form being filled in
   if ($('#fv') && (document.activeElement?.closest('#fv form') || !show && /^#\/finance\/[^o]/.test(location.hash))) return;   // the books don't change with an order; keeps what is open
-  const dk = focusNow(), tid = ['q', 'tq', 'sq', 'cq', 'lq'].find(id => document.activeElement?.id === id);
+  const was = figs(), dk = focusNow(), tid = ['q', 'tq', 'sq', 'cq', 'lq'].find(id => document.activeElement?.id === id);
   if (!tid || show) { route(); keepFocus(dk); } else { const v = $('#' + tid).value; route(); const q = $('#' + tid); if (q) { q.focus(); q.setSelectionRange(v.length, v.length); } }
+  ticks(was);
 }
 async function refresh(show, ids) {
   want = !ids || want === 'all' || !RAW || D?.old ? 'all' : new Set([...(want || []), ...ids]);
+  if (ids && ids.size !== 0 && [...ids].length <= 20) S.hot = { ids: new Set(ids), t: Date.now() + 300 };
   if (want !== 'all' && want.size > 150) want = 'all';
   if (busy) return; busy = true;
   if (show && !D) route();
   while (want && me) {
-    const w = want; want = null;
+    const w = want; want = null; if (w !== 'all' && moves()) $('#ld')?.animate({ boxShadow: ['0 0 0 0 var(--ok)', '0 0 0 7px transparent'] }, { duration: 700, easing: 'ease-out' });
     try { await load(w === 'all' ? null : [...w]); loadErr = null; } catch (e) { loadErr = e.message || String(e); lastFull = 0; }
     if (!me) break;
     const open = location.hash.match(/^#\/order\/([^?]+)/)?.[1];
