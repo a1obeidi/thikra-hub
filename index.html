@@ -14,7 +14,7 @@
 /* Hallmark · shape: app screen · theme: Thikra Production dashboard (pinned by request) · posture: restrained · nav: sidebar, bottom bar on phones · footer: none · signature: the 10-day goal panel · data: live */
 /* Hallmark · critique: answers what needs attention first (late, stuck, cleanup), then the goal, then the flow; figures are the business's own */
 /* Hallmark · waive 24b · spacing copied from the Thikra Production dashboard · the user asked for the old dashboard's design */
-:root{--or:#ff6a2d;--or2:#e2531a;--ch1:#e2531a;--ch2:#3f74e0;--ch3:#16998a;--vio:#7c5cf0;--blue:#3f74e0;--teal:#16998a;--amber:#e0a03a;--peach:#ffb48e;--bg:#f3f2ef;--side:#fff;--p:#fff;--p2:#f6f4f1;--line:#ebe6e0;--ink:#1f1a16;--mut:#6d645b;--late:#d03434;--late-t:#b02a2a;--soon-t:#875308;--ok-t:#1d7049;--dis:#b5aca3;--dim:rgba(31,26,22,.34);--lift:0 12px 36px rgba(31,26,22,.18);--lateb:#fdeceb;--soon:#b7791f;--soonb:#fff3dc;--ok:#2f9e6b;--okb:rgba(47,158,107,.13);--tint:#fff0e8;--sel:#fff4ee;--onor:#fffaf6;--orf:#bd4410;--t-photos:rgba(224,160,58,.18);--t-design:rgba(255,106,45,.16);--t-print:rgba(124,92,240,.16);--t-printed:rgba(22,153,138,.16);--t-ship:rgba(63,116,224,.16);--shadow:0 1px 3px rgba(31,26,22,.06),0 1px 1px rgba(31,26,22,.03);--font:'DM Sans','Segoe UI',system-ui,-apple-system,'Geeza Pro','Noto Sans Arabic',sans-serif;color-scheme:light}
+:root{--cam:#0e0b09;--oncam:#fff;--okf:#1d7049;--badf:#b02a2a;--or:#ff6a2d;--or2:#e2531a;--ch1:#e2531a;--ch2:#3f74e0;--ch3:#16998a;--vio:#7c5cf0;--blue:#3f74e0;--teal:#16998a;--amber:#e0a03a;--peach:#ffb48e;--bg:#f3f2ef;--side:#fff;--p:#fff;--p2:#f6f4f1;--line:#ebe6e0;--ink:#1f1a16;--mut:#6d645b;--late:#d03434;--late-t:#b02a2a;--soon-t:#875308;--ok-t:#1d7049;--dis:#b5aca3;--dim:rgba(31,26,22,.34);--lift:0 12px 36px rgba(31,26,22,.18);--lateb:#fdeceb;--soon:#b7791f;--soonb:#fff3dc;--ok:#2f9e6b;--okb:rgba(47,158,107,.13);--tint:#fff0e8;--sel:#fff4ee;--onor:#fffaf6;--orf:#bd4410;--t-photos:rgba(224,160,58,.18);--t-design:rgba(255,106,45,.16);--t-print:rgba(124,92,240,.16);--t-printed:rgba(22,153,138,.16);--t-ship:rgba(63,116,224,.16);--shadow:0 1px 3px rgba(31,26,22,.06),0 1px 1px rgba(31,26,22,.03);--font:'DM Sans','Segoe UI',system-ui,-apple-system,'Geeza Pro','Noto Sans Arabic',sans-serif;color-scheme:light}
 [data-theme=dark]{--ch2:#4f86f0;--bg:#120e0b;--side:#0c0907;--p:#1c1612;--p2:#251d18;--line:#33281f;--ink:#f7efe8;--mut:#a2948a;--late:#ff6b66;--late-t:#ff8a85;--soon-t:#f4b740;--ok-t:#3ccf8e;--dis:#6b6058;--dim:rgba(0,0,0,.6);--lift:0 12px 36px rgba(0,0,0,.5);--lateb:#3a1715;--soon:#f4b740;--soonb:#3a2a10;--ok:#3ccf8e;--okb:rgba(60,207,142,.15);--tint:#33190d;--sel:#2d1a10;--vio:#8b6cff;--blue:#4f86f0;--teal:#22b3a0;--shadow:none;color-scheme:dark}
 *{box-sizing:border-box}html,body{overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:14px;font-variant-numeric:tabular-nums}
@@ -270,6 +270,13 @@ dialog.pal{width:calc(100% - 24px);max-width:600px;margin:12vh auto auto;padding
 .wal{margin-left:10px}.side:has(.navh) .nav{padding-right:8px}.onav a.btn{display:inline-flex;align-items:center}.vas+.nav{margin-top:12px}.nav svg:has(path[d="M5 12h.01M12 12h.01M19 12h.01"]){stroke-width:3.4}
 @media(max-width:760px){#lt span{display:none}.lm span{flex:1 0 100%}.hero .pill:last-child:nth-child(odd){grid-column:1/-1}.dts dd{font-size:14px;white-space:nowrap}.panel .btn,.sync .btn,.nav,.back,.lst .wy,.lm a{min-height:44px}.panel a.btn,.back,.lm a{display:inline-flex;align-items:center;gap:6px}.fbt{width:44px;padding:0;justify-content:center}.fbt span,.fbt kbd,.ph2{display:none}dialog.pal{margin-top:12px}.pr{max-height:60vh}#pq{font-size:16px}
  .ln{grid-template-columns:minmax(0,1fr)}.ln li{padding:0 0 8px}.ln li:not(.end):before{left:16px;right:auto;top:24px;bottom:-24px;width:4px;height:auto}.lb{grid-template-columns:28px minmax(0,1fr) auto;gap:0 10px;align-items:center;min-height:48px}.lb .ld{grid-row:1/3;margin-top:0}.lb b{grid-column:3;grid-row:1/3;margin:0}.lb span{grid-column:2;grid-row:1}.lb small{grid-column:2;grid-row:2}.lst{flex-flow:row wrap;padding-left:38px}.lm{gap:0 16px}}
+.shr{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}.shr .ship{flex:1;min-width:0;border-bottom:0}div.ship:hover{background:none}.scan1{min-height:44px;font-weight:600;flex:none}.scan0{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;font-size:16px;margin-left:auto}.scan0 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+#sc{position:fixed;inset:0;margin:0;width:100%;height:100dvh;max-width:none;max-height:none;border:0;padding:0;background:var(--cam);color:var(--oncam)}#sc[open]{display:flex;flex-direction:column}.sch{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 16px 12px}.sch b{font-size:18px}.sch small{display:block;font-size:13px}.sch .btn{min-height:44px;color:var(--ink)}
+.scv{position:relative;flex:1;min-height:0;display:grid;place-items:center;overflow:hidden}.scv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.scf{position:relative;width:min(68vw,44vh,320px);aspect-ratio:1;border:3px solid var(--or);border-radius:24px}.scv p{position:absolute;bottom:16px;margin:0 16px;padding:8px 16px;border-radius:99px;background:var(--cam);font-size:15px;text-align:center}.nocam video,.nocam .scf{display:none}.nocam .scv p{position:static;max-width:380px}
+.scg{display:flex;gap:8px;padding:12px 16px calc(14px + env(safe-area-inset-bottom));width:100%;max-width:640px;margin:0 auto}.scg input{flex:1;min-width:0;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--p);color:var(--ink);font-size:16px}.scg .btn{min-height:48px}
+#scr{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:24px;text-align:center}#scr[hidden]{display:none}#scr.ok{background:var(--okf)}#scr.bad{background:var(--badf)}#scr svg{width:84px;height:84px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}#scr h2{margin:0;font-size:28px;text-transform:none;letter-spacing:0;color:inherit}#scr p{margin:0;font-size:17px;max-width:440px;overflow-wrap:anywhere}#scr .scn{font-weight:700;font-size:20px}
+.scb{display:flex;flex-direction:column;gap:10px;width:100%;max-width:320px;margin-top:18px}.scb .btn{min-height:52px;font-size:16px;font-weight:600;background:transparent;border-color:var(--oncam);color:var(--oncam)}.scb .inv{background:var(--oncam);color:var(--cam)}#sc :focus-visible{outline-color:var(--oncam)}#scr small{font-size:13px;margin-top:6px}
+.fbt[hidden]{display:none}@media(max-width:760px){.scan0{width:100%;margin:14px 0 0}.shr{align-items:flex-start}.scan1{margin-top:12px}}
 </style>
 </head>
 <body>
@@ -464,7 +471,7 @@ function shell() {
     <nav class="bottom">${n([...navs.slice(0, navs.length > 4 ? 4 : 3), ['more', 'More', ICON.more]])}</nav>`;
   $('#as') && ($('#as').onchange = e => asRole(e.target.value)); $('#asx') && ($('#asx').onclick = () => asRole(''));
   $('#so').onclick = signOut; badge();
-  $('#rf').onclick = () => refresh(true); $('#fb').onclick = openFind;
+  $('#rf').onclick = () => refresh(true); $('#fb').onclick = openFind; $('#fb').hidden = !seesOrders();
   $('#th').onclick = flipTheme;
 }
 let me0 = null, ROLES = null;   // me0: who is really signed in
@@ -473,11 +480,11 @@ const viewAs = id => { if (me0?.role !== 'owner' || !D || !ROLES) return ''; con
 function asRole(v) {
   const [key, id] = v.split(':'), r = ROLES.find(x => x.key === key), d = RAW.designers.find(x => x.id === +id);
   S.as = r ? { v, name: d ? `${d.name} (${r.name})` : r.name } : null;
-  me = r ? { ...me0, role: r.key, role_name: r.name, name: d?.name || me0.name, scope: r.scope, money: r.money, contacts: r.contacts, edit: r.can_edit, pages: r.pages, designer_id: d?.id || null } : me0;
+  me = r ? { ...me0, role: r.key, role_name: r.name, name: d?.name || me0.name, scope: r.scope, money: r.money, contacts: r.contacts, edit: r.can_edit, pages: r.pages, designer_id: d?.id || null, scan: r.can_edit || r.key === 'shipping', ship_alerts: r.key === 'shipping' } : me0;
   Object.assign(S, { ups: null, upErr: '', upAt: null, rq: null, oc: {}, mv: null, o: null, top: 0, team: null, who: null, tf: null, nt: null, dx: null, uOf: null, back: '', backTo: '' }); leaveDrawer(true); $('#warn')?.remove();
   build(); shell(); if (!pages().some(p => onPage(p[0]))) history.replaceState(null, '', '#/' + pages()[0][0]); route(); setLive(!loadErr && S.live !== false); loadTickets();
 }
-const ASK = /^(hub_(data|events|me|link_state)|designs_waiting|my_upsells|customer_card|order_money_card|is_dashboard_user)$/, rpc0 = sb.rpc.bind(sb);
+const ASK = /^(hub_(data|events|me|link_state)|designs_waiting|my_upsells|customer_card|order_money_card|ship_problems|is_dashboard_user)$/, rpc0 = sb.rpc.bind(sb);
 sb.rpc = (n, a) => S.as && !ASK.test(n) ? Promise.resolve({ data: null, error: { message: `You are looking as ${S.as.name}, so nothing is saved.` } }) : rpc0(n, a);
 async function loadRoles() { if (me0?.role !== 'owner' || ROLES) return; const { data } = await sb.from('hub_roles').select('key,name,scope,money,contacts,can_edit,pages,sort').order('sort').then(r => r, () => ({})); if (data && me) { ROLES = data; putAs(); } }
 function putAs() { if (ROLES && D && !$('#as')) { $('#rf')?.insertAdjacentHTML('beforebegin', viewAs('as')); $('#as') && ($('#as').onchange = e => asRole(e.target.value)); } }
@@ -765,6 +772,7 @@ const hit = (o, t) => { const n = t.replace(/^ms-?0*/, ''); return /^\d{1,4}$/.t
 /* Find: the same search as the Orders page, from anywhere (Cmd or Ctrl K, or /) */
 let PAL = [], palAt = 0;
 function openFind() {
+  if (!seesOrders()) return;
   if ($('#pal') || !D || $('dialog[open]:not(#dw)')) return; const back = document.activeElement;
   document.body.insertAdjacentHTML('beforeend', `<dialog class="pal" id="pal" aria-label="Find an order or a page"><div class="sx"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input class="search" id="pq" type="search" role="combobox" aria-expanded="true" aria-controls="pr" aria-autocomplete="list" aria-label="Find an order or a page" placeholder="Code, name${seesContacts() ? ', phone' : ''} or page" autocomplete="off"></div><div class="pr" id="pr" role="listbox" aria-label="Results"></div><p class="ph2">Arrow keys to choose, Enter to open, Esc to close</p></dialog>`);
   const d = $('#pal'), q = $('#pq'), shutP = () => { d.close(); d.remove(); if (back?.isConnected) back.focus({ preventScroll: true }); };
@@ -2132,22 +2140,22 @@ const canPush = 'serviceWorker' in navigator && 'PushManager' in window && 'Noti
 let sub = null, pushBusy = false, pushErr = '';
 const saveDevice = () => { const k = sub.toJSON(); return sb.rpc('add_device', { p_endpoint: k.endpoint, p_p256dh: k.keys.p256dh, p_auth: k.keys.auth }); };
 async function initPush() {
-  if (!canPush || !hasTk()) return;
+  if (!canPush || !hasTk() && !canScan()) return;
   try {
     sub = await (await navigator.serviceWorker.register('sw.js')).pushManager.getSubscription();
-    navigator.serviceWorker.onmessage = e => { if (!/^#\/tickets/.test(e.data?.go || '')) return; S.tkArg = null; if (location.hash === e.data.go) route(); else location.hash = e.data.go; loadTickets(); };
+    navigator.serviceWorker.onmessage = e => { if (!/^#\/(tickets|shipping)/.test(e.data?.go || '')) return; S.tkArg = null; if (location.hash === e.data.go) route(); else location.hash = e.data.go; loadTickets(); };
     if (sub && Notification.permission === 'granted') await saveDevice();
   } catch { sub = null; }
-  if (D && onPage('tickets')) redraw();
+  if (D && (onPage('tickets') || onPage('shipping'))) redraw();
 }
 async function dropDevice() { const was = sub; sub = null; if (was) { await sb.rpc('drop_device', { p_endpoint: was.endpoint }).then(() => {}, () => {}); await was.unsubscribe().catch(() => {}); } }
 async function signOut() { await dropDevice(); navigator.clearAppBadge?.().catch(() => {}); sb.auth.signOut(); }
-function pushLine() {
+function pushLine(head = 'Get told when a ticket needs you') {
   if (sub && Notification.permission === 'granted') return '';
   const say = (b, t, btn = '') => `<div class="panel ph pushl"><div><b>${b}</b><p class="sub" style="margin:2px 0 0">${t}</p>${pushErr ? `<p class="err" role="alert" style="margin:4px 0 0">${esc(pushErr)}</p>` : ''}</div>${btn}</div>`;
-  if (!canPush) return iPhone && !asApp ? say('Get told when a ticket needs you', 'On iPhone: press Share, then Add to Home Screen, and open the Hub from its new icon.') : '';
+  if (!canPush) return iPhone && !asApp ? say(head, 'On iPhone: press Share, then Add to Home Screen, and open the Hub from its new icon.') : '';
   if (Notification.permission === 'denied') return say('Notifications are blocked on this device', 'Allow them for this page in the settings of your browser or phone, then open the Hub again.');
-  return say('Get told when a ticket needs you', 'On this device, also when the Hub is closed.', `<button type="button" class="btn pri" id="pon"${pushBusy ? ' disabled' : ''}>${pushBusy ? 'Turning on…' : 'Turn on notifications'}</button>`);
+  return say(head, 'On this device, also when the Hub is closed.', `<button type="button" class="btn pri" id="pon"${pushBusy ? ' disabled' : ''}>${pushBusy ? 'Turning on…' : 'Turn on notifications'}</button>`);
 }
 function wirePush() {
   if ($('#pon')) $('#pon').onclick = async () => {
@@ -2159,9 +2167,106 @@ function wirePush() {
         const { error: e2 } = await saveDevice(); if (e2) throw 0;
       }
     } catch { await sub?.unsubscribe().catch(() => {}); sub = null; pushErr = "That didn't work. Check the connection and try again."; }
-    pushBusy = false; if (me && onPage('tickets')) redraw(); if (me && sub) warn('Notifications are on for this device.', null, true);
+    pushBusy = false; if (me && sub && onPage('shipping') && !me.ship_alerts) await setBell(true); if (me && (onPage('tickets') || onPage('shipping'))) redraw(); if (me && sub) warn('Notifications are on for this device.', null, true);
   };
 }
+
+/* ---------- SCAN: the camera reads a Boxy label, the database checks it and answers ---------- */
+const JSQR = ['https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js', 'sha384-b5Ya4Bq3qCyz39m2ISh+4DxjAIljdeFwK/BsXLuj9gugaNwAcj/ia15fxNZL9Nlx'];
+const SCANI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10"/></svg>';
+const hasBoxy = o => (o.boxy_id || '').replace(/\D/g, '').length >= 8, canScan = () => !!me?.scan, seesOrders = () => !!me?.pages?.includes('orders');   // "not yet" and "SENT" are not Boxy IDs
+const finder = 'BarcodeDetector' in window ? (() => { try { return new BarcodeDetector({ formats: ['qr_code', 'code_128'] }); } catch { return null; } })() : null;
+const getReader = () => { if (finder || window.jsQR || $('#jsqr')) return; const s = document.createElement('script'); Object.assign(s, { id: 'jsqr', src: JSQR[0], integrity: JSQR[1], crossOrigin: 'anonymous' }); s.onerror = () => s.remove(); document.head.append(s); };   // iPhones have no reader of their own
+let SC = null;
+async function openScan(order = '') {
+  if (SC) return; getReader();
+  const o = order && D.byId[order], me1 = SC = { order, extra: '', busy: false, skip: '', seen: 0 };
+  try { SC.snd = new (window.AudioContext || window.webkitAudioContext)(); } catch { /* no sound */ }   // made on the press: phones allow sound only then
+  document.body.insertAdjacentHTML('beforeend', `<dialog id="sc" aria-labelledby="sct"><div class="sch"><div><b id="sct"></b><small id="scs" dir="auto"></small></div><button type="button" class="btn" id="scx">Close</button></div>
+    <div class="scv"><video id="scm" playsinline muted></video><i class="scf" aria-hidden="true"></i><p id="sch" role="status">Starting the camera…</p></div>
+    <form class="scg" id="scg"><input id="scc" autocomplete="off" autocapitalize="characters" placeholder="Or type the code: BXO-…" aria-label="Boxy code"><button class="btn pri">Check</button></form><section id="scr" hidden></section></dialog>`);
+  const d = $('#sc'); $('#sct').textContent = o ? 'Scan the label of ' + o.id : 'Scan a Boxy label'; $('#scs').textContent = o ? [o.customer_name, o.governorate].filter(Boolean).join(', ') : '';
+  d.addEventListener('cancel', e => { e.preventDefault(); shutScan(); }); $('#scx').onclick = shutScan; d.showModal(); if (matchMedia('(pointer:fine)').matches) $('#scc').focus(); else $('#scx').focus();
+  $('#scg').onsubmit = e => { e.preventDefault(); const v = $('#scc').value.trim(); if (v && !SC.busy) { $('#scc').value = ''; gotCode(v); } };
+  try {
+    const st = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
+    if (SC !== me1) return st.getTracks().forEach(t => t.stop());   // closed meanwhile
+    SC.cam = st; $('#scm').srcObject = st; await $('#scm').play(); if (SC !== me1) return; $('#sch').textContent = 'Hold the code inside the square'; look1();
+  } catch { if (SC === me1) { d.classList.add('nocam'); $('#sch').textContent = 'The camera is blocked or missing. Allow it for this page in the settings of your browser, then open the scanner again. You can also type the code below.'; } }
+}
+function shutScan() { if (!SC) return; clearTimeout(SC.t); clearTimeout(SC.nx); SC.cam?.getTracks().forEach(t => t.stop()); SC.snd?.close().catch(() => {}); SC = null; $('#sc')?.remove(); if (D && onPage('shipping')) redraw(); }
+document.addEventListener('visibilitychange', () => { if (document.hidden && SC && !SC.busy) shutScan(); });
+async function look1() {
+  const me1 = SC; if (!me1?.cam) return;
+  if (!me1.busy && $('#scr').hidden) {
+    const code = await readLabel($('#scm')).catch(() => ''); if (SC !== me1) return;
+    if (code && code === me1.skip) me1.seen = Date.now();   // the label that was just shipped is still in front of the camera
+    else if (code && !me1.busy && $('#scr').hidden) gotCode(code); else if (Date.now() - me1.seen > 1500) me1.skip = '';
+  }
+  me1.t = setTimeout(look1, 90);
+}
+let scCv = null;
+async function readLabel(v) {
+  const w = v.videoWidth, h = v.videoHeight; if (!w || v.readyState < 2) return '';
+  if (finder) try { const r = await finder.detect(v); if (r.length) return r[0].rawValue; } catch { /* use the other reader */ }
+  if (!window.jsQR) { getReader(); return ''; }
+  const c = scCv ||= document.createElement('canvas'), side = Math.min(w, h) * .8, n = Math.round(Math.min(side, 640)); c.width = c.height = n;
+  const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(v, (w - side) / 2, (h - side) / 2, side, side, 0, 0, n, n);
+  return jsQR(x.getImageData(0, 0, n, n).data, n, n, { inversionAttempts: 'dontInvert' })?.data || '';
+}
+function beep(ok) {
+  try { const a = SC.snd, o = a.createOscillator(), g = a.createGain(); a.resume().catch(() => {}); o.frequency.value = ok ? 880 : 220; o.type = ok ? 'sine' : 'square'; g.gain.value = .15; o.connect(g); g.connect(a.destination); o.start(); o.stop(a.currentTime + (ok ? .15 : .45)); } catch { /* no sound */ }
+  try { navigator.vibrate?.(ok ? 80 : [200, 80, 200]); } catch { /* not on this phone */ }
+}
+const askScan = p => { let t; return Promise.race([sb.rpc('ship_scan', p), new Promise((_, no) => t = setTimeout(() => no(new Error('slow')), 5000))]).then(({ data, error }) => { if (!error) return data; throw Object.assign(new Error(error.message), { said: !!(error.code || S.as) }); }).finally(() => clearTimeout(t)); };
+async function gotCode(code, force = false, partial = false) {
+  const me1 = SC; if (!me1 || me1.busy) return; clearTimeout(me1.nx); $('#scr').hidden = true;
+  me1.busy = true; $('#sch').textContent = 'Checking…'; const p = { p_order: me1.order || null, p_code: code, p_force: force, p_partial: partial }, t0 = performance.now(); let r;
+  try { r = await askScan(p).catch(e => { if (e.said) throw e; return askScan(p); }); }   // no answer: ask once more, the database saves a scan only once
+  catch (e) { r = { ok: false, kind: e.said ? 'Not saved' : 'No answer', msg: e.said ? e.message : 'The connection is too weak, so it is not sure this scan was saved. Try again: nothing is saved twice.', retry: true }; }
+  if (r.ok) { D && RAW.units.filter(u => u.order_id === r.order && u.main_status === 'Ship Today').forEach(u => put({ orders: RAW.orders, units: RAW.units }, { order: r.order, unit: u.id, to: 'Shipped' })); build(); }
+  if (SC !== me1) return; me1.busy = false; $('#sch').textContent = 'Hold the code inside the square'; beep(r.ok);
+  const box = $('#scr'), o = D.byId[r.order], add = r.ok && o ? [o.has_magnets && 'magnets', o.has_postcards && 'postcards'].filter(Boolean) : [], btn = (id, t, c = '') => `<button type="button" class="btn ${c}" id="${id}">${t}</button>`;
+  const again = () => { clearTimeout(me1.nx); if (SC !== me1) return; box.hidden = true; if (matchMedia('(pointer:fine)').matches) $('#scc').focus(); };
+  box.className = r.ok ? 'ok' : 'bad'; box.setAttribute('role', r.ok ? 'status' : 'alert'); box.hidden = false;
+  if (r.ok) {
+    Object.assign(me1, { skip: code, seen: Date.now(), order: '' }); $('#sct').textContent = 'Scan a Boxy label'; $('#scs').textContent = '';
+    box.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><h2>${esc(r.order)} is shipped</h2><p>${some(r.count, 'book')}${o?.customer_name ? `, <span dir="auto">${esc(o.customer_name)}</span>` : ''}</p>${add.length ? `<p class="scn">Put the ${add.join(' and ')} in the box</p>` : ''}${r.note ? `<p class="scn">${esc(r.note)}</p>` : ''}<div class="scb">${btn('scn', 'Next label', 'inv')}${btn('scd', 'Back to the list')}</div><small>Saved in ${((performance.now() - t0) / 1000).toFixed(1)} s</small>`;
+    $('#scn').onclick = again; $('#scd').onclick = shutScan; $('#scn').focus(); if (!add.length && !r.note) me1.nx = setTimeout(again, 1500);   // nothing to read: straight on to the next label
+    return;
+  }
+  const more = r.kind === 'No Boxy ID' ? 'Mark shipped without a check' : r.kind === 'Items missing' ? 'Ship without the missing books' : '';
+  box.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg><h2>${esc(r.kind)}</h2><p>${esc(r.msg)}</p><div class="scb">${btn('scn', r.retry ? 'Try again' : 'Scan again', 'inv')}${more ? btn('scm2', more) : ''}${btn('scd', 'Back to the list')}</div>`;
+  $('#scn').onclick = r.retry ? () => gotCode(code, force, partial) : again; $('#scd').onclick = shutScan; $('#scn').focus();
+  if (more) $('#scm2').onclick = e => { if (!e.target.dataset.sure) { e.target.dataset.sure = 1; e.target.textContent = 'Press again to confirm'; return; } if (!me1.order) me1.order = r.order; r.kind === 'No Boxy ID' ? gotCode('', true) : gotCode(code, false, true); };
+}
+
+/* new orders to ship: a notification on this device, on for the Shipping role, a choice for everyone else who ships */
+function shipBell() {
+  const on = me.ship_alerts, dev = sub && Notification.permission === 'granted';
+  if (!on || !dev) { const l = on || !dev ? pushLine('Get told when there are new orders to ship') : ''; if (l) return l; }
+  if (!dev) return '';
+  return `<div class="panel ph pushl"><div><b>${on ? 'You get a notification for new orders to ship' : 'Notifications for new orders to ship are off'}</b><p class="sub" style="margin:2px 0 0">The first one at once, then at most one every 5 minutes.</p></div><button type="button" class="btn" id="b-ship">${on ? 'Turn off' : 'Turn on'}</button></div>`;
+}
+async function setBell(v) { const { error } = await sb.rpc('set_ship_alerts', { p_on: v }); if (error) return warn("Couldn't save that: " + error.message); me0.ship_alerts = me.ship_alerts = v; if (onPage('shipping')) redraw(); }
+
+/* one day: what left, what stayed, what went wrong */
+let shipBad = {};
+function shipDay() {
+  const day = S.sday || D.today, bad = shipBad[day], es = EV ? EV.rows.filter(e => e.what === 'Status' && e.day <= day) : null, uniq = l => [...new Map(l.map(e => [e.order_id, e])).values()], last = {};
+  es?.forEach(e => last[e.unit_id || e.order_id] = e);
+  const out = es && uniq(es.filter(e => e.day === day && /^shipped/i.test(e.to_value || ''))).reverse(), left = es && day < D.today ? uniq(Object.values(last).filter(e => /^ship today/i.test(e.to_value || ''))) : [];
+  const at = t => new Date(new Date(t).getTime() + 108e5).toISOString().slice(11, 16), line = (a, b, c) => `<div class="tl${a ? '' : ' nt'}">${a ? `<time>${a}</time>` : ''}<div><b>${esc(b)}</b> <span dir="auto">${esc(D.byId[b]?.customer_name || '')}</span><div class="mut">${esc(c)}</div></div></div>`;
+  return `<div class="ph"><h2>${day === D.today ? 'Shipped today' : 'Shipped on ' + fd(day)}${out ? ` <span class="mut">${out.length}</span>` : ''}</h2><div class="acts" style="margin:0"><button type="button" class="btn" id="b-sd1"${day <= evFrom() ? ' disabled' : ''}>Day before</button><button type="button" class="btn" id="b-sd2"${day >= D.today ? ' disabled' : ''}>Day after</button></div></div>
+    ${!out ? '<p class="msg">Loading…</p>' : out.length ? out.map(e => line(at(e.at), e.order_id, e.by_user || e.source || '')).join('') : '<p class="msg">No orders were recorded as shipped.</p>'}
+    ${left.length ? `<div class="gh late">Not shipped that day <span>${left.length}</span></div>${left.map(e => line('', e.order_id, 'On Ship Today since ' + ft(e.at))).join('')}` : ''}
+    ${bad?.length ? `<div class="gh">Scans that did not work <span class="mut">${bad.length}</span></div>${bad.map(b => line(at(b.at), b.order_id || b.result, [b.order_id && b.result, b.note, b.by].filter(Boolean).join(', '))).join('')}` : ''}`;
+}
+function drawShipDay() {
+  const el = $('#sday'); if (!el) return; const f = document.activeElement?.id; el.innerHTML = shipDay(); const day = S.sday || D.today;
+  const go = n => { S.sday = shift(day, n); drawShipDay(); loadBad(); }; $('#b-sd1').onclick = () => go(-1); $('#b-sd2').onclick = () => go(1); if (/^b-sd/.test(f)) { const b = $('#' + f); (b.disabled ? $(f === 'b-sd1' ? '#b-sd2' : '#b-sd1') : b).focus({ preventScroll: true }); }
+}
+async function loadBad() { const day = S.sday || D.today, who = me, { data } = await sb.rpc('ship_problems', { p_day: day }).then(r => r, () => ({})); if (me !== who || !data) return; const was = JSON.stringify(shipBad[day]); shipBad[day] = data; if (JSON.stringify(data) !== was) drawShipDay(); }
 
 /* ---------- SHIPPING: left from earlier days, then today's, then what Boxy has ---------- */
 function pShipping() {
@@ -2173,21 +2278,23 @@ function pShipping() {
     if (wait.length) t.push(`<span class="tag late">Not ready: ${wait.map(u => esc(u.id) + ' (' + esc(u.main_status) + ')').join(', ')}</span>`);
     if (add.length) t.push(`<span class="tag soon">Add the ${add.join(' and ')}</span>`);
     if (us.length > 1) t.push(`<span class="tag">${us.length} books, one shipment</span>`);
-    if (o.boxy_id === null) t.push('<span class="tag soon">No Boxy ID</span>');
+    if (!hasBoxy(o)) t.push('<span class="tag soon">No Boxy ID</span>');
     
-    return `<a class="ship" href="#/order/${encodeURIComponent(o.id)}"><div><span class="code">${esc(o.id)}</span> <span dir="auto">${esc(o.customer_name || '')}</span><div class="mut"><span dir="auto">${esc(o.governorate || '')}</span>${since && since < D.today ? `${o.governorate ? ', ' : ''}on Ship Today since ${fd(since)}` : ''}</div></div><div class="tags">${t.join('')}</div>
-      <div>${o.left == null ? '' : `<span class="tag ${o.left < 0 ? 'late' : o.left <= 3 ? 'soon' : ''}">${o.left < 0 ? 'Promised ' + fd(o.due_date) + ', ' + -o.left + 'd late' : o.left === 0 ? 'Promised today' : 'Promised ' + fd(o.due_date)}</span>`}</div></a>`; };
-  $('#page').innerHTML = freshNote() + `<div class="panel hero"><div><div class="k">Orders to ship</div><div class="v">${ship.length}</div></div><div class="pills">
+    const a = seesOrders();
+    return `<div class="shr"><${a ? `a class="ship" href="#/order/${encodeURIComponent(o.id)}"` : 'div class="ship"'}><div><span class="code">${esc(o.id)}</span> <span dir="auto">${esc(o.customer_name || '')}</span><div class="mut"><span dir="auto">${esc(o.governorate || '')}</span>${since && since < D.today ? `${o.governorate ? ', ' : ''}on Ship Today since ${fd(since)}` : ''}</div></div><div class="tags">${t.join('')}</div>
+      <div>${o.left == null ? '' : `<span class="tag ${o.left < 0 ? 'late' : o.left <= 3 ? 'soon' : ''}">${o.left < 0 ? 'Promised ' + fd(o.due_date) + ', ' + -o.left + 'd late' : o.left === 0 ? 'Promised today' : 'Promised ' + fd(o.due_date)}</span>`}</div></${a ? 'a' : 'div'}>${canScan() ? `<button type="button" class="btn scan1" id="b-${esc(o.id)}" data-scan="${esc(o.id)}">Scan<span class="sr"> the label of ${esc(o.id)}</span></button>` : ''}</div>`; };
+  $('#page').innerHTML = freshNote() + (canScan() ? shipBell() : '') + `<div class="panel hero"><div><div class="k">Orders to ship</div><div class="v">${ship.length}</div></div><div class="pills">
       <div class="pill static${late.length ? ' late' : ''}"><b>${late.length}</b><span>Left from an earlier day</span></div><div class="pill static"><b>${now.length}</b><span>Set today</span></div>
-      <div class="pill static good"><b id="sn">…</b><span>Shipped today</span></div><div class="pill static"><b>${boxy.length}</b><span>With Boxy now</span></div></div></div>
-    <div class="panel"><h2>To ship</h2><p class="sub">Orders on Ship Today, oldest first. Scanning stays on the scan page; this page only shows the orders.</p>
+      <div class="pill static good"><b id="sn">…</b><span>Shipped today</span></div><div class="pill static"><b>${boxy.length}</b><span>With Boxy now</span></div></div>${canScan() ? `<button type="button" class="btn pri scan0" id="b-scan">${SCANI}Scan a label</button>` : ''}</div>
+    <div class="panel"><h2>To ship</h2><p class="sub">Orders on Ship Today, oldest first.</p>
       ${ship.length ? '<input class="search" id="sq" type="search" placeholder="Search MS code, name or city" aria-label="Search orders to ship" autocomplete="off"><div id="sl"></div>' : '<p class="msg">Nothing is on Ship Today. Orders appear here when their status is set to Ship Today.</p>'}</div>
-    <div class="panel"><h2>With Boxy</h2><p class="sub">${boxy.length ? `${boxy.length} orders handed over and not delivered yet, longest first.` : 'No orders are with Boxy right now.'}</p>${boxy.length ? orderRows(boxy, { col: 'In status' }) : ''}</div>`;
+    <div class="panel"><h2>With Boxy</h2><p class="sub">${boxy.length ? `${boxy.length} orders handed over and not delivered yet, longest first.` : 'No orders are with Boxy right now.'}</p>${boxy.length ? seesOrders() ? orderRows(boxy, { col: 'In status' }) : boxy.map(o => `<div class="tl nt"><div><b>${esc(o.id)}</b> <span dir="auto">${esc(o.customer_name || '')}</span><div class="mut">${esc(o.governorate || '')}</div></div></div>`).join('') : ''}</div>${canScan() ? '<div class="panel" id="sday"></div>' : ''}`;
+  if (canScan()) { getReader(); drawShipDay(); loadBad(); wirePush(); $('#b-scan').onclick = () => openScan(); if ($('#b-ship')) $('#b-ship').onclick = () => setBell(!me.ship_alerts); }
   const draw = () => { const q = (S.sq || '').trim().toLowerCase(), m = x => !q || [x.o.id, x.o.customer_name, x.o.governorate].join(' ').toLowerCase().includes(q), a = late.filter(m), b = now.filter(m);
-    $('#sl').innerHTML = (a.length ? `<div class="gh late">Left from an earlier day <span>${a.length}</span></div>${a.map(row).join('')}` : '') + (b.length ? `<div class="gh">Set today <span class="mut">${b.length}</span></div>${b.map(row).join('')}` : '') || '<p class="msg">No order matches that search.</p>'; };
+    $('#sl').innerHTML = (a.length ? `<div class="gh late">Left from an earlier day <span>${a.length}</span></div>${a.map(row).join('')}` : '') + (b.length ? `<div class="gh">Set today <span class="mut">${b.length}</span></div>${b.map(row).join('')}` : '') || '<p class="msg">No order matches that search.</p>'; $$('#sl [data-scan]').forEach(b => b.onclick = () => openScan(b.dataset.scan)); };
   if (ship.length) { $('#sq').value = S.sq || ''; $('#sq').oninput = e => { S.sq = e.target.value; draw(); }; draw(); }
   const at = D;
-  const count = () => { if (D === at && EV && $('#sn')) $('#sn').textContent = new Set(EV.rows.filter(e => e.day === D.today && e.what === 'Status' && /^shipped/i.test(e.to_value || '')).map(e => e.order_id)).size; };
+  const count = () => { if (D === at && EV && $('#sn')) $('#sn').textContent = new Set(EV.rows.filter(e => e.day === D.today && e.what === 'Status' && /^shipped/i.test(e.to_value || '')).map(e => e.order_id)).size; if (D === at) drawShipDay(); };
   count(); syncEv(evFrom()).then(count).catch(() => { if (!EV && $('#sn')) $('#sn').textContent = '—'; });
 }
 
@@ -2347,7 +2454,7 @@ function drawRoles() {
   const ed = S.roleEdit, chk = (id, on, l, sub = '') => `<label class="chk"><input type="checkbox" id="${id}"${on ? ' checked' : ''}><span>${l}${sub ? `<small>${sub}</small>` : ''}</span></label>`;
   $('#set').innerHTML = `<div class="panel"><h2>Roles</h2><p class="sub">What each role can see and change. A change applies to everyone with that role after they reload. Only the owner can open Settings.</p>${S.roleMsg ? `<p class="note" role="status">${esc(S.roleMsg)}</p>` : ''}
     ${S.roles.map(x => { const n = S.members.filter(m => m.role === x.key).length; return `<div class="mem role"><div><b>${esc(x.name)}</b><div class="mut">${n} ${n === 1 ? 'member' : 'members'}</div></div>
-      <div class="tags"><span class="tag">${SCOPE[x.scope]}</span><span class="tag">${x.money ? 'Money' : 'No money'}</span><span class="tag">${x.contacts ? 'Customer contacts' : 'No customer contacts'}</span><span class="tag">${x.can_edit ? 'Changes orders' : 'View only'}</span><div class="mut" style="width:100%">${PG.filter(g => x.pages.includes(g[0])).map(g => g[1]).join(', ')}${x.key === 'owner' ? ', Settings' : ''}</div></div>
+      <div class="tags"><span class="tag">${SCOPE[x.scope]}</span><span class="tag">${x.money ? 'Money' : 'No money'}</span><span class="tag">${x.contacts ? 'Customer contacts' : 'No customer contacts'}</span><span class="tag">${x.can_edit ? 'Changes orders' : x.key === 'shipping' ? 'Scans labels' : 'View only'}</span><div class="mut" style="width:100%">${PG.filter(g => x.pages.includes(g[0])).map(g => g[1]).join(', ')}${x.key === 'owner' ? ', Settings' : ''}</div></div>
       ${x.key === 'owner' ? '<span class="mut">Always everything</span>' : `<button class="btn" data-ro="${x.key}" aria-expanded="${ed === x.key}">Edit</button>`}</div>${ed === x.key ? `<form class="mform" id="rform"><div class="flds"><label>Which orders<select id="rs">${Object.entries(SCOPE).map(([k, l]) => opt(k, l, x.scope)).join('')}</select></label></div>
       <fieldset><legend>Information</legend>${chk('rm', x.money, 'Money', 'Prices, payments and what is left to pay')}${chk('rc', x.contacts, 'Customer contacts', 'Phone, Telegram, Instagram and address')}</fieldset>
       <fieldset><legend>Changes</legend>${chk('re', x.can_edit, 'Change order statuses', 'Saved here and in Main, with their name in the history')}</fieldset>
@@ -2456,6 +2563,7 @@ function go1() {
   if (!/^#\/settings(\/limits)?$/.test(location.hash)) S.limDirty = false;
   let [, page = '', arg] = location.hash.split('?')[0].split('/');
   if (!['order', 'more'].includes(page) && !pages().some(p => p[0] === page)) page = pages()[0][0];
+  if (page === 'order' && !seesOrders()) page = pages()[0][0];
   if (page !== 'order') { S.back = ['now', 'production', 'shipping', 'teams', 'tickets', 'upsells', 'reports'].includes(page) || ((DRAFTS[page] || page === 'finance') && isOwner()) ? page : ''; S.backTo = DRAFTS[page] || page === 'finance' ? location.hash : ''; }
   if (page !== 'orders') { leaveDrawer(true); shut('fd', true); }
   const inMore = !$(`.bottom [data-r="${page === 'order' ? S.back || 'orders' : page}"]`);
@@ -2575,7 +2683,7 @@ async function boot(session) {
   EV = null; begin(now); if (!copy) refresh(true);
 }
 sb.auth.onAuthStateChange((ev, session) => {
-  if (ev === 'SIGNED_OUT') { booting = me = D = RAW = EV = TK = null; S.nt = null; S.note = {}; S.oc = {}; S.as = me0 = ROLES = S.o = S.mv = null; $$('dialog.dw').forEach(d => d.remove()); dropCopy(); return loginView('Signed out.'); }
+  if (ev === 'SIGNED_OUT') { booting = me = D = RAW = EV = TK = null; S.nt = null; S.note = {}; S.oc = {}; S.as = me0 = ROLES = S.o = S.mv = null; shutScan(); shipBad = {}; $$('dialog.dw').forEach(d => d.remove()); dropCopy(); return loginView('Signed out.'); }
   if (ev === 'INITIAL_SESSION' || ev === 'SIGNED_IN') setTimeout(() => boot(session), 0);
 });
 </script>
