@@ -276,7 +276,7 @@ dialog.pal{width:calc(100% - 24px);max-width:600px;margin:12vh auto auto;padding
 .scg{display:flex;gap:8px;padding:12px 16px calc(14px + env(safe-area-inset-bottom));width:100%;max-width:640px;margin:0 auto}.scg input{flex:1;min-width:0;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--p);color:var(--ink);font-size:16px}.scg .btn{min-height:48px}
 #scr{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:24px;text-align:center}#scr[hidden]{display:none}#scr.ok{background:var(--okf)}#scr.bad{background:var(--badf)}#scr svg{width:84px;height:84px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}#scr h2{margin:0;font-size:28px;text-transform:none;letter-spacing:0;color:inherit}#scr p{margin:0;font-size:17px;max-width:440px;overflow-wrap:anywhere}#scr .scn{font-weight:700;font-size:20px}
 .scb{display:flex;flex-direction:column;gap:10px;width:100%;max-width:320px;margin-top:18px}.scb .btn{min-height:52px;font-size:16px;font-weight:600;background:transparent;border-color:var(--oncam);color:var(--oncam)}.scb .inv{background:var(--oncam);color:var(--cam)}#sc :focus-visible{outline-color:var(--oncam)}#scr small{font-size:13px;margin-top:6px}
-.fbt[hidden]{display:none}@media(max-width:760px){.scan0{width:100%;margin:14px 0 0}.shr{align-items:flex-start}.scan1{margin-top:12px}}
+.sdp{margin:0;align-items:center}.sdp .search{width:auto;margin:0;padding:8px 12px;border-radius:12px}.sdn{margin:12px 0 4px}.sdb{display:flex;flex-wrap:wrap;gap:8px}@media(max-width:760px){.sdp{display:grid;grid-template-columns:1fr 1fr;width:100%}.sdp .search{grid-row:1;grid-column:1/-1;width:100%;font-size:16px;min-height:44px}}.fbt[hidden]{display:none}@media(max-width:760px){.scan0{width:100%;margin:14px 0 0}.shr{align-items:flex-start}.scan1{margin-top:12px}}
 .inr{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 400px;gap:8px 16px;align-items:center;padding:12px 8px;border-bottom:1px solid var(--line)}.inr:last-child{border-bottom:0}.inr .acts2{flex-wrap:wrap;justify-content:flex-end}#cf .chk{margin-top:14px}.inr a.btn{text-decoration:none;color:var(--ink)}.inr .tag{white-space:normal}.inr>div{min-width:0;overflow-wrap:anywhere}
 .whs{display:flex;flex-wrap:wrap;gap:6px}.whs .btn{padding:5px 12px}.whs [aria-pressed=true]{background:var(--orf);border-color:var(--orf);color:var(--onor)}#cf .fl{margin:14px 0 8px;font-size:12.5px;font-weight:700}.cfc{margin:8px 0 0}#cf .ft .err{margin:0}#cf .flds+.mut{margin:10px 0 14px}
 @media(max-width:760px){.inr{grid-template-columns:minmax(0,1fr);padding:14px 0}.inr .acts2 .btn,.whs .btn{min-height:44px}.inr .acts2 .btn{flex:1 1 auto;justify-content:center;text-align:center}#cf .ft{flex-wrap:wrap}#cf .ft>:first-child{flex:1 1 100%}}
@@ -519,11 +519,12 @@ function freshNote() {
 function setLive(ok) { const d = $('#ld'), t = $('#lt'); if (!d) return; d.className = 'dot' + (ok ? '' : ' warn');
   t.innerHTML = (!ok ? 'Reconnecting' : D?.old ? 'Updating' : 'Live') + (D ? '<span>, data from</span> ' + (D.old ? ft(D.at) : D.at.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })) : ''); }
 
+const bookText = (us, all) => { if (!all) us = us.filter(u => !STOPS.includes(u.main_status)); const g = {}; us.forEach(u => { const k = `${u.cover_type || 'cover not written'}, ${u.batch_id || 'no batch'}`; g[k] = (g[k] || 0) + 1; }); return Object.entries(g).map(([k, n]) => us.length > 1 ? `${n} ${k}` : k).join(' + '); };
 function orderRows(rows, opts = {}) {
   if (!rows.length) return `<p class="msg">${esc(opts.empty || 'No orders here. That is good news.')}</p>`;
   const cash = seesMoney();
   return `<div class="list${cash ? '' : ' nomoney'}"><div class="row head"><div>Order</div><div>Status</div><div>Design / stage</div><div>Designer</div><div>Promised</div><div class="r">${esc(opts.col || 'Days open')}</div>${cash ? '<div class="r">Remaining</div>' : ''}</div>
-  ${rows.map(o => `<a class="row" href="#/order/${encodeURIComponent(o.id)}"><div><span class="code">${esc(o.id)}</span> <span dir="auto">${esc(o.customer_name || '')}</span></div>
+  ${rows.map(o => `<a class="row" href="#/order/${encodeURIComponent(o.id)}"><div><span class="code">${esc(o.id)}</span> <span dir="auto">${esc(o.customer_name || '')}</span>${opts.books ? `<div class="mut">${esc(bookText(o.units))}</div>` : ''}</div>
     <div>${st(o.main_status)}</div><div class="mut">${esc(o.design_statuses || '')}${o.stage && o.stage !== 'Done' ? (o.design_statuses ? ', ' : '') + esc(o.stage) : ''}</div><div>${esc(o.designer || '')}</div>
     <div>${promised(o)}</div>
     <div class="r">${opts.col === 'In status' ? (o.inStatus != null ? o.inStatus + 'd' : '—') : (o.age != null && o.open ? o.age + 'd' : '—')}</div>${cash ? `<div class="r">${money(o.remaining)}</div>` : ''}</a>`).join('')}</div>`;
@@ -2307,7 +2308,7 @@ async function openScan(order = '') {
   document.body.insertAdjacentHTML('beforeend', `<dialog id="sc" aria-labelledby="sct"><div class="sch"><div><b id="sct"></b><small id="scs" dir="auto"></small></div><button type="button" class="btn" id="scx">Close</button></div>
     <div class="scv"><video id="scm" playsinline muted></video><i class="scf" aria-hidden="true"></i><p id="sch" role="status">Starting the camera…</p></div>
     <form class="scg" id="scg"><input id="scc" autocomplete="off" autocapitalize="characters" placeholder="Or type the code: BXO-…" aria-label="Boxy code"><button class="btn pri">Check</button></form><section id="scr" hidden></section></dialog>`);
-  const d = $('#sc'); $('#sct').textContent = o ? 'Scan the label of ' + o.id : 'Scan a Boxy label'; $('#scs').textContent = o ? [o.customer_name, o.governorate].filter(Boolean).join(', ') : '';
+  const d = $('#sc'); $('#sct').textContent = o ? 'Scan the label of ' + o.id : 'Scan a Boxy label'; $('#scs').textContent = o ? [o.customer_name, o.governorate, bookText(o.units)].filter(Boolean).join(', ') : '';
   d.addEventListener('cancel', e => { e.preventDefault(); shutScan(); }); $('#scx').onclick = shutScan; d.showModal(); if (matchMedia('(pointer:fine)').matches) $('#scc').focus(); else $('#scx').focus();
   $('#scg').onsubmit = e => { e.preventDefault(); const v = $('#scc').value.trim(); if (v && !SC.busy) { $('#scc').value = ''; gotCode(v); } };
   try {
@@ -2353,7 +2354,7 @@ async function gotCode(code, force = false, partial = false) {
   box.className = r.ok ? 'ok' : 'bad'; box.setAttribute('role', r.ok ? 'status' : 'alert'); box.hidden = false;
   if (r.ok) {
     Object.assign(me1, { skip: code, seen: Date.now(), order: '' }); $('#sct').textContent = 'Scan a Boxy label'; $('#scs').textContent = '';
-    box.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><h2>${esc(r.order)} is shipped</h2><p>${some(r.count, 'book')}${o?.customer_name ? `, <span dir="auto">${esc(o.customer_name)}</span>` : ''}</p>${add.length ? `<p class="scn">Put the ${add.join(' and ')} in the box</p>` : ''}${r.note ? `<p class="scn">${esc(r.note)}</p>` : ''}<div class="scb">${btn('scn', 'Next label', 'inv')}${btn('scd', 'Back to the list')}</div><small>Saved in ${((performance.now() - t0) / 1000).toFixed(1)} s</small>`;
+    box.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><h2>${esc(r.order)} is shipped</h2><p>${some(r.count, 'book')}${o?.customer_name ? `, <span dir="auto">${esc(o.customer_name)}</span>` : ''}</p>${o ? `<p>${esc(bookText(o.units.filter(u => u.main_status === 'Shipped')))}</p>` : ''}${add.length ? `<p class="scn">Put the ${add.join(' and ')} in the box</p>` : ''}${r.note ? `<p class="scn">${esc(r.note)}</p>` : ''}<div class="scb">${btn('scn', 'Next label', 'inv')}${btn('scd', 'Back to the list')}</div><small>Saved in ${((performance.now() - t0) / 1000).toFixed(1)} s</small>`;
     $('#scn').onclick = again; $('#scd').onclick = shutScan; $('#scn').focus(); if (!add.length && !r.note) me1.nx = setTimeout(again, 1500);   // nothing to read: straight on to the next label
     return;
   }
@@ -2374,19 +2375,26 @@ async function setBell(v) { const { error } = await sb.rpc('set_ship_alerts', { 
 
 /* one day: what left, what stayed, what went wrong */
 let shipBad = {};
+const FIRSTDAY = '2026-12-12';   // the history of statuses starts here
 function shipDay() {
-  const day = S.sday || D.today, bad = shipBad[day], es = EV ? EV.rows.filter(e => e.what === 'Status' && e.day <= day) : null, uniq = l => [...new Map(l.map(e => [e.order_id, e])).values()], last = {};
+  const day = S.sday || D.today, now = day === D.today, bad = shipBad[day], es = EV && EV.from <= day ? EV.rows.filter(e => e.what === 'Status' && e.day <= day) : null, uniq = l => [...new Map(l.map(e => [e.order_id, e])).values()], last = {}, uOf = new Map(D.units.map(u => [u.id, u]));
   es?.forEach(e => last[e.unit_id || e.order_id] = e);
-  const out = es && uniq(es.filter(e => e.day === day && /^shipped/i.test(e.to_value || ''))).reverse(), left = es && day < D.today ? uniq(Object.values(last).filter(e => /^ship today/i.test(e.to_value || ''))) : [];
-  const at = t => new Date(new Date(t).getTime() + 108e5).toISOString().slice(11, 16), line = (a, b, c) => `<div class="tl${a ? '' : ' nt'}">${a ? `<time>${a}</time>` : ''}<div><b>${esc(b)}</b> <span dir="auto">${esc(D.byId[b]?.customer_name || '')}</span><div class="mut">${esc(c)}</div></div></div>`;
-  return `<div class="ph"><h2>${day === D.today ? 'Shipped today' : 'Shipped on ' + fd(day)}${out ? ` <span class="mut">${out.length}</span>` : ''}</h2><div class="acts" style="margin:0"><button type="button" class="btn" id="b-sd1"${day <= evFrom() ? ' disabled' : ''}>Day before</button><button type="button" class="btn" id="b-sd2"${day >= D.today ? ' disabled' : ''}>Day after</button></div></div>
-    ${!out ? '<p class="msg">Loading…</p>' : out.length ? out.map(e => line(at(e.at), e.order_id, e.by_user || e.source || '')).join('') : '<p class="msg">No orders were recorded as shipped.</p>'}
-    ${left.length ? `<div class="gh late">Not shipped that day <span>${left.length}</span></div>${left.map(e => line('', e.order_id, 'On Ship Today since ' + ft(e.at))).join('')}` : ''}
+  const went = es && es.filter(e => e.day === day && /^shipped/i.test(e.to_value || '')), out = went && uniq(went).reverse(), stay = es && !now ? Object.values(last).filter(e => /^ship today/i.test(e.to_value || '')) : [], left = uniq(stay);
+  const unitsOf = l => { const m = {}; l.forEach(e => { const u = uOf.get(e.unit_id); if (u) (m[e.order_id] ||= new Set()).add(u); }); return m; }, ub = unitsOf(went || []), ul = unitsOf(stay), books = Object.values(ub).flatMap(x => [...x]), cov = t => books.filter(u => u.cover_type === t).length, none = books.filter(u => !u.cover_type).length;
+  const per = {}; books.forEach(u => per[u.batch_id || 'No batch'] = (per[u.batch_id || 'No batch'] || 0) + 1);
+  const at = t => new Date(new Date(t).getTime() + 108e5).toISOString().slice(11, 16), line = (a, b, c, us) => { const k = us?.[b] ? bookText([...us[b]], true) : ''; return `<div class="tl${a ? '' : ' nt'}">${a ? `<time>${a}</time>` : ''}<div><b>${esc(b)}</b> <span dir="auto">${esc(D.byId[b]?.customer_name || '')}</span>${k ? `<div>${esc(k)}</div>` : ''}<div class="mut">${esc(c)}</div></div></div>`; };
+  const pill = (v, l, c = '') => `<div class="pill static${c}"><b>${v}</b><span>${l}</span></div>`;
+  return `<div class="ph"><h2>${now ? 'Shipped today' : 'Shipped on ' + fd(day)}</h2><div class="acts sdp"><button type="button" class="btn" id="b-sd1"${day <= FIRSTDAY ? ' disabled' : ''}>Day before</button><input type="date" class="search" id="b-sdd" aria-label="Day of the report" value="${day}" min="${FIRSTDAY}" max="${D.today}"><button type="button" class="btn" id="b-sd2"${now ? ' disabled' : ''}>Day after</button></div></div>
+    ${!out ? `<p class="msg">${S.sdErr ? "Couldn't load this day. Check the connection and choose it again." : 'Loading…'}</p>` : `<div class="pills sdn">${pill(out.length, out.length === 1 ? 'Order shipped' : 'Orders shipped', out.length ? ' good' : '')}${pill(cov('Hardcover'), 'Hardcover books')}${pill(cov('Softcover'), 'Softcover books')}${none ? pill(none, 'Cover not written') : ''}${now ? pill(D.orders.filter(o => o.units.some(u => u.main_status === 'Ship Today')).length, 'Still to ship') : pill(left.length, 'Not shipped that day', left.length ? ' late' : '')}</div>
+    ${books.length ? `<div class="gh">Books per batch</div><div class="tags sdb">${Object.entries(per).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([k, n]) => `<span class="tag">${esc(k)}: ${some(n, 'book')}</span>`).join('')}</div>` : ''}
+    <div class="gh">Shipped <span class="mut">${out.length}</span></div>${out.length ? out.map(e => line(at(e.at), e.order_id, [e.by_user, e.source].filter(Boolean).join(', '), ub)).join('') : '<p class="msg">No orders were recorded as shipped.</p>'}`}
+    ${left.length ? `<div class="gh late">Not shipped that day <span>${left.length}</span></div>${left.map(e => line('', e.order_id, 'On Ship Today since ' + ft(e.at), ul)).join('')}` : ''}
     ${bad?.length ? `<div class="gh">Scans that did not work <span class="mut">${bad.length}</span></div>${bad.map(b => line(at(b.at), b.order_id || b.result, [b.order_id && b.result, b.note, b.by].filter(Boolean).join(', '))).join('')}` : ''}`;
 }
 function drawShipDay() {
   const el = $('#sday'); if (!el) return; const f = document.activeElement?.id; el.innerHTML = shipDay(); const day = S.sday || D.today;
-  const go = n => { S.sday = shift(day, n); drawShipDay(); loadBad(); }; $('#b-sd1').onclick = () => go(-1); $('#b-sd2').onclick = () => go(1); if (/^b-sd/.test(f)) { const b = $('#' + f); (b.disabled ? $(f === 'b-sd1' ? '#b-sd2' : '#b-sd1') : b).focus({ preventScroll: true }); }
+  const go = d => { if (!d || d < FIRSTDAY || d > D.today) return drawShipDay(); S.sday = d === D.today ? null : d; S.sdErr = false; drawShipDay(); loadBad(); if (EV && EV.from > d) syncEv(d).catch(() => { S.sdErr = true; }).then(drawShipDay); };
+  $('#b-sd1').onclick = () => go(shift(day, -1)); $('#b-sd2').onclick = () => go(shift(day, 1)); $('#b-sdd').onchange = e => go(e.target.value); if (/^b-sd/.test(f)) { const b = $('#' + f); (b.disabled ? $(f === 'b-sd1' ? '#b-sd2' : '#b-sd1') : b).focus({ preventScroll: true }); }
 }
 async function loadBad() { const day = S.sday || D.today, who = me, { data } = await sb.rpc('ship_problems', { p_day: day }).then(r => r, () => ({})); if (me !== who || !data) return; const was = JSON.stringify(shipBad[day]); shipBad[day] = data; if (JSON.stringify(data) !== was) drawShipDay(); }
 
@@ -2482,7 +2490,8 @@ async function saveConfirm() {
 }
 
 /* ---------- SHIPPING: left from earlier days, then today's, then what Boxy has ---------- */
-function pShipping() {
+function pShipping(tab = 'ship') {
+  if (!['ship', 'boxy', canScan() && 'report'].includes(tab)) tab = 'ship';
   $('#pt').textContent = 'Shipping';
   const ship = D.orders.filter(o => D.units.some(u => u.order_id === o.id && u.main_status === 'Ship Today')).map(o => ({ o, us: D.units.filter(u => u.order_id === o.id), since: o.status_since ? bday(o.status_since) : null }));
   const byDue = (a, b) => (a.o.due_date || '9999').localeCompare(b.o.due_date || '9999'), late = ship.filter(x => x.since && x.since < D.today).sort((a, b) => a.since.localeCompare(b.since) || byDue(a, b)), now = ship.filter(x => !late.includes(x)).sort(byDue);
@@ -2494,21 +2503,22 @@ function pShipping() {
     if (!hasBoxy(o)) t.push('<span class="tag soon">No Boxy ID</span>');
     
     const a = seesOrders();
-    return `<div class="shr"><${a ? `a class="ship" href="#/order/${encodeURIComponent(o.id)}"` : 'div class="ship"'}><div><span class="code">${esc(o.id)}</span> <span dir="auto">${esc(o.customer_name || '')}</span><div class="mut"><span dir="auto">${esc(o.governorate || '')}</span>${since && since < D.today ? `${o.governorate ? ', ' : ''}on Ship Today since ${fd(since)}` : ''}</div></div><div class="tags">${t.join('')}</div>
+    return `<div class="shr"><${a ? `a class="ship" href="#/order/${encodeURIComponent(o.id)}"` : 'div class="ship"'}><div><span class="code">${esc(o.id)}</span> <span dir="auto">${esc(o.customer_name || '')}</span><div class="mut"><span dir="auto">${esc(o.governorate || '')}</span>${since && since < D.today ? `${o.governorate ? ', ' : ''}on Ship Today since ${fd(since)}` : ''}</div><div>${esc(bookText(us))}</div></div><div class="tags">${t.join('')}</div>
       <div>${o.left == null ? '' : `<span class="tag ${o.left < 0 ? 'late' : o.left <= 3 ? 'soon' : ''}">${o.left < 0 ? 'Promised ' + fd(o.due_date) + ', ' + -o.left + 'd late' : o.left === 0 ? 'Promised today' : 'Promised ' + fd(o.due_date)}</span>`}</div></${a ? 'a' : 'div'}>${canScan() ? `<button type="button" class="btn scan1" id="b-${esc(o.id)}" data-scan="${esc(o.id)}">Scan<span class="sr"> the label of ${esc(o.id)}</span></button>` : ''}</div>`; };
-  $('#page').innerHTML = freshNote() + (canScan() ? shipBell() : '') + `<div class="panel hero"><div><div class="k">Orders to ship</div><div class="v">${ship.length}</div></div><div class="pills">
+  $('#page').innerHTML = freshNote() + tabs('shipping', [['ship', 'To ship', ship.length], ...(canScan() ? [['report', 'Report']] : []), ['boxy', 'With Boxy', boxy.length]], tab) + (tab === 'report' ? '<div class="panel" id="sday"></div>' : tab === 'boxy' ? `<div class="panel"><h2>With Boxy</h2><p class="sub">${boxy.length ? `${some(boxy.length, 'order')} handed over and not delivered yet, longest first.` : 'No orders are with Boxy right now.'}</p>${boxy.length ? seesOrders() ? orderRows(boxy, { col: 'In status', books: true }) : boxy.map(o => `<div class="tl nt"><div><b>${esc(o.id)}</b> <span dir="auto">${esc(o.customer_name || '')}</span><div>${esc(bookText(o.units))}</div><div class="mut">${esc(o.governorate || '')}</div></div></div>`).join('') : ''}</div>`
+    : (canScan() ? shipBell() : '') + `<div class="panel hero"><div><div class="k">Orders to ship</div><div class="v">${ship.length}</div></div><div class="pills">
       <div class="pill static${late.length ? ' late' : ''}"><b>${late.length}</b><span>Left from an earlier day</span></div><div class="pill static"><b>${now.length}</b><span>Set today</span></div>
-      <div class="pill static good"><b id="sn">…</b><span>Shipped today</span></div><div class="pill static"><b>${boxy.length}</b><span>With Boxy now</span></div></div>${canScan() ? `<button type="button" class="btn pri scan0" id="b-scan">${SCANI}Scan a label</button>` : ''}</div>
+      <div class="pill static good"><b id="sn">…</b><span>Shipped today</span></div></div>${canScan() ? `<button type="button" class="btn pri scan0" id="b-scan">${SCANI}Scan a label</button>` : ''}</div>
     <div class="panel"><h2>To ship</h2><p class="sub">Orders on Ship Today, oldest first.</p>
-      ${ship.length ? '<input class="search" id="sq" type="search" placeholder="Search MS code, name or city" aria-label="Search orders to ship" autocomplete="off"><div id="sl"></div>' : '<p class="msg">Nothing is on Ship Today. Orders appear here when their status is set to Ship Today.</p>'}</div>
-    <div class="panel"><h2>With Boxy</h2><p class="sub">${boxy.length ? `${boxy.length} orders handed over and not delivered yet, longest first.` : 'No orders are with Boxy right now.'}</p>${boxy.length ? seesOrders() ? orderRows(boxy, { col: 'In status' }) : boxy.map(o => `<div class="tl nt"><div><b>${esc(o.id)}</b> <span dir="auto">${esc(o.customer_name || '')}</span><div class="mut">${esc(o.governorate || '')}</div></div></div>`).join('') : ''}</div>${canScan() ? '<div class="panel" id="sday"></div>' : ''}`;
-  if (canScan()) { getReader(); drawShipDay(); loadBad(); wirePush(); $('#b-scan').onclick = () => openScan(); if ($('#b-ship')) $('#b-ship').onclick = () => setBell(!me.ship_alerts); }
-  const draw = () => { const q = (S.sq || '').trim().toLowerCase(), m = x => !q || [x.o.id, x.o.customer_name, x.o.governorate].join(' ').toLowerCase().includes(q), a = late.filter(m), b = now.filter(m);
+      ${ship.length ? '<input class="search" id="sq" type="search" placeholder="Search code, name, city, batch, cover" aria-label="Search orders to ship" autocomplete="off"><div id="sl"></div>' : '<p class="msg">Nothing is on Ship Today. Orders appear here when their status is set to Ship Today.</p>'}</div>`);
+  if (tab === 'report') { drawShipDay(); loadBad(); }
+  if (tab === 'ship' && canScan()) { getReader(); wirePush(); $('#b-scan').onclick = () => openScan(); if ($('#b-ship')) $('#b-ship').onclick = () => setBell(!me.ship_alerts); }
+  const draw = () => { const n = t => t.toLowerCase().replace(/[\s-]+/g, ' ').trim(), q = n(S.sq || ''), m = x => !q || n([x.o.id, x.o.customer_name, x.o.governorate, bookText(x.us)].join(' ')).includes(q), a = late.filter(m), b = now.filter(m);
     $('#sl').innerHTML = (a.length ? `<div class="gh late">Left from an earlier day <span>${a.length}</span></div>${a.map(row).join('')}` : '') + (b.length ? `<div class="gh">Set today <span class="mut">${b.length}</span></div>${b.map(row).join('')}` : '') || '<p class="msg">No order matches that search.</p>'; $$('#sl [data-scan]').forEach(b => b.onclick = () => openScan(b.dataset.scan)); };
-  if (ship.length) { $('#sq').value = S.sq || ''; $('#sq').oninput = e => { S.sq = e.target.value; draw(); }; draw(); }
+  if (tab === 'ship' && ship.length) { $('#sq').value = S.sq || ''; $('#sq').oninput = e => { S.sq = e.target.value; draw(); }; draw(); }
   const at = D;
   const count = () => { if (D === at && EV && $('#sn')) $('#sn').textContent = new Set(EV.rows.filter(e => e.day === D.today && e.what === 'Status' && /^shipped/i.test(e.to_value || '')).map(e => e.order_id)).size; if (D === at) drawShipDay(); };
-  count(); syncEv(evFrom()).then(count).catch(() => { if (!EV && $('#sn')) $('#sn').textContent = '—'; });
+  count(); syncEv(S.sday && S.sday < evFrom() ? S.sday : evFrom()).then(count).catch(() => { if (EV && EV.from <= (S.sday || D.today)) return; if ($('#sn')) $('#sn').textContent = '—'; S.sdErr = true; drawShipDay(); });
 }
 
 /* ---------- REPORTS: pick a day, see design and shipping for that day ---------- */
@@ -2780,7 +2790,7 @@ function go1() {
   let [, page = '', arg] = location.hash.split('?')[0].split('/');
   if (!['order', 'more'].includes(page) && !pages().some(p => p[0] === page)) page = pages()[0][0];
   if (page === 'order' && !seesOrders()) page = pages()[0][0];
-  if (page !== 'order') { S.back = ['now', 'incoming', 'production', 'shipping', 'teams', 'tickets', 'upsells', 'reports', 'sales'].includes(page) || (DRAFTS[page] && isOwner()) || (page === 'finance' && keepsBooks()) ? page : ''; S.backTo = DRAFTS[page] || page === 'finance' || page === 'sales' ? location.hash : ''; }
+  if (page !== 'order') { S.back = ['now', 'incoming', 'production', 'shipping', 'teams', 'tickets', 'upsells', 'reports', 'sales'].includes(page) || (DRAFTS[page] && isOwner()) || (page === 'finance' && keepsBooks()) ? page : ''; S.backTo = DRAFTS[page] || page === 'finance' || page === 'sales' || page === 'shipping' ? location.hash : ''; }
   if (!S.back && !pages().some(p => p[0] === 'orders')) S.back = pages()[0][0];   // an order opened from a notification: back to the first page
   if (page !== 'orders') { leaveDrawer(true); shut('fd', true); }
   const inMore = !$(`.bottom [data-r="${page === 'order' ? S.back || 'orders' : page}"]`);
@@ -2796,7 +2806,7 @@ function go1() {
   if (page === 'production') return pProduction();
   if (page === 'teams') return pTeams();
   if (page === 'tickets') return pTickets(arg);
-  if (page === 'shipping') return pShipping();
+  if (page === 'shipping') return pShipping(arg);
   if (page === 'reports') return me.scope === 'own' ? pMyReport() : pReports();
   if (page === 'upsells') return pUpsells();
   if (page === 'sales') return pSales();
