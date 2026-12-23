@@ -74,7 +74,7 @@ h1,h2{text-wrap:balance}
 .dtable{width:100%;border-collapse:collapse}.dtable td,.dtable th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}
 .dtable th{font-size:12px;color:var(--mut);font-weight:600}.dtable td.n,.dtable th.n{text-align:right}.dtable td.n{font-weight:700;font-size:17px}
 .dtable tr.click{cursor:pointer}.dtable tr.click:hover{background:var(--p2)}.dtable tr.sel{background:var(--tint)}
-.utable{width:100%;border-collapse:collapse;font-size:12.5px}.utable td,.utable th{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}.utable th{color:var(--mut);font-weight:600}
+.asgb{position:sticky;top:0;z-index:3;display:flex;gap:8px;justify-content:space-between;background:var(--p);padding:8px 0}.asg .ck{padding:0;width:44px}.asg th:last-child,.asg td:last-child{position:sticky;right:0;background:var(--p);text-align:right}.asg tr.sel td{background:var(--sel)}.utable{width:100%;border-collapse:collapse;font-size:12.5px}.utable td,.utable th{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}.utable th{color:var(--mut);font-weight:600}
 .uwrap{overflow-x:auto}
 .search{width:100%;border:1px solid var(--line);background:var(--p);border-radius:14px;padding:13px 16px;margin-bottom:12px;font-size:15px}
 .fun .fr{display:grid;grid-template-columns:220px 40px minmax(0,1fr) 150px;gap:12px;align-items:center;min-height:40px;border-radius:10px;cursor:pointer;border:0;background:none;width:100%;padding:0;text-align:left}
@@ -1169,19 +1169,19 @@ function drawSel() {
 function selAll() { const all = S.sel.size === S.list.length; S.sel = new Set(all ? [] : S.list.map(o => o.id)); drawSel(); }
 // which books a choice is for. Books that still miss it come first; only when none does, it replaces what is there.
 function pickPlan(p) {
-  const all = p.ids.flatMap(id => D.byId[id]?.units || []).filter(u => (!p.unit || u.id === p.unit) && !pend.some(x => x.order === u.order_id));
+  const all = p.ids.flatMap(id => D.byId[id]?.units || []).filter(u => (!p.unit || u.id === p.unit) && (!p.units || p.units.includes(u.id)) && !pend.some(x => x.order === u.order_id));
   if (p.kind === 'move') return { all, list: all.filter(nextOf), why: "can't move on yet: the design isn't uploaded, or the order is finished" };
-  const key = p.kind === 'designer' ? 'designer_id' : 'batch_id', fit = p.unit ? all : all.filter(u => p.kind === 'designer' ? stepOf(u.main_status) === 2 && !uploaded(u) : stepOf(u.main_status) === 3 || stepOf(u.main_status) === 2 && uploaded(u)), free = fit.filter(u => !u[key]), list = free.length ? free : fit;
-  return { all, list, again: !free.length, has: fit.length - list.length, why: p.kind === 'designer' ? (free.length < fit.length && free.length ? 'already have a designer or are past the design' : 'are past the design, or not there yet') : free.length < fit.length && free.length ? 'already have a batch, or are not uploaded' : 'are not uploaded yet, or already printed' };
+  const key = p.kind === 'designer' ? 'designer_id' : 'batch_id', fit = p.unit ? all : all.filter(u => p.kind === 'designer' ? stepOf(u.main_status) === 2 && !uploaded(u) : stepOf(u.main_status) === 3 || stepOf(u.main_status) === 2 && uploaded(u)), free = fit.filter(u => !u[key]), list = free.length || p.units ? free : fit;
+  return { all, list, again: !free.length, has: fit.length - list.length, why: p.units ? 'already have a designer now' : p.kind === 'designer' ? (free.length < fit.length && free.length ? 'already have a designer or are past the design' : 'are past the design, or not there yet') : free.length < fit.length && free.length ? 'already have a batch, or are not uploaded' : 'are not uploaded yet, or already printed' };
 }
 const PKT = { designer: 'designer', batch: 'batch', move: 'next step', deposit: 'down payment' };
-function pick(kind, ids, unit) {
-  if (!ids.length) return; S.pk = { kind, ids, unit, to: {}, at: document.activeElement?.id };
+function pick(kind, ids, unit, units) {
+  if (!ids.length) return; S.pk = { kind, ids, unit, units, to: {}, at: document.activeElement?.id };
   sheet('pk', 'Choose the ' + PKT[kind], shutPick); drawPick(); ($('#pk-amt') || $('#pk .pkr') || $('#pk-go') || $('#pkx')).focus();
 }
 function shutPick() { const a = S.pk?.at; S.pk = null; shut('pk', false, a ? '#' + CSS.escape(a) : '#mt'); if ($('#dw')) drawDrawer(); }
 function drawPick() {
-  const d = $('#pk'), p = S.pk; if (!d || !p) return; const had = focusNow(), top = $('.db', d)?.scrollTop || 0, one = p.ids.length === 1, o = D.byId[p.ids[0]], plan = pickPlan(p), { list, all } = plan, left = all.length - list.length, who = p.unit || (one ? p.ids[0] : some(p.ids.length, 'order'));
+  const d = $('#pk'), p = S.pk; if (!d || !p) return; const had = focusNow(), top = $('.db', d)?.scrollTop || 0, one = p.ids.length === 1, o = D.byId[p.ids[0]], plan = pickPlan(p), { list, all } = plan, left = all.length - list.length, who = p.unit || (p.units ? p.units.length === 1 ? p.units[0] : some(p.units.length, 'book') : one ? p.ids[0] : some(p.ids.length, 'order'));
   const row = (g, v, name, sub, on) => `<button type="button" class="pkr" id="pk-${esc(g + v)}" data-g="${esc(g)}" data-x="${esc(v)}" aria-pressed="${on}"><b dir="auto">${esc(name)}</b><span>${sub}</span></button>`;
   const said = list.length ? `<p class="mut pks">${nOrders(list)}, ${some(list.length, 'book')}.${left > 0 ? ` ${some(left, 'book')} ${plan.why}, so ${left === 1 ? 'it stays' : 'they stay'} as ${left === 1 ? 'it is' : 'they are'}.` : ''}</p>` : '';
   let title, body = '', go = '';
@@ -1988,15 +1988,20 @@ function pProduction() {
   const oldest = ready.reduce((m, u) => !m || (u.order_date && u.order_date < m) ? u.order_date : m, null);
   const recentB = D.batches.slice(0, 12);
   const sel = S.stage ? act.filter(u => u.stage === S.stage).sort((a, b) => (Number(b.late_days) || 0) - (Number(a.late_days) || 0) || (S.stage === WAIT ? String(a.stage_since || '').localeCompare(String(b.stage_since || '')) : 0)) : null;
+  const NEED = 'Assign a designer', need = act.filter(u => u.stage === NEED), give = canAssign(), asg = S.stage === NEED && give, shown = asg ? sel.slice(0, 300) : [];
+  S.asg = new Set(shown.filter(u => S.asg?.has(u.id)).map(u => u.id));   // only what is on the screen can be given
+  const alist = us => `<div class="asgb"><button type="button" class="btn" id="b-asall"></button><button type="button" class="btn pri" id="b-asgo"></button></div><div class="uwrap"><table class="utable asg"><tr><th><span class="sr">Select</span></th><th>Book</th><th>Customer</th><th>Size</th><th>Cover</th><th>Pages</th><th>Waiting since</th><th>Over</th><th><span class="sr">Assign</span></th></tr>
+    ${us.map(u => `<tr class="click" style="cursor:pointer" data-o="${esc(u.order_id)}"><td class="ck"><label><input type="checkbox" id="k-${esc(u.id)}" data-as="${esc(u.id)}" aria-label="Select ${esc(u.id)}"></label></td><td><a class="olink" href="#/order/${encodeURIComponent(u.order_id)}">${esc(u.id)}</a></td><td dir="auto">${esc(u.customer_name)}</td><td>${esc(u.size)}</td><td>${esc(u.cover_type)}</td><td>${esc(u.pages || '')}</td>
+      <td class="mut">${u.stage_since ? fd(String(u.stage_since).slice(0, 10)) : ''}</td><td>${Number(u.late_days) > 0 ? `<span class="tag late">${esc(u.late_days)}d</span>` : ''}</td><td><button type="button" class="btn" id="b-as${esc(u.id)}" data-as1="${esc(u.id)}" aria-label="Assign ${esc(u.id)}">Assign</button></td></tr>`).join('')}</table></div>`;
   const bsel = S.batch ? D.units.filter(u => u.batch_id === S.batch) : null;
   const ulist = (us) => `<div class="uwrap"><table class="utable"><tr><th>Book</th><th>Customer</th><th>Size</th><th>Cover</th><th>Status</th><th>Design</th><th>Designer</th><th>In stage since</th><th>Over</th></tr>
     ${us.slice(0, 300).map(u => `<tr class="click" style="cursor:pointer" data-o="${esc(u.order_id)}"><td><a class="olink" href="#/order/${encodeURIComponent(u.order_id)}">${esc(u.id)}</a></td><td dir="auto">${esc(u.customer_name)}</td><td>${esc(u.size)}</td><td>${esc(u.cover_type)}</td><td>${st(u.main_status)}</td>
       <td>${esc(u.design_status || '—')}</td><td>${esc(u.designer || '—')}</td><td class="mut">${esc(u.stage_since || '')}</td><td>${Number(u.late_days) > 0 ? `<span class="tag late">${esc(u.late_days)}d</span>` : ''}</td></tr>`).join('')}</table></div>`;
-  $('#page').innerHTML = `<div class="panel fun"><h2>Production flow</h2><p class="sub">${some(act.length, 'book')} in progress, by the stage they are in now. Press a stage to list its books.</p>
+  $('#page').innerHTML = `${need.length && give && !asg ? `<div class="panel ph"><div><h2>${some(need.length, 'book')} ${need.length === 1 ? 'needs' : 'need'} a designer</h2><p class="sub" style="margin:0">${(l => l ? `<b class="err">${l} over the time limit.</b>` : 'All within the time limit.')(need.filter(u => Number(u.late_days) > 0).length)}</p></div><button type="button" class="btn pri" id="b-need">Assign designers</button></div>` : ''}<div class="panel fun"><h2>Production flow</h2><p class="sub">${some(act.length, 'book')} in progress, by the stage they are in now. Press a stage to list its books.</p>
     ${rows.map(r => `<button class="fr${S.stage === r.k ? ' sel' : ''}" data-st="${esc(r.k)}" aria-pressed="${S.stage === r.k}"><span class="lab">${esc(r.k)}</span><b class="fn1" data-n="f${esc(r.k)}">${r.n}</b><span class="track"><span class="fb" style="width:${Math.max(2, r.n / mx * 100)}%">${r.late ? `<i class="bad" style="flex:${r.late}"></i>` : ''}${r.n > r.late ? `<i style="flex:${r.n - r.late}"></i>` : ''}</span></span>
       <span class="meta">${D.limit[r.k] == null ? 'No time limit' : r.late ? `<b class="err">${r.late} over ${days(D.limit[r.k])}</b>` : `All within ${days(D.limit[r.k])}`}</span></button>`).join('')}
       <div class="legend" style="margin-top:12px"><span><i class="sw" style="background:var(--late)"></i>Over the stage's time limit</span><span><i class="sw" style="background:var(--peach)"></i>Within it, or no limit</span></div></div>
-    ${sel ? `<div class="panel" id="sl"><div style="display:flex;justify-content:space-between;gap:10px"><div><h2>${esc(S.stage)}</h2><p class="sub">${some(sel.length, 'book')}, ${S.stage === WAIT ? 'waiting longest first. These days are not counted as ours' : 'most overdue first'}</p></div><button class="btn" id="slx">Close</button></div>${ulist(sel)}</div>` : ''}
+    ${sel ? `<div class="panel" id="sl"><div style="display:flex;justify-content:space-between;gap:10px"><div><h2>${esc(S.stage)}</h2><p class="sub">${some(sel.length, 'book')}, ${S.stage === WAIT ? 'waiting longest first. These days are not counted as ours' : 'most overdue first'}</p></div><button class="btn" id="slx">Close</button></div>${S.stage === NEED && !sel.length ? '<p class="msg">Every book has a designer.</p>' : asg ? alist(shown) : (S.stage === NEED && canEdit() ? '<p class="note">Designers can\'t be assigned right now: the link with Main is not running. It comes back by itself.</p>' : '') + ulist(sel)}</div>` : ''}
     <div class="panel"><h2>Ready for a batch</h2><p class="sub">${ready.length ? `${ready.length} designs are uploaded but not in a batch yet${oldest ? `. The oldest order is from ${fd(oldest)} (${dd(D.today, oldest)} days ago)` : ''}.` : 'Nothing waiting. Every uploaded design is in a batch.'}</p>
       ${ready.length ? `<div class="tnums">${Object.entries(byCover).sort((a, b) => b[1].length - a[1].length).map(([k, us]) => `<div><b>${us.length}</b>${esc(k)}</div>`).join('')}</div>
       <details style="margin-top:12px"><summary class="btn" style="display:inline-block">Show the ${ready.length} designs</summary><div style="margin-top:10px">${ulist(ready)}</div></details>` : ''}</div>
@@ -2011,7 +2016,15 @@ function pProduction() {
     ${bsel ? `<div class="panel" id="bl"><div style="display:flex;justify-content:space-between;gap:10px"><div><h2>${esc(S.batch)}</h2><p class="sub">${some(bsel.length, 'book')}</p></div><button class="btn" id="blx">Close</button></div>${ulist(bsel)}</div>` : ''}`;
   $$('[data-st]').forEach(b => b.onclick = () => { S.stage = S.stage === b.dataset.st ? null : b.dataset.st; pProduction(); $(`[data-st="${CSS.escape(b.dataset.st)}"]`)?.focus({ preventScroll: true }); if (S.stage) showUp('#sl'); });
   $$('[data-b]').forEach(b => b.onclick = () => { S.batch = S.batch === b.dataset.b ? null : b.dataset.b; pProduction(); $(`[data-b="${CSS.escape(b.dataset.b)}"]`)?.focus({ preventScroll: true }); if (S.batch) showUp('#bl'); });
-  $$('tr[data-o]').forEach(tr => tr.onclick = e => { if (!e.target.closest('a')) location.hash = '#/order/' + encodeURIComponent(tr.dataset.o); });
+  $$('tr[data-o]').forEach(tr => tr.onclick = e => { if (!e.target.closest('a,label,button')) location.hash = '#/order/' + encodeURIComponent(tr.dataset.o); });
+  $('#b-need') && ($('#b-need').onclick = () => { S.stage = NEED; pProduction(); $('#sl').scrollIntoView({ block: 'start', behavior: moves() ? 'smooth' : 'auto' }); $('#b-asall')?.focus({ preventScroll: true }); });
+  if ($('#b-asall')) {
+    const tell = () => { const n = S.asg.size, all = n === shown.length; $$('[data-as]').forEach(c => { c.checked = S.asg.has(c.dataset.as); c.closest('tr').classList.toggle('sel', c.checked); }); $('#b-asall').textContent = all ? 'Clear selection' : `Select all ${shown.length}`; $('#b-asgo').textContent = n ? `Assign ${some(n, 'book')}` : 'Assign'; $('#b-asgo').disabled = !n; };
+    const start = ids => pick('designer', [...new Set(ids.map(id => D.units.find(u => u.id === id).order_id))], null, ids);
+    $$('[data-as]').forEach(c => c.onchange = () => { S.asg[c.checked ? 'add' : 'delete'](c.dataset.as); tell(); });
+    $$('[data-as1]').forEach(b => b.onclick = () => start([b.dataset.as1]));
+    $('#b-asall').onclick = () => { S.asg = new Set(S.asg.size === shown.length ? [] : shown.map(u => u.id)); tell(); }; $('#b-asgo').onclick = () => start([...S.asg]); tell();
+  }
   $('#slx') && ($('#slx').onclick = () => { S.stage = null; pProduction(); });
   $('#blx') && ($('#blx').onclick = () => { S.batch = null; pProduction(); });
 }
