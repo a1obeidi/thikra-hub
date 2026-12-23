@@ -472,7 +472,7 @@ function shell() {
   $('#root').innerHTML = `<div class="app"><aside class="side"><div class="brand">${MARK}<div><b>Thikra Hub</b><span>Production, live</span></div></div>
     ${side}<div class="me"><b>${esc(me.name || me.email)}</b><br>${esc(me.role_name || '')}<br><button class="btn" id="th">${theme === 'dark' ? 'Light mode' : 'Dark mode'}</button> <button class="btn" id="so">Sign out</button></div></aside>
     <main class="main">${S.as ? `<div class="asb" role="status"><span>You see the Hub as <b>${esc(S.as.name)}</b>. Nothing you press here is saved.</span><button type="button" class="btn" id="asx">Back to Owner</button></div>` : ''}<div class="top"><h1 id="pt"></h1><div class="sync"><span class="dot" id="ld"></span><span id="lt">connecting…</span><button type="button" class="btn fbt" id="fb" aria-label="Find an order or a page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>Find</span><kbd>${/Mac|iP/.test(navigator.platform) ? '⌘' : 'Ctrl '}K</kbd></button>${viewAs('as')}<button class="btn" id="rf">Refresh</button></div></div><div id="page"></div></main></div>
-    <nav class="bottom">${n([...navs.slice(0, navs.length > 4 ? 4 : 3), ['more', 'More', ICON.more]])}</nav>`;
+    <nav class="bottom">${n([...navs.slice(0, 4), ['more', 'More', ICON.more]])}</nav>`;
   $('#as') && ($('#as').onchange = e => asRole(e.target.value)); $('#asx') && ($('#asx').onclick = () => asRole(''));
   $('#so').onclick = signOut; badge();
   $('#rf').onclick = () => refresh(true); $('#fb').onclick = openFind; $('#fb').hidden = !seesOrders();
@@ -497,13 +497,13 @@ function flip1() { theme = theme === 'dark' ? 'light' : 'dark'; document.documen
 const canAsk = () => ['own', 'team'].includes(me?.scope) && !!me.designer_id, look = () => S.as ? { p_look: me.designer_id } : {};   // the owner sees a designer's real numbers with View as
 function pages() {
   const all = { now: ['Now', ICON.now], orders: ['Orders', ICON.orders], ...(canConfirm() ? { incoming: ['Incoming', ICON.incoming], tickets: ['Tickets', ICON.tickets] } : {}), teams: [me.scope === 'own' ? 'My work' : me.scope === 'team' ? 'My team' : 'Teams', ICON.teams], tickets: ['Tickets', ICON.tickets], shipping: ['Shipping', ICON.shipping], production: ['Production', ICON.prod], reports: [me.scope === 'own' ? 'My report' : 'Reports', ICON.reports] };
-  if (canAsk()) { all.upsells = ['Upsells', ICON.upsells]; return ['teams', 'tickets', 'upsells', 'reports', 'orders'].filter(k => k === 'upsells' || (me.pages || []).includes(k)).map(k => [k, ...all[k]]); }
+  if (canAsk()) { all.upsells = ['Upsells', ICON.upsells]; return ['teams', 'tickets', 'upsells', 'reports', ...(me.scope === 'own' ? [] : ['orders'])].filter(k => k === 'upsells' || (me.pages || []).includes(k)).map(k => [k, ...all[k]]); }
   const keys = Object.keys(all).filter(k => (me.pages || []).includes(k)); if (!seesAll()) keys.sort((a, b) => (b === 'teams') - (a === 'teams') || (b === 'tickets') - (a === 'tickets'));
   return [...keys.map(k => [k, ...all[k]]), ...(isOwner() ? [['finance', 'Finance', ICON.finance]] : []), ...(isOwner() ? Object.entries(DRAFTS).map(([k, l]) => [k, l, ICON[k]]) : []), ...(isOwner() ? [['settings', 'Settings', ICON.settings]] : [])];
 }
 function pMore() {
   $('#pt').textContent = 'More';
-  $('#page').innerHTML = `<div class="panel">${viewAs('as2')}${pages().slice(pages().length > 4 ? 4 : 3).map(([k, l, i]) => `<a class="nav" href="#/${k}">${i}<span>${l}${DRAFTS[k] ? ' <span class="mut">(draft)</span>' : ''}</span></a>`).join('')}
+  $('#page').innerHTML = `<div class="panel">${viewAs('as2')}${pages().slice(4).map(([k, l, i]) => `<a class="nav" href="#/${k}">${i}<span>${l}${DRAFTS[k] ? ' <span class="mut">(draft)</span>' : ''}</span></a>`).join('')}
     <div class="acts"><button class="btn" id="th2">${theme === 'dark' ? 'Light mode' : 'Dark mode'}</button><button class="btn" id="so2">Sign out</button></div><p class="mut">Signed in as ${esc(me.email)}</p></div>`;
   $('#th2').onclick = flipTheme; $('#so2').onclick = signOut; $('#as2') && ($('#as2').onchange = e => asRole(e.target.value));
 }
@@ -2657,6 +2657,7 @@ function go1() {
   if (!['order', 'more'].includes(page) && !pages().some(p => p[0] === page)) page = pages()[0][0];
   if (page === 'order' && !seesOrders()) page = pages()[0][0];
   if (page !== 'order') { S.back = ['now', 'incoming', 'production', 'shipping', 'teams', 'tickets', 'upsells', 'reports'].includes(page) || ((DRAFTS[page] || page === 'finance') && isOwner()) ? page : ''; S.backTo = DRAFTS[page] || page === 'finance' ? location.hash : ''; }
+  if (!S.back && !pages().some(p => p[0] === 'orders')) S.back = pages()[0][0];   // an order opened from a notification: back to the first page
   if (page !== 'orders') { leaveDrawer(true); shut('fd', true); }
   const inMore = !$(`.bottom [data-r="${page === 'order' ? S.back || 'orders' : page}"]`);
   $$('.nav').forEach(a => a.classList.toggle('on', a.dataset.r === page || (page === 'order' && a.dataset.r === (S.back || 'orders')) || (inMore && a.dataset.r === 'more')));
