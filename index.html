@@ -277,6 +277,9 @@ dialog.pal{width:calc(100% - 24px);max-width:600px;margin:12vh auto auto;padding
 #scr{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:24px;text-align:center}#scr[hidden]{display:none}#scr.ok{background:var(--okf)}#scr.bad{background:var(--badf)}#scr svg{width:84px;height:84px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}#scr h2{margin:0;font-size:28px;text-transform:none;letter-spacing:0;color:inherit}#scr p{margin:0;font-size:17px;max-width:440px;overflow-wrap:anywhere}#scr .scn{font-weight:700;font-size:20px}
 .scb{display:flex;flex-direction:column;gap:10px;width:100%;max-width:320px;margin-top:18px}.scb .btn{min-height:52px;font-size:16px;font-weight:600;background:transparent;border-color:var(--oncam);color:var(--oncam)}.scb .inv{background:var(--oncam);color:var(--cam)}#sc :focus-visible{outline-color:var(--oncam)}#scr small{font-size:13px;margin-top:6px}
 .fbt[hidden]{display:none}@media(max-width:760px){.scan0{width:100%;margin:14px 0 0}.shr{align-items:flex-start}.scan1{margin-top:12px}}
+.inr{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 400px;gap:8px 16px;align-items:center;padding:12px 8px;border-bottom:1px solid var(--line)}.inr:last-child{border-bottom:0}.inr .acts2{flex-wrap:wrap;justify-content:flex-end}#cf .chk{margin-top:14px}.inr a.btn{text-decoration:none;color:var(--ink)}.inr .tag{white-space:normal}.inr>div{min-width:0;overflow-wrap:anywhere}
+.whs{display:flex;flex-wrap:wrap;gap:6px}.whs .btn{padding:5px 12px}.whs [aria-pressed=true]{background:var(--orf);border-color:var(--orf);color:var(--onor)}#cf .fl{margin:14px 0 8px;font-size:12.5px;font-weight:700}.cfc{margin:8px 0 0}#cf .ft .err{margin:0}#cf .flds+.mut{margin:10px 0 14px}
+@media(max-width:760px){.inr{grid-template-columns:minmax(0,1fr);padding:14px 0}.inr .acts2 .btn,.whs .btn{min-height:44px}.inr .acts2 .btn{flex:1 1 auto;justify-content:center;text-align:center}#cf .ft{flex-wrap:wrap}#cf .ft>:first-child{flex:1 1 100%}}
 </style>
 </head>
 <body>
@@ -306,6 +309,7 @@ const stCls = s => { s = String(s || '').toLowerCase();
 const st = s => s ? `<span class="st ${stCls(s)}">${esc(s)}</span>` : '<span class="mut">—</span>';
 const STAGES = ['Waiting for photos', 'Before Designing (payment or review)', 'Assign a designer', 'Design', 'Approve & upload', 'Batch', 'Print', 'Ship', 'With Boxy', 'Other'];
 const ICON = {
+  incoming: '<svg viewBox="0 0 24 24"><path d="M4 13l2.5-8h11L20 13v6H4zM4 13h5l1.5 2.5h3L15 13h5"/></svg>',
   upsells: '<svg viewBox="0 0 24 24"><path d="M4 11V4h7l9 9-7 7zM8 8h.01"/></svg>',
   finance: '<svg viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11M4 20h16M9 20v-6h6v6"/></svg>',
   intake: '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
@@ -429,7 +433,7 @@ function build(copyAt) {
   });
   D = { orders, units, back: new Set(orders.filter(o => o.main_status === 'Returned' && o.customer_id).map(o => o.customer_id)), designers: RAW.designers, mainAt, link, batches: RAW.batches, limits: RAW.limits, limit: Object.fromEntries(RAW.limits.map(x => [x.stage, x.days])), today, at: new Date(copyAt || Date.now()), old: !!copyAt, byId: Object.fromEntries(orders.map(o => [o.id, o])) };
   const per = {}; orders.forEach(o => { if (o.delivered_on) per[o.delivered_on] = (per[o.delivered_on] || 0) + 1; }); D.bulk = new Set(Object.keys(per).filter(d => per[d] > 100));   // dates typed in later, in one go: delivered by then, the exact day is not known
-  clearTimeout(linkT); if (!copyAt && canEdit() && [...(link.open || []), ...(link.new || [])].some(x => x.state !== 'refused')) linkT = setTimeout(() => refresh(false, []), 6e4);   // whether it reached Main
+  clearTimeout(linkT); if (!copyAt && (canEdit() || canConfirm()) && [...(link.open || []), ...(link.new || [])].some(x => x.state !== 'refused')) linkT = setTimeout(() => refresh(false, []), 6e4);   // whether it reached Main
 }
 let linkT = null;
 const F = {
@@ -461,7 +465,7 @@ const LISTNAME = { today: 'Delivered today', late: 'Late (past the promised date
   stagelate: 'Over a stage time limit', door_over: `Open, already past ${TARGET} days since Designing`, door_risk: `Will pass ${TARGET} days within 3 days` };
 
 /* ---------- shell ---------- */
-const MENU = [['Work', ['now', 'orders', 'tickets', 'shipping']], ['Production', ['teams', 'production', 'batches']], ['Business', ['customers', 'sales', 'money', 'finance', 'reports']], ['', ['settings']]], FOLD = ['intake', 'boxy', 'follow'];
+const MENU = [['Work', ['now', 'incoming', 'orders', 'tickets', 'shipping']], ['Production', ['teams', 'production', 'batches']], ['Business', ['customers', 'sales', 'money', 'finance', 'reports']], ['', ['settings']]], FOLD = ['intake', 'boxy', 'follow'];
 function shell() {
   const navs = pages(), by = Object.fromEntries(navs.map(p => [p[0], p])), link = ([k, l, i]) => `<a class="nav" data-r="${k}" href="#/${k}">${i}<span>${l}</span>${DRAFTS[k] && !FOLD.includes(k) ? '<em>Draft</em>' : ''}</a>`, n = list => list.map(link).join('');
   const fold = FOLD.filter(k => by[k]), side = !seesAll() ? n(navs) : MENU.map(([h, ks]) => { const l = ks.filter(k => by[k]).map(k => by[k]); return l.length ? `${h ? `<p class="navh">${h}</p>` : '<p class="navh"></p>'}${n(l)}` : ''; }).join('') + (fold.length ? `<details class="fold"${fold.some(onPage) ? ' open' : ''}><summary data-n="${fold.length}">More drafts</summary>${n(fold.map(k => by[k]))}</details>` : '');
@@ -480,11 +484,11 @@ const viewAs = id => { if (me0?.role !== 'owner' || !D || !ROLES) return ''; con
 function asRole(v) {
   const [key, id] = v.split(':'), r = ROLES.find(x => x.key === key), d = RAW.designers.find(x => x.id === +id);
   S.as = r ? { v, name: d ? `${d.name} (${r.name})` : r.name } : null;
-  me = r ? { ...me0, role: r.key, role_name: r.name, name: d?.name || me0.name, scope: r.scope, money: r.money, contacts: r.contacts, edit: r.can_edit, pages: r.pages, designer_id: d?.id || null, scan: r.can_edit || r.key === 'shipping', ship_alerts: r.key === 'shipping' } : me0;
+  me = r ? { ...me0, role: r.key, role_name: r.name, name: d?.name || me0.name, scope: r.scope, money: r.money, contacts: r.contacts, edit: r.can_edit, pages: r.pages, designer_id: d?.id || null, scan: r.can_edit || r.key === 'shipping', ship_alerts: r.key === 'shipping', confirm: r.can_edit || r.key === 'sales', form_alerts: true } : me0;
   Object.assign(S, { ups: null, upErr: '', upAt: null, rq: null, oc: {}, mv: null, o: null, top: 0, team: null, who: null, tf: null, nt: null, dx: null, uOf: null, back: '', backTo: '' }); leaveDrawer(true); $('#warn')?.remove();
   build(); shell(); if (!pages().some(p => onPage(p[0]))) history.replaceState(null, '', '#/' + pages()[0][0]); route(); setLive(!loadErr && S.live !== false); loadTickets();
 }
-const ASK = /^(hub_(data|events|me|link_state)|designs_waiting|my_upsells|customer_card|order_money_card|ship_problems|is_dashboard_user)$/, rpc0 = sb.rpc.bind(sb);
+const ASK = /^(hub_(data|events|me|link_state)|incoming|designs_waiting|my_upsells|customer_card|order_money_card|ship_problems|is_dashboard_user)$/, rpc0 = sb.rpc.bind(sb);
 sb.rpc = (n, a) => S.as && !ASK.test(n) ? Promise.resolve({ data: null, error: { message: `You are looking as ${S.as.name}, so nothing is saved.` } }) : rpc0(n, a);
 async function loadRoles() { if (me0?.role !== 'owner' || ROLES) return; const { data } = await sb.from('hub_roles').select('key,name,scope,money,contacts,can_edit,pages,sort').order('sort').then(r => r, () => ({})); if (data && me) { ROLES = data; putAs(); } }
 function putAs() { if (ROLES && D && !$('#as')) { $('#rf')?.insertAdjacentHTML('beforebegin', viewAs('as')); $('#as') && ($('#as').onchange = e => asRole(e.target.value)); } }
@@ -492,7 +496,7 @@ function flipTheme() { if (document.startViewTransition && moves()) document.sta
 function flip1() { theme = theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = theme; try { localStorage.setItem('hub-theme', theme); } catch (e) {} $$('#th, #th2').forEach(b => b.textContent = theme === 'dark' ? 'Light mode' : 'Dark mode'); }
 const canAsk = () => ['own', 'team'].includes(me?.scope) && !!me.designer_id, look = () => S.as ? { p_look: me.designer_id } : {};   // the owner sees a designer's real numbers with View as
 function pages() {
-  const all = { now: ['Now', ICON.now], orders: ['Orders', ICON.orders], teams: [me.scope === 'own' ? 'My work' : me.scope === 'team' ? 'My team' : 'Teams', ICON.teams], tickets: ['Tickets', ICON.tickets], shipping: ['Shipping', ICON.shipping], production: ['Production', ICON.prod], reports: [me.scope === 'own' ? 'My report' : 'Reports', ICON.reports] };
+  const all = { now: ['Now', ICON.now], orders: ['Orders', ICON.orders], ...(canConfirm() ? { incoming: ['Incoming', ICON.incoming], tickets: ['Tickets', ICON.tickets] } : {}), teams: [me.scope === 'own' ? 'My work' : me.scope === 'team' ? 'My team' : 'Teams', ICON.teams], tickets: ['Tickets', ICON.tickets], shipping: ['Shipping', ICON.shipping], production: ['Production', ICON.prod], reports: [me.scope === 'own' ? 'My report' : 'Reports', ICON.reports] };
   if (canAsk()) { all.upsells = ['Upsells', ICON.upsells]; return ['teams', 'tickets', 'upsells', 'reports', 'orders'].filter(k => k === 'upsells' || (me.pages || []).includes(k)).map(k => [k, ...all[k]]); }
   const keys = Object.keys(all).filter(k => (me.pages || []).includes(k)); if (!seesAll()) keys.sort((a, b) => (b === 'teams') - (a === 'teams') || (b === 'tickets') - (a === 'tickets'));
   return [...keys.map(k => [k, ...all[k]]), ...(isOwner() ? [['finance', 'Finance', ICON.finance]] : []), ...(isOwner() ? Object.entries(DRAFTS).map(([k, l]) => [k, l, ICON[k]]) : []), ...(isOwner() ? [['settings', 'Settings', ICON.settings]] : [])];
@@ -1160,7 +1164,7 @@ function drawPick() {
   const said = list.length ? `<p class="mut pks">${nOrders(list)}, ${some(list.length, 'book')}.${left > 0 ? ` ${some(left, 'book')} ${plan.why}, so ${left === 1 ? 'it stays' : 'they stay'} as ${left === 1 ? 'it is' : 'they are'}.` : ''}</p>` : '';
   let title, body = '', go = '';
   if (p.kind === 'deposit') {
-    title = `Down payment of ${who}`; body = `<form id="pk-f" class="flds one" novalidate><label>Amount received, IQD<input id="pk-amt" inputmode="numeric" autocomplete="off" value="${esc(p.amt || '')}"></label></form>${seesMoney() && o ? `<p class="mut">The order costs ${money(o.total_price) || 'nothing yet'}.</p>` : ''}`; go = 'Save it';
+    title = `Down payment of ${who}`; body = `<form id="pk-f" class="flds one" novalidate><label>Amount received, IQD<input id="pk-amt" inputmode="numeric" autocomplete="off" value="${esc(p.amt || '')}"></label></form><p class="mut">Write 0 if nothing is paid in advance.</p>${seesMoney() && o ? `<p class="mut">The order costs ${money(o.total_price) || 'nothing yet'}.</p>` : ''}`; go = 'Save it';
   } else if (!list.length) { title = { designer: `Designer for ${who}`, batch: `Batch for ${who}`, move: `Move ${who}` }[p.kind]; body = `<p class="msg">Nothing to change: ${all.length === 1 ? 'this book' : 'these books'} ${all.length === 1 ? plan.why.replace(/^are/, 'is').replace(/^already have/, 'already has') : plan.why}.</p>`;
   } else if (p.kind === 'designer') {
     title = `Designer for ${who}`; const my = D.designers.find(x => x.id === me.designer_id)?.team, L = loads().filter(x => canEdit() || x.team && x.team === my), now = plan.again && new Set(list.map(u => u.designer_id)).size === 1 ? list[0].designer_id : null;
@@ -1185,11 +1189,11 @@ function drawPick() {
 async function goPick() {
   const p = S.pk; if (!p || p.busy) return;
   if (p.kind === 'deposit') {
-    const n = Number(digits(p.amt)); if (!(n > 0) || n !== Math.trunc(n)) { p.err = 'Write the amount as a whole number.'; drawPick(); return $('#pk-amt').focus(); }
-    p.busy = true; p.err = ''; drawPick(); const id = p.ids[0], { error } = await sb.rpc('add_deposit', { p_order: id, p_amount: n, p_seen: 0 }).then(r => r, x => ({ error: x })); p.busy = false;
+    const n = Number(digits(p.amt)); if (!digits(p.amt) || !(n >= 0) || n !== Math.trunc(n)) { p.err = 'Write the amount as a whole number.'; drawPick(); return $('#pk-amt').focus(); }
+    p.busy = true; p.err = ''; drawPick(); const id = p.ids[0], { error } = await sb.rpc('add_deposit', { p_order: id, p_amount: n, p_seen: 0, p_zero: n === 0 }).then(r => r, x => ({ error: x })); p.busy = false;
     if (error) { p.err = whyNot(error); if (S.pk === p) drawPick(); else warn(`The down payment of ${id} wasn't saved. ${p.err}`); return; }
-    if (S.pk === p) shutPick(); refresh(false, [id]);
-    return warn(`${iqd(n)} IQD written on ${id}.`, async () => { const { error: bad } = await sb.rpc('add_deposit', { p_order: id, p_amount: 0, p_seen: n }).then(r => r, x => ({ error: x })); warn(bad ? `It wasn't undone. ${whyNot(bad)}` : `The down payment of ${id} is empty again.`, null, !bad); refresh(false, [id]); });
+    if (S.pk === p) shutPick(); refresh(false, [id]); loadInc(); if (!n) return warn(`Written on ${id}: nothing is paid in advance.`, null, true);
+    return warn(`${iqd(n)} IQD written on ${id}.`, async () => { const { error: bad } = await sb.rpc('add_deposit', { p_order: id, p_amount: 0, p_seen: n }).then(r => r, x => ({ error: x })); warn(bad ? `It wasn't undone. ${whyNot(bad)}` : `The down payment of ${id} is empty again.`, null, !bad); refresh(false, [id]); loadInc(); });
   }
   const key = { designer: u => String(u.designer_id ?? ''), batch: u => u.batch_id || '', move: u => u.main_status }[p.kind], to = { designer: () => p.to.d, batch: u => p.to[printerOf(u)], move: nextOf }[p.kind];
   const items = pickPlan(p).list.map(u => ({ order: u.order_id, unit: u.id, from: key(u), to: to(u) })).filter(x => x.to && x.to !== x.from);
@@ -1312,7 +1316,7 @@ async function actNew(id, what) {
   warn(error ? whyNot(error) : what === 'drop' ? 'The order was removed. Nothing went to Main.' : 'Sent again. It reaches Main within about 5 minutes.', null, !error); refresh(false, []);
 }
 // orders made here that don't have their code yet
-const coming = () => !canEdit() ? '' : (D.link.new || []).map(x => `<div class="cmg${x.state === 'refused' ? ' bad' : ''}"><span><b dir="auto">${esc(x.order_id || x.name)}</b>${x.order_id ? ` <span dir="auto">${esc(x.name)}</span>` : ''}, ${some((x.books || []).length, 'book')}, promised ${fd(x.promised)}<small>${x.state === 'refused' ? `Not in Main yet. ${esc(x.note || '')}` : x.order_id ? 'In Main. It opens here in a few minutes.' : 'Code coming, about 5 minutes'}</small></span>${x.state === 'refused' ? `<span class="acts2"><button type="button" class="btn pri" data-new="retry" data-id="${x.id}">Try again</button><button type="button" class="btn" data-new="drop" data-id="${x.id}">Remove</button></span>` : ''}</div>`).join('');
+const coming = () => !canEdit() && !canConfirm() ? '' : (D.link.new || []).map(x => `<div class="cmg${x.state === 'refused' ? ' bad' : ''}"><span><b dir="auto">${esc(x.order_id || x.name)}</b>${x.order_id ? ` <span dir="auto">${esc(x.name)}</span>` : ''}, ${some((x.books || []).length, 'book')}, promised ${fd(x.promised)}<small>${x.state === 'refused' ? `Not in Main yet. ${esc(x.note || '')}` : x.order_id ? 'In Main. It opens here in a few minutes.' : 'Code coming, about 5 minutes'}</small></span>${x.state === 'refused' ? `<span class="acts2"><button type="button" class="btn pri" data-new="retry" data-id="${x.id}">Try again</button><button type="button" class="btn" data-new="drop" data-id="${x.id}">Remove</button></span>` : ''}</div>`).join('');
 
 /* ---------- DRAFT SECTIONS: only the owner sees them. They read the live orders and save nothing. ---------- */
 const DRAFTS = { intake: 'New orders', batches: 'Batches', boxy: 'Boxy', customers: 'Customers', follow: 'Follow-up', sales: 'Sales', money: 'Money' };
@@ -2140,13 +2144,13 @@ const canPush = 'serviceWorker' in navigator && 'PushManager' in window && 'Noti
 let sub = null, pushBusy = false, pushErr = '';
 const saveDevice = () => { const k = sub.toJSON(); return sb.rpc('add_device', { p_endpoint: k.endpoint, p_p256dh: k.keys.p256dh, p_auth: k.keys.auth }); };
 async function initPush() {
-  if (!canPush || !hasTk() && !canScan()) return;
+  if (!canPush || !hasTk() && !canScan() && !canConfirm()) return;
   try {
     sub = await (await navigator.serviceWorker.register('sw.js')).pushManager.getSubscription();
-    navigator.serviceWorker.onmessage = e => { if (!/^#\/(tickets|shipping)/.test(e.data?.go || '')) return; S.tkArg = null; if (location.hash === e.data.go) route(); else location.hash = e.data.go; loadTickets(); };
+    navigator.serviceWorker.onmessage = e => { if (!/^#\/(tickets|shipping|incoming)/.test(e.data?.go || '')) return; S.tkArg = null; if (location.hash === e.data.go) route(); else location.hash = e.data.go; loadTickets(); };
     if (sub && Notification.permission === 'granted') await saveDevice();
   } catch { sub = null; }
-  if (D && (onPage('tickets') || onPage('shipping'))) redraw();
+  if (D && ['tickets', 'shipping', 'incoming'].some(onPage)) redraw();
 }
 async function dropDevice() { const was = sub; sub = null; if (was) { await sb.rpc('drop_device', { p_endpoint: was.endpoint }).then(() => {}, () => {}); await was.unsubscribe().catch(() => {}); } }
 async function signOut() { await dropDevice(); navigator.clearAppBadge?.().catch(() => {}); sb.auth.signOut(); }
@@ -2167,7 +2171,7 @@ function wirePush() {
         const { error: e2 } = await saveDevice(); if (e2) throw 0;
       }
     } catch { await sub?.unsubscribe().catch(() => {}); sub = null; pushErr = "That didn't work. Check the connection and try again."; }
-    pushBusy = false; if (me && sub && onPage('shipping') && !me.ship_alerts) await setBell(true); if (me && (onPage('tickets') || onPage('shipping'))) redraw(); if (me && sub) warn('Notifications are on for this device.', null, true);
+    pushBusy = false; if (me && sub && onPage('shipping') && !me.ship_alerts) await setBell(true); if (me && ['tickets', 'shipping', 'incoming'].some(onPage)) redraw(); if (me && sub) warn('Notifications are on for this device.', null, true);
   };
 }
 
@@ -2267,6 +2271,94 @@ function drawShipDay() {
   const go = n => { S.sday = shift(day, n); drawShipDay(); loadBad(); }; $('#b-sd1').onclick = () => go(-1); $('#b-sd2').onclick = () => go(1); if (/^b-sd/.test(f)) { const b = $('#' + f); (b.disabled ? $(f === 'b-sd1' ? '#b-sd2' : '#b-sd1') : b).focus({ preventScroll: true }); }
 }
 async function loadBad() { const day = S.sday || D.today, who = me, { data } = await sb.rpc('ship_problems', { p_day: day }).then(r => r, () => ({})); if (me !== who || !data) return; const was = JSON.stringify(shipBad[day]); shipBad[day] = data; if (JSON.stringify(data) !== was) drawShipDay(); }
+
+/* ---------- INCOMING: order forms from Telegram to confirm, and orders that wait for a down payment ---------- */
+let INC = null, incErr = '', incT = null;   // only in memory: it holds phone numbers and addresses
+const canConfirm = () => !!me?.confirm;
+async function loadInc() {
+  clearTimeout(incT); if (!canConfirm()) return; const who = me;
+  const { data, error } = await sb.rpc('incoming').then(r => r, x => ({ error: x })); if (me !== who) return;
+  incT = setTimeout(function next() { if (document.hidden) incT = setTimeout(next, 6e4); else loadInc(); }, 6e4);
+  incErr = error ? error.message : ''; const was = JSON.stringify(INC); if (!error) INC = data; badge(); if (D && onPage('incoming') && (error || was !== JSON.stringify(INC))) redraw();
+}
+const FOR = ['Gifts', 'Travel', 'Umrah/Haj', 'Friends', 'Marriage\\Engagement', 'Graduation', 'Birthday', 'Baby', 'Personal', 'Family', 'Relationship', 'Bf to Gf', 'GF TO BF', 'Honeymoon', 'Siblings', 'Biography', 'Diary', 'Story(writings)', 'Catalog', '6th Journey'];   // the spellings of Main's own list
+const formChat = f => f.telegram ? ['Telegram', 'https://t.me/' + encodeURIComponent(f.telegram)] : !mobile(f.phone) ? null : f.source === 'pasted' && !f.tg_id ? ['WhatsApp', wa(f.phone)] : ['Telegram, by phone', 'https://t.me/+964' + mobile(f.phone).slice(1)];
+const formBook = f => `${f.type === 'مجلة' ? 'softcover A4' : 'hardcover' + (f.size?.match(/A4|B5|A5/) ? ' ' + f.size.match(/A4|B5|A5/)[0] : '')}`, agoOf = t => { const m = Math.max(0, Math.round((Date.now() - new Date(t)) / 6e4)); return m < 1 ? 'just now' : m < 60 ? `${m} min ago` : m < 1440 ? `${some(Math.round(m / 60), 'hour')} ago` : `${days(Math.round(m / 1440))} ago`; };
+function incBell() {
+  const dev = sub && Notification.permission === 'granted', on = me.form_alerts; if (!dev) return pushLine('Get told when a new order form arrives');
+  return `<div class="panel ph pushl"><div><b>${on ? 'You get a notification for every new form' : 'Notifications for new forms are off'}</b><p class="sub" style="margin:2px 0 0">Also a reminder at 10:00 and 22:00 when orders wait for a down payment.</p></div><button type="button" class="btn" id="b-form">${on ? 'Turn off' : 'Turn on'}</button></div>`;
+}
+function pIncoming(tab) {
+  const dep = tab === 'deposits'; $('#pt').textContent = 'Incoming';
+  if (!INC) { $('#page').innerHTML = incErr ? `<div class="warnbar">Couldn't load the forms: ${esc(incErr)}</div><button class="btn pri" id="b-inc">Try again</button>` : '<div class="sk" style="height:320px"></div>'; if ($('#b-inc')) $('#b-inc').onclick = loadInc; return; }
+  const F = INC.forms, W = INC.deposits.filter(x => D.byId[x.id]), lock = D.link.edit ? '' : '<p class="warnbar soon">The link with Main is not running right now, so nothing can be confirmed here. Use Slack until it is back.</p>';
+  const form = f => { const c = formChat(f), old = mobile(f.phone) ? D.orders.filter(o => o.open && mobile(o.phone) === mobile(f.phone)) : [];
+    return `<div class="inr"><div><b dir="auto">${esc(f.name)}</b><div class="mut">${[f.city && `<span dir="auto">${esc(f.city)}</span>`, `${f.qty} ${formBook(f)}`, agoOf(f.at)].filter(Boolean).join(', ')}</div></div>
+      <div class="tags">${f.agent && !/^no agent/.test(f.agent) ? `<span class="tag" dir="auto">${esc(f.agent.replace(' · ', ', '))}</span>` : ''}${f.source === 'pasted' ? '<span class="tag">Pasted in Slack</span>' : ''}${f.unverified ? '<span class="tag late">Telegram could not confirm who sent it</span>' : ''}${old.length ? `<span class="tag soon">Has ${old.length === 1 ? 'an open order' : 'open orders'}: ${old.slice(0, 2).map(o => esc(o.id)).join(', ')}</span>` : ''}</div>
+      <div class="acts2">${c ? `<a class="btn" href="${esc(c[1])}" target="_blank" rel="noopener noreferrer">${c[0]}</a>` : ''}<button type="button" class="btn" id="b-fx${f.id}" data-fx="${f.id}">Discard</button><button type="button" class="btn pri" id="b-fc${f.id}" data-fc="${f.id}"${D.link.edit ? '' : ' disabled'}>Check and confirm</button></div></div>`; };
+  const wait = x => { const o = D.byId[x.id], n = x.since ? Math.max(0, Math.round((pd(D.today) - pd(x.since)) / 864e5)) : null, a = seesOrders();
+    return `<div class="inr"><div>${a ? `<a class="olink" href="#/order/${encodeURIComponent(o.id)}">${esc(o.id)}</a>` : `<b>${esc(o.id)}</b>`} <span dir="auto">${esc(o.customer_name || '')}</span><div class="mut">${[o.governorate && `<span dir="auto">${esc(o.governorate)}</span>`, seesMoney() && toNum(o.total_price) ? `${iqd(toNum(o.total_price))} IQD` : '', esc(o.main_status || '')].filter(Boolean).join(', ')}</div></div>
+      <div class="tags">${n == null ? '' : `<span class="tag${n > 14 ? ' late' : n > 3 ? ' soon' : ''}">${n ? `Ordered ${days(n)} ago` : 'Ordered today'}</span>`}</div><div class="acts2">${wa(o.phone) ? `<a class="btn" href="${wa(o.phone)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>` : ''}<button type="button" class="btn pri" id="b-dp${esc(o.id)}" data-dp="${esc(o.id)}"${D.link.edit ? '' : ' disabled'}>Write the amount</button></div></div>`; };
+  $('#page').innerHTML = incBell() + lock + `<div id="nw">${coming()}</div>` + tabs('incoming', [['forms', 'To confirm', F.length], ['deposits', 'Waiting for a down payment', W.length]], dep ? 'deposits' : 'forms') + (dep
+    ? `<div class="panel"><p class="sub">Orders in Main with no down payment written, oldest first. Write 0 if nothing is paid in advance.</p>${W.map(wait).join('') || '<p class="msg">Every order has its down payment.</p>'}</div>`
+    : `<div class="panel"><p class="sub">Forms from the Telegram link, oldest first. They are in Slack too: whoever confirms first wins.</p>${F.map(form).join('') || '<p class="msg">No forms are waiting.</p>'}</div>`);
+  wirePush(); if ($('#b-form')) $('#b-form').onclick = async () => { const v = !me.form_alerts, { error } = await sb.rpc('set_form_alerts', { p_on: v }).then(r => r, x => ({ error: x })); if (error) return warn("Couldn't save that. " + whyNot(error)); me0.form_alerts = me.form_alerts = v; if (onPage('incoming')) redraw(); };
+  $('#page').onclick = e => { const b = e.target.closest('[data-fc],[data-fx],[data-dp],[data-new]'); if (!b) return;
+    if (b.dataset.fc) openConfirm(+b.dataset.fc); else if (b.dataset.fx) dropForm(+b.dataset.fx, b); else if (b.dataset.dp) pick('deposit', [b.dataset.dp]); else { b.disabled = true; actNew(+b.dataset.id, b.dataset.new).then(loadInc); } };
+}
+async function dropForm(id, b) {
+  const f = INC.forms.find(x => x.id === id); if (!f) return; b.disabled = true;
+  const { error } = await sb.rpc('discard_form', { p_id: id }).then(r => r, x => ({ error: x })); if (!me) return;
+  if (error) { b.disabled = false; loadInc(); return warn(`The form of ${f.name} wasn't discarded. ${whyNot(error)}`); }
+  INC.forms = INC.forms.filter(x => x.id !== id); badge(); if (onPage('incoming')) redraw();
+  warn(`The form of ${f.name} is discarded.`, async () => { const { error: bad } = await sb.rpc('discard_form', { p_id: id, p_back: true }).then(r => r, x => ({ error: x })); warn(bad ? `It didn't come back. ${whyNot(bad)}` : `The form of ${f.name} is back.`, null, !bad); loadInc(); });
+}
+/* one form, everything on one sheet; what is typed stays while the Hub is open, also when the sheet is closed */
+function openConfirm(id) {
+  const f = INC.forms.find(x => x.id === id); if (!f) return; S.cfs ||= {};
+  if (!S.cfs[id]) { let city = f.city || '', address = f.address || ''; if (!GOV[city]) { const g = Object.keys(GOV).find(k => (city + ' ' + address).trim().startsWith(k)); address = g ? (city + ' ' + address).trim().slice(g.length).replace(/^[\s,،-]+/, '') : [city, address].filter(Boolean).join(' '); city = g || ''; }
+    const soft = f.type === 'مجلة', d0 = /^\d{4}-/.test(f.date || '') && f.date <= D.today && f.date >= shift(D.today, -60) ? f.date : D.today, what = (f.what || '').split(', ').filter(x => FOR.includes(x));
+    S.cfs[id] = { id, key: crypto.randomUUID(), name: f.name, phone: mobile(f.phone) || f.phone, city, address, instagram: f.instagram || '', date: d0, books: [...Array(f.qty || 1)].map(() => ({ cover: soft ? 'Softcover' : 'Hardcover', size: soft ? 'A4' : f.size?.match(/A4|B5|A5/)?.[0] || '', pages: f.pages || (soft ? '20' : ''), what: [...what] })), price: f.price || '', down: '' }; }
+  S.cf = S.cfs[id]; S.cf.err = ''; sheet('cf', 'Confirm the order of ' + f.name, shutConfirm); drawConfirm(); $('#b-cx').focus();
+}
+const shutConfirm = () => { const id = S.cf?.id; S.cf = null; shut('cf', false, '#b-fc' + id); };
+const cfDay = n => n.setDay && n.promised >= D.today ? n.promised : suggestDay(n).day;
+function cfHole(n) {
+  const b = n.books.findIndex(x => !x.cover || !x.size || !/^[1-9]\d{0,2}$/.test(x.pages)), w = n.books.findIndex(x => !x.what.length), which = i => n.books.length > 1 ? `Book ${i + 1}` : 'The book', num = v => /^\d{1,8}$/.test(v);
+  return !n.name.trim() ? ["Write the customer's name.", 'name'] : !mobile(n.phone) ? ['Write a phone number that starts with 07 and has 11 digits.', 'phone'] : !n.city ? ['Choose the city.', 'city'] : !n.address.trim() ? ['Write the address.', 'address'] : b >= 0 ? [`${which(b)} needs a cover, a size and its pages.`, (!n.books[b].size ? 'size' : 'pages') + b] : w >= 0 ? [`Choose what ${n.books.length > 1 ? 'book ' + (w + 1) : 'the book'} is for.`, `w${w}-0`]
+    : !num(n.price) ? ['Write the price.', 'price'] : n.down !== '' && !num(n.down) ? ['Write the down payment as a whole number, or leave it empty.', 'down'] : +n.down > +n.price ? ['The down payment is more than the price.', 'down'] : !n.date || n.date > D.today || n.date < shift(D.today, -60) ? ['The order date can be today or up to 60 days ago.', 'date'] : null;
+}
+const cfSum = n => `Total <b>${iqd(toNum(n.price))}</b>, left to collect <b>${iqd(Math.max(0, toNum(n.price) - toNum(n.down)))}</b>. ${n.down === '' ? 'Without a down payment the order goes to the waiting list.' : +n.down === 0 ? 'It is written as 0: nothing in advance.' : ''}`;
+function drawConfirm() {
+  const d = $('#cf'), n = S.cf; if (!d || !n) return; const f = INC.forms.find(x => x.id === n.id), had = focusNow(), top = $('.db', d)?.scrollTop || 0, c = f && formChat(f), day = cfDay(n), sug = suggestDay(n);
+  const inp = (k, label, more = '') => `<label>${label}<input id="b-c${k}" name="${k}" value="${esc(n[k] ?? '')}" autocomplete="off" ${more}></label>`, sel = (k, i, label, list, v, off) => `<label>${label}<select id="b-c${k}${i}" name="${k}" data-b="${i}"${off ? ' disabled' : ''}>${['', ...list].map(x => opt(x, x || 'Choose', v)).join('')}</select></label>`;
+  $('.dwi', d).innerHTML = `<div class="dh"><div class="dl"><h2>Confirm the order of <span dir="auto">${esc(n.name || 'this customer')}</span></h2><button type="button" class="ib" id="b-cx" aria-label="Close">${X}</button></div></div><div class="db">
+    ${f?.unverified ? '<p class="warnbar soon">Telegram could not confirm who sent this form. Check with the customer in the chat first.</p>' : ''}
+    <section class="panel"><h3>Customer</h3><div class="flds two">${inp('name', 'Name', 'dir="auto" maxlength="80"')}${inp('phone', 'Phone', 'type="tel"')}<label>City<select id="b-ccity" name="city">${opt('', 'Choose', n.city)}${Object.entries(GOV).map(([a, e]) => opt(a, `${a}, ${e.split(' ')[0]}`, n.city)).join('')}</select></label>${inp('address', 'Address', 'dir="auto" maxlength="200"')}${inp('instagram', 'Instagram', 'maxlength="40"')}${inp('date', 'Ordered on', `type="date" max="${D.today}" min="${shift(D.today, -60)}"`)}</div>
+      <div id="b-csame" role="status">${sameNow(n)}</div><label class="chk"><input type="checkbox" id="b-cwomen" name="women"${n.women ? ' checked' : ''}><span>Women-only team</span></label>${c ? `<p class="cfc"><a class="olink" href="${esc(c[1])}" target="_blank" rel="noopener noreferrer">Open the chat (${c[0]})</a>${f.tg_name ? ` <span class="mut" dir="auto">${esc(f.tg_name)}</span>` : ''}</p>` : ''}</section>
+    ${n.books.map((b, i) => `<section class="panel"><h3>${n.books.length > 1 ? `Book ${i + 1} of ${n.books.length}` : 'The book'}</h3><div class="flds three">${sel('cover', i, 'Cover', ['Hardcover', 'Softcover'], b.cover)}${sel('size', i, 'Size', ['A4', 'B5', 'A5'], b.size, isSoftB(b))}<label>Pages<input id="b-cpages${i}" name="pages" data-b="${i}" inputmode="numeric" autocomplete="off" value="${esc(b.pages)}"></label></div>
+      <p class="fl">What is it for? One or more</p><div class="whs" role="group" aria-label="What is ${n.books.length > 1 ? 'book ' + (i + 1) : 'the book'} for">${FOR.map((w, j) => `<button type="button" class="btn" id="b-cw${i}-${j}" data-w="${i}" data-x="${j}" aria-pressed="${b.what.includes(w)}">${esc(w.replace('\\', '/'))}</button>`).join('')}</div></section>`).join('')}
+    <section class="panel"><h3>Price and dates</h3><div class="flds two">${inp('price', n.books.length > 1 ? `Price for all ${n.books.length} books, IQD` : 'Price, IQD', 'inputmode="numeric"')}${inp('down', 'Down payment, IQD', 'inputmode="numeric" placeholder="Empty if not paid yet"')}</div><p class="mut" id="b-csum" role="status">${cfSum(n)}</p>
+      <div class="flds two"><label>Promised date<input type="date" id="b-cpromised" name="promised" value="${day}" min="${D.today}" max="${shift(D.today, 180)}"></label></div><p class="mut">${day < sug.day ? `Earlier than ${days(sug.u)}, so it is marked urgent in Main.` : `Suggested: ${fd(sug.day)}, ${days(sug.u)} after the order date.`}</p></section></div>
+    <div class="ft">${n.err ? `<p class="err" role="alert" id="b-cerr">${esc(n.err)}</p>` : '<span class="mut">Goes to Main and gets its MS code in about 5 minutes</span>'}<div class="acts2"><button type="button" class="btn" id="b-cno">Cancel</button><button type="button" class="btn pri" id="b-cgo"${n.busy ? ' disabled' : ''}>${n.busy ? 'Saving…' : 'Confirm order'}</button></div></div>`;
+  $('.db', d).scrollTop = top; keepFocus(had);
+  d.oninput = e => { const t = e.target, v = t.inputMode === 'numeric' ? digits(t.value) : t.value; if (t.type === 'date' || t.tagName === 'SELECT' && t.name !== 'cover') return;   // those answer on change
+    if (t.dataset.b != null) { n.books[t.dataset.b][t.name] = v; if (t.name === 'cover') { if (v === 'Softcover') n.books[t.dataset.b].size = 'A4'; drawConfirm(); } } else n[t.name] = t.type === 'checkbox' ? t.checked : v;
+    if (t.name === 'phone') $('#b-csame').innerHTML = sameNow(n); if (t.name === 'price' || t.name === 'down') $('#b-csum').innerHTML = cfSum(n); };
+  d.onchange = e => { const t = e.target; if (t.type === 'date') { n[t.name] = t.value; if (t.name === 'promised') n.setDay = !!t.value; drawConfirm(); } else if (t.tagName === 'SELECT' && t.name !== 'cover') { if (t.dataset.b != null) n.books[t.dataset.b][t.name] = t.value; else n[t.name] = t.value; } };
+  d.onclick = e => { const w = e.target.closest('[data-w]'), is = s => e.target.closest(s); if (is('#b-cx,#b-cno')) return shutConfirm(); if (is('#b-cgo')) return saveConfirm(); if (!w) return; const l = n.books[w.dataset.w].what, x = FOR[w.dataset.x], i = l.indexOf(x); if (i < 0) l.push(x); else l.splice(i, 1); w.setAttribute('aria-pressed', i < 0); };
+}
+async function saveConfirm() {
+  const n = S.cf; if (!n || n.busy) return; const hole = cfHole(n);
+  if (hole) { n.err = hole[0]; drawConfirm(); const el = $('#b-c' + hole[1]); el?.setAttribute('aria-invalid', 'true'); el?.scrollIntoView({ block: 'center' }); return el?.focus({ preventScroll: true }); }
+  n.busy = true; n.err = ''; drawConfirm(); const promised = cfDay(n);
+  const { data, error } = await sb.rpc('confirm_form', { p_id: n.id, p_key: n.key, p: { name: n.name.trim(), phone: mobile(n.phone), city: n.city, address: n.address.trim(), instagram: n.instagram.trim().replace(/^@+/, ''), women: !!n.women, books: n.books.map(b => ({ cover: b.cover, size: b.size, pages: +b.pages, what: FOR.filter(w => b.what.includes(w)).join(', ') })),
+    price: +n.price, down: n.down === '' ? '' : +n.down, date: n.date, promised, urgent: promised < suggestDay(n).day } }).then(r => r, x => ({ error: x }));
+  n.busy = false; if (!me) return;
+  if (error) { n.err = whyNot(error); if (S.cf === n) drawConfirm(); else warn(`The order of ${n.name} wasn't confirmed. ${n.err}`); return loadInc(); }
+  delete S.cfs[n.id]; INC.forms = INC.forms.filter(x => x.id !== n.id); badge(); if (S.cf === n) shutConfirm(); if (onPage('incoming')) redraw(); refresh(false, []); loadInc();
+  warn(`Confirmed. The order of ${n.name} gets its MS code in about 5 minutes.`, () => actNew(data.id, 'drop').then(loadInc), true);
+}
 
 /* ---------- SHIPPING: left from earlier days, then today's, then what Boxy has ---------- */
 function pShipping() {
@@ -2379,7 +2471,7 @@ async function pReports() {
 
 /* ---------- SETTINGS (owner only; the database refuses changes from anyone else) ---------- */
 const SET = [['limits', 'Dates and limits'], ['members', 'Members'], ['roles', 'Roles'], ['health', 'Health check']];
-const PG = [['now', 'Now'], ['orders', 'Orders'], ['teams', 'Teams'], ['tickets', 'Tickets'], ['shipping', 'Shipping'], ['production', 'Production'], ['reports', 'Reports']];
+const PG = [['now', 'Now'], ['incoming', 'Incoming'], ['orders', 'Orders'], ['teams', 'Teams'], ['tickets', 'Tickets'], ['shipping', 'Shipping'], ['production', 'Production'], ['reports', 'Reports']];
 const SCOPE = { all: 'All orders', team: 'Only their team\'s designs', own: 'Only their own designs' };
 function pSettings(sub) {
   if (!SET.some(x => x[0] === sub)) sub = 'limits';
@@ -2564,7 +2656,7 @@ function go1() {
   let [, page = '', arg] = location.hash.split('?')[0].split('/');
   if (!['order', 'more'].includes(page) && !pages().some(p => p[0] === page)) page = pages()[0][0];
   if (page === 'order' && !seesOrders()) page = pages()[0][0];
-  if (page !== 'order') { S.back = ['now', 'production', 'shipping', 'teams', 'tickets', 'upsells', 'reports'].includes(page) || ((DRAFTS[page] || page === 'finance') && isOwner()) ? page : ''; S.backTo = DRAFTS[page] || page === 'finance' ? location.hash : ''; }
+  if (page !== 'order') { S.back = ['now', 'incoming', 'production', 'shipping', 'teams', 'tickets', 'upsells', 'reports'].includes(page) || ((DRAFTS[page] || page === 'finance') && isOwner()) ? page : ''; S.backTo = DRAFTS[page] || page === 'finance' ? location.hash : ''; }
   if (page !== 'orders') { leaveDrawer(true); shut('fd', true); }
   const inMore = !$(`.bottom [data-r="${page === 'order' ? S.back || 'orders' : page}"]`);
   $$('.nav').forEach(a => a.classList.toggle('on', a.dataset.r === page || (page === 'order' && a.dataset.r === (S.back || 'orders')) || (inMore && a.dataset.r === 'more')));
@@ -2575,6 +2667,7 @@ function go1() {
   $('#page').onclick = null;
   if (page === 'finance') return pFinance(arg);
   if (DRAFTS[page]) return pDraft(page, arg);
+  if (page === 'incoming') return pIncoming(arg);
   if (page === 'production') return pProduction();
   if (page === 'teams') return pTeams();
   if (page === 'tickets') return pTickets(arg);
@@ -2619,7 +2712,7 @@ async function refresh(show, ids) {
 }
 let TK = null, tkT = null, tkErr = null;   // tickets: the newest 1,000 and everything still open
 async function loadTickets() {
-  if (!me?.pages?.includes('tickets')) return;
+  loadInc(); if (!me?.pages?.includes('tickets')) return;
   const who = me.email, cols = 'id,order_id,issue,details,assigned_to,created_at,created_by,solved_at,solved_by,slack_url,customer_name';
   const got = await Promise.all([sb.from('tickets').select(cols).order('id', { ascending: false }).limit(1000), sb.from('tickets').select(cols).is('solved_at', null).limit(1000),
     sb.from('ticket_notes').select('id,ticket_id,at,by_user,note').order('id', { ascending: false }).limit(1000), sb.from('ticket_people').select('name').order('name'), sb.from('ticket_alerts').select('ticket_id').is('read_at', null).limit(1000)]).catch(e => [{ error: e }]);
@@ -2631,6 +2724,7 @@ async function loadTickets() {
 }
 function badge() {   // how many tickets have something new for this person
   const n = TK?.unread.size || 0; $$('.nav[data-r=tickets]').forEach(a => { a.querySelector('.nb')?.remove(); if (n) a.insertAdjacentHTML('beforeend', `<b class="nb">${n}<span class="sr"> new</span></b>`); });
+  const f = canConfirm() && INC?.forms.length || 0; $$('.nav[data-r=incoming]').forEach(a => { a.querySelector('.nb')?.remove(); if (f) a.insertAdjacentHTML('beforeend', `<b class="nb">${f}<span class="sr"> to confirm</span></b>`); });
   navigator.setAppBadge?.(n).catch(() => {});
 }
 function markSeen() {   // what is open on the screen is read
@@ -2676,14 +2770,14 @@ async function boot(session) {
   if (copy) { EV = ev?.email === email ? ev : null; me = copy.me; RAW = copy.raw; build(copy.at); begin(copy.me); refresh(); }
   const [{ data: ok, error }, { data: mine, error: e2 }] = await asked;
   if (copy && (error || e2)) return;   // no connection: keep showing the copy, marked as reconnecting
-  if (error || !ok) { me = D = RAW = EV = TK = null; dropCopy(); $('#root').innerHTML = `<div class="login"><h1>No access yet</h1><p class="sub">${esc(email)} is signed in but isn't on the Hub list. Ask the Hub's owner to add you.</p><button class="btn" id="so">Sign out</button></div>`; $('#so').onclick = signOut; return; }
+  if (error || !ok) { me = D = RAW = EV = TK = INC = null; dropCopy(); $('#root').innerHTML = `<div class="login"><h1>No access yet</h1><p class="sub">${esc(email)} is signed in but isn't on the Hub list. Ask the Hub's owner to add you.</p><button class="btn" id="so">Sign out</button></div>`; $('#so').onclick = signOut; return; }
   if (e2 || !mine) { $('#root').innerHTML = `<div class="login"><h1>Couldn't open the Hub</h1><p class="sub">${esc(e2?.message || 'Your access could not be read.')}</p><button class="btn pri" onclick="location.reload()">Try again</button></div>`; return; }
   const now = { email, ...mine };
   if (copy && JSON.stringify(now) === JSON.stringify(me)) return;
   EV = null; begin(now); if (!copy) refresh(true);
 }
 sb.auth.onAuthStateChange((ev, session) => {
-  if (ev === 'SIGNED_OUT') { booting = me = D = RAW = EV = TK = null; S.nt = null; S.note = {}; S.oc = {}; S.as = me0 = ROLES = S.o = S.mv = null; shutScan(); shipBad = {}; $$('dialog.dw').forEach(d => d.remove()); dropCopy(); return loginView('Signed out.'); }
+  if (ev === 'SIGNED_OUT') { booting = me = D = RAW = EV = TK = INC = null; clearTimeout(incT); S.cf = S.cfs = null; S.nt = null; S.note = {}; S.oc = {}; S.as = me0 = ROLES = S.o = S.mv = null; shutScan(); shipBad = {}; $$('dialog.dw').forEach(d => d.remove()); dropCopy(); return loginView('Signed out.'); }
   if (ev === 'INITIAL_SESSION' || ev === 'SIGNED_IN') setTimeout(() => boot(session), 0);
 });
 </script>
