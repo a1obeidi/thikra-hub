@@ -280,6 +280,8 @@ dialog.pal{width:calc(100% - 24px);max-width:600px;margin:12vh auto auto;padding
 .inr{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 400px;gap:8px 16px;align-items:center;padding:12px 8px;border-bottom:1px solid var(--line)}.inr:last-child{border-bottom:0}.inr .acts2{flex-wrap:wrap;justify-content:flex-end}#cf .chk{margin-top:14px}.inr a.btn{text-decoration:none;color:var(--ink)}.inr .tag{white-space:normal}.inr>div{min-width:0;overflow-wrap:anywhere}
 .whs{display:flex;flex-wrap:wrap;gap:6px}.whs .btn{padding:5px 12px}.whs [aria-pressed=true]{background:var(--orf);border-color:var(--orf);color:var(--onor)}#cf .fl{margin:14px 0 8px;font-size:12.5px;font-weight:700}.cfc{margin:8px 0 0}#cf .ft .err{margin:0}#cf .flds+.mut{margin:10px 0 14px}
 @media(max-width:760px){.inr{grid-template-columns:minmax(0,1fr);padding:14px 0}.inr .acts2 .btn,.whs .btn{min-height:44px}.inr .acts2 .btn{flex:1 1 auto;justify-content:center;text-align:center}#cf .ft{flex-wrap:wrap}#cf .ft>:first-child{flex:1 1 100%}}
+div.kpi:hover{border-color:var(--line)}a.pill{color:inherit;text-decoration:none}a.pill:hover{border-color:var(--or)}.scall{display:grid;grid-template-columns:130px minmax(0,1fr) minmax(0,1.2fr);gap:4px 16px;align-items:center;padding:10px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}.scall:first-of-type{border-top:0}.scall:hover b{text-decoration:underline}.scall .tag{justify-self:start}.stp1{display:grid;grid-template-columns:210px minmax(0,1fr) 60px 60px;gap:12px;align-items:center;padding:6px 0}.stp1 i{display:block;height:14px;border-radius:0 6px 6px 0;background:var(--ch1)}.stp1 b,.stp1 .mut{text-align:right}.dr .wrap{white-space:normal;display:inline-block;max-width:34ch;font-size:12.5px}#sch{margin-bottom:14px}#sv h2+.pills{margin-top:12px}
+@media(max-width:760px){.scall{grid-template-columns:minmax(0,1fr);justify-items:start;padding:12px 0}.stp1{grid-template-columns:minmax(0,1fr) auto auto}.stp1 i{grid-column:1/-1;grid-row:2;justify-self:start}.onav .btn{display:inline-flex;align-items:center;min-height:44px}#sv .dr tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 12px;padding:12px 0}#sv .dr tr:first-child{display:none}#sv .dr td{display:block;min-height:0;text-align:left;overflow-wrap:anywhere}#sv .dr td:before{display:block}#sv .dr td:first-child,#sv .dr td[data-l=Advice],#sv .dr td[data-l=""]{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -488,7 +490,7 @@ function asRole(v) {
   Object.assign(S, { ups: null, upErr: '', upAt: null, rq: null, oc: {}, mv: null, o: null, top: 0, team: null, who: null, tf: null, nt: null, dx: null, uOf: null, back: '', backTo: '' }); leaveDrawer(true); $('#warn')?.remove();
   build(); shell(); if (!pages().some(p => onPage(p[0]))) history.replaceState(null, '', '#/' + pages()[0][0]); route(); setLive(!loadErr && S.live !== false); loadTickets();
 }
-const ASK = /^(hub_(data|events|me|link_state)|incoming|designs_waiting|my_upsells|customer_card|order_money_card|ship_problems|is_dashboard_user)$/, rpc0 = sb.rpc.bind(sb);
+const ASK = /^(hub_(data|events|me|link_state)|incoming|designs_waiting|my_upsells|customer_card|order_money_card|ship_problems|sales_data|is_dashboard_user)$/, rpc0 = sb.rpc.bind(sb);
 sb.rpc = (n, a) => S.as && !ASK.test(n) ? Promise.resolve({ data: null, error: { message: `You are looking as ${S.as.name}, so nothing is saved.` } }) : rpc0(n, a);
 async function loadRoles() { if (me0?.role !== 'owner' || ROLES) return; const { data } = await sb.from('hub_roles').select('key,name,scope,money,contacts,can_edit,pages,sort').order('sort').then(r => r, () => ({})); if (data && me) { ROLES = data; putAs(); } }
 function putAs() { if (ROLES && D && !$('#as')) { $('#rf')?.insertAdjacentHTML('beforebegin', viewAs('as')); $('#as') && ($('#as').onchange = e => asRole(e.target.value)); } }
@@ -496,7 +498,7 @@ function flipTheme() { if (document.startViewTransition && moves()) document.sta
 function flip1() { theme = theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = theme; try { localStorage.setItem('hub-theme', theme); } catch (e) {} $$('#th, #th2').forEach(b => b.textContent = theme === 'dark' ? 'Light mode' : 'Dark mode'); }
 const canAsk = () => ['own', 'team'].includes(me?.scope) && !!me.designer_id, look = () => S.as ? { p_look: me.designer_id } : {};   // the owner sees a designer's real numbers with View as
 function pages() {
-  const all = { now: ['Now', ICON.now], orders: ['Orders', ICON.orders], ...(canConfirm() ? { incoming: ['Incoming', ICON.incoming], tickets: ['Tickets', ICON.tickets] } : {}), teams: [me.scope === 'own' ? 'My work' : me.scope === 'team' ? 'My team' : 'Teams', ICON.teams], tickets: ['Tickets', ICON.tickets], shipping: ['Shipping', ICON.shipping], production: ['Production', ICON.prod], reports: [me.scope === 'own' ? 'My report' : 'Reports', ICON.reports] };
+  const all = { now: ['Now', ICON.now], orders: ['Orders', ICON.orders], ...(canConfirm() ? { incoming: ['Incoming', ICON.incoming], tickets: ['Tickets', ICON.tickets] } : {}), teams: [me.scope === 'own' ? 'My work' : me.scope === 'team' ? 'My team' : 'Teams', ICON.teams], tickets: ['Tickets', ICON.tickets], shipping: ['Shipping', ICON.shipping], production: ['Production', ICON.prod], reports: [me.scope === 'own' ? 'My report' : 'Reports', ICON.reports], ...(me.money && seesAll() ? { sales: ['Sales', ICON.sales] } : {}) };
   if (canAsk()) { all.upsells = ['Upsells', ICON.upsells]; return ['teams', 'tickets', 'upsells', 'reports', ...(me.scope === 'own' ? [] : ['orders'])].filter(k => k === 'upsells' || (me.pages || []).includes(k)).map(k => [k, ...all[k]]); }
   const keys = Object.keys(all).filter(k => (me.pages || []).includes(k)); if (!seesAll()) keys.sort((a, b) => (b === 'teams') - (a === 'teams') || (b === 'tickets') - (a === 'tickets'));
   return [...keys.map(k => [k, ...all[k]]), ...(isOwner() ? [['finance', 'Finance', ICON.finance]] : []), ...(isOwner() ? Object.entries(DRAFTS).map(([k, l]) => [k, l, ICON[k]]) : []), ...(isOwner() ? [['settings', 'Settings', ICON.settings]] : [])];
@@ -1071,7 +1073,7 @@ function drawOrder(o, got) {
   const list = fromT && S.tlist?.some(r => r.id === id) ? S.tlist : S.list?.some(r => r.id === id) ? S.list : [...D.orders].sort((a, b) => a.num - b.num), i = list.findIndex(r => r.id === id), go = (r, t) => r ? `<a class="btn" href="#/order/${encodeURIComponent(r.id)}">${t} ${esc(r.id)}</a>` : '';
   const up = readUpsells(seesMoney() && o.upsells ? o.upsells : o.upsell_items), others = o.customer_id ? D.orders.filter(r => r.customer_id === o.customer_id && r.id !== id).sort((a, b) => a.num - b.num) : [];
   const shown = S.allEv ? evs : evs.slice(0, 12);
-  $('#page').innerHTML = `<div id="op"><div class="onav"><a class="back" href="${esc(back)}">Back to ${S.back === 'finance' ? 'finance' : DRAFTS[S.back] ? DRAFTS[S.back].replace(/^[A-Z](?!oxy)/, c => c.toLowerCase()) : { now: 'Now', production: 'production', shipping: 'shipping', tickets: 'tickets', reports: me.scope === 'own' ? 'my report' : 'reports', upsells: 'upsells' }[S.back] || (fromT ? (me.scope === 'own' ? 'my designs' : me.scope === 'team' ? 'my team' : 'teams') : 'orders')}</a><span class="mut">${(i + 1).toLocaleString('en')} of ${list.length.toLocaleString('en')}</span>${go(list[i - 1], 'Previous:')}${go(list[i + 1], 'Next:')}${isOwner() ? `<a class="btn" href="#/intake/${esc(id)}">Edit order (draft)</a>` : ''}</div>
+  $('#page').innerHTML = `<div id="op"><div class="onav"><a class="back" href="${esc(back)}">Back to ${S.back === 'finance' ? 'finance' : DRAFTS[S.back] ? DRAFTS[S.back].replace(/^[A-Z](?!oxy)/, c => c.toLowerCase()) : { now: 'Now', production: 'production', shipping: 'shipping', tickets: 'tickets', sales: 'sales', reports: me.scope === 'own' ? 'my report' : 'reports', upsells: 'upsells' }[S.back] || (fromT ? (me.scope === 'own' ? 'my designs' : me.scope === 'team' ? 'my team' : 'teams') : 'orders')}</a><span class="mut">${(i + 1).toLocaleString('en')} of ${list.length.toLocaleString('en')}</span>${go(list[i - 1], 'Previous:')}${go(list[i + 1], 'Next:')}${isOwner() ? `<a class="btn" href="#/intake/${esc(id)}">Edit order (draft)</a>` : ''}</div>
   <div class="panel"><div class="op-top" style="margin:0"><div><h2 style="text-transform:none;letter-spacing:0">${esc(o.id)}</h2><p class="cn" dir="auto">${esc(o.customer_name || 'No name')}</p>
     <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">${st(o.main_status)}${o.on_hold ? '<span class="tag">Waiting on customer</span>' : ''}${o.left != null && o.open ? `<span class="tag ${o.left < 0 ? 'late' : o.left <= 3 ? 'soon' : 'ok'}">${o.left < 0 ? -o.left + ' days late' : o.left === 0 ? 'Due today' : 'Due ' + fd(o.due_date)}</span>` : ''}${o.age != null && o.open && me.scope !== 'own' ? `<span class="tag ${o.age > TARGET ? 'late' : ''}">Day ${o.age} of ${TARGET}</span>` : ''}${o.ups.map(u => `<span class="tag">${esc(u)}</span>`).join('')}${o.is_repeat ? '<span class="tag">Repeat customer</span>' : ''}</div></div></div>
     ${dateStrip(o)}${solo ? '' : journey(o, evs, !!got)}</div>
@@ -1319,7 +1321,7 @@ async function actNew(id, what) {
 const coming = () => !canEdit() && !canConfirm() ? '' : (D.link.new || []).map(x => `<div class="cmg${x.state === 'refused' ? ' bad' : ''}"><span><b dir="auto">${esc(x.order_id || x.name)}</b>${x.order_id ? ` <span dir="auto">${esc(x.name)}</span>` : ''}, ${some((x.books || []).length, 'book')}, promised ${fd(x.promised)}<small>${x.state === 'refused' ? `Not in Main yet. ${esc(x.note || '')}` : x.order_id ? 'In Main. It opens here in a few minutes.' : 'Code coming, about 5 minutes'}</small></span>${x.state === 'refused' ? `<span class="acts2"><button type="button" class="btn pri" data-new="retry" data-id="${x.id}">Try again</button><button type="button" class="btn" data-new="drop" data-id="${x.id}">Remove</button></span>` : ''}</div>`).join('');
 
 /* ---------- DRAFT SECTIONS: only the owner sees them. They read the live orders and save nothing. ---------- */
-const DRAFTS = { intake: 'New orders', batches: 'Batches', boxy: 'Boxy', customers: 'Customers', follow: 'Follow-up', sales: 'Sales', money: 'Money' };
+const DRAFTS = { intake: 'New orders', batches: 'Batches', boxy: 'Boxy', customers: 'Customers', follow: 'Follow-up', money: 'Money' };
 const dry = text => warn(`Draft, nothing was saved. ${text}`, null, true);
 const draftNote = text => `<p class="note"><b>Draft, only you see this.</b> ${text}</p>`;
 const sumOf = (list, get) => list.reduce((t, x) => t + toNum(get(x)), 0), iqd = n => Math.round(n).toLocaleString('en'), dead = o => ['Canceled', 'Refund'].includes(o.main_status);
@@ -1341,7 +1343,7 @@ async function draftData() {
   return S.dx = { who, at: Date.now(), fee: new Map(data.units.map(([id, fee, paid]) => [id, { fee, paid }])), of: new Map(data.orders.map(([id, boxy, cost, tg, address]) => [id, { boxy, cost, tg, address }])) };
 }
 function pDraft(page, arg) {
-  const at = location.hash, me0 = me, fill = { intake: pIntake, batches: pBatches, boxy: pBoxy, customers: pCustomers, follow: pFollow, sales: pSales, money: pMoney }[page];
+  const at = location.hash, me0 = me, fill = { intake: pIntake, batches: pBatches, boxy: pBoxy, customers: pCustomers, follow: pFollow, money: pMoney }[page];
   $('#pt').textContent = DRAFTS[page];
   const show = x => { fill(arg, x); $('#page').onclick = e => { if (e.target.closest('[data-allrows]')) { S.allRows = location.hash; pDraft(page, arg); } const d = e.target.closest('[data-dry]'); if (d) dry(d.dataset.dry); }; };
   if (D.old || S.dx?.who !== me.email) $('#page').innerHTML = `<div class="sk" style="height:110px;margin-bottom:14px"></div><div class="sk" style="height:320px"></div>`; else show(S.dx);
@@ -1474,17 +1476,6 @@ function pFollow(tab = 'photos', x) {
 
 /* Sales */
 const mth = k => MON[+k.slice(5, 7) - 1], monthsBack = n => Array.from({ length: n }, (_, i) => { const d = pd(D.today.slice(0, 7) + '-01'); d.setUTCMonth(d.getUTCMonth() - (n - 1 - i)); return d.toISOString().slice(0, 7); });
-function pSales(tab = 'month') {
-  const ms = monthsBack(6), cur = ms[5], prev = ms[4], day = D.today.slice(8), ok = D.orders.filter(o => o.order_date && !dead(o)), per = { month: [mth(cur) + ' so far', o => o.order_date.startsWith(cur)], last: [mth(prev), o => o.order_date.startsWith(prev)], q: ['Last 90 days', o => o.order_date > shift(D.today, -90) && o.order_date <= D.today] }; if (!per[tab]) tab = 'month';
-  const [name, f] = per[tab], a = ok.filter(f), us = a.flatMap(o => o.units), now = ok.filter(o => o.order_date.startsWith(cur)), then = ok.filter(o => o.order_date.startsWith(prev) && o.order_date.slice(8) <= day), n = ms.map(m => ok.filter(o => o.order_date.startsWith(m)).length), mx = Math.max(1, ...n), count = (list, get) => { const c = {}; list.forEach(v => { const k = get(v); (c[k] ||= []).push(v); }); return Object.entries(c).sort((x, y) => y[1].length - x[1].length); }, pc = (k, t) => t ? Math.round(k / t * 100) + '%' : '0%', ups = k => a.filter(o => o.ups.includes(k)).length, off = D.orders.filter(o => o.order_date && dead(o) && f(o)).length;
-  $('#page').innerHTML = draftNote('Counted from your orders by order date. Canceled and refunded orders are left out.') + `<div class="panel"><h2>Orders per month</h2><p class="sub">Up to ${fd(D.today)}: ${now.length} orders and ${iqd(sumOf(now, o => o.total_price))} IQD. ${mth(prev)} had ${then.length} orders and ${iqd(sumOf(then, o => o.total_price))} IQD by the same day.</p>
-      <div class="hist2">${ms.map((m, i) => `<div class="c${m === cur ? ' in' : ''}"><b>${n[i]}</b><i style="height:${n[i] / mx * 100}px"></i><span>${mth(m)}${m === cur ? ' so far' : ''}</span></div>`).join('')}</div></div>
-    ${tabs('sales', Object.entries(per).map(([k, [l]]) => [k, l]), tab)}<div class="panel"><h2>${name}</h2><div class="pills">${pill(a.length, 'Orders')}${pill(us.length, 'Books')}${pill(iqd(sumOf(a, o => o.total_price)), 'IQD sold')}${pill(a.length ? iqd(sumOf(a, o => o.total_price) / a.length) : 0, 'IQD per order on average')}${pill(pc(a.filter(o => o.is_repeat).length, a.length), 'From returning customers')}${pill(off, 'Canceled or refunded')}</div></div>
-    <div class="grid2"><div class="panel"><h2>What sells</h2>${grid(['Book', '>Books', '>Share'], count(us, u => [u.size || 'No size', u.cover_type || ''].join(' ').trim()).map(([k, v]) => [`<b>${esc(k)}</b>`, v.length, pc(v.length, us.length)]), 'No orders in this time.')}</div>
-    <div class="panel"><h2>Extras</h2>${grid(['Extra', '>Orders', '>Share'], ['Magnets', 'Postcards', 'Extra pages'].map(k => [`<b>${k}</b>`, ups(k), pc(ups(k), a.length)]), '')}</div></div>
-    <div class="panel"><h2>Cities</h2>${grid(['City', '>Orders', '>Share', '>Sold (IQD)'], count(a, o => o.governorate || 'Not written').map(([k, v]) => [`<b dir="auto">${esc(k)}</b>`, v.length, pc(v.length, a.length), iqd(sumOf(v, o => o.total_price))]), 'No orders in this time.')}</div>`;
-}
-
 /* Money: what came in, what is still out there, what we owe designers */
 const designDone = u => u.main_status === 'Designing' ? ['Approved', 'Uploaded'].includes(u.design_status) : stepOf(u.main_status) > 2 || u.main_status === 'Returned';
 function pMoney(tab = 'overview', x) {
@@ -1566,6 +1557,119 @@ function pFinance(view) {
   if (have) show(); else $('#page').innerHTML = '<div class="sk" style="height:90px;margin-bottom:14px"></div><div class="sk" style="height:340px"></div>';
   if (fresh || S.finBusy) return; S.finBusy = true;
   finLoad().then(() => { S.finBusy = false; S.flr = null; if (me === who && location.hash.startsWith('#/finance') && !document.activeElement?.closest('#fv form')) route(); }, e => { S.finBusy = false; if (me === who && !S.fd && location.hash === at) $('#page').innerHTML = `<div class="warnbar">Couldn't load the books: ${esc(e.message)}</div><button class="btn pri" onclick="route()">Try again</button>`; });
+}
+
+/* Sales and marketing. sales_data() gives every order with its day, books, agent and ad, and Meta's figures per ad and day; the page only counts. */
+const SV = [['daily', 'Daily'], ['ads', 'Ads'], ['agents', 'Sales agents'], ['products', 'What sells']], SPER = [['month', 'This month'], ['last', 'Last month'], ['7', 'Last 7 days'], ['30', 'Last 30 days'], ['90', 'Last 90 days']];
+const COVER = { h: 'Hard cover', s: 'Soft cover', o: 'Special order' };
+const kindOf = ([t, c]) => /marri|engag|wedd/i.test(c) ? 'Marriage' : /baby/i.test(c) ? 'Baby' : /umr|haj/i.test(c) ? 'Umrah' : /grad/i.test(c) ? 'Graduation' : t === 's' ? 'Magazine' : /travel|honeym/i.test(c) ? 'Travel' : 'Other';
+const adKind = ([ad = '', set = '', camp = ''] = []) => { for (const s of [set, camp, ad]) { const k = /wed|marri/i.test(s) ? 'Marriage' : /umr|haj/i.test(s) ? 'Umrah' : /bab(y|i)/i.test(s) ? 'Baby' : /grad|scrub/i.test(s) ? 'Graduation' : /mag|soft/i.test(s) ? 'Magazine' : /trv|travel/i.test(s) ? 'Travel' : ''; if (k) return k; } return /engagement/i.test(ad) ? 'Marriage' : 'Other'; };
+const dayName = d => `${DOW[pd(d).getUTCDay()]} ${fd(d)}`, usd = n => '$' + n.toLocaleString('en', { minimumFractionDigits: 2, maximumFractionDigits: 2 }), times = n => isFinite(n) && n ? n.toFixed(1) + '×' : dash;
+const monthEnd = m => { const d = pd(m + '-01'); d.setUTCMonth(d.getUTCMonth() + 1); return shift(d.toISOString(), -1); };
+function salesSpan(p) {   // [from, to, from before, to before, its name]
+  const t = D.today, m = t.slice(0, 7), prev = shift(m + '-01', -1).slice(0, 7);
+  if (p === 'last') { const pp = shift(prev + '-01', -1).slice(0, 7); return [prev + '-01', monthEnd(prev), pp + '-01', monthEnd(pp), mth(pp)]; }
+  if (Number(p)) return [shift(t, 1 - p), t, shift(t, 1 - 2 * p), shift(t, -p), `the ${p} days before`];
+  const e = prev + t.slice(7); return [m + '-01', t, prev + '-01', e < monthEnd(prev) ? e : monthEnd(prev), `the same days of ${mth(prev)}`];
+}
+function salesIn(a, b) {   // everything counted between two days. Ratios stop at the last day Meta's figures reach, so a day without them doesn't look free.
+  const X = S.sd, last = X.fresh.ads || '', c = b < last ? b : last, os = X.orders.filter(o => o.d >= a && o.d <= b), ads = X.ads.filter(r => r[0] >= a && r[0] <= b), sum = (l, i) => l.reduce((t, r) => t + Number(r[i]), 0), wa = os.filter(o => o.d <= c);
+  const usd1 = sum(ads, 2), msg = sum(ads, 5), sold = sumOf(os, o => o.price), full = X.ads.length && a >= X.ads[0][0];
+  return { a, b, os, ads, usd: usd1, iqd: usd1 * X.set.fx, msg, sold, books: os.reduce((t, o) => t + o.books.length, 0), wait: os.filter(o => !o.conf), full, perMsg: msg ? usd1 / msg : 0, perOrder: wa.length && usd1 ? usd1 / wa.length : 0, back: usd1 ? sumOf(wa, o => o.price) / (usd1 * X.set.fx) : 0, after: sumOf(wa, o => o.price) * X.set.margin - usd1 * X.set.fx };
+}
+async function salesData() {
+  const who = me.email, { data, error } = await sb.rpc('sales_data'); if (error) throw error;
+  const of = new Map(D.orders.map(o => [o.id, o]));
+  return S.sd = { ...data, who, got: Date.now(), of, orders: data.orders.filter(o => o[1]).map(([id, d, price, conf, books, ret, ref, b2b, promo, agent, ad]) => ({ id, d, price: Number(price), conf, books, kind: kindOf(books[0] || ['o', '']), ret, ref, b2b, promo, agent, ad })) };
+}
+function pSales() {
+  const [path, qs = ''] = location.hash.split('?'), [, , v = 'daily', arg] = path.split('/'), p = new URLSearchParams(qs).get('p') || 'month', view = v === 'day' && /^\d{4}-\d\d-\d\d$/.test(arg || '') ? 'day' : SV.some(x => x[0] === v) ? v : 'daily', per = SPER.some(x => x[0] === p) ? p : 'month', who = me, at = location.hash;
+  $('#pt').textContent = 'Sales';
+  const show = () => {
+    const link = (k, q) => `#/sales/${k}${q === 'month' ? '' : '?p=' + q}`, on = view === 'day' ? 'daily' : view;
+    $('#page').innerHTML = `<nav class="fsub" aria-label="Sales pages">${SV.map(([k, l]) => `<a href="${link(k, per)}"${k === on ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav>${view === 'day' ? '' : `<div class="segs" role="group" aria-label="Time">${SPER.map(([k, l]) => `<a class="btn${k === per ? ' on' : ''}" href="${link(view, k)}"${k === per ? ' aria-current="true"' : ''}>${l}</a>`).join('')}</div>`}<div id="sv"></div>`;
+    ({ daily: sDaily, ads: sAds, agents: sAgents, products: sProducts, day: () => sDay(arg) })[view](salesSpan(per), per);
+    $('#page').onclick = e => { if (e.target.closest('[data-allrows]')) { S.allRows = location.hash; show(); } };
+  };
+  const have = S.sd?.who === me.email; if (have) show(); else $('#page').innerHTML = '<div class="sk" style="height:110px;margin-bottom:14px"></div><div class="sk" style="height:340px"></div>';
+  if (have && S.sd.got > lastFull - 1 && Date.now() - S.sd.got < 3e5 || S.sdBusy) return; S.sdBusy = true;
+  const here = () => me === who && location.hash.startsWith('#/sales');
+  salesData().then(() => { S.sdBusy = false; if (here()) pSales(); }, e => { S.sdBusy = false; if (here() && !have) $('#page').innerHTML = `<div class="warnbar">Couldn't load the sales: ${esc(e.message)}</div><button class="btn pri" onclick="route()">Try again</button>`; });
+}
+// a figure with the change since the time before. good: 1 = more is better, -1 = less is better, 0 = neither
+const sKpi = (label, value, sub, a, b, good, name) => { const d = b ? Math.round((a - b) / b * 100) : null; return `<div class="kpi"><span class="k">${label}</span><b>${value}</b><span class="mut">${sub}</span>${d == null || !isFinite(d) ? '' : `<span class="mut">${d ? `<b class="${!good ? '' : d * good > 0 ? 'up' : 'dn'}">${d < 0 ? '−' : '+'}${Math.abs(d)}%</b> from` : 'The same as'} ${name}</span>`}</div>`; };
+const adsAge = () => { const l = S.sd.fresh.ads; return !l ? 'No ad figures yet.' : l >= shift(D.today, -1) ? `Ad figures up to ${dayName(l)}.` : `<b class="dn">Ad figures stop at ${dayName(l)}.</b>`; };
+const sLink = id => `<a class="olink" href="#/order/${encodeURIComponent(id)}">${esc(id)}</a>`;
+
+/* What to do: each line is a rule the owner's ads report used (3 days against 7, 1.5 times the average, 4 times the money back), said in words. */
+function adState(id, avg) {
+  const X = S.sd, l = X.fresh.ads, st1 = X.names[id]?.[3], r = X.ads.filter(x => x[1] === id), s = (n0, n1, i) => r.filter(x => x[0] > shift(l, -n0) && x[0] <= shift(l, -n1)).reduce((t, x) => t + Number(x[i]), 0);
+  const d7 = s(7, 0, 2), m7 = s(7, 0, 5), d3 = s(3, 0, 2), m3 = s(3, 0, 5), d4 = s(10, 3, 2), m4 = s(10, 3, 5), sales = X.orders.filter(o => o.ad === id && o.d > shift(l, -30)), sold = sumOf(sales, o => o.price), d30 = s(30, 0, 2);
+  if (st1 !== 'ACTIVE' || d7 < 3) return null; const c7 = m7 ? d7 / m7 : Infinity, back = sold / (d30 * X.set.fx);
+  if (d7 >= 10 && c7 > avg * 1.5 && !sales.length) return ['late', 'Stop', `${m7 ? usd(c7) + ' a message, the average is ' + usd(avg) : 'No messages'}, and no order found in 30 days`, 0];
+  if (d3 >= 3 && m4 && (m3 ? d3 / m3 : Infinity) > d4 / m4 * 1.3) return ['soon', 'Getting tired', `A message now costs ${m3 ? usd(d3 / m3) : 'more than ' + usd(d3)}, it was ${usd(d4 / m4)}. Time for a new video or photo`, 1];
+  if (d7 >= 15 && back >= 4 && sales.length > 2 && c7 <= avg * 1.1) return ['ok', 'Give it more', `${some(sales.length, 'order')} found, ${times(back)} its cost back`, 2];
+  return ['', 'Keep', '', 3];
+}
+function sCalls() {
+  const X = S.sd, l = X.fresh.ads, out = []; if (!l) return out;
+  const w = salesIn(shift(l, -6), l), avg = w.perMsg; X.ids ||= [...new Set(X.ads.map(r => r[1]))];
+  const st1 = X.ids.map(id => [id, adState(id, avg)]).filter(x => x[1] && x[1][3] < 3).sort((a, b) => a[1][3] - b[1][3]);
+  for (const k of [0, 1, 2]) st1.filter(x => x[1][3] === k).slice(0, 3).forEach(([id, s]) => out.push([s[0], s[1], `<b dir="auto">${esc(X.names[id][0])}</b> <span class="mut">${esc(X.names[id][1])}</span>`, s[2], '#/sales/ads']));
+  const half = X.open.filter(x => x[0] === 'filled').length; if (half) out.unshift(['soon', 'Write to them', `<b>${some(half, 'customer')}</b> filled in the form and did not order`, 'Last 14 days', '#/sales/agents']);
+  return out;
+}
+const callList = list => list.map(([cls, tag, what, why, href]) => `<a class="scall" href="${href}"><span class="tag ${cls}">${tag}</span><span>${what}</span><span class="mut">${why}</span></a>`).join('');
+
+function sDaily([a, b, a0, b0, name], per) {
+  const X = S.sd, n = salesIn(a, b), w = salesIn(a0, b0), t = salesIn(D.today, D.today), y = salesIn(shift(D.today, -1), shift(D.today, -1)), wait = X.orders.filter(o => !o.conf && !o.promo && o.d >= shift(D.today, -30)), calls = sCalls(), T = X.set;
+  const end = per === 'month' ? dd(monthEnd(a.slice(0, 7)), a) + 1 : 0, gone = dd(b, a) + 1, days = Array.from({ length: gone }, (_, i) => shift(a, i)), wk = d => shift(d, -((pd(d).getUTCDay() + 1) % 7)), bw = gone > 45, keys = bw ? [...new Set(days.map(wk))] : days, B = keys.map(k => salesIn(k < a ? a : k, bw ? (shift(k, 6) > b ? b : shift(k, 6)) : k));
+  const weeks = Array.from({ length: 8 }, (_, i) => shift(wk(D.today), -7 * i)).map(k => [k, salesIn(k, shift(k, 6))]);
+  const row = (k, x) => `<b>${k === D.today ? 'Today' : dayName(k)}</b>`;
+  $('#sv').innerHTML = `<div class="panel"><h2>Today</h2><div class="pills">${pill(iqd(t.sold), `IQD today, ${some(t.os.length, 'order')}`)}${pill(iqd(y.sold), `IQD yesterday, ${some(y.os.length, 'order')}`)}${pill(X.fresh.ads >= y.a ? iqd(y.iqd) : '—', 'IQD on ads yesterday')}<a class="pill${wait.length ? ' soon' : ''}" href="#/incoming/deposits"><b>${wait.length}</b><span>Wait for a down payment, ${iqd(sumOf(wait, o => o.price))} IQD</span></a></div></div>
+    <div class="kpis">${sKpi('Sold, IQD', iqd(n.sold), end > gone ? `About ${short(n.sold / gone * end)} by the end of the month at this pace` : `${iqd(n.sold / gone)} a day`, n.sold, w.sold, 1, name)}${sKpi('Orders', n.os.length.toLocaleString('en'), `${some(n.books, 'book')}, ${iqd(n.os.length ? n.sold / n.os.length : 0)} IQD an order`, n.os.length, w.os.length, 1, name)}${sKpi('Ads, IQD', iqd(n.iqd), `${usd(n.usd)}, ${usd(n.perOrder)} an order`, n.iqd, w.full ? w.iqd : 0, 0, name)}${sKpi('Sales for each dinar of ads', times(n.back), `About ${short(n.after)} IQD left after production and ads`, n.back, w.full ? w.back : 0, 1, name)}</div>
+    ${calls.length ? `<div class="panel"><h2>Look at this</h2>${callList(calls)}</div>` : ''}
+    <div class="panel"><h2>Sales and ads ${bw ? 'by week' : 'by day'}</h2><p class="sub">${adsAge()} Dollars are counted at ${iqd(T.fx)} IQD.</p><div class="legend"><span><i class="sw" style="background:var(--ch1)"></i>Sold, IQD</span><span><i class="sw" style="background:var(--ch2)"></i>Ads, IQD</span></div><div class="fch" id="sch"></div>
+      ${grid([bw ? 'Week from' : 'Day', '>Orders', '>Books', '>Sold, IQD', '>Not paid yet', '>Ads, IQD', '>Sales for a dinar of ads'], B.map((x, i) => [bw ? `<b>${fd(keys[i])}</b>` : `<a class="olink" href="#/sales/day/${keys[i]}">${row(keys[i])}</a>`, x.os.length, x.books, iqd(x.sold), x.wait.length || '', x.usd ? iqd(x.iqd) : '', x.back ? times(x.back) : '']).reverse(), 'No sales in this time.')}</div>
+    <div class="panel"><h2>Weeks against the goals</h2><p class="sub">Saturday to Friday. Goals: ${T.orders_week} orders a week, at most ${usd(T.order_usd)} of ads for an order.</p>${grid(['Week', '>Orders', '>Goal reached', '>Sold, IQD', '>Ads, IQD', '>Ads for an order'], weeks.map(([k, x], i) => [`<b>${fd(k)} to ${fd(x.b)}</b>${i ? '' : ' <span class="mut">so far</span>'}`, x.os.length, `<span class="${x.os.length >= T.orders_week ? 'up' : ''}">${Math.round(x.os.length / T.orders_week * 100)}%</span>`, iqd(x.sold), iqd(x.iqd), x.perOrder ? `<span class="${x.perOrder <= T.order_usd ? 'up' : 'dn'}">${usd(x.perOrder)}</span>` : '']), '')}</div>
+    <p class="mut">An order counts on the day the customer’s data was entered (before 11 December: on its order date). Canceled and refunded orders are left out, orders without a down payment are counted. “Left after production and ads” takes ${Math.round(T.margin * 100)}% of the sales as profit before ads.</p>`;
+  finChart($('#sch'), keys, [{ name: 'Sold', c: '--ch1', v: B.map(x => x.sold) }], { name: 'Ads', c: '--ch2', v: B.filter(x => x.a <= X.fresh.ads).map(x => x.iqd) }, '', { by: bw ? 'week' : 'day', href: k => bw ? location.hash : '#/sales/day/' + k, name: k => bw ? `Week from ${fd(k)}` : dayName(k), tick: (k, i, w1) => i % Math.ceil((bw ? 46 : 24) / w1) ? '' : bw ? fd(k) : +k.slice(8) });
+}
+function sDay(d) {
+  const X = S.sd, n = salesIn(d, d), by = {}; n.os.forEach(o => o.books.forEach(([t, c]) => { const k = t + '|' + (c || 'Not written'); (by[k] ||= { t, c: c || 'Not written', n: 0, ids: new Set() }).n++; by[k].ids.add(o.id); }));
+  const g = Object.values(by).sort((x, y) => 'hso'.indexOf(x.t) - 'hso'.indexOf(y.t) || y.n - x.n), who = new Set(n.os.map(o => X.of.get(o.id)?.customer_id || o.id)).size, lab = o => [!o.conf && ['soon', 'Not paid yet'], o.ret && ['', 'Came back'], o.ref && ['', 'Referral'], o.b2b && ['', 'Business'], o.promo && ['', 'Promotion'], o.books.length > 1 && ['', o.books.length + ' books']].filter(Boolean).map(([c, t]) => `<span class="tag ${c}">${t}</span>`).join(' ');
+  const paid = n.os.filter(o => o.conf), nm = X.set.agents || {};
+  $('#sv').innerHTML = `<div class="onav"><a class="back" href="#/sales/daily">Back to daily</a><span><a class="btn" href="#/sales/day/${shift(d, -1)}">Day before</a>${d < D.today ? ` <a class="btn" href="#/sales/day/${shift(d, 1)}">Day after</a>` : ''}</span></div>
+    <div class="panel"><h2>${dayName(d)} ${d.slice(0, 4)}</h2><div class="pills">${pill(iqd(n.sold), 'IQD sold')}${pill(n.os.length, `Orders, ${some(n.books, 'book')}`)}${pill(who, 'Customers')}${pill(iqd(n.os.length ? n.sold / n.os.length : 0), 'IQD an order')}${pill(iqd(sumOf(paid, o => o.price)), `IQD confirmed, ${some(paid.length, 'order')}`)}${pill(iqd(sumOf(n.wait, o => o.price)), `IQD not paid yet, ${some(n.wait.length, 'order')}`, n.wait.length ? 'soon' : '')}${pill(n.usd ? iqd(n.iqd) : '—', n.usd ? 'IQD on ads' : 'No ad figures for this day')}</div></div>
+    <div class="grid2"><div class="panel"><h2>Books</h2>${grid(['Cover', 'For what', '>Books', '>Orders'], g.map(x => [COVER[x.t], `<b>${esc(x.c)}</b>`, x.n, x.ids.size]), 'Nothing was sold on this day.')}</div>
+    <div class="panel"><h2>Ads this day</h2>${grid(['Ad', '>IQD', '>Messages'], n.ads.sort((x, y) => y[2] - x[2]).map(r => [`<b dir="auto">${esc(X.names[r[1]]?.[0] || r[1])}</b>`, iqd(r[2] * X.set.fx), r[5]]), 'No ad figures for this day.')}</div></div>
+    <div class="panel"><h2>Orders</h2>${grid(['Order', 'Customer', 'Books', '', 'Agent', '>IQD'], n.os.map(o => [sLink(o.id), `<span dir="auto">${esc(X.of.get(o.id)?.customer_name || '')}</span>`, o.books.map(([t, c]) => esc([COVER[t], c].filter(Boolean).join(', '))).join('<br>'), lab(o), esc(o.agent ? nm[o.agent] || o.agent : ''), iqd(o.price)]), 'Nothing was sold on this day.')}</div>`;
+}
+function sAds([a, b, a0, b0, name]) {
+  const X = S.sd, T = X.set, n = salesIn(a, b), w = salesIn(a0, b0), ads = {}, l = X.fresh.ads || '', avg = l ? salesIn(shift(l, -6), l).perMsg : 0;
+  n.ads.forEach(([, id, s, , , m]) => { const x = ads[id] ||= { id, usd: 0, msg: 0, links: 0, os: [] }; x.usd += Number(s); x.msg += m; }); X.links.forEach(([d, id, k]) => { if (d >= a && d <= b && ads[id]) ads[id].links += k; }); n.os.forEach(o => ads[o.ad]?.os.push(o));
+  const list = Object.values(ads).sort((x, y) => y.usd - x.usd), kinds = {}; list.forEach(x => { const k = x.id === '-' ? 'Not split' : adKind(X.names[x.id]); const z = kinds[k] ||= { usd: 0, msg: 0, os: [] }; z.usd += x.usd; z.msg += x.msg; }); n.os.filter(o => o.d <= l).forEach(o => (kinds[o.kind] ||= { usd: 0, msg: 0, os: [] }).os.push(o));
+  const found = n.os.filter(o => o.ad).length, links = X.links.filter(([d]) => d >= a && d <= b).reduce((t, x) => t + x[2], 0), a1 = a < '2026-12-02' ? '2026-12-02' : a, f = b >= a1 ? { m: salesIn(a1, b), links: X.links.filter(([d]) => d >= a1 && d <= b).reduce((t, x) => t + x[2], 0), form: X.agents.filter(x => x[2] >= a1 && x[2] <= b).length } : null;
+  const steps = f && [['Messages from ads', f.m.msg], ['Order link sent on Instagram', f.links], ['Form filled in', f.form], ['Orders', f.m.os.length]];
+  $('#sv').innerHTML = `<div class="kpis">${sKpi('Spent, IQD', iqd(n.iqd), usd(n.usd), n.usd, w.full ? w.usd : 0, 0, name)}${sKpi('Messages', n.msg.toLocaleString('en'), `${l ? Math.round(n.msg / Math.max(1, dd(b < l ? b : l, a) + 1)) : 0} a day`, n.msg, w.full ? w.msg : 0, 1, name)}${sKpi('Cost of a message', usd(n.perMsg), `Goal: ${usd(T.msg_usd)} or less`, n.perMsg, w.full ? w.perMsg : 0, -1, name)}${sKpi('Ads for an order', usd(n.perOrder), `Goal: ${usd(T.order_usd)} or less`, n.perOrder, w.full ? w.perOrder : 0, -1, name)}</div>
+    <div class="panel"><h2>By product</h2><p class="sub">What the ads of a product cost, next to everything sold of it. Below ${(1 / T.margin).toFixed(1)}× the ads cost more than the sales leave. ${adsAge()}</p>${grid(['Product', '>Ads, IQD', '>Messages', '>Orders', '>Sold, IQD', '>Sales for a dinar of ads', '>Left after ads, IQD'], Object.entries(kinds).sort((x, y) => y[1].usd - x[1].usd || y[1].os.length - x[1].os.length).map(([k, z]) => { const s = sumOf(z.os, o => o.price), c = z.usd * T.fx, r = c && k !== 'Other' && k !== 'Not split' ? s / c : 0, left = s * T.margin - c; return [`<b>${k}</b>`, c ? iqd(c) : '', z.msg ? z.msg.toLocaleString('en') : '', z.os.length, iqd(s), r ? `<span class="${r < 1 / T.margin ? 'dn' : r >= 4 ? 'up' : ''}">${times(r)}</span>` : '', left < 0 ? `<span class="dn">−${iqd(-left)}</span>` : iqd(left)]; }), 'No ads in this time.')}</div>
+    ${steps ? `<div class="panel"><h2>From message to order</h2><p class="sub">${fd(a1)} to ${fd(b)}. The goal is ${(T.msg_to_order * 100).toFixed(0)} orders for 100 messages.</p>${steps.map(([t, v], i) => `<div class="stp1"><span>${t}</span><i style="width:${Math.max(.5, v / Math.max(1, steps[0][1]) * 100)}%"></i><b>${v.toLocaleString('en')}</b><span class="mut">${i && steps[0][1] ? (v / steps[0][1] * 100).toFixed(1) + '%' : ''}</span></div>`).join('')}<p class="mut">Orders also come without an ad or without the form, so there can be more orders than forms.</p></div>` : ''}
+    <div class="panel"><h2>Every ad</h2><p class="sub">Orders found: the customer’s Instagram name is the one that wrote from the ad. That works for ${found} of ${some(n.os.length, 'order')} here, so the real number of each ad is higher.${links ? '' : ' Links are written down since 10 November.'}</p>${grid(['Ad', '>Ads, IQD', '>Messages', '>Cost of a message', '>Links sent', '>Orders found', '>Sold, IQD', 'Advice'], list.map(x => { const m = X.names[x.id] || [], s = adState(x.id, avg); return [`<b dir="auto">${esc(m[0] || x.id)}</b><br><span class="mut" dir="auto">${esc(m[1] || '')}</span>`, iqd(x.usd * T.fx), x.msg.toLocaleString('en'), x.msg ? usd(x.usd / x.msg) : '', x.links || '', x.os.length || '', x.os.length ? iqd(sumOf(x.os, o => o.price)) : '', s ? `<span class="tag ${s[0]}">${s[1]}</span>${s[2] ? `<br><span class="mut wrap">${s[2]}</span>` : ''}` : '<span class="mut">Not running</span>']; }), 'No ads in this time.')}</div>`;
+}
+function sAgents([a, b]) {
+  const X = S.sd, nm = X.set.agents || {}, inn = d => d && d >= a && d <= b, n = salesIn(a, b), codes = [...new Set([...Object.keys(nm), ...X.agents.map(x => x[0])])], none = n.os.filter(o => !o.agent && o.d >= '2026-12-02');
+  const rows = codes.map(k => { const l = X.agents.filter(x => x[0] === k), c = i => l.filter(x => inn(x[i])).length, os = n.os.filter(o => o.agent === k), s = sumOf(os, o => o.price); return { k, op: c(1), fi: c(2), co: c(3), os, s }; }).filter(r => r.op || r.fi || r.os.length).sort((x, y) => y.s - x.s);
+  $('#sv').innerHTML = `<div class="panel"><h2>Sales agents</h2><p class="sub">Each agent’s own order link, since 2 December. A customer counts once.</p>${grid(['Agent', '>Opened', '>Filled in', '>Confirmed', '>Opened and confirmed', '>Orders found', '>Sold, IQD', '>IQD an order'], [...rows.map(r => [`<b>${esc(nm[r.k] || r.k)}</b>`, r.op, r.fi, r.co, r.op ? Math.round(r.co / r.op * 100) + '%' : '', r.os.length, iqd(r.s), r.os.length ? iqd(r.s / r.os.length) : '']), ...(none.length && rows.length ? [['<span class="mut">Orders without a link</span>', '', '', '', '', none.length, iqd(sumOf(none, o => o.price)), iqd(sumOf(none, o => o.price) / none.length)]] : [])], b < '2026-12-02' ? 'The links started on 2 December.' : X.fresh.agents ? 'Nobody used a link in this time.' : 'The agents’ log arrives within the hour.')}<p class="mut">An order belongs to an agent when its phone or Telegram is the one from the agent’s form.</p></div>
+    <div class="panel"><h2>Started and did not order</h2><p class="sub">The last 14 days, more than a day ago. Those who filled in the form come first.</p>${grid(['Customer', 'How far', 'When', 'Agent', ''], [...X.open].sort((x, y) => (y[0] === 'filled') - (x[0] === 'filled') || String(y[2]).localeCompare(x[2])).map(([k, g, t, u, ph]) => [`<b dir="auto">${esc(u || ph || 'No name')}</b>`, `<span class="tag ${k === 'filled' ? 'soon' : ''}">${k === 'filled' ? 'Filled in the form' : 'Opened the link'}</span>`, ft(t), esc(nm[g] || g), [tg(u) && `<a class="btn" target="_blank" rel="noopener" href="${tg(u)}">Telegram</a>`, ph && waLink(ph)].filter(Boolean).join(' ')]), 'Everyone who started also ordered.')}</div>`;
+}
+function sProducts([a, b, a0, b0, name]) {
+  const X = S.sd, n = salesIn(a, b), w = salesIn(a0, b0), by = {}, pc = (x, y) => y ? (x / y * 100).toFixed(x / y < .1 ? 1 : 0) + '%' : '0%', N = n.os.length, full = n.os.map(o => X.of.get(o.id)).filter(Boolean), was = {}; w.os.forEach(o => o.books.forEach(z => { const k = z[0] + '|' + (z[1] || 'Not written'); was[k] = (was[k] || 0) + 1; }));
+  n.os.forEach(o => o.books.forEach(([t, c]) => { const k = t + '|' + (c || 'Not written'), z = by[k] ||= { k, t, c: c || 'Not written', n: 0, one: [] }; z.n++; if (o.books.length === 1 && !o.promo) z.one.push(o.price); }));
+  const cover = t => n.os.reduce((s, o) => s + o.books.filter(x => x[0] === t).length, 0), city = {}; full.forEach(o => (city[o.governorate || 'Not written'] ||= []).push(o.id)); const price = new Map(n.os.map(o => [o.id, o.price])), ups = k => full.filter(o => o.ups?.includes(k)).length;
+  $('#sv').innerHTML = `<div class="kpis">${sKpi('Hard cover books', cover('h'), pc(cover('h'), n.books) + ' of all books')}${sKpi('Soft cover books', cover('s'), pc(cover('s'), n.books) + ' of all books')}${sKpi('Customers who came back', pc(n.os.filter(o => o.ret).length, N), some(n.os.filter(o => o.ret).length, 'order'))}${sKpi('Referrals', n.os.filter(o => o.ref).length, 'Orders marked “referral” in Main')}</div>
+    <div class="panel"><h2>For what</h2>${grid(['For what', 'Cover', '>Books', '>Share', `>In ${name}`, '>Usual price, IQD'], Object.values(by).sort((x, y) => y.n - x.n).map(z => { const m = z.one.sort((x, y) => x - y); return [`<b>${esc(z.c)}</b>`, COVER[z.t], z.n, pc(z.n, n.books), was[z.k] || 0, m.length ? iqd(m[m.length >> 1]) : '']; }), 'No orders in this time.')}</div>
+    <div class="grid2"><div class="panel"><h2>Cities</h2>${grid(['City', '>Orders', '>Share', '>Sold, IQD'], Object.entries(city).sort((x, y) => y[1].length - x[1].length).map(([k, v]) => [`<b dir="auto">${esc(k)}</b>`, v.length, pc(v.length, N), iqd(sumOf(v, i => price.get(i)))]), 'No orders in this time.')}</div>
+    <div class="panel"><h2>Extras and kinds of orders</h2>${grid(['Orders with', '>Orders', '>Share'], [...['Magnets', 'Postcards', 'Extra pages'].map(k => [`<b>${k}</b>`, ups(k), pc(ups(k), N)]), ...[['More than one book', o => o.books.length > 1], ['A business customer', o => o.b2b], ['A promotion, not paid', o => o.promo]].map(([t, f]) => [`<b>${t}</b>`, n.os.filter(f).length, pc(n.os.filter(f).length, N)])], '')}</div></div>`;
 }
 
 /* Reports: rows are { name, get(from, to) -> number, link(from, to), cls, pct, kids } */
@@ -1810,14 +1914,14 @@ function finCheck() {
 const short = n => Math.abs(n) >= 1e6 ? +(n / 1e6).toFixed(1) + 'M' : Math.abs(n) >= 1e3 ? Math.round(n / 1e3) + 'K' : String(Math.round(n));
 function spark(v) { const a = Math.min(...v, 0), b = Math.max(...v), y = x => 34 - (b === a ? 0 : (x - a) / (b - a) * 30); return `<svg class="spark" viewBox="0 0 120 38" aria-hidden="true"><polyline points="${v.map((x, i) => `${2 + i * 114 / Math.max(1, v.length - 1)},${y(x).toFixed(1)}`).join(' ')}"/><circle cx="${v.length > 1 ? 116 : 2}" cy="${y(v[v.length - 1]).toFixed(1)}" r="3.2"/></svg>`; }
 // grouped bars, and a line if asked. Each month is one link, so it works with a mouse, a finger and the keyboard.
-function finChart(el, months, bars, line, view) {
+function finChart(el, months, bars, line, view, o = { by: 'month', href: m => fh(view, { from: m, to: m }), name: my, tick: m => MON[+m.slice(5) - 1] }) {
   const W = Math.max(280, el.clientWidth), H = 220, L = 38, B = 24, T = 10, all = [...bars, ...(line ? [line] : [])], v = all.flatMap(s => s.v), top = Math.max(1, ...v), low = Math.min(0, ...v), raw = (top - low) / 4, p10 = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].map(k => k * p10).find(k => k >= raw), hi = Math.ceil(top / step) * step, lo = Math.floor(low / step) * step;
-  const y = n => T + (hi - n) / (hi - lo) * (H - T - B), w = (W - L) / months.length, bw = Math.min(18, (w - 8) / bars.length - 2), x = i => L + w * (i + .5), ticks = []; for (let k = lo; k <= hi + 1; k += step) ticks.push(k);
+  const y = n => T + (hi - n) / (hi - lo) * (H - T - B), w = (W - L) / months.length, bw = Math.max(3, Math.min(18, (w - Math.min(8, w / 4)) / bars.length - 2)), x = i => L + w * (i + .5), ticks = []; for (let k = lo; k <= hi + 1; k += step) ticks.push(k);
   const bar = (s, j, i) => { const a = y(Math.max(0, s.v[i])), h = Math.abs(y(s.v[i]) - y(0)); return h < .5 ? '' : `<rect x="${(x(i) + (j - bars.length / 2) * (bw + 2) + 1).toFixed(1)}" y="${a.toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="${Math.min(4, bw / 3).toFixed(1)}" fill="var(${s.c})"/>`; };
-  el.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="group" aria-label="${esc(all.map(s => s.name).join(', '))} by month">${ticks.map(k => `<line class="${Math.abs(k) < 1 ? 'zero' : 'gl'}" x1="${L}" x2="${W}" y1="${y(k)}" y2="${y(k)}"/><text x="${L - 6}" y="${y(k) + 4}" text-anchor="end">${short(k)}</text>`).join('')}
-    ${months.map((m, i) => `<a href="${esc(fh(view, { from: m, to: m }))}" data-i="${i}" aria-label="${esc(my(m) + ': ' + all.map(s => s.name + ' ' + amt(s.v[i])).join(', '))}"><rect class="hit" x="${L + w * i}" y="${T}" width="${w}" height="${H - T}"/>${bars.map((s, j) => bar(s, j, i)).join('')}<text x="${x(i)}" y="${H - 6}" text-anchor="middle">${MON[+m.slice(5) - 1]}</text></a>`).join('')}
+  el.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="group" aria-label="${esc(all.map(s => s.name).join(', '))} by ${o.by}">${ticks.map(k => `<line class="${Math.abs(k) < 1 ? 'zero' : 'gl'}" x1="${L}" x2="${W}" y1="${y(k)}" y2="${y(k)}"/><text x="${L - 6}" y="${y(k) + 4}" text-anchor="end">${short(k)}</text>`).join('')}
+    ${months.map((m, i) => `<a href="${esc(o.href(m))}" data-i="${i}" aria-label="${esc(o.name(m) + ': ' + all.map(s => s.name + ' ' + (s.v[i] == null ? 'no figures yet' : amt(s.v[i]))).join(', '))}"><rect class="hit" x="${L + w * i}" y="${T}" width="${w}" height="${H - T}"/>${bars.map((s, j) => bar(s, j, i)).join('')}<text x="${x(i)}" y="${H - 6}" text-anchor="middle">${o.tick(m, i, w)}</text></a>`).join('')}
     ${line ? `<polyline class="ln" style="stroke:var(${line.c})" points="${line.v.map((n, i) => `${x(i).toFixed(1)},${y(n).toFixed(1)}`).join(' ')}"/>${line.v.map((n, i) => `<circle class="dt" cx="${x(i).toFixed(1)}" cy="${y(n).toFixed(1)}" r="4" style="fill:var(${line.c})"/>`).join('')}` : ''}</svg><div class="tip" hidden></div>`;
-  const tip = $('.tip', el), say = a => { const i = +a.dataset.i; tip.innerHTML = `<b>${my(months[i])}</b>${all.map(s => `<span><i class="sw" style="background:var(${s.c})"></i>${s.name}<em>${amt(s.v[i])}</em></span>`).join('')}`; tip.hidden = false; tip.style.left = Math.min(W - tip.offsetWidth, Math.max(0, x(i) - tip.offsetWidth / 2)) + 'px'; };
+  const tip = $('.tip', el), say = a => { const i = +a.dataset.i; tip.innerHTML = `<b>${o.name(months[i])}</b>${all.map(s => `<span><i class="sw" style="background:var(${s.c})"></i>${s.name}<em>${s.v[i] == null ? '—' : amt(s.v[i])}</em></span>`).join('')}`; tip.hidden = false; tip.style.left = Math.min(W - tip.offsetWidth, Math.max(0, x(i) - tip.offsetWidth / 2)) + 'px'; };
   $$('a', el).forEach(a => { a.onpointerenter = a.onfocus = () => say(a); a.onpointerleave = a.onblur = () => { tip.hidden = true; }; });
 }
 function finOverview(P) {
@@ -2474,7 +2578,7 @@ async function pReports() {
 
 /* ---------- SETTINGS (owner only; the database refuses changes from anyone else) ---------- */
 const SET = [['limits', 'Dates and limits'], ['members', 'Members'], ['roles', 'Roles'], ['health', 'Health check']];
-const PG = [['now', 'Now'], ['incoming', 'Incoming'], ['orders', 'Orders'], ['teams', 'Teams'], ['tickets', 'Tickets'], ['shipping', 'Shipping'], ['production', 'Production'], ['reports', 'Reports']];
+const PG = [['now', 'Now'], ['incoming', 'Incoming'], ['orders', 'Orders'], ['teams', 'Teams'], ['tickets', 'Tickets'], ['shipping', 'Shipping'], ['production', 'Production'], ['reports', 'Reports'], ['sales', 'Sales (needs money)']];
 const SCOPE = { all: 'All orders', team: 'Only their team\'s designs', own: 'Only their own designs' };
 function pSettings(sub) {
   if (!SET.some(x => x[0] === sub)) sub = 'limits';
@@ -2659,7 +2763,7 @@ function go1() {
   let [, page = '', arg] = location.hash.split('?')[0].split('/');
   if (!['order', 'more'].includes(page) && !pages().some(p => p[0] === page)) page = pages()[0][0];
   if (page === 'order' && !seesOrders()) page = pages()[0][0];
-  if (page !== 'order') { S.back = ['now', 'incoming', 'production', 'shipping', 'teams', 'tickets', 'upsells', 'reports'].includes(page) || ((DRAFTS[page] || page === 'finance') && isOwner()) ? page : ''; S.backTo = DRAFTS[page] || page === 'finance' ? location.hash : ''; }
+  if (page !== 'order') { S.back = ['now', 'incoming', 'production', 'shipping', 'teams', 'tickets', 'upsells', 'reports', 'sales'].includes(page) || ((DRAFTS[page] || page === 'finance') && isOwner()) ? page : ''; S.backTo = DRAFTS[page] || page === 'finance' || page === 'sales' ? location.hash : ''; }
   if (!S.back && !pages().some(p => p[0] === 'orders')) S.back = pages()[0][0];   // an order opened from a notification: back to the first page
   if (page !== 'orders') { leaveDrawer(true); shut('fd', true); }
   const inMore = !$(`.bottom [data-r="${page === 'order' ? S.back || 'orders' : page}"]`);
@@ -2678,6 +2782,7 @@ function go1() {
   if (page === 'shipping') return pShipping();
   if (page === 'reports') return me.scope === 'own' ? pMyReport() : pReports();
   if (page === 'upsells') return pUpsells();
+  if (page === 'sales') return pSales();
   if (page === 'more') return pMore();
   if (page === 'settings') return pSettings(arg);
   return pNow();
@@ -2781,7 +2886,7 @@ async function boot(session) {
   EV = null; begin(now); if (!copy) refresh(true);
 }
 sb.auth.onAuthStateChange((ev, session) => {
-  if (ev === 'SIGNED_OUT') { booting = me = D = RAW = EV = TK = INC = null; clearTimeout(incT); S.cf = S.cfs = null; S.nt = null; S.note = {}; S.oc = {}; S.as = me0 = ROLES = S.o = S.mv = null; shutScan(); shipBad = {}; $$('dialog.dw').forEach(d => d.remove()); dropCopy(); return loginView('Signed out.'); }
+  if (ev === 'SIGNED_OUT') { booting = me = D = RAW = EV = TK = INC = null; clearTimeout(incT); S.cf = S.cfs = S.sd = null; S.nt = null; S.note = {}; S.oc = {}; S.as = me0 = ROLES = S.o = S.mv = null; shutScan(); shipBad = {}; $$('dialog.dw').forEach(d => d.remove()); dropCopy(); return loginView('Signed out.'); }
   if (ev === 'INITIAL_SESSION' || ev === 'SIGNED_IN') setTimeout(() => boot(session), 0);
 });
 </script>
