@@ -287,6 +287,7 @@ div.kpi:hover{border-color:var(--line)}a.pill{color:inherit;text-decoration:none
 <body>
 <div id="root"><div class="msg" style="text-align:center;margin-top:20vh">Loading…</div></div>
 <script>
+const badLink = /otp_expired|access_denied/.test(location.hash);   // read before the sign-in library touches the address
 const sb = supabase.createClient('https://qxdgzkywxukpquqzvdkd.supabase.co', 'sb_publishable_b2-8TZrqtvbKS6uvAnhOeg_zRl2CKXx');
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = v => v == null ? '' : String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -2873,22 +2874,34 @@ function live() {
   const old = ms => { if (me && !document.hidden && Date.now() - lastFull > ms) { refresh(); loadTickets(); } };
   setInterval(() => old(9e5), 6e4); document.addEventListener('visibilitychange', () => { old(3e5); markSeen(); });
 }
+const OTP = 'hub-code';   // the phone may close the page while the person reads the email: remember who asked, for an hour
+const otpSent = () => { try { const o = JSON.parse(localStorage.getItem(OTP)); return o && Date.now() - o.at < 36e5 ? o.em : ''; } catch { return ''; } };
+const otpKeep = em => { try { em ? localStorage.setItem(OTP, JSON.stringify({ em, at: Date.now() })) : localStorage.removeItem(OTP); } catch {} };
 function loginView(msg) {
   me = null;
-  $('#root').innerHTML = `<form class="login" id="lf">${LOCKUP}<h1>Thikra Hub</h1><p class="sub">Sign in with your work email. We'll email you a sign-in ${asApp ? 'code' : 'link'}.</p>
-    <label for="em" class="mut">Email</label><input type="email" id="em" required autocomplete="email"><button class="btn pri">Send sign-in ${asApp ? 'code' : 'link'}</button><p class="sub" id="lm" style="margin:12px 0 0">${esc(msg || '')}</p></form>`;
-  $('#lf').onsubmit = async e => { e.preventDefault(); const b = $('#lf button'); b.disabled = true; $('#lm').textContent = 'Sending…';
-    const { error } = await sb.auth.signInWithOtp({ email: $('#em').value.trim(), options: { emailRedirectTo: location.origin + location.pathname } });
-    b.disabled = false; $('#lm').innerHTML = error ? `<span class="err">${error.code === 'email_address_not_authorized' ? "Sign-in emails aren't set up for this address yet. Tell the Hub's owner." : "Couldn't send: " + esc(error.message)}</span>` : asApp ? 'Check your inbox for the newest email and type its code here.' : 'Check your inbox. Open the newest link, on this device.';
-    if (!error && asApp && !$('#cd')) { $('#lm').insertAdjacentHTML('afterend', '<label for="cd" class="mut">Code from the email</label><input id="cd" inputmode="numeric" autocomplete="one-time-code" maxlength="10"><button type="button" class="btn pri" id="cb">Sign in</button>'); $('#cd').focus();
-      $('#cb').onclick = async () => { const c = $('#cb'); c.disabled = true; const { error: no } = await sb.auth.verifyOtp({ email: $('#em').value.trim(), token: $('#cd').value.replace(/\D/g, ''), type: 'email' }); if (no && $('#lm')) { c.disabled = false; $('#lm').innerHTML = '<span class="err">That code is wrong or too old. Use the newest email, or send a new one.</span>'; } };
-      $('#cd').onkeydown = k => { if (k.key === 'Enter') { k.preventDefault(); $('#cb').click(); } }; } };
+  $('#root').innerHTML = `<form class="login" id="lf">${LOCKUP}<h1>Thikra Hub</h1><p class="sub">Sign in with your work email. We'll email you a code.</p>
+    <label for="em" class="mut">Email</label><input type="email" id="em" required autocomplete="email"><button class="btn pri">Send the code</button><p class="sub" id="lm" role="status" style="margin:12px 0 0">${esc(msg || '')}</p></form>`;
+  const err = t => { if ($('#lm')) $('#lm').innerHTML = `<span class="err">${esc(t)}</span>`; };
+  const askCode = to => {   // the box always belongs to the address the email went to, also if the field above is changed later
+    $('#cw')?.remove(); const b = $('#lf button'); b.textContent = 'Send a new code'; b.classList.remove('pri');
+    $('#lm').insertAdjacentHTML('afterend', `<div id="cw"><p class="sub" style="margin:12px 0">We sent an email to <b style="overflow-wrap:anywhere">${esc(to)}</b>. Is the address right? Use the newest email: type its code here, or open its link in this browser. Not both, each works once.</p>
+      <label for="cd" class="mut">Code from the email</label><input id="cd" inputmode="numeric" autocomplete="one-time-code" maxlength="20"><button type="button" class="btn pri" id="cb">Sign in</button></div>`);
+    $('#cb').onclick = async () => { const c = $('#cb'), token = latin($('#cd').value).replace(/\D/g, ''); if (c.disabled) return; if (!token) return err('Type the code from the email first.');
+      c.disabled = true; $('#lm').textContent = 'Checking…'; const { error: no } = await sb.auth.verifyOtp({ email: to, token, type: 'email' }).catch(x => ({ error: x }));
+      if (!no) return otpKeep(''); c.disabled = false; err(no.status === 403 || no.status === 400 ? 'That code is wrong, already used or too old. Use the newest email, or send a new code.' : "Couldn't check the code: " + no.message); };
+    $('#cd').onkeydown = k => { if (k.key === 'Enter') { k.preventDefault(); $('#cb').click(); } };
+  };
+  $('#lf').onsubmit = async e => { e.preventDefault(); const b = $('#lf button'), to = $('#em').value.trim(); b.disabled = true; $('#lm').textContent = 'Sending…';
+    const { error } = await sb.auth.signInWithOtp({ email: to, options: { emailRedirectTo: location.origin + location.pathname } }).catch(x => ({ error: x })); if (!$('#lm')) return;
+    b.disabled = false; if (error) return err(error.code === 'email_address_not_authorized' ? "Sign-in emails aren't set up for this address yet. Tell the Hub's owner." : "Couldn't send: " + error.message);
+    $('#lm').textContent = ''; otpKeep(to); askCode(to); $('#cd').focus(); };
+  const was = otpSent(); if (was) { $('#em').value = was; askCode(was); }
 }
 let started = false;
 let booting = null;
 async function boot(session) {
-  if (!session) return loginView();
-  const email = session.user.email; if (booting === email) return; booting = email;
+  if (!session) return loginView(badLink ? 'That link was already used or is too old. Send a new code and use only the newest email.' : '');
+  otpKeep(''); const email = session.user.email; if (booting === email) return; booting = email;
   const asked = Promise.all([sb.rpc('is_dashboard_user'), sb.rpc('hub_me')]);
   const begin = m => { me = me0 = m; S.as = null; shell(); loadRoles(); route(); if (!started) { started = true; window.addEventListener('hashchange', route); live(); } loadTickets(); initPush(); };
   const [copy, ev] = await Promise.all([readCopy(email), copyDb('readonly', x => x.get('ev')).catch(() => null)]);
