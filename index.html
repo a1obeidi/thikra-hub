@@ -627,14 +627,14 @@ const stepOf = s => { s = String(s || '').toLowerCase();   // how many of STEPS 
 const meter = o => { const n = stepOf(o.main_status); return n < 0 ? '' : `<span class="jm${n === 6 ? ' all' : ''}" aria-hidden="true">${[1, 2, 3, 4, 5, 6].map(i => `<i${i <= n ? ' class="on"' : ''}></i>`).join('')}</span>`; };
 const dash = '<span class="mut">—</span>', mon = d => `${MON[Number(d.slice(5, 7)) - 1]} ${d.slice(0, 4)}`;
 const nearDay = o => o.left < 0 ? -o.left + 'd late' : o.left === 0 ? 'Today' : o.left < 7 ? `${DOW[pd(o.due_date).getUTCDay()]} ${pd(o.due_date).getUTCDate()}` : fd(o.due_date);
-const notYet = o => o.open && !o.order_date;   // waits for the photos or a down payment: no order date, so time doesn't run
+const notYet = o => o.open && !o.order_date;   // waits for the down payment: no order date, so time doesn't run
 const promised = o => !o.due_date ? notYet(o) ? '<span class="tag">Not started</span>' : dash : !o.open ? fd(o.due_date) : o.on_hold ? '<span class="tag">On hold</span>' : `<span class="tag ${o.left < 0 ? 'late' : o.left <= 3 ? 'soon' : ''}">${nearDay(o)}</span>`;
 const arrived = o => o.delivered_on ? (D.bulk.has(o.delivered_on) ? 'by ' : '') + fd(o.delivered_on) : '';
 const dueCell = o => promised(o) + (o.delivered_on || o.main_status === 'Delivered' ? `<small>Delivered${o.delivered_on ? ' ' + arrived(o) : ', no date'}</small>` : '');
 function dateStrip(o) {
   const n = o.delivered_on && o.due_date && !D.bulk.has(o.delivered_on) ? dd(o.delivered_on, o.due_date) : null, long = d => `${DOW[pd(d).getUTCDay()]} ${fd(d)}`;
   const got = o.delivered_on ? [D.bulk.has(o.delivered_on) ? 'By ' + fd(o.delivered_on) : long(o.delivered_on), D.bulk.has(o.delivered_on) ? 'exact day not recorded' : n == null ? '' : n > 0 ? `<b class="err">${days(n)} late</b>` : n < 0 ? days(-n) + ' early' : 'on the promised day'] : o.main_status === 'Delivered' ? ['Yes', 'day not recorded'] : [o.main_status === 'Canceled' ? 'Canceled' : 'Not yet', ''];
-  return `<dl class="dts">${[...(o.bought_on && o.bought_on !== o.order_date ? [['Bought', long(o.bought_on), '']] : []), ['Order date', o.order_date ? long(o.order_date) : notYet(o) ? 'Not started' : 'No date', notYet(o) ? 'Waiting for photos or a down payment' : ''], ['Promised', o.due_date ? long(o.due_date) : 'No date yet', ''], ['Delivered', ...got]].map(([k, v, t]) => `<div><dt>${k}</dt><dd>${v}${t ? `<small>${t}</small>` : ''}</dd></div>`).join('')}</dl>`;
+  return `<dl class="dts">${[...(o.bought_on && o.bought_on !== o.order_date ? [['Bought', long(o.bought_on), '']] : []), ['Order date', o.order_date ? long(o.order_date) : notYet(o) ? 'Not started' : 'No date', notYet(o) ? 'Waiting for the down payment' : ''], ['Promised', o.due_date ? long(o.due_date) : 'No date yet', ''], ['Delivered', ...got]].map(([k, v, t]) => `<div><dt>${k}</dt><dd>${v}${t ? `<small>${t}</small>` : ''}</dd></div>`).join('')}</dl>`;
 }
 const books = o => o.units.length ? `${o.units.length} × ${esc(o.sizes.join(', ') || '?')} ${esc(o.covers.map(c => c.replace('cover', '')).join(' + ').toLowerCase())}` : dash;
 const orDash = v => esc(v) || dash;
