@@ -14,7 +14,7 @@
 /* Hallmark · shape: app screen · theme: Thikra Production dashboard (pinned by request) · posture: restrained · nav: sidebar, bottom bar on phones · footer: none · signature: the 10-day goal panel · data: live */
 /* Hallmark · critique: answers what needs attention first (late, stuck, cleanup), then the goal, then the flow; figures are the business's own */
 /* Hallmark · waive 24b · spacing copied from the Thikra Production dashboard · the user asked for the old dashboard's design */
-:root{--cam:#0e0b09;--oncam:#fff;--okf:#1d7049;--badf:#b02a2a;--or:#ff6a2d;--or2:#e2531a;--ch1:#e2531a;--ch2:#3f74e0;--ch3:#16998a;--vio:#7c5cf0;--blue:#3f74e0;--teal:#16998a;--amber:#e0a03a;--peach:#ffb48e;--bg:#f3f2ef;--side:#fff;--p:#fff;--p2:#f6f4f1;--line:#ebe6e0;--ink:#1f1a16;--mut:#6d645b;--late:#d03434;--late-t:#b02a2a;--soon-t:#875308;--ok-t:#1d7049;--dis:#b5aca3;--dim:rgba(31,26,22,.34);--lift:0 12px 36px rgba(31,26,22,.18);--lateb:#fdeceb;--soon:#b7791f;--soonb:#fff3dc;--ok:#2f9e6b;--okb:rgba(47,158,107,.13);--tint:#fff0e8;--sel:#fff4ee;--onor:#fffaf6;--orf:#bd4410;--t-photos:rgba(224,160,58,.18);--t-design:rgba(255,106,45,.16);--t-print:rgba(124,92,240,.16);--t-printed:rgba(22,153,138,.16);--t-ship:rgba(63,116,224,.16);--shadow:0 1px 3px rgba(31,26,22,.06),0 1px 1px rgba(31,26,22,.03);--font:'DM Sans','Segoe UI',system-ui,-apple-system,'Geeza Pro','Noto Sans Arabic',sans-serif;color-scheme:light}
+:root{--k-wait:#c6dbe1;--k-waiti:#1f5262;--k-review:#3d3d3d;--k-reviewi:#f0f0f0;--k-got:#e2e2e2;--k-goti:#3d3d3d;--k-des:#ffe5a0;--k-desi:#473821;--k-halab:#0a53a8;--k-halabi:#d6ebfa;--k-anas:#bfe1f6;--k-anasi:#0a4a96;--k-printed:#ffc8aa;--k-printedi:#6b3200;--k-today:#d4edbc;--k-todayi:#0d5c3b;--k-shipped:#11734b;--k-shippedi:#e2f4d2;--k-way:#f0d020;--k-wayi:#241c00;--k-done:#e6cff2;--k-donei:#5a3286;--k-back:#753800;--k-backi:#ffdccb;--k-stop:#b10202;--k-stopi:#ffdedb;--wa:#1fa855;--tgm:#229ed9;--cam:#0e0b09;--oncam:#fff;--okf:#1d7049;--badf:#b02a2a;--or:#ff6a2d;--or2:#e2531a;--ch1:#e2531a;--ch2:#3f74e0;--ch3:#16998a;--vio:#7c5cf0;--blue:#3f74e0;--teal:#16998a;--amber:#e0a03a;--peach:#ffb48e;--bg:#f3f2ef;--side:#fff;--p:#fff;--p2:#f6f4f1;--line:#ebe6e0;--ink:#1f1a16;--mut:#6d645b;--late:#d03434;--late-t:#b02a2a;--soon-t:#875308;--ok-t:#1d7049;--dis:#b5aca3;--dim:rgba(31,26,22,.34);--lift:0 12px 36px rgba(31,26,22,.18);--lateb:#fdeceb;--soon:#b7791f;--soonb:#fff3dc;--ok:#2f9e6b;--okb:rgba(47,158,107,.13);--tint:#fff0e8;--sel:#fff4ee;--onor:#fffaf6;--orf:#bd4410;--shadow:0 1px 3px rgba(31,26,22,.06),0 1px 1px rgba(31,26,22,.03);--font:'DM Sans','Segoe UI',system-ui,-apple-system,'Geeza Pro','Noto Sans Arabic',sans-serif;color-scheme:light}
 [data-theme=dark]{--ch2:#4f86f0;--bg:#120e0b;--side:#0c0907;--p:#1c1612;--p2:#251d18;--line:#33281f;--ink:#f7efe8;--mut:#a2948a;--late:#ff6b66;--late-t:#ff8a85;--soon-t:#f4b740;--ok-t:#3ccf8e;--dis:#6b6058;--dim:rgba(0,0,0,.6);--lift:0 12px 36px rgba(0,0,0,.5);--lateb:#3a1715;--soon:#f4b740;--soonb:#3a2a10;--ok:#3ccf8e;--okb:rgba(60,207,142,.15);--tint:#33190d;--sel:#2d1a10;--vio:#8b6cff;--blue:#4f86f0;--teal:#22b3a0;--shadow:none;color-scheme:dark}
 *{box-sizing:border-box}html,body{overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:14px;font-variant-numeric:tabular-nums}
@@ -69,8 +69,7 @@ h1,h2{text-wrap:balance}
 .tag{display:inline-block;border-radius:99px;padding:3px 9px;font-size:12px;font-weight:600;background:var(--p2);white-space:nowrap}
 .tag.late{background:var(--lateb);color:var(--late-t)}.tag.soon{background:var(--soonb);color:var(--soon-t)}.tag.ok{background:var(--okb);color:var(--ok-t)}
 .st{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:600;background:var(--p2);white-space:nowrap}
-.s-photos{background:var(--t-photos);color:color-mix(in srgb,var(--amber) 45%,var(--ink))}.s-design{background:var(--t-design);color:color-mix(in srgb,var(--or) 45%,var(--ink))}.s-print{background:var(--t-print);color:color-mix(in srgb,var(--vio) 45%,var(--ink))}
-.s-printed{background:var(--t-printed);color:color-mix(in srgb,var(--teal) 45%,var(--ink))}.s-ship{background:var(--t-ship);color:color-mix(in srgb,var(--blue) 45%,var(--ink))}.s-done{background:var(--okb);color:color-mix(in srgb,var(--ok) 45%,var(--ink))}.s-bad{background:var(--lateb);color:color-mix(in srgb,var(--late) 45%,var(--ink))}
+.s-wait{background:var(--k-wait);color:var(--k-waiti)}.s-review{background:var(--k-review);color:var(--k-reviewi)}.s-got{background:var(--k-got);color:var(--k-goti)}.s-des{background:var(--k-des);color:var(--k-desi)}.s-halab{background:var(--k-halab);color:var(--k-halabi)}.s-anas{background:var(--k-anas);color:var(--k-anasi)}.s-printed{background:var(--k-printed);color:var(--k-printedi)}.s-today{background:var(--k-today);color:var(--k-todayi)}.s-shipped{background:var(--k-shipped);color:var(--k-shippedi)}.s-way{background:var(--k-way);color:var(--k-wayi)}.s-done{background:var(--k-done);color:var(--k-donei)}.s-back{background:var(--k-back);color:var(--k-backi)}.s-stop{background:var(--k-stop);color:var(--k-stopi)}
 .dtable{width:100%;border-collapse:collapse}.dtable td,.dtable th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}
 .dtable th{font-size:12px;color:var(--mut);font-weight:600}.dtable td.n,.dtable th.n{text-align:right}.dtable td.n{font-weight:700;font-size:17px}
 .dtable tr.click{cursor:pointer}.dtable tr.click:hover{background:var(--p2)}.dtable tr.sel{background:var(--tint)}
@@ -135,7 +134,7 @@ h1,h2{text-wrap:balance}
 .mt td{height:52px;padding:0 12px;border-bottom:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--p)}.mt tbody tr.o{cursor:pointer}.mt tbody tr.o:hover td{background:var(--p2)}.mt tr.gap td{height:auto;padding:0;border:0}
 .mt th:first-child,.mt tbody .o td:first-child{position:sticky;left:0;z-index:1;border-right:1px solid var(--line)}.mt th:first-child{z-index:3}
 .mt tr.seen td{background:var(--sel)}.olink{font-weight:700;color:var(--ink);text-decoration:none}.olink:hover{text-decoration:underline}
-.jm{display:flex;gap:3px;margin-top:5px;width:132px}.jm i{flex:1;height:4px;border-radius:2px;background:var(--line)}.jm i.on{background:var(--or)}.jm.all i{background:var(--ok)}
+
 .none{padding:48px 20px;text-align:center}.none p{margin:0 0 14px;color:var(--mut)}
 .onav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.onav .back{margin:0 auto 0 0;padding:6px 0}.onav a.btn{text-decoration:none;color:var(--ink)}
 .jr{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:16px 0 0;padding:0;list-style:none}
@@ -175,7 +174,7 @@ h1,h2{text-wrap:balance}
 @media (max-width:900px){.grid2,.op-grid{grid-template-columns:minmax(0,1fr)}.op-side{position:static;order:-1}}
 @media (max-width:760px){.app{grid-template-columns:minmax(0,1fr)}.side{display:none}.main{padding:14px 12px 100px}.hero{display:block}.hero .v{font-size:58px;margin-bottom:12px}
  .pills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pill{min-width:0}
- .list .head{display:none}.list .row{grid-template-columns:minmax(0,1fr) auto}.list .row>div:nth-child(n+3):not(:nth-child(6)){display:none}
+ .list .head{display:none}.list .row{grid-template-columns:minmax(0,1fr) auto}.list .row>div:nth-child(n+3):not(:nth-child(6)):not(.asg){display:none}.list .row>.asg{grid-column:1}.bb #b-x{position:absolute;top:4px;right:6px}.bb .acts2{gap:6px;flex-wrap:nowrap}.bb .acts2 .btn{padding-left:11px;padding-right:11px}.bb>b{flex:1 1 100%;display:flex;align-items:center;min-height:44px}.asb1{min-height:44px}
  .fun .fr{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:8px 0}.fun .meta{grid-row:2;grid-column:1}.fun .track{grid-row:3;grid-column:1/-1}.fn1{grid-row:1/3;grid-column:2}.fb{height:12px}.hm{display:none}
  .bottom{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--side);border-top:1px solid var(--line);z-index:10;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
  .list.nomoney .row,.list.des .row{grid-template-columns:minmax(0,1fr) auto}.list.des .row>div:nth-child(6){display:none}
@@ -203,6 +202,9 @@ h1,h2{text-wrap:balance}
 .tk+.tk{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}.tk p{margin:6px 0;max-width:75ch;white-space:pre-wrap;overflow-wrap:anywhere}.tk .acts2{margin-top:10px}.tnote{display:flex;gap:8px;margin-top:10px;max-width:640px}.tnote input{margin:0;min-width:0}.tnotes{list-style:none;margin:10px 0 0;padding:0;font-size:13px}.tnotes li{padding:6px 0;overflow-wrap:anywhere}
 @media(max-width:760px){.tform{grid-template-columns:minmax(0,1fr)}.tform select,.tform input,.tform textarea,.tnote input,.tkf select,.tkf .search{font-size:16px;min-height:44px}.tkf select{flex:1 1 140px}.tkr summary{grid-template-columns:minmax(0,1fr) auto}.tkr summary>:nth-child(2){grid-row:2}.tkr summary>:nth-child(3){grid-row:2;text-align:end}.tkr summary>:nth-child(4){display:none}.tk .btn,#op .btn{min-height:44px}}
 /* Orders: lanes, list, drawer */
+.src{width:15px;height:15px;margin-left:7px;vertical-align:-2px}.chat{display:inline-block;padding:6px 8px 6px 0;margin:-6px 0;border-radius:8px}.chat:hover .src{transform:scale(1.2)}@media(max-width:760px){.chat{padding:13px 14px 13px 4px;margin:-13px 0}.chat .src{width:20px;height:20px;vertical-align:-4px}}.src.wa{fill:var(--wa)}.src.tgm{fill:var(--tgm)}.stb{border:0;display:inline-flex;align-items:center;gap:7px;min-height:28px;padding:3px 10px 3px 12px;cursor:pointer;max-width:100%}.stb svg{width:9px;height:9px;fill:currentColor}.stb:hover{box-shadow:0 0 0 2px var(--p),0 0 0 3px var(--mut)}.stb:disabled{opacity:.6;cursor:default;box-shadow:none}.mt .stb:focus-visible{outline-offset:1px}
+.stm{position:fixed;z-index:60;width:236px;overflow-y:auto;overscroll-behavior:contain;background:var(--p);color:var(--ink);border-radius:16px;box-shadow:var(--lift);padding:8px;transform-origin:var(--ox,20px) var(--oy,0)}.stm p{margin:4px 8px 6px;font-size:12.5px;font-weight:600;color:var(--mut)}.stm .sg{margin:0 4px 6px}.stm button.sr2{display:flex;gap:10px;justify-content:space-between;align-items:center;width:100%;min-height:36px;border:0;background:none;border-radius:10px;padding:4px 8px;cursor:pointer;text-align:left}.stm button.sr2:hover{background:var(--p2)}.stm button.sr2:focus-visible{outline-offset:-2px}.stm .sr2 svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.mt .grp.dyl td{height:32px;padding-top:0;padding-bottom:0;font-size:12.5px}.asb1{min-height:36px;padding:4px 16px}.stm button.dz{display:block}.stm button.dz small{display:block;margin-top:2px;font-size:12px;color:var(--mut)}.pks2 .pkr{min-height:42px;padding:6px 14px}.rmv{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center}.rmv p{margin:0;color:var(--mut);flex:1 1 220px}.rmv .btn.bad{border-color:var(--late);color:var(--late-t);font-weight:600}[data-theme=dark] .rmv .btn.bad{color:var(--late)}
 .find{display:flex;gap:10px;margin-bottom:12px}.find>.btn,.cmenu summary{border-radius:14px;min-height:44px;padding:0 18px;display:flex;align-items:center}.find .btn.sel{border-color:var(--orf);background:var(--tint);font-weight:600}
 .sx{position:relative;flex:1;min-width:0}.sx .search{margin:0;padding:0 16px 0 42px;height:44px}.sx>svg{position:absolute;left:15px;top:13px;width:18px;height:18px;fill:none;stroke:var(--mut);stroke-width:1.8;stroke-linecap:round;pointer-events:none}
 .sug{position:absolute;z-index:8;left:0;top:50px;width:min(480px,100%);background:var(--p);border-radius:14px;box-shadow:var(--lift);padding:8px}.sug p{margin:6px 10px 4px;font-size:12.5px;font-weight:600;color:var(--mut)}.sug div{padding:10px;border-radius:10px;display:flex;justify-content:space-between;gap:12px;cursor:pointer}.sug div>*{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sug b{flex:none;max-width:60%}.sug span{color:var(--mut)}.sug div:hover,.sug [aria-selected=true]{background:var(--tint)}
@@ -210,7 +212,7 @@ h1,h2{text-wrap:balance}
 .lanes{display:flex;gap:2px;background:var(--p);border:1px solid var(--line);border-radius:14px;padding:4px;box-shadow:var(--shadow);overflow-x:auto;scrollbar-width:none}.lanes button{flex:1 1 auto;border:0;background:none;border-radius:10px;padding:9px 12px;min-height:38px;cursor:pointer;white-space:nowrap;transition:background-color .15s,color .15s}.lanes button:hover{background:var(--p2)}.lanes b{display:inline-block;margin-left:7px;color:var(--mut);font-weight:600}.lanes .on,.lanes .on:hover{background:var(--orf);color:var(--onor);font-weight:600}.lanes .on b{color:inherit}.lanes button:focus-visible{outline-offset:-2px}
 .why{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;min-height:36px;margin:8px 0;font-size:13.5px}.wy{border:0;background:none;border-radius:99px;padding:6px 10px;color:var(--mut);cursor:pointer}.wy b{color:var(--ink);margin-right:5px}.wy:hover{background:var(--p)}.wy[aria-pressed=true]{background:var(--tint);color:var(--ink);box-shadow:inset 0 0 0 1px var(--orf)}.wy.old{margin-left:auto;font-weight:600}.why .cnt{margin-left:auto;color:var(--mut);padding:6px 4px}
 .chip{display:inline-flex;align-items:center;gap:8px;background:var(--tint);border:1px solid var(--orf);border-radius:99px;padding:5px 10px 5px 12px;font-size:13px;cursor:pointer}.chip svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}.chip.in{animation:grow .18s cubic-bezier(.22,1,.36,1)}@keyframes grow{from{opacity:0;transform:scale(.8)}}
-.mt td{height:60px}.mt td small,.nxb small,.gi small{display:block;font-size:12.5px;font-weight:400;color:var(--mut);margin-top:2px;overflow:hidden;text-overflow:ellipsis}.mt td small[dir]{text-align:left}.mt .olink{font-size:14.5px}.mt .jm{width:136px;margin:0 0 6px}.mt .grp td{height:40px;background:var(--p2);font-size:13px;font-weight:600}.grp span{font-weight:400;color:var(--mut);margin-left:8px}
+.mt td{height:60px}.mt td small,.nxb small,.gi small{display:block;font-size:12.5px;font-weight:400;color:var(--mut);margin-top:2px;overflow:hidden;text-overflow:ellipsis}.mt td small[dir]{text-align:left}.mt .olink{font-size:14.5px}.mt .grp td{height:40px;background:var(--p2);font-size:13px;font-weight:600}.grp span{font-weight:400;color:var(--mut);margin-left:8px}
 .nxb{display:block;width:100%;max-width:230px;border:1px solid var(--line);background:var(--p);border-radius:12px;padding:5px 12px;min-height:44px;text-align:left;font-weight:600;font-size:13.5px;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:border-color .15s}.nxb:hover{border-color:var(--or)}.mt .nxb:focus-visible{outline-offset:-2px}.gi{padding-left:13px;overflow:hidden;text-overflow:ellipsis}
 dialog.dw{position:fixed;inset:0 0 0 auto;margin:0;width:620px;max-width:100vw;height:100dvh;max-height:none;border:0;padding:0;background:var(--bg);color:var(--ink);border-radius:22px 0 0 22px;box-shadow:var(--lift);overflow:hidden;animation:dwin .2s cubic-bezier(.22,1,.36,1)}dialog.dw::backdrop{background:var(--dim);animation:dim .2s ease-out}dialog.dw.out{transform:translateX(100%);transition:transform .18s ease-in}dialog.dw.out::backdrop{opacity:0;transition:opacity .18s ease-in}@keyframes dwin{from{transform:translateX(100%)}}@keyframes dim{from{opacity:0}}
 .dwi{height:100%;display:flex;flex-direction:column}.dh{padding:16px 24px 14px;background:var(--p);border-bottom:1px solid var(--line)}.dl{display:flex;gap:6px;align-items:center}.dl>:first-child{margin-right:auto}.dh h2{margin:12px 0 0;font-size:22px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;overflow-wrap:anywhere}.dl h2{margin:0 auto 0 0}.dh p{margin:6px 0 0;color:var(--mut)}
@@ -233,16 +235,17 @@ dialog.dw{position:fixed;inset:0 0 0 auto;margin:0;width:620px;max-width:100vw;h
 .mt .ck{padding:0;text-align:center}.ck label,label.ck{display:grid;place-items:center;width:44px;height:100%;min-height:40px;cursor:pointer}.ck input{width:18px;height:18px;margin:0;accent-color:var(--orf);cursor:pointer}.mt tr.sel td{background:var(--sel)}
 .mt.pk th:first-child,.mt.pk tbody .o td:first-child{border-right:0}.mt.pk th:nth-child(2),.mt.pk tbody .o td:nth-child(2){position:sticky;left:44px;z-index:1;border-right:1px solid var(--line);padding-left:4px}.mt.pk th:nth-child(2){z-index:3;padding:0}.mt.pk th:nth-child(2) button{padding-left:4px}.mt.on{padding-bottom:84px}.sa{margin-left:8px}.wy.old+.sa{margin-left:0}
 .bb{position:sticky;bottom:16px;z-index:6;margin:-80px 24px 16px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;min-height:64px;padding:10px 12px 10px 20px;background:var(--p);border:1px solid var(--orf);border-radius:18px;box-shadow:var(--shadow);animation:up .18s cubic-bezier(.22,1,.36,1)}.bb[hidden],#no-new[hidden]{display:none}.bb .acts2{align-items:center}
-.pkl{display:grid;gap:8px;margin-top:12px}.pkr{display:flex;flex-wrap:wrap;gap:2px 12px;justify-content:space-between;align-items:center;width:100%;min-height:48px;padding:8px 16px;border:1px solid var(--line);border-radius:14px;background:var(--p);text-align:left;cursor:pointer;transition:border-color .15s}.pkr:hover{border-color:var(--or)}.pkr[aria-pressed=true]{background:var(--tint);border-color:var(--orf)}.pkr span{color:var(--mut)}.pkr i{font-style:normal;color:var(--late-t)}[data-theme=dark] .pkr i{color:var(--late)}.pkl>.btn{justify-self:start;min-height:42px}.pks{margin:0}.pks+.rw{margin-top:8px}.ft .acts2{flex:none;flex-wrap:nowrap}body:has(.bb:not([hidden])) #warn{bottom:104px}
+.pkl{display:grid;gap:8px;margin-top:12px}.pkr{display:flex;flex-wrap:wrap;gap:2px 12px;justify-content:space-between;align-items:center;width:100%;min-height:48px;padding:8px 16px;border:1px solid var(--line);border-radius:14px;background:var(--p);text-align:left;cursor:pointer;transition:border-color .15s}.pkr:hover{border-color:var(--or)}.pkr[aria-pressed=true]{background:var(--tint);border-color:var(--orf)}.pkr>span:not(.st){color:var(--mut)}.pkr i{font-style:normal;color:var(--late-t)}[data-theme=dark] .pkr i{color:var(--late)}.pkl>.btn{justify-self:start;min-height:42px}.pks{margin:0}.pks+.rw{margin-top:8px}.ft .acts2{flex:none;flex-wrap:nowrap}body:has(.bb:not([hidden])) #warn{bottom:104px}
 .stp{display:flex;width:100%;gap:12px;align-items:center;text-align:left;font-size:15px}button.stp{cursor:pointer}button.stp:hover{border-color:var(--or)}.stp>span{margin-left:auto;color:var(--mut);font-size:14px;min-width:0;overflow:hidden;text-overflow:ellipsis}.stp.off{color:var(--mut)}.stp.on{display:block}.stp>small,.stp h3 small{display:inline-grid;place-items:center;flex:none;width:28px;height:28px;border-radius:99px;border:2px solid var(--line);font-style:normal;font-weight:700;font-size:13px}.stp small.ok{background:var(--orf);border-color:var(--orf);color:var(--onor)}.stp.on h3{display:flex;gap:12px;align-items:center;font-size:16px;margin-bottom:14px}.stp.on h3 small{border-color:var(--orf)}
 .flds.two{grid-template-columns:repeat(2,minmax(0,1fr))}.flds.three{grid-template-columns:repeat(3,minmax(0,1fr))}.flds+.flds{margin-top:12px}.db .flds select{height:44px;font-size:16px}.flds [aria-invalid=true]{border-color:var(--late)}.flds :disabled{color:var(--mut);background:var(--p2)}.stp .chk{margin:14px 0 4px}.bkn{margin-bottom:14px}.stp p{margin:10px 0}.warnbar.soon{background:var(--soonb);color:var(--soon-t);font-weight:500}
 .dys{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}.dys button{display:grid;gap:3px;justify-items:center;padding:10px 2px;border:1px solid var(--line);border-radius:14px;background:var(--p);cursor:pointer;font-size:13px;transition:border-color .15s}.dys button:hover{border-color:var(--or)}.dys b{font-size:17px}.dys small{color:var(--mut);font-size:12.5px}.dys [aria-pressed=true]{background:var(--tint);border-color:var(--orf)}
 .cmg{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-top:8px;padding:10px 16px;background:var(--p);border:1px solid var(--line);border-radius:14px}.cmg small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}.cmg.bad small{color:var(--late-t)}[data-theme=dark] .cmg.bad small{color:var(--late)}
-.cn{margin:4px 0 0!important;font-size:15px;color:var(--ink)!important;text-align:left}.code+span[dir],.olink+span[dir]{display:block;font-size:12.5px;font-weight:400;color:var(--mut);text-align:left;overflow:hidden;text-overflow:ellipsis}
+.cn{margin:4px 0 0!important;font-size:15px;color:var(--ink)!important;text-align:left}.code+span[dir],.olink+span[dir],.chat+span[dir],.src+span[dir]{display:block;font-size:12.5px;font-weight:400;color:var(--mut);text-align:left;overflow:hidden;text-overflow:ellipsis}
 .dts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0;padding:12px 16px;background:var(--p2);border-radius:14px}.dts div{min-width:0}.dts dt{font-size:12.5px;color:var(--mut)}.dts dd{margin:2px 0 0;font-size:16px;font-weight:700}.dts small{display:block;font-size:12.5px;font-weight:400;color:var(--mut)}.db .dts{margin:8px 0 16px}
 @media(max-width:760px){.find:has(#no-new:not([hidden])){flex-wrap:wrap}.find:has(#no-new:not([hidden])) .sx{flex:1 1 100%}.find:has(#no-new:not([hidden]))>.btn{flex:1;justify-content:center}.pc label.ck{display:inline-grid;width:40px;min-height:44px;height:auto;margin:-10px 0 -10px -10px;vertical-align:middle}.bb{bottom:88px;margin:-120px 8px 8px;padding:10px 12px}.mt.on{padding-bottom:130px}.bb .btn{min-height:44px;flex:1;padding-inline:10px;white-space:nowrap}.bb .acts2{width:100%}.bb>b{margin:0 auto 0 4px}.ft .acts2 .btn{min-height:44px}.flds.two{grid-template-columns:minmax(0,1fr)}.dys{grid-template-columns:repeat(4,minmax(0,1fr))}body:has(.bb:not([hidden])) #warn{bottom:196px}.stp>b{flex:none;max-width:60%}.ft .acts2 .btn{padding-inline:16px}.lnk.sa{min-height:40px}.cmg .btn{min-height:44px}}
 @media(max-width:760px){.cmenu{display:none}.sx .search{font-size:16px}.lanes button{min-height:44px;flex:none}.why{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:6px 0}.why>*{flex:none;white-space:nowrap}.wy,.chip{min-height:40px}.why .cnt,.wy.old{margin-left:0}
- .mt td.card{height:160px}.pc>:nth-child(2){text-align:right}.pc label.ck~span[dir]{margin-left:32px}.pc>:nth-child(2){justify-self:end}.db .kv a{display:inline-block;padding:11px 0}.mt .grp td{height:40px;display:table-cell}.mt tbody .grp td:first-child{position:static}.pc .nxb{grid-column:1/-1;max-width:none;justify-self:stretch;white-space:nowrap}.pc .gi{grid-column:1/-1;justify-self:start!important;min-height:44px}.pc .jm{width:100%}.mt .card small{margin-top:1px}
+ .stm{width:min(300px,calc(100vw - 24px))}.stm button.sr2{min-height:44px}.stb{min-height:36px}.pc .stc{grid-column:1/-1;display:flex;gap:10px;align-items:center;justify-self:start}.mt .grp.dyl td{height:32px}.rmv .btn{min-height:44px}
+ .mt td.card{height:160px}.pc>:nth-child(2){text-align:right}.pc label.ck~span[dir]{margin-left:32px}.pc>:nth-child(2){justify-self:end}.db .kv a{display:inline-block;padding:11px 0}.mt .grp td{height:40px;display:table-cell}.mt tbody .grp td:first-child{position:static}.pc .nxb{grid-column:1/-1;max-width:none;justify-self:stretch;white-space:nowrap}.pc .gi{grid-column:1/-1;justify-self:start!important;min-height:44px}.mt .card small{margin-top:1px}
  dialog.dw{width:100%;height:calc(100dvh - 28px);inset:28px 0 0 0;border-radius:22px 22px 0 0}@keyframes dwin{from{transform:translateY(100%)}}dialog.dw.out{transform:translateY(100%)}.dh{padding:12px 16px}.db{padding:12px}.db .panel{padding:14px 16px}.ib,.ask .btn,.ft .btn,.nx .btn{min-height:44px}.ib{width:44px;height:44px}.sg button,.op,.db select,.jf .lnk,.dl .lnk{min-height:44px}.nx .acts2{width:100%}.nx .btn{flex:1}.why2 input,.db select{font-size:16px;height:44px}.ask .acts2{flex:1 1 100%}.ask .btn{flex:1}
  .jr.j7{grid-template-columns:minmax(0,1fr)}.jr.j7 .sb{flex-direction:row;flex-wrap:wrap;gap:0 12px;align-items:baseline;align-content:flex-start;min-height:44px;padding:0 0 8px 34px}.db .jr .sb{font-size:13px;padding-right:0}.jr.j7 .sb b{margin-right:auto}.jr li.fill:before{animation-name:filly}@keyframes filly{from{background-size:100% 0}}.jr li.drain:before{background-size:100% 0;animation-name:drainy}@keyframes drainy{from{background-size:100% 100%}}.ft{padding:12px 16px calc(12px + env(safe-area-inset-bottom))}.asb .btn{min-height:44px}.vas{height:44px;font-size:16px}.top .vas{display:none}}
 /* the designer's pages */
@@ -255,7 +258,7 @@ dialog.dw{position:fixed;inset:0 0 0 auto;margin:0;width:620px;max-width:100vw;h
 @media(max-width:760px){.mw{grid-template-columns:minmax(0,1fr)}.mwc .btn,.nst .btn{flex:1 1 140px;min-height:44px}.mwh .btn,.segs .btn{min-height:44px}.rpg .lnk{min-height:44px;text-align:left;white-space:nowrap}.rpg .dtable th,.rpg .dtable td{padding-inline:5px}}
 /* Now: the line every order travels */
 .hero .pill{flex:1 1 auto}
-.ln{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:14px 0 0;padding:0;list-style:none}.ln li{position:relative;min-width:0;padding-right:10px}.ln li:not(.end):before{content:'';position:absolute;left:18px;right:-18px;top:21px;height:4px;background:var(--line)}
+.ln{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:14px 0 0;padding:0;list-style:none}.ln li{position:relative;min-width:0;padding-right:10px}.ln li:not(.end):before{content:'';position:absolute;left:18px;right:-18px;top:21px;height:4px;background:var(--line)}
 .lb{position:relative;display:grid;justify-items:start;width:100%;padding:4px 8px 6px;border:1px solid transparent;border-radius:12px;background:none;text-align:left;cursor:pointer;transition:border-color .15s,background-color .15s}.lb:hover{border-color:var(--or)}.lb.sel{background:var(--tint);border-color:var(--orf)}.lb b{font-size:28px;line-height:1.15;margin-top:6px}.lb span{font-weight:600}.lb small{font-size:12.5px;color:var(--mut)}.lb small.err{color:var(--late-t)}
 .ld{display:block;width:20px;height:20px;margin:7px 0 0;border-radius:50%;background:var(--or);border:4px solid var(--p);box-sizing:content-box;margin-left:-4px;margin-top:3px;transform:scale(var(--s,1))}.ln .end .ld{background:var(--ok)}.ldm{position:absolute;left:0;top:0;width:12px;height:12px;border-radius:50%;background:var(--orf);box-shadow:0 0 0 3px var(--p);pointer-events:none;z-index:1}
 .lst{display:flex;flex-direction:column;align-items:flex-start}.lst .wy{padding:3px 8px;font-size:13px}.lst .wy:hover{background:var(--p2)}
@@ -287,6 +290,7 @@ div.kpi:hover{border-color:var(--line)}a.pill{color:inherit;text-decoration:none
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol><symbol id="i-tgm" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></symbol></svg>
 <div id="root"><div class="msg" style="text-align:center;margin-top:20vh">Loading…</div></div>
 <script>
 const badLink = /otp_expired|access_denied/.test(location.hash);   // read before the sign-in library touches the address
@@ -309,9 +313,8 @@ const DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const fd = s => s ? (d => `${d.getUTCDate()} ${MON[d.getUTCMonth()]}`)(pd(s)) : '—';
 const ft = t => t ? new Date(t).toLocaleString('en-GB', { timeZone: 'Asia/Baghdad', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
-const stCls = s => { s = String(s || '').toLowerCase();
-  return /photo/.test(s) ? 's-photos' : /designing/.test(s) ? 's-design' : /sent to/.test(s) ? 's-print' : /^printed/.test(s) ? 's-printed'
-    : /ship|delivery/.test(s) ? 's-ship' : /delivered/.test(s) ? 's-done' : /cancel|refund|return/.test(s) ? 's-bad' : ''; };
+const STC = { 'waiting for photos': 'wait', 'in review': 'review', 'photo received': 'got', designing: 'des', 'sent to halab': 'halab', 'sent to anas': 'anas', printed: 'printed', 'ship today': 'today', shipped: 'shipped', 'in delivery': 'way', delivered: 'done', returned: 'back', canceled: 'stop', refund: 'stop' };   // the colours of the list in Main
+const stCls = s => 's-' + (STC[String(s || '').toLowerCase()] || 'none');
 const st = s => s ? `<span class="st ${stCls(s)}">${esc(s)}</span>` : '<span class="mut">—</span>';
 const STAGES = ['Waiting for photos', 'Before Designing (payment or review)', 'Assign a designer', 'Design', 'Approve & upload', 'Batch', 'Print', 'Ship', 'With Boxy', 'Other'];
 const ICON = {
@@ -414,11 +417,12 @@ function build(copyAt) {
   let orders = RAW.orders.map(o => ({ ...o })), units = RAW.units.map(u => ({ ...u })), { cash, tel } = RAW;
   if (S.as) { if (!me.money) cash = []; if (!me.contacts) tel = [];
     if (me.scope !== 'all') { const d = RAW.designers.find(x => x.id === me.designer_id), ids = new Set(me.scope === 'own' ? [me.designer_id] : RAW.designers.filter(x => x.team && x.team === d?.team).map(x => x.id)); units = units.filter(u => ids.has(u.designer_id)); const keep = new Set(units.map(u => u.order_id)); orders = orders.filter(o => keep.has(o.id)); } }
+  const here = new Set(orders.map(o => o.id)); units = units.filter(u => here.has(u.order_id));   // an order removed from the Hub takes its books with it
   pend.forEach(p => put({ orders, units }, p));
-  const today = todayStr(), cashOf = Object.fromEntries(cash.map(m => [m.id, m])), telOf = Object.fromEntries(tel.map(c => [c.id, c.phone]));
+  const today = todayStr(), cashOf = Object.fromEntries(cash.map(m => [m.id, m])), telOf = Object.fromEntries(tel.map(c => [c.id, c]));
   orders.forEach(o => {
     Object.assign(o, cashOf[o.id]);
-    o.phone = telOf[o.id] || null; o.bought_on ??= o.order_date;
+    o.phone = telOf[o.id]?.phone || null; o.tele = telOf[o.id]?.telegram || null; o.bought_on ??= o.order_date;
     o.open = !DONE.includes(o.main_status);
     o.age = o.clock_start ? dd(today, o.clock_start) : null;
     o.left = o.due_date ? dd(o.due_date, today) : null;
@@ -495,7 +499,7 @@ function asRole(v) {
   Object.assign(S, { ups: null, upErr: '', upAt: null, rq: null, oc: {}, mv: null, o: null, top: 0, team: null, who: null, tf: null, nt: null, dx: null, uOf: null, back: '', backTo: '' }); leaveDrawer(true); $('#warn')?.remove();
   build(); shell(); if (!pages().some(p => onPage(p[0]))) history.replaceState(null, '', '#/' + pages()[0][0]); route(); setLive(!loadErr && S.live !== false); loadTickets();
 }
-const ASK = /^(hub_(data|events|me|link_state)|incoming|designs_waiting|my_upsells|customer_card|order_money_card|ship_problems|sales_data|fin_(data|desk|review|lines|journal|month)|is_dashboard_user)$/, rpc0 = sb.rpc.bind(sb);
+const ASK = /^(hidden_orders|hub_(data|events|me|link_state)|incoming|designs_waiting|my_upsells|customer_card|order_money_card|ship_problems|sales_data|fin_(data|desk|review|lines|journal|month)|is_dashboard_user)$/, rpc0 = sb.rpc.bind(sb);
 sb.rpc = (n, a) => S.as && !ASK.test(n) ? Promise.resolve({ data: null, error: { message: `You are looking as ${S.as.name}, so nothing is saved.` } }) : rpc0(n, a);
 async function loadRoles() { if (me0?.role !== 'owner' || ROLES) return; const { data } = await sb.from('hub_roles').select('key,name,scope,money,contacts,can_edit,pages,sort').order('sort').then(r => r, () => ({})); if (data && me) { ROLES = data; putAs(); } }
 function putAs() { if (ROLES && D && !$('#as')) { $('#rf')?.insertAdjacentHTML('beforebegin', viewAs('as')); $('#as') && ($('#as').onchange = e => asRole(e.target.value)); } }
@@ -532,7 +536,7 @@ function orderRows(rows, opts = {}) {
   const cash = seesMoney();
   return `<div class="list${cash ? '' : ' nomoney'}"><div class="row head"><div>Order</div><div>Status</div><div>Design / stage</div><div>Designer</div><div>Promised</div><div class="r">${esc(opts.col || 'Days open')}</div>${cash ? '<div class="r">Remaining</div>' : ''}</div>
   ${rows.map(o => `<a class="row" href="#/order/${encodeURIComponent(o.id)}"><div><span class="code">${esc(o.id)}</span> <span dir="auto">${esc(o.customer_name || '')}</span>${opts.books ? `<div class="mut">${esc(bookText(o.units))}</div>` : ''}</div>
-    <div>${st(o.main_status)}</div><div class="mut">${esc(o.design_statuses || '')}${o.stage && o.stage !== 'Done' ? (o.design_statuses ? ', ' : '') + esc(o.stage) : ''}</div><div>${esc(o.designer || '')}</div>
+    <div>${st(o.main_status)}</div><div class="mut">${esc(o.design_statuses || '')}${o.stage && o.stage !== 'Done' ? (o.design_statuses ? ', ' : '') + esc(o.stage) : ''}</div><div${needsWho(o) ? ' class="asg"' : ''}>${esc(o.designer || '')}${whoBtn(o)}</div>
     <div>${promised(o)}</div>
     <div class="r">${opts.col === 'In status' ? (o.inStatus != null ? o.inStatus + 'd' : '—') : (o.age != null && o.open ? o.age + 'd' : '—')}</div>${cash ? `<div class="r">${money(o.remaining)}</div>` : ''}</a>`).join('')}</div>`;
 }
@@ -559,16 +563,16 @@ function goalPanel(open) {
     <div class="acts">${b('door_over', over, `open and past ${TARGET} days`)}${b('door_risk', risk, `pass ${TARGET} days within 3 days`)}</div></section>`;
 }
 /* The line: every open order on the same journey an order has on its own page. When someone moves an order, a dot travels to its new step. */
-const LINES = [['Photos', ['Waiting for Photos', 'Photo Received', 'In Review']], ['Designing', ['Designing']], ['At the printer', ['Sent to Halab', 'Sent to Anas']], ['Printed', ['Printed']], ['Shipping', ['Ship Today', 'Shipped', 'In Delivery', 'Returned']]];
-const lineOf = o => o.main_status === 'Delivered' ? 5 : !o.open ? -1 : o.main_status === 'Returned' ? 4 : [0, 0, 1, 2, 3, 4][Math.max(0, stepOf(o.main_status))];
+const LINES = [['Photos', ['Waiting for Photos', 'Photo Received', 'In Review']], ['Customer delay', []], ['Designing', ['Designing']], ['At the printer', ['Sent to Halab', 'Sent to Anas']], ['Printed', ['Printed']], ['Shipping', ['Ship Today', 'Shipped', 'In Delivery', 'Returned']]];
+const lineOf = o => o.main_status === 'Delivered' ? 6 : !o.open ? -1 : o.main_status === 'Returned' ? 5 : o.on_hold && stepOf(o.main_status) < 3 ? 1 : [0, 0, 2, 3, 4, 5][Math.max(0, stepOf(o.main_status))];   // waiting on the customer counts there, not in Photos or Designing
 let LAST = null;   // where every order was when the line was last drawn
 function linePanel(open) {
   const at = LINES.map(() => []); open.forEach(o => at[lineOf(o)]?.push(o));
   const out = D.orders.filter(F.today).length, sum = open.length || 1, short = { 'Waiting for Photos': 'Waiting', 'Photo Received': 'Received', 'Sent to Halab': 'Halab', 'Sent to Anas': 'Anas' };
   const moved = D.orders.filter(o => o.status_since && !D.bulk.has(o.delivered_on)).sort((a, b) => String(b.status_since).localeCompare(String(a.status_since))).slice(0, 4), clock = t => bday(t) === D.today ? hm(t) : fd(bday(t));
-  return `<section class="panel"><h2>Where every order is</h2><ol class="ln">${LINES.map(([name, sts], i) => { const l = at[i], late = l.filter(F.late).length, many = sts.map(k => [k, l.filter(o => o.main_status === k).length]).filter(x => x[1]);
-      return `<li><button type="button" class="lb${S.homeK === 'ln:' + i ? ' sel' : ''}" id="k-ln${i}" data-k="ln:${i}"><i class="ld" style="--s:${(.7 + 1.1 * Math.sqrt(l.length / sum)).toFixed(2)}"></i><b data-n="ln${i}">${l.length}</b><span>${name}</span>${late ? `<small class="err">${late} late</small>` : '<small>None late</small>'}</button>${many.length > 1 ? `<div class="lst">${many.map(([k, n]) => `<button type="button" class="wy" id="k-st${stepOf(k)}${k.replace(/\W/g, '')}" data-k="st:${k}" aria-pressed="${S.homeK === 'st:' + k}"><b data-n="st${k}">${n}</b>${short[k] || k}</button>`).join('')}</div>` : ''}</li>`; }).join('')}
-      <li class="end"><button type="button" class="lb${S.homeK === 'today' ? ' sel' : ''}" id="k-ln5" data-k="today"><i class="ld"></i><b data-n="ln5">${out}</b><span>Delivered today</span></button></li></ol>
+  return `<section class="panel"><h2>Where every order is</h2><ol class="ln">${LINES.map(([name, sts], i) => { const l = at[i], late = l.filter(i === 1 ? o => o.waited > 3 : F.late).length, many = sts.map(k => [k, l.filter(o => o.main_status === k).length]).filter(x => x[1]);
+      return `<li><button type="button" class="lb${S.homeK === 'ln:' + i ? ' sel' : ''}" id="k-ln${i}" data-k="ln:${i}"><i class="ld" style="--s:${(.7 + 1.1 * Math.sqrt(l.length / sum)).toFixed(2)}"></i><b data-n="ln${i}">${l.length}</b><span>${name}</span>${late ? `<small class="err">${late} ${i === 1 ? 'over 3 days' : 'late'}</small>` : `<small>${i === 1 ? 'None over 3 days' : 'None late'}</small>`}</button>${many.length > 1 ? `<div class="lst">${many.map(([k, n]) => `<button type="button" class="wy" id="k-st${stepOf(k)}${k.replace(/\W/g, '')}" data-k="st:${k}" aria-pressed="${S.homeK === 'st:' + k}"><b data-n="st${k}">${n}</b>${short[k] || k}</button>`).join('')}</div>` : ''}</li>`; }).join('')}
+      <li class="end"><button type="button" class="lb${S.homeK === 'today' ? ' sel' : ''}" id="k-ln6" data-k="today"><i class="ld"></i><b data-n="ln6">${out}</b><span>Delivered today</span></button></li></ol>
     ${moved.length ? `<p class="lm"><span>Latest moves</span>${moved.map(o => `<a href="#/order/${encodeURIComponent(o.id)}"><b>${esc(o.id)}</b> ${esc(o.main_status)} <time>${clock(o.status_since)}</time></a>`).join('')}</p>` : ''}</section>`;
 }
 function runLine() {   // after a redraw with fresh data: show who moved, at most ten at a time
@@ -605,7 +609,7 @@ function pNow() {
   const shipToday = open.filter(o => o.main_status === 'Ship Today');
   let list = '';
   if (S.homeK) {
-    const f = S.homeK.startsWith('ln:') ? (o => lineOf(o) === +S.homeK.slice(3)) : S.homeK.startsWith('stage:') ? (o => D.units.some(u => u.order_id === o.id && u.stage === S.homeK.slice(6) && u.design_status !== 'Customer Delay')) : S.homeK.startsWith('st:') ? (o => o.main_status === S.homeK.slice(3)) : F[S.homeK];
+    const f = S.homeK.startsWith('ln:') ? (o => lineOf(o) === +S.homeK.slice(3)) : S.homeK.startsWith('stage:') ? (o => D.units.some(u => u.order_id === o.id && u.stage === S.homeK.slice(6) && u.design_status !== 'Customer Delay')) : S.homeK.startsWith('st:') ? (o => o.main_status === S.homeK.slice(3) && lineOf(o) !== 1) : F[S.homeK];
     const base = ['cl_returned', 'today'].includes(S.homeK) ? D.orders : open;
     const rows = base.filter(f).sort((a, b) => S.homeK.startsWith('stage') || S.homeK === 'stagelate' ? (b.max_late_days || 0) - (a.max_late_days || 0) : (b.age ?? -1) - (a.age ?? -1));
     const name = LISTNAME[S.homeK] || (S.homeK.startsWith('ln:') && LINES[S.homeK.slice(3)][0]) || (CLEAN.find(c => c[0] === S.homeK) || [])[1] || S.homeK.replace(/^(stage|st):/, '');
@@ -633,7 +637,6 @@ const FLOW = [['Waiting for Photos'], ['Photo Received', 'In Review'], ['Designi
 const STEPS = ['Ordered', 'Photos', 'Designing', 'At the printer', 'Printed', 'Shipping', 'Delivered'];
 const stepOf = s => { s = String(s || '').toLowerCase();   // how many of STEPS are reached; -1 = the order stopped
   return /cancel|refund|return/.test(s) ? -1 : /^delivered/.test(s) ? 6 : /ship|delivery/.test(s) ? 5 : /^printed/.test(s) ? 4 : /sent to/.test(s) ? 3 : /designing/.test(s) ? 2 : /photo received|review/.test(s) ? 1 : 0; };
-const meter = o => { const n = stepOf(o.main_status); return n < 0 ? '' : `<span class="jm${n === 6 ? ' all' : ''}" aria-hidden="true">${[1, 2, 3, 4, 5, 6].map(i => `<i${i <= n ? ' class="on"' : ''}></i>`).join('')}</span>`; };
 const dash = '<span class="mut">—</span>', mon = d => `${MON[Number(d.slice(5, 7)) - 1]} ${d.slice(0, 4)}`;
 const nearDay = o => o.left < 0 ? -o.left + 'd late' : o.left === 0 ? 'Today' : o.left < 7 ? `${DOW[pd(o.due_date).getUTCDay()]} ${pd(o.due_date).getUTCDate()}` : fd(o.due_date);
 const notYet = o => o.open && !o.order_date;   // waits for the down payment: no order date, so time doesn't run
@@ -648,7 +651,7 @@ function dateStrip(o) {
 const books = o => o.units.length ? `${o.units.length} × ${esc(o.sizes.join(', ') || '?')} ${esc(o.covers.map(c => c.replace('cover', '')).join(' + ').toLowerCase())}` : dash;
 const orDash = v => esc(v) || dash;
 
-const LANES = [['attention', 'Needs attention'], ['photos', 'Photos & payment'], ['design', 'Design'], ['print', 'Printing'], ['ship', 'Shipping'], ['done', 'Done'], ['all', 'All']];
+const LANES = [['all', 'All'], ['attention', 'Needs attention'], ['photos', 'Photos & payment'], ['design', 'Design'], ['print', 'Printing'], ['ship', 'Shipping'], ['done', 'Done']];
 const WHY = [['late', 'Late', 'most late first'], ['soon', 'Due in 3 days', 'nearest date first'], ['wait', 'Waiting on customer', 'over 3 days, longest first'], ['stage', 'Over a stage limit', 'longest first'], ['data', 'Fix the data', 'the status is probably wrong']];
 const laneOf = o => !o.open ? 'done' : o.main_status === 'Returned' ? 'ship' : ['photos', 'photos', 'design', 'print', 'print', 'ship', 'done'][Math.max(0, stepOf(o.main_status))];
 const waited = o => !o.open ? 0 : Math.max(0, ...o.units.filter(u => u.design_status === 'Customer Delay' && u.design_since).map(u => dd(todayStr(), u.design_since)), o.main_status === 'Waiting for Photos' ? o.inStatus ?? (o.bought_on ? dd(todayStr(), o.bought_on) : 0) : 0);
@@ -675,13 +678,19 @@ function nextStep(o) {
   if (o.main_status === 'Ship Today') return { t: 'Ship today', w: boxy, a: mv(5, 'Shipped') };
   return { t: seesMoney() && o.owed > 0 ? `Collect ${money(o.remaining)} on delivery` : 'On its way', w: 'Boxy' };
 }
-const nextCell = o => { const n = nextStep(o); return !n.t ? dash : n.a ? `<button type="button" class="nxb" data-next="${esc(o.id)}">${esc(n.t)}<small>${esc(n.w)}</small></button>` : `<div class="gi">${esc(n.t)}<small>${esc(n.w)}</small></div>`; };
-const statusWord = o => esc([o.main_status || 'No status', stepOf(o.main_status) === 2 && o.design_statuses && o.design_statuses !== 'Designing' ? String(o.design_statuses).toLowerCase() : ''].filter(Boolean).join(', '));
+const nextCell = o => { const n = nextStep(o); return !n.t ? dash : n.a ? `<button type="button" class="nxb" data-next="${esc(o.id)}" id="nx-${esc(o.id)}">${esc(n.t)}<small>${esc(n.w)}</small></button>` : `<div class="gi">${esc(n.t)}<small>${esc(n.w)}</small></div>`; };
+const codeLink = o => { const t = o.on_whatsapp ? 'wa' : 'tgm', n = o.on_whatsapp ? 'WhatsApp' : 'Telegram', to = o.on_whatsapp ? wa(o.phone) : tg(o.tele, o.phone), g = `<svg class="src ${t}" viewBox="0 0 24 24" ${to ? 'aria-hidden="true"' : `role="img" aria-label="${n}"`}><use href="#i-${t}"/></svg>`;   // the logo opens the customer's chat
+  return `<a class="olink" href="#/order/${encodeURIComponent(o.id)}">${esc(o.id)}</a>${o.on_whatsapp == null ? '' : to ? `<a class="chat" href="${esc(to)}" target="_blank" rel="noopener noreferrer" title="Open the ${n} chat" aria-label="${n} chat with the customer of ${esc(o.id)}">${g}</a>` : g}`; };
+// the status as a coloured list, like the one in Main. Under it: where the design is, or that the books differ
+const CARET = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3h8L5 8z"/></svg>', canSet = o => canEdit() && D.link.alive && o.units.length > 0;
+const stSub = o => { const n = new Set(o.units.map(u => u.main_status)).size; return n > 1 ? 'Books differ' : stepOf(o.main_status) === 2 && o.design_statuses && o.design_statuses !== 'Designing' ? String(o.design_statuses) : ''; };
+const stBtn = o => canSet(o) ? `<button type="button" class="st stb ${stCls(o.main_status)}" id="st-${esc(o.id)}" data-st aria-haspopup="dialog" aria-label="Status of ${esc(o.id)}: ${esc(o.main_status || 'none')}. Change it"${pend.some(p => p.order === o.id && !p.design) ? ' disabled' : ''}>${esc(o.main_status || 'No status')}${CARET}</button>` : st(o.main_status);
+const stCell = o => { const t = stSub(o); return stBtn(o) + (t ? `<small>${esc(t)}</small>` : ''); };
 
 // key, heading, width, value to sort by, cell, who sees it, number column. The first seven are always there, the others are added in "Columns".
 const COLS = [
-  ['id', 'Order', 146, o => o.num, o => `<a class="olink" href="#/order/${encodeURIComponent(o.id)}">${esc(o.id)}</a><small dir="auto">${esc(o.customer_name || '')}</small>`],
-  ['status', 'Journey', 168, o => stepOf(o.main_status), o => `${meter(o)}<span class="w">${statusWord(o)}</span>`],
+  ['id', 'Order', 146, o => o.num, o => `${codeLink(o)}<small dir="auto">${esc(o.customer_name || '')}</small>`],
+  ['status', 'Status', 188, o => stepOf(o.main_status), stCell],
   ['due', 'Promised', 126, o => o.due_date, dueCell],
   ['next', 'Next step', 228, o => nextStep(o).t, nextCell],
   ['designer', 'Designer', 102, o => o.designers[0], o => o.designers.length ? esc(o.designers.join(', ')) : o.open ? '<span class="mut">Nobody yet</span>' : dash],
@@ -717,8 +726,8 @@ const FACETS = [
   ['cu', 'Customer', 'Customer', o => [o.is_repeat && 'Repeat', o.customer_id && D.back.has(o.customer_id) && 'Returned before'].filter(Boolean)],
   ['ow', 'Money', 'Money', o => o.owed > 0 && !dead(o) ? ['Still to collect'] : [], null, null, () => seesMoney()]];
 const facets = () => FACETS.filter(f => !f[6] || f[6]()), chosen = k => S.o[k] ? S.o[k].split('|') : [], sayF = (f, v) => f[5] ? f[5](v) : v;
-const ROWH = () => S.phone ? 160 : 60, GRPH = 40;
-const ordersHash = open => { const p = new URLSearchParams(Object.entries(S.o).filter(([k, v]) => v && k !== 'o' && !(k === 'v' && v === 'attention'))); if (open) p.set('o', open); return '#/orders' + (String(p) ? '?' + p : ''); };
+const ROWH = () => S.phone ? 160 : 60, GRPH = 40, DAYH = 32;
+const ordersHash = open => { const p = new URLSearchParams(Object.entries(S.o).filter(([k, v]) => v && k !== 'o' && !(k === 'v' && v === 'all'))); if (open) p.set('o', open); return '#/orders' + (String(p) ? '?' + p : ''); };
 const moves = () => !matchMedia('(prefers-reduced-motion:reduce)').matches;
 const EASE = 'cubic-bezier(.22,1,.36,1)';
 function comeIn(e, from, ms) { e?.animate({ opacity: [0, 1], ...(moves() ? { transform: [from, 'none'] } : {}) }, { duration: ms, easing: 'cubic-bezier(.23,1,.32,1)' }); }
@@ -733,8 +742,8 @@ const X = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L
 
 function pOrders() {
   $('#pt').textContent = 'Orders';
-  S.o = { v: 'attention', q: '', ...Object.fromEntries(new URLSearchParams(location.hash.split('?')[1] || '')) };
-  if (!LANES.some(l => l[0] === S.o.v)) S.o.v = 'attention';
+  S.o = { v: 'all', q: '', ...Object.fromEntries(new URLSearchParams(location.hash.split('?')[1] || '')) };
+  if (!LANES.some(l => l[0] === S.o.v)) S.o.v = 'all';
   S.phone = matchMedia('(max-width:760px)').matches;
   if (!$('#mt')) {
     S.laneN = null; S.chips = null; S.sel = new Set();
@@ -767,18 +776,19 @@ function wireList() {
     const w = e.target.closest('[data-w]'), c = e.target.closest('[data-f]');
     if (w) return setO({ w: S.o.w === w.dataset.w ? '' : w.dataset.w, sort: '' });
     if (c) { const go = () => { dropF(c.dataset.f, c.dataset.x); ($('#res [data-f]') || $('#ftog')).focus(); }; return moves() ? c.animate({ opacity: [1, 0], transform: ['none', 'scale(.8)'] }, { duration: 120, easing: 'ease-out' }).onfinish = go : go(); }
-    if (e.target.closest('#k-sa')) return selAll();
+    if (e.target.closest('#k-sa')) return selAll(); if (e.target.closest('#k-rm')) return openRemoved();
     if (e.target.closest('[data-clear]')) clearO(); };
   const mt = $('#mt');
-  mt.onscroll = () => { if (!mt.isConnected) return; S.top = mt.scrollTop; S.left = mt.scrollLeft; drawRows(); };
+  mt.onscroll = () => { if (!mt.isConnected) return; shutSt(); S.top = mt.scrollTop; S.left = mt.scrollLeft; drawRows(); };
   mt.onchange = e => { const c = e.target; if (c.id === 'k-all') return selAll(); const id = c.closest('tr').dataset.id; S.sel[c.checked ? 'add' : 'delete'](id); drawSel(); };
   mt.onclick = e => {
     if (e.target.closest('.ck')) return;
-    const h = e.target.closest('[data-c]'); if (h) { const k = h.dataset.c; return setO({ sort: S.o.sort === k ? '-' + k : S.o.sort === '-' + k ? '' : k }); }   // up, down, then back to most urgent first
+    const h = e.target.closest('[data-c]'); if (h) { const k = h.dataset.c; return setO({ sort: S.o.sort === k ? '-' + k : S.o.sort === '-' + k ? '' : k }); }   // up, down, then back to the lane's own order
     if (e.target.closest('[data-all]')) return setO({ v: 'all', w: '' });
     if (e.target.closest('[data-clear]')) return clearO();
-    const tr = e.target.closest('tr.o'); if (!tr || e.metaKey || e.ctrlKey || e.shiftKey || String(getSelection())) return;
-    e.preventDefault(); const a = e.target.closest('[data-next]') && nextStep(D.byId[tr.dataset.id]).a; if (a?.pick) return pick(a.pick, [tr.dataset.id]); openOrder(tr.dataset.id, a); };
+    const sb = e.target.closest('[data-st]'); if (sb) return openSt(sb.closest('tr').dataset.id);
+    if (e.target.closest('.chat')) return; const tr = e.target.closest('tr.o'); if (!tr || e.metaKey || e.ctrlKey || e.shiftKey || String(getSelection())) return;
+    e.preventDefault(); const a = e.target.closest('[data-next]') && nextStep(D.byId[tr.dataset.id]).a; if (a?.pick === 'designer') return openSt(tr.dataset.id, 'nx-' + tr.dataset.id, true); if (a?.pick) return pick(a.pick, [tr.dataset.id]); openOrder(tr.dataset.id, a); };
   $('#cb').onchange = e => { const k = e.target.value, l = myCols().filter(x => x !== k); if (e.target.checked) l.push(k); try { localStorage.setItem(colKey(), JSON.stringify(l)); } catch { /* private window: lasts until the page closes */ } S.left = 0; drawOrders(true); };
   $('#cm').ontoggle = e => { if (e.target.open) comeIn($('#cb'), 'scale(.97)', 150); };
   $('#cm').onkeydown = e => { if (e.key === 'Escape') { $('#cm').open = false; $('#cm summary').focus(); } };
@@ -821,10 +831,11 @@ function drawOrders(fresh) {
   const base = findOrders(null, null), list = findOrders(null, lane), wi = o => WHY.findIndex(w => w[0] === o.why), long = o => o.why === 'wait' ? -o.waited : o.why === 'stage' ? -o.max_late_days : 0;
   S.list = list.sort(col ? (a, b) => { const x = val(a), y = val(b);   // orders without a value stay at the end either way
     return empty(x) || empty(y) ? empty(x) - empty(y) || a.num - b.num : sg * (typeof x === 'number' ? x - y : String(x).localeCompare(String(y), undefined, { numeric: true })) || a.num - b.num; }
-    : lane === 'attention' ? (a, b) => wi(a) - wi(b) || long(a) - long(b) || urgent(a, b) : urgent);
-  const n = k => S.list.filter(o => o.why === k).length, group = lane === 'attention' && !col && !S.o.w;
-  S.items = []; let last = null, y = 0; const h = ROWH();
-  S.list.forEach(o => { if (group && o.why !== last) { last = o.why; const w = WHY.find(x => x[0] === last); S.items.push({ g: w, n: n(last), y }); y += GRPH; } S.items.push({ o, y }); y += h; });
+    : lane === 'attention' ? (a, b) => wi(a) - wi(b) || long(a) - long(b) || urgent(a, b) : (a, b) => String(b.bought_on || '').localeCompare(String(a.bought_on || '')) || b.num - a.num);
+  const byWhy = lane === 'attention', by = o => byWhy ? o.why : o.bought_on || '', n = {}; S.list.forEach(o => { n[by(o)] = (n[by(o)] || 0) + 1; });
+  const line = k => byWhy ? (w => [`${w[1]}, ${n[k]}`, w[2]])(WHY.find(x => x[0] === k)) : [k ? `${DOW[pd(k).getUTCDay()]} ${fd(k)}${k.slice(0, 4) === D.today.slice(0, 4) ? '' : ' ' + k.slice(0, 4)}` : 'No buying date', `${k === D.today ? 'today, ' : k === shift(D.today, -1) ? 'yesterday, ' : ''}${some(n[k], 'order')}`];
+  S.items = []; let last = null, y = 0; const h = ROWH(), group = !col && !(byWhy && S.o.w), gh = byWhy ? GRPH : DAYH;
+  S.list.forEach(o => { if (group && by(o) !== last) { last = by(o); S.items.push({ g: line(last), y }); y += gh; } S.items.push({ o, y }); y += h; });
   S.tall = y; S.listHash = ordersHash();
   if (document.activeElement !== $('#q')) $('#q').value = S.o.q;
   if (S.sel.size) { const here = new Set(S.list.map(o => o.id)); S.sel.forEach(id => here.has(id) || S.sel.delete(id)); }   // only what is on the screen can be changed
@@ -844,7 +855,7 @@ function drawOrders(fresh) {
     + (any ? '<button type="button" class="lnk" data-clear>Clear all</button>' : '')
     + (lane === 'attention' ? WHY.map(([k, l]) => cnt(k) || S.o.w === k ? `<button type="button" class="wy" id="w-${k}" data-w="${k}" aria-pressed="${S.o.w === k}"><b>${cnt(k)}</b>${l}</button>` : '').join('') + (old || S.o.w === 'old' ? `<button type="button" class="wy old" id="w-old" data-w="old" aria-pressed="${S.o.w === 'old'}">${S.o.w === 'old' ? 'Back to what is urgent' : `Review ${old} over 30 days late`}</button>` : '')
       : `<span class="cnt" role="status">${S.list.length.toLocaleString('en')} ${S.list.length === 1 ? 'order' : 'orders'}</span>`)
-    + (canAll() ? '<button type="button" class="lnk sa" id="k-sa"></button>' : '');
+    + (canAll() ? '<button type="button" class="lnk sa" id="k-sa"></button>' : '') + (lane === 'all' && canEdit() ? '<button type="button" class="lnk sa" id="k-rm">Removed orders</button>' : '');
   $('#cb').innerHTML = `<p>Add to the table</p>${COLS.slice(BASE).filter(c => !c[5] || c[5]()).map(c => `<label><input type="checkbox" id="c-${c[0]}" value="${c[0]}"${myCols().includes(c[0]) ? ' checked' : ''}>${c[1]}</label>`).join('')}`;
   const cs = cols(), ck = canPick() && !S.phone, mt = $('#mt'), top = S.top || 0, left = S.left || 0; mt.classList.toggle('pk', ck);
   mt.innerHTML = !S.list.length ? `<div class="none"><p>${!D.orders.length ? 'There are no orders for you here yet.' : any ? 'No order matches this.' : lane === 'attention' ? (S.o.w ? 'Nothing left here.' : 'Nothing needs you right now.') : 'No orders here right now.'}</p>${any ? `${lane !== 'all' && base.length ? `<button type="button" class="btn pri" data-all>Show the ${base.length.toLocaleString('en')} in other lanes</button> ` : ''}<button type="button" class="btn" data-clear>Clear all</button>` : ''}</div>`
@@ -860,8 +871,8 @@ function drawRows() {   // only the rows near the screen exist, so thousands of 
   if (S.win && first >= S.win[0] + (S.win[0] ? 4 : 0) && end <= S.win[1] - (S.win[1] < n ? 4 : 0)) return;
   const a = Math.max(0, first - 12), b = Math.min(n, end + 12), cs = cols(), can = canPick(), ck = can && !S.phone, keep = document.activeElement?.closest?.('#mt tr.o')?.dataset.id, sub = document.activeElement?.type === 'checkbox' ? '.ck input' : 'a', here = S.o.o || S.lastOrder;
   const gap = k => k > 0 ? `<tr class="gap" aria-hidden="true"><td colspan="${cs.length + ck}" style="height:${k}px"></td></tr>` : '';
-  tb.innerHTML = gap(it[a]?.y) + it.slice(a, b).map((r, i) => r.g ? `<tr class="grp" aria-rowindex="${a + i + 2}"><td colspan="${cs.length + ck}">${r.g[1]}, ${r.n}<span>${r.g[2]}</span></td></tr>` : (o => `<tr class="o${o.id === here ? ' seen' : ''}${S.sel.has(o.id) ? ' sel' : ''}${S.hot?.ids.has(o.id) && Date.now() - S.hot.t < 1500 ? ` hot" style="--d:${Math.min(0, S.hot.t - Date.now())}ms` : ''}" data-id="${esc(o.id)}" aria-rowindex="${a + i + 2}">${S.phone
-    ? `<td class="card"><div class="pc"><span>${can ? box(o) : ''}<a class="olink" href="#/order/${encodeURIComponent(o.id)}">${esc(o.id)}</a> <span dir="auto">${esc(o.customer_name || '')}</span></span><span>${o.open ? promised(o) : dueCell(o)}</span>${meter(o)}<span class="mut">${statusWord(o)}</span><span class="mut">${books(o)}</span>${nextStep(o).t ? nextCell(o) : ''}</div></td>`
+  tb.innerHTML = gap(it[a]?.y) + it.slice(a, b).map((r, i) => r.g ? `<tr class="grp${S.o.v === 'attention' ? '' : ' dyl'}" aria-rowindex="${a + i + 2}"><td colspan="${cs.length + ck}">${r.g[0]}<span>${r.g[1]}</span></td></tr>` : (o => `<tr class="o${o.id === here ? ' seen' : ''}${S.sel.has(o.id) ? ' sel' : ''}${S.hot?.ids.has(o.id) && Date.now() - S.hot.t < 1500 ? ` hot" style="--d:${Math.min(0, S.hot.t - Date.now())}ms` : ''}" data-id="${esc(o.id)}" aria-rowindex="${a + i + 2}">${S.phone
+    ? `<td class="card"><div class="pc"><span>${can ? box(o) : ''}${codeLink(o)} <span dir="auto">${esc(o.customer_name || '')}</span></span><span>${o.open ? promised(o) : dueCell(o)}</span><span class="stc">${stBtn(o)} <span class="mut">${[esc(stSub(o)), books(o)].filter(Boolean).join(', ')}</span></span>${nextStep(o).t ? nextCell(o) : ''}</div></td>`
     : (ck ? `<td class="ck">${box(o)}</td>` : '') + cs.map(c => `<td class="c-${c[0]}${c[6] ? ' n' : ''}">${c[4](o)}</td>`).join('')}</tr>`)(r.o)).join('') + gap(b < n ? S.tall - it[b].y : 0);
   S.win = [a, b];
   if (keep) tb.querySelector(`tr[data-id="${CSS.escape(keep)}"] ${sub}`)?.focus({ preventScroll: true });
@@ -889,6 +900,61 @@ function takeSug(x) {
   S.was = null; $('#q').value = ''; setO({ q: '', sort: '', ...(x.set || { v: 'all', w: '', [x.k]: [...new Set([...chosen(x.k), x.val])].join('|') }) });
 }
 
+/* Small lists beside a button: the status of an order, or who designs it. Press, choose, done. No question; Undo stays for a few seconds. */
+let ST = null;   // { id, at: the button, who: choosing a designer, unit }: unit '' = all books, null = the books differ and one must be chosen first
+const needsWho = o => canAssign() && o.units.some(u => stepOf(u.main_status) === 2 && !u.designer_id && !uploaded(u)), giveTo = () => { const my = D.designers.find(x => x.id === me.designer_id)?.team; return loads().filter(x => canEdit() || x.team && x.team === my); };
+const whoBtn = o => needsWho(o) ? `<button type="button" class="btn asb1" id="dz-${esc(o.id)}" data-who="${esc(o.id)}" aria-haspopup="dialog" aria-label="Assign a designer to ${esc(o.id)}">Assign</button>` : '';
+function openSt(id, at = 'st-' + id, who = false) {
+  if (ST?.at === at) return shutSt(true); shutSt(); const o = D.byId[id]; if (!o || !(who ? needsWho(o) : canSet(o))) return;
+  ST = { id, at, who, unit: who ? '' : new Set(o.units.map(u => u.main_status)).size > 1 ? null : '' };
+  document.body.insertAdjacentHTML('beforeend', `<div class="stm" id="stm" role="dialog" aria-label="${who ? 'Designer for' : 'Status of'} ${esc(id)}"></div>`); const m = $('#stm');
+  m.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.u != null) { ST.unit = b.dataset.u; return drawSt(); } setSt(b.dataset.to); };
+  m.onkeydown = e => { const l = $$('button.sr2', m), i = l.indexOf(document.activeElement); if (e.key === 'Tab') return shutSt(true); const k = { ArrowDown: i + 1, ArrowUp: i < 0 ? l.length - 1 : i - 1, Home: 0, End: l.length - 1 }[e.key]; if (k != null) { e.preventDefault(); l[(k + l.length) % l.length].focus(); } };
+  drawSt(); comeIn(m, 'scale(.97)', 140);
+}
+function drawSt() {
+  const m = $('#stm'), o = D.byId[ST.id], us = o.units, now = new Set(us.filter(u => !ST.unit || u.id === ST.unit).map(u => u.main_status)), cur = now.size === 1 ? [...now][0] : '';
+  m.innerHTML = ST.who ? `<p>Designer for ${esc(ST.id)}</p>${giveTo().map(d => `<button type="button" class="sr2 dz" data-to="${d.id}"><b>${esc(d.name)}</b><small>${d.ns} not started</small></button>`).join('')}` : ST.unit == null ? `<p>Which book?</p>${us.map(u => `<button type="button" class="sr2" data-u="${esc(u.id)}">Book ${u.unit_no}${st(u.main_status)}</button>`).join('')}<button type="button" class="sr2" data-u="">All ${us.length} books</button>`
+    : (us.length > 1 ? `<span class="sg" role="group" aria-label="Books">${[['', 'All'], ...us.map(u => [u.id, 'Book ' + u.unit_no])].map(([v, t]) => `<button type="button" data-u="${esc(v)}" aria-pressed="${v === ST.unit}">${t}</button>`).join('')}</span>` : '')
+      + STATUSES.map(s => `<button type="button" class="sr2" data-to="${s}"${s === cur ? ' aria-current="true"' : ''}>${st(s)}${s === cur ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>' : ''}</button>`).join('');
+  const a = $('#' + CSS.escape(ST.at))?.getBoundingClientRect(); if (!a) return shutSt(); m.style.maxHeight = innerHeight - 24 + 'px';
+  const h = m.offsetHeight, under = a.bottom + 6 + h <= innerHeight - 12, over = !under && a.top - 6 - h >= 12, top = under ? a.bottom + 6 : over ? a.top - 6 - h : Math.max(12, innerHeight - 12 - h);
+  m.style.top = top + 'px'; m.style.left = Math.max(12, Math.min(a.left, innerWidth - 12 - m.offsetWidth)) + 'px'; m.style.setProperty('--oy', (over ? h : 0) + 'px');
+  ($('[aria-current]', m) || $('button.sr2', m)).focus({ preventScroll: true });
+}
+function shutSt(back) { if (!ST) return; const at = ST.at; ST = null; $('#stm')?.remove(); if (back) $('#' + CSS.escape(at))?.focus({ preventScroll: true }); }
+function setSt(to) {
+  const { id, unit, who } = ST, o = D.byId[id]; shutSt(true); if (!o) return;
+  if (who) { const l = pickPlan({ kind: 'designer', ids: [id] }); return l.again ? null : savePick('designer', l.list.map(u => ({ order: id, unit: u.id, from: '', to }))); }
+  if (!STATUSES.includes(to)) return;
+  const list = o.units.filter(u => (!unit || u.id === unit) && u.main_status !== to).map(u => ({ unit: u.id, from: u.main_status, to })); if (list.length) saveMoves(id, list, '', null);
+}
+document.addEventListener('pointerdown', e => { if (ST && !e.target.closest('#stm,[data-st],[data-who]')) shutSt(); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-who]'); if (b) { e.preventDefault(); e.stopPropagation(); openSt(b.dataset.who, b.id, true); } }, true);   // before the row's own link
+addEventListener('keydown', e => { if (ST && e.key === 'Escape') { e.preventDefault(); shutSt(true); } }); addEventListener('hashchange', () => shutSt()); addEventListener('resize', () => shutSt());
+
+/* Removing an order from the Hub: it is hidden, never erased, and can come back */
+const removeBox = o => !canEdit() ? '' : `<section class="panel rmv" id="rmv">${S.rm === o.id ? `<p><b>Remove ${esc(o.id)} from the Hub?</b> It leaves every list, report and total here, for everyone. It stays in Main, and you can bring it back from Removed orders. If the customer canceled, set the status to Canceled instead.</p><span class="acts2"><button type="button" class="btn" id="rm-no">Keep it</button><button type="button" class="btn bad" id="rm-go">Remove it</button></span>` : '<p>A test or a double?</p><button type="button" class="btn" id="rm-ask">Remove this order</button>'}</section>`;
+function wireRemove(el, o) {
+  const on = (k, f) => { const b = $('#' + k, el); if (b) b.onclick = f; };
+  on('rm-ask', () => { S.rm = o.id; redraw(); $('#rm-no').focus({ preventScroll: true }); $('#rmv').scrollIntoView({ block: 'nearest' }); }); on('rm-no', () => { S.rm = null; redraw(); $('#rm-ask')?.focus({ preventScroll: true }); }); on('rm-go', e => hideOrder(o.id, true, e.currentTarget));
+}
+async function hideOrder(id, hide, btn) {
+  if (btn) btn.disabled = true; $('#warn')?.remove();
+  const { error } = await sb.rpc('hide_order', { p_order: id, p_hide: hide }).then(r => r, x => ({ error: x })); if (!me) return;
+  if (error) { if (btn) btn.disabled = false; warn(`${id} was not ${hide ? 'removed' : 'brought back'}. ${whyNot(error)}`); return false; }
+  if (hide) { S.rm = null; S.sel?.delete(id); ['orders', 'units'].forEach(k => { RAW[k] = RAW[k].filter(x => (x.order_id || x.id) !== id); }); build(); if (location.hash.startsWith('#/order/')) location.replace(S.o ? ordersHash() : '#/orders'); else { if ($('#dw')) { S.o.o = ''; history.replaceState(null, '', ordersHash()); leaveDrawer(); } redraw(); } warn(`${id} is removed from the Hub.`, () => hideOrder(id, false)); }
+  else warn(`${id} is back in the Hub.`, null, true);
+  await refresh(false, [id]); return true;
+}
+async function openRemoved() {
+  const shutR = () => shut('rmd', false, '#k-rm'), d = sheet('rmd', 'Removed orders', shutR), draw = body => { $('.dwi', d).innerHTML = `<div class="dh"><div class="dl"><h2>Removed orders</h2><button type="button" class="ib" id="rmx" aria-label="Close">${X}</button></div><p>Hidden from everyone in the Hub. They are still in Main.</p></div><div class="db"><section class="panel">${body}</section></div>`; $('#rmx').onclick = shutR; };
+  draw('<div class="sk" style="height:56px"></div>'); $('#rmx').focus();
+  const { data, error } = await sb.rpc('hidden_orders').then(r => r, x => ({ error: x })); if (!d.isConnected || d.going) return;
+  draw(error ? `<p class="msg">Couldn't load them: ${esc(whyNot(error))}</p>` : !data.length ? '<p class="msg">No order is removed.</p>' : data.map(o => `<div class="rw"><span><b>${esc(o.id)}</b> <span dir="auto">${esc(o.name || '')}</span><br><span class="mut">${ft(o.at)}${o.by_name ? ', by ' + esc(o.by_name) : ''}</span></span><button type="button" class="btn" data-back="${esc(o.id)}" aria-label="Bring back ${esc(o.id)}">Bring back</button></div>`).join(''));
+  $$('[data-back]', d).forEach(b => b.onclick = async () => { if (await hideOrder(b.dataset.back, false, b)) { b.closest('.rw').remove(); if (!$('[data-back]', d)) draw('<p class="msg">No order is removed.</p>'); $('#rmx').focus(); } });
+}
+
 /* Side sheets: the browser's own dialog keeps the keyboard inside and Esc closes it */
 function sheet(id, label, close) {
   let d = $('#' + id); if (d) return d;
@@ -912,7 +978,7 @@ function drawFilters() {
   const any = facets().some(f => S.o[f[0]]);
   $('.dwi', d).innerHTML = `<div class="dh"><div class="dl"><h2>Filters</h2><button type="button" class="ib" id="fx" aria-label="Close filters">${X}</button></div></div>
     <div class="db">${qs.map(q => { const b = facets().filter(f => f[2] === q).map(block).join(''); return b && `<section class="panel"><h3>${q}</h3>${b}</section>`; }).join('')}
-      <section class="panel"><h3>Order of the list</h3><select id="f-sort" data-sort aria-label="Order of the list">${opt('', 'Most urgent first', S.o.sort || '')}${COLS.filter(c => !c[5] || c[5]()).flatMap(c => [opt(c[0], `${c[1]}, up`, S.o.sort), opt('-' + c[0], `${c[1]}, down`, S.o.sort)]).join('')}</select></section></div>
+      <section class="panel"><h3>Order of the list</h3><select id="f-sort" data-sort aria-label="Order of the list">${opt('', S.o.v === 'attention' ? 'Most urgent first' : 'Newest first', S.o.sort || '')}${COLS.filter(c => !c[5] || c[5]()).flatMap(c => [opt(c[0], `${c[1]}, up`, S.o.sort), opt('-' + c[0], `${c[1]}, down`, S.o.sort)]).join('')}</select></section></div>
     <div class="ft">${any ? '<button type="button" class="lnk" id="f-clear">Clear all</button>' : '<span></span>'}<button type="button" class="btn pri" id="f-go">Show ${S.list.length.toLocaleString('en')} ${S.list.length === 1 ? 'order' : 'orders'}</button></div>`;
   $('.db', d).scrollTop = at; keepFocus(had);
   const flip = (k, v) => setO({ [k]: chosen(k).includes(v) ? chosen(k).filter(x => x !== v).join('|') : [...chosen(k), v].join('|') }), done = () => shut('fd', false, '#ftog');
@@ -957,7 +1023,7 @@ function drawDrawer() {
         ${designPanel(o, evs, {}, !!got)}
         <section class="panel"><h3>Books</h3>${o.units.length ? o.units.map(u => `<div class="rw"><span><b>${esc(u.id)}</b> ${esc([u.size, u.cover_type, u.pages && u.pages + ' pages'].filter(Boolean).join(', '))}</span><span class="mut">${esc([o.units.length > 1 && u.main_status, u.batch_id, u.designer].filter(Boolean).join(', '))}</span></div>`).join('') : '<p class="msg">No books recorded.</p>'}${up.lines.map(l => `<div class="rw"><span>${esc(l.items)}</span><span class="mut">${seesMoney() && l.price ? esc(l.price) + ' IQD' : 'Upsell'}</span></div>`).join('')}</section>
         ${me.scope === 'own' && !c.phone && !c.telegram_user ? '' : `<section class="panel"><h3>${seesMoney() ? 'Customer and money' : 'Customer'}</h3>${!got && !S.dwErr ? sk : kvs({ Phone: c.phone ? `<a class="olink" href="tel:${esc(c.phone)}">${esc(c.phone)}</a>${waLink(c.phone)}` : '', Telegram: tg(c.telegram_user) ? `<a class="olink" href="${tg(c.telegram_user)}" target="_blank" rel="noopener">${esc(c.telegram_user)}</a>` : esc(c.telegram_user || ''), Address: esc(c.extra?.Address || ''), ...(me.scope === 'own' ? {} : { Boxy: esc([o.boxy_id, o.boxy_status].filter(Boolean).join(', ')) }), ...(seesMoney() ? { Total: money(o.total_price), 'Down payment': money(o.down_payment), Remaining: `<b>${money(o.remaining)}</b>`, 'Collected by Boxy': esc(m.collected || '') } : {}) })}${canWrite() && o.open && n.a?.pick !== 'deposit' && !(seesMoney() && toNum(o.down_payment)) ? '<button type="button" class="btn" id="dw-dep">Add the down payment</button>' : ''}</section>`}
-        <section class="panel"><h3>History</h3>${S.dwErr?.id === id && !got ? `<p class="msg">Couldn't load the rest of this order: ${esc(S.dwErr.text)}</p><button type="button" class="btn" id="dw-again">Try again</button>` : !got ? sk + sk : histRows(few, o.units) + (evs.length > few.length ? `<button type="button" class="btn" id="evall">Show all ${evs.length}</button>` : '')}</section></div>`;
+        <section class="panel"><h3>History</h3>${S.dwErr?.id === id && !got ? `<p class="msg">Couldn't load the rest of this order: ${esc(S.dwErr.text)}</p><button type="button" class="btn" id="dw-again">Try again</button>` : !got ? sk + sk : histRows(few, o.units) + (evs.length > few.length ? `<button type="button" class="btn" id="evall">Show all ${evs.length}</button>` : '')}</section>${removeBox(o)}</div>`;
     wireOrder(d, o);
     $('#dw-do') && ($('#dw-do').onclick = () => { S.mv = { order: id, kind: 'order', unit: '', step: n.a.step, to: n.a.to, note: '' }; drawDrawer(); focusAsk(); });
     $('#dw-pk') && ($('#dw-pk').onclick = () => pick(n.a.pick, [id])); $('#dw-dep') && ($('#dw-dep').onclick = () => pick('deposit', [id])); $('#dw-skip') && ($('#dw-skip').onclick = () => $('#mv-s2')?.click());
@@ -1026,6 +1092,7 @@ function wireOrder(el, o) {   // the same buttons in the drawer and on the full 
   $$('[data-asg]', el).forEach(b => b.onclick = () => pick('designer', [o.id], b.dataset.asg));
   $$('[data-copy]', el).forEach(b => b.onclick = async () => { const ok = await navigator.clipboard.writeText(b.dataset.copy).then(() => true, () => false); b.textContent = ok ? 'Copied' : "Couldn't copy"; setTimeout(() => { b.textContent = 'Copy'; }, 2000); });
   $('#evall', el) && ($('#evall', el).onclick = () => { S.allEv = true; redraw(); });
+  wireRemove(el, o);
   const f = $('#ask', el), m = S.mv; if (!f) return;
   $('#mv-note') && ($('#mv-note').oninput = e => { m.note = e.target.value; });
   f.onclick = e => { const p = e.target.closest('[data-pick]'), t = e.target.closest('[data-tip]');
@@ -1041,7 +1108,7 @@ async function saveMoves(id, list, note, m) {
   if (des) { if (note === 'Undone') S.stay = {};
     const { unit, from: f, to: g } = list[0], a = DSTEPS.indexOf(f === 'Customer Delay' ? heldAt(unit) : f), b = DSTEPS.indexOf(g); if (g === 'Customer Delay') (S.was ||= {})[unit] = f; if (g === 'Customer Edits') (S.ced ||= {})[unit] = 1;
     S.fill = a >= 0 && b !== a ? { key: unit, from: a, to: b, t: Date.now() } : null; }
-  redraw(); if (o && o.lane !== lane) flyRow(ghost, o.lane); if ($('#dw')) $('#dwx').focus();
+  redraw(); if (ghost && o && o.lane !== lane && !inLane(o, S.o.v)) flyRow(ghost, o.lane); if ($('#dw')) $('#dwx').focus();
   let error = null; const done = [];
   for (const p of mine) {
     if (!error) { const raw = RAW.units.find(u => u.id === p.unit), r = await sb.rpc(rpc, { p_order: id, p_unit: p.unit, p_status: p.to, p_seen: (des ? raw?.design_status : raw?.main_status) ?? null, p_note: note || null }).then(r => r, x => ({ error: x })); if (!me) return; error = r.error; if (!error) { done.push(p); put(RAW, p); } }
@@ -1113,12 +1180,13 @@ function drawOrder(o, got) {
     ${seesMoney() ? `<div class="panel"><h2>Money (IQD)</h2>${kv({ Total: money(o.total_price), 'Down payment': money(o.down_payment), 'Final payment': money(o.final_payment), Remaining: `<b>${money(o.remaining)}</b>`, 'Collected by Boxy': esc(m.collected || ''), 'Production cost': esc(m.cost || ''), Promotion: esc(m.promotion || ''), 'Sales agent': agentRow(o, m) })}</div>` : ''}
     ${me.scope === 'own' ? '' : `<div class="panel"><h2>Delivery</h2>${kv({ 'Boxy code': esc(o.boxy_id || ''), 'Boxy status': esc(o.boxy_status || ''), 'Sent to Boxy': day(x['Sent to Boxy']), Delivered: arrived(o), 'Date comes from': esc(x['Delivered On Source'] || '') })}</div>`}
     <div class="panel"><h2>Dates and links</h2>${kv({ Bought: fd(o.bought_on), 'Order date': o.order_date ? fd(o.order_date) : notYet(o) ? 'Not started' : '', 'Time counts from': o.clock_start && o.clock_start !== o.order_date ? fd(o.clock_start) : '', Promised: o.due_date ? fd(o.due_date) : '', 'Planned delivery': o.planned_delivery ? fd(o.planned_delivery) : '', Source: links(x['Source']), 'Linked orders': links(x['Linked Orders']), 'Original order': links(x['Original Order']) })}</div>
+    ${removeBox(o)}
   </div></div></div>`;
   wireOrder($('#page'), o); if ($('#o-agent')) $('#o-agent').onchange = e => setAgent(o.id, e.target);
   wireTickets(); keepFocus(had);
 }
 const wa = p => { const m = mobile(p); return m ? 'https://wa.me/964' + m.slice(1) : ''; }, waLink = p => wa(p) ? ` <a class="olink wal" href="${wa(p)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>` : '';
-const tg = t => /^@?\w{4,}$/.test(t || '') ? 'https://t.me/' + t.replace('@', '') : '';
+const tg = (t, p) => { const n = String(t || '').replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069\s]/g, '').replace(/^https?:\/\/t\.me\//i, '').replace(/^@/, ''), m = mobile(n) || mobile(p); return /^[a-z]\w{3,}$/i.test(n) ? 'https://t.me/' + n : m ? 'https://t.me/+964' + m.slice(1) : ''; };   // by name, else by phone number
 
 /* ---------- DESIGN STEPS: what a designer does with a book, here and in the list ---------- */
 const DSTEPS = ['Not Started', 'Designing', 'Design Sent', 'Customer Edits', 'Approved', 'Uploaded'];
@@ -1132,7 +1200,7 @@ function designPanel(o, evs, c, loaded) {
     const run = S.fill?.key === u.id && S.fill.to >= 0 && Date.now() - S.fill.t < 1000 ? S.fill : null, lo = run && Math.min(run.from, run.to), hi = run && Math.max(run.from, run.to), up = run && run.to > run.from;
     const time = s => s === ds && u.design_since ? u.design_since : mine.find(e => e.to_value === s)?.at, btn = (to, label, pri, id) => `<button type="button" class="btn${pri ? ' pri' : ''}" id="d-${key}-${id}" data-u="${esc(u.id)}" data-step="${esc(to)}"${off}>${label}</button>`;
     return `<div class="bk"><div class="ph"><div><b>${esc(o.units.length > 1 ? u.id + ', ' : '')}${esc([u.size, u.cover_type, u.pages && u.pages + ' pages', u.designer || 'no designer yet'].filter(Boolean).join(', '))}</b>${hold ? ` <span class="tag">Waiting on customer${u.design_since ? ' since ' + ft(bagh(u.design_since)) : ''}</span>` : ''}${Number(u.late_days) > 0 ? ` <span class="tag late">${days(u.late_days)} over the limit</span>` : ''}</div>
-      <div class="acts2">${canAssign() && ds !== 'Uploaded' && (u.designer_id || o.units.length > 1) ? `<button type="button" class="btn" id="d-${key}-a" data-asg="${esc(u.id)}">${u.designer_id ? 'Change designer' : 'Assign a designer'}</button>` : ''}${chat ? `<a class="btn" href="${chat}" target="_blank" rel="noopener">Message on Telegram</a>` : ''}${can ? (hold ? btn(real || 'Design Sent', `Customer answered`, true, 'n') : (ds === 'Uploaded' ? '' : btn('Customer Delay', 'Waiting on customer', false, 'w')) + (next ? btn(next[0], next[1], true, 'n') : '')) : ''}</div></div>
+      <div class="acts2">${canAssign() && ds !== 'Uploaded' && (u.designer_id || o.units.length > 1 || !$('#dw')) ? `<button type="button" class="btn${u.designer_id ? '' : ' pri'}" id="d-${key}-a" data-asg="${esc(u.id)}">${u.designer_id ? 'Change designer' : 'Assign a designer'}</button>` : ''}${chat ? `<a class="btn" href="${chat}" target="_blank" rel="noopener">Message on Telegram</a>` : ''}${can ? (hold ? btn(real || 'Design Sent', `Customer answered`, true, 'n') : (ds === 'Uploaded' ? '' : btn('Customer Delay', 'Waiting on customer', false, 'w')) + (next ? btn(next[0], next[1], true, 'n') : '')) : ''}</div></div>
       <ol class="jr ds" aria-label="Design steps of ${esc(u.id)}">${DSTEPS.map((s, k) => { const t = time(s), now = k === cur, done = k < cur && (s !== 'Customer Edits' || t), text = `<b>${s}</b><span>${k <= cur && t ? ft(bagh(t)) : k < cur ? (s === 'Customer Edits' ? 'Not needed' : loaded ? 'Time not recorded' : '') : now ? 'Now' : cur < 0 ? (t ? ft(bagh(t)) : '') : 'Not yet'}</span>`;
         return `<li class="${done ? 'done' : now ? (s === 'Uploaded' ? 'done' : 'now') : 'todo'}${run && k >= lo && k < hi ? up ? ' fill' : ' drain' : ''}${run && k === run.to ? ' land' : ''}"${run ? ` style="--d:${run.t - Date.now() + LSTEP * (k === run.to ? hi - lo - 1 : up ? k - lo : hi - 1 - k)}ms"` : ''}${now ? ' aria-current="step"' : ''}>${can ? `<button type="button" class="sb" id="d-${key}-${k}" data-u="${esc(u.id)}" data-step="${s}"${now && !hold ? ' disabled' : off}>${text}</button>` : `<div class="sb">${text}</div>`}</li>`; }).join('')}</ol>
       ${u.file_name ? `<div class="fnm"><span class="mut">File name</span><b dir="auto">${esc(u.file_name)}</b><button type="button" class="btn" data-copy="${esc(u.file_name)}">Copy</button></div>` : ''}</div>`; }).join('')}</div>`;
@@ -1184,18 +1252,19 @@ function drawSel() {
   const sa = $('#k-sa'); if (sa) sa.textContent = all ? 'Clear selection' : `Select all ${S.list.length.toLocaleString('en')}`;
   $('#mt').classList.toggle('on', n > 0); b.hidden = !n; if (!n) return;
   const f = focusNow(), e = canEdit();
-  b.innerHTML = `<b role="status">${some(n, 'order')} selected</b><div class="acts2">${canAssign() ? `<button type="button" class="btn" id="b-designer" data-do="designer">${S.phone ? 'Designer' : 'Assign designer'}</button>` : ''}${canWrite() ? `<button type="button" class="btn" id="b-batch" data-do="batch">${S.phone ? 'Batch' : 'Add to batch'}</button>` : ''}${e ? `<button type="button" class="btn pri" id="b-move" data-do="move">${S.phone ? 'Next step' : 'Move to next step'}</button>` : ''}<button type="button" class="ib" id="b-x" aria-label="Clear selection">${X}</button></div>`;
+  b.innerHTML = `<b role="status">${some(n, 'order')} selected</b><div class="acts2">${canAssign() ? `<button type="button" class="btn" id="b-designer" data-do="designer">${S.phone ? 'Designer' : 'Assign designer'}</button>` : ''}${canWrite() ? `<button type="button" class="btn" id="b-batch" data-do="batch">${S.phone ? 'Batch' : 'Add to batch'}</button>` : ''}${e ? `<button type="button" class="btn" id="b-status" data-do="status">${S.phone ? 'Status' : 'Change status'}</button><button type="button" class="btn pri" id="b-move" data-do="move">${S.phone ? 'Next step' : 'Move to next step'}</button>` : ''}<button type="button" class="ib" id="b-x" aria-label="Clear selection">${X}</button></div>`;
   keepFocus(f);
 }
 function selAll() { const all = S.sel.size === S.list.length; S.sel = new Set(all ? [] : S.list.map(o => o.id)); drawSel(); }
 // which books a choice is for. Books that still miss it come first; only when none does, it replaces what is there.
 function pickPlan(p) {
   const all = p.ids.flatMap(id => D.byId[id]?.units || []).filter(u => (!p.unit || u.id === p.unit) && (!p.units || p.units.includes(u.id)) && !pend.some(x => x.order === u.order_id));
+  if (p.kind === 'status') return { all, list: all, why: 'are being saved right now' };
   if (p.kind === 'move') return { all, list: all.filter(nextOf), why: "can't move on yet: the design isn't uploaded, or the order is finished" };
   const key = p.kind === 'designer' ? 'designer_id' : 'batch_id', fit = p.unit ? all : all.filter(u => p.kind === 'designer' ? stepOf(u.main_status) === 2 && !uploaded(u) : stepOf(u.main_status) === 3 || stepOf(u.main_status) === 2 && uploaded(u)), free = fit.filter(u => !u[key]), list = free.length || p.units ? free : fit;
   return { all, list, again: !free.length, has: fit.length - list.length, why: p.units ? 'already have a designer now' : p.kind === 'designer' ? (free.length < fit.length && free.length ? 'already have a designer or are past the design' : 'are past the design, or not there yet') : free.length < fit.length && free.length ? 'already have a batch, or are not uploaded' : 'are not uploaded yet, or already printed' };
 }
-const PKT = { designer: 'designer', batch: 'batch', move: 'next step', deposit: 'down payment' };
+const PKT = { designer: 'designer', batch: 'batch', move: 'next step', status: 'status', deposit: 'down payment' };
 function pick(kind, ids, unit, units) {
   if (!ids.length) return; S.pk = { kind, ids, unit, units, to: {}, at: document.activeElement?.id };
   sheet('pk', 'Choose the ' + PKT[kind], shutPick); drawPick(); ($('#pk-amt') || $('#pk .pkr') || $('#pk-go') || $('#pkx')).focus();
@@ -1208,11 +1277,15 @@ function drawPick() {
   let title, body = '', go = '';
   if (p.kind === 'deposit') {
     title = `Down payment of ${who}`; body = `<form id="pk-f" class="flds one" novalidate><label>Amount received, IQD<input id="pk-amt" inputmode="numeric" autocomplete="off" value="${esc(p.amt || '')}"></label></form><p class="mut">Write 0 if nothing is paid in advance.</p>${seesMoney() && o ? `<p class="mut">The order costs ${money(o.total_price) || 'nothing yet'}.</p>` : ''}`; go = 'Save it';
-  } else if (!list.length) { title = { designer: `Designer for ${who}`, batch: `Batch for ${who}`, move: `Move ${who}` }[p.kind]; body = `<p class="msg">Nothing to change: ${all.length === 1 ? 'this book' : 'these books'} ${all.length === 1 ? plan.why.replace(/^are/, 'is').replace(/^already have/, 'already has') : plan.why}.</p>`;
+  } else if (!list.length) { title = { designer: `Designer for ${who}`, batch: `Batch for ${who}`, status: `Status of ${who}`, move: `Move ${who}` }[p.kind]; body = `<p class="msg">Nothing to change: ${all.length === 1 ? 'this book' : 'these books'} ${all.length === 1 ? plan.why.replace(/^are/, 'is').replace(/^already have/, 'already has') : plan.why}.</p>`;
   } else if (p.kind === 'designer') {
-    title = `Designer for ${who}`; const my = D.designers.find(x => x.id === me.designer_id)?.team, L = loads().filter(x => canEdit() || x.team && x.team === my), now = plan.again && new Set(list.map(u => u.designer_id)).size === 1 ? list[0].designer_id : null;
-    body = said + `<div class="pkl" role="group" aria-label="Designers, fewest open books first">${L.map(x => row('d', x.id, x.name, `${some(x.n, 'open book')}${x.late ? `, <i>${x.late} late</i>` : ''}${x.id === now ? ', has it now' : ''}`, p.to.d === String(x.id))).join('')}</div>`;
+    title = `Designer for ${who}`; const L = giveTo(), now = plan.again && new Set(list.map(u => u.designer_id)).size === 1 ? list[0].designer_id : null;
+    body = said + `<div class="pkl" role="group" aria-label="Designers, fewest not started first">${L.map(x => row('d', x.id, x.name, `${some(x.n, 'open book')}, ${x.ns} not started${x.late ? `, <i>${x.late} late</i>` : ''}${x.id === now ? ', has it now' : ''}`, p.to.d === String(x.id))).join('')}</div>`;
     go = p.to.d ? `Give ${nOrders(list)} to ${L.find(x => String(x.id) === p.to.d)?.name}` : 'Choose a designer';
+  } else if (p.kind === 'status') {
+    title = `Status of ${who}`; const n = {}; list.forEach(u => { n[u.main_status] = (n[u.main_status] || 0) + 1; }); const go1 = list.filter(u => u.main_status !== p.to.s);
+    body = said + `<div class="pkl pks2" role="group" aria-label="New status">${STATUSES.map(s => `<button type="button" class="pkr" id="pk-s${s.replace(/ /g, '')}" data-g="s" data-x="${s}" aria-pressed="${p.to.s === s}">${st(s)}<span>${n[s] ? `${some(n[s], 'book')} now` : ''}</span></button>`).join('')}</div>`;
+    go = !p.to.s ? 'Choose a status' : go1.length ? `Set ${nOrders(go1)} to ${p.to.s}` : 'Already there'; if (!go1.length) p.no = true; else p.no = false;
   } else if (p.kind === 'batch') {
     title = `Batch for ${who}`; const g = {}; list.forEach(u => (g[printerOf(u)] ||= []).push(u));
     body = said + Object.entries(g).map(([pr, us]) => { const bs = D.batches.filter(b => b.printer === pr && b.batch_no).sort((a, b) => b.batch_no - a.batch_no), nx = `${pr}-${(bs[0]?.batch_no || 0) + 1}`;
@@ -1222,7 +1295,7 @@ function drawPick() {
     title = `Move ${who} to the next step?`; const g = {}; list.forEach(u => (g[`${u.main_status || 'No status'}|${nextOf(u)}`] ||= []).push(u));
     body = said + Object.entries(g).map(([k, us]) => `<div class="rw"><span><b>${esc(k.split('|')[1])}</b> <span class="mut">from ${esc(k.split('|')[0])}</span></span><span>${some(us.length, 'book')}</span></div>`).join(''); go = `Move ${nOrders(list)}`;
   }
-  const ready = p.kind === 'deposit' || p.kind === 'move' && list.length || Object.keys(p.to).length;
+  const ready = p.kind === 'deposit' || p.kind === 'move' && list.length || Object.keys(p.to).length && !p.no;
   $('.dwi', d).innerHTML = `<div class="dh"><div class="dl"><h2>${esc(title)}</h2><button type="button" class="ib" id="pkx" aria-label="Close">${X}</button></div></div><div class="db"><section class="panel">${body}${p.err ? `<p class="err" role="alert">${esc(p.err)}</p>` : ''}</section></div>
     <div class="ft"><button type="button" class="btn" id="pk-no">${go ? 'Cancel' : 'Close'}</button>${go ? `<button type="button" class="btn pri" id="pk-go"${ready && !p.busy ? '' : ' disabled'}>${p.busy ? 'Saving…' : esc(go)}</button>` : ''}</div>`;
   $('.db', d).scrollTop = top; keepFocus(had);
@@ -1238,9 +1311,9 @@ async function goPick() {
     if (S.pk === p) shutPick(); refresh(false, [id]); loadInc(); if (!n) return warn(`Written on ${id}: nothing is paid in advance.`, null, true);
     return warn(`${iqd(n)} IQD written on ${id}.`, async () => { const { error: bad } = await sb.rpc('add_deposit', { p_order: id, p_amount: 0, p_seen: n }).then(r => r, x => ({ error: x })); warn(bad ? `It wasn't undone. ${whyNot(bad)}` : `The down payment of ${id} is empty again.`, null, !bad); refresh(false, [id]); loadInc(); });
   }
-  const key = { designer: u => String(u.designer_id ?? ''), batch: u => u.batch_id || '', move: u => u.main_status }[p.kind], to = { designer: () => p.to.d, batch: u => p.to[printerOf(u)], move: nextOf }[p.kind];
+  const key = { designer: u => String(u.designer_id ?? ''), batch: u => u.batch_id || '', move: u => u.main_status, status: u => u.main_status }[p.kind], to = { designer: () => p.to.d, batch: u => p.to[printerOf(u)], move: nextOf, status: () => p.to.s }[p.kind];
   const items = pickPlan(p).list.map(u => ({ order: u.order_id, unit: u.id, from: key(u), to: to(u) })).filter(x => x.to && x.to !== x.from);
-  shutPick(); if (items.length) savePick(p.kind, items);
+  shutPick(); if (items.length) savePick(p.kind === 'status' ? 'move' : p.kind, items);
 }
 // shown at once, saved in one go (300 books at a time); what isn't saved goes back, with a message
 async function savePick(kind, items, undo) {
@@ -1394,9 +1467,9 @@ function pDraft(page, arg) {
 
 /* New orders: from the first message to a designer */
 const FORWHAT = ['Travel', 'Friends', 'Marriage/Engagement', 'Gifts', 'Birthday', 'Personal', 'Baby', 'Graduation', 'Family', 'Umrah/Haj', 'Relationship', 'Biography', 'Honeymoon'];
-function loads() {   // open books per active designer, fewest first
+function loads() {   // open books per active designer, fewest not started first
   const open = designs().filter(r => !r.hold && r.ds !== 'Uploaded' && r.ds !== 'Approved');
-  return D.designers.filter(d => d.active).map(d => { const a = open.filter(r => r.u.designer_id === d.id); return { ...d, n: a.length, late: a.filter(r => r.late).length }; }).filter(d => d.team || d.n).sort((a, b) => a.n - b.n || a.name.localeCompare(b.name));
+  return D.designers.filter(d => d.active).map(d => { const a = open.filter(r => r.u.designer_id === d.id); return { ...d, n: a.length, late: a.filter(r => r.late).length, ns: a.filter(r => r.ds === 'Not Started').length }; }).filter(d => d.team || d.n).sort((a, b) => a.ns - b.ns || a.n - b.n || a.name.localeCompare(b.name));
 }
 function gaps(o) {
   const g = []; if (!mobile(o.phone)) g.push(o.phone ? 'phone looks wrong' : 'phone'); if (!o.governorate) g.push('city'); if (!S.dx?.of.get(o.id)?.address) g.push('address');
@@ -2568,17 +2641,17 @@ function pShipping(tab = 'ship') {
 
 /* ---------- REPORTS: pick a day, see design and shipping for that day ---------- */
 /* ---------- WORK DONE: the one way design work is counted, for the designer's own report and for the leaders' ---------- */
-const WORK = [['Sent', /^design sent/i], ['Edits', /^customer edits/i], ['Approved', /^approved/i], ['Uploaded', /^uploaded/i]];
+const WORK = [['Design sent', /^design sent/i], ['Approved', /^approved/i]], WHEAD = [...WORK.map(w => w[0]), 'Total'];
 const doneBy = (e, uOf) => e.des || uOf[e.unit_id]?.designer_id;   // whoever had the book at that moment, also when it moved on later
-function designWork(evs, uOf, own = me.scope === 'own') {   // a book counts once a day for each step; a step that was undone doesn't count
+function designWork(evs, uOf, own = me.scope === 'own', per = e => e.day) {   // each book once per day (or week), under its last Design Sent or Approved, so the total is the number of designs. Other steps and undone steps don't count
   const team = D.designers.find(d => d.id === me.designer_id)?.team, mine = own ? new Set([me.designer_id]) : me.scope === 'all' ? null : new Set(me.scope === 'own' ? [me.designer_id] : D.designers.filter(d => d.id === me.designer_id || team && d.team === team).map(d => d.id));
   const list = evs.filter(e => e.what === 'Design status' && e.from_value && !/^assigned/i.test(e.to_value || '') && (e.des || uOf[e.unit_id])).sort((a, b) => new Date(a.at) - new Date(b.at)), last = {}, off = new Set(), seen = new Set();
   for (const e of list) { const p = last[e.unit_id]; if (p && !off.has(p) && p.from_value === e.to_value && p.to_value === e.from_value && new Date(e.at) - new Date(p.at) < 12e4) { off.add(p); off.add(e); } last[e.unit_id] = e; }
-  return list.filter(e => { if (mine && !mine.has(doneBy(e, uOf))) return false; const k = [e.unit_id, e.day, e.to_value].join('|'); if (off.has(e) || seen.has(k)) return false; seen.add(k); return true; }).reverse();
+  return list.reverse().filter(e => { if (off.has(e) || !WORK.some(w => w[1].test(e.to_value || '')) || mine && !mine.has(doneBy(e, uOf))) return false; const k = [e.unit_id, per(e), doneBy(e, uOf)].join('|'); return !seen.has(k) && seen.add(k); });   // newest first, so the first one seen is the last status
 }
 const MOVED = '<div class="mut">Now with another designer</div>', workTag = (e, cls = '') => D.byId[e.order_id] ? `a class="tl${cls}" href="#/order/${encodeURIComponent(e.order_id)}"` : `div class="tl${cls}"`;   // a book that moved away can't be opened
 const weekOf = d => shift(d, -((pd(d).getUTCDay() + 1) % 7));   // weeks start on Saturday
-const workN = es => WORK.map(([, re]) => es.filter(e => re.test(e.to_value || '')).length), unitsOf = () => Object.fromEntries(D.units.map(u => [u.id, u]));
+const workN = es => [...WORK.map(([, re]) => es.filter(e => re.test(e.to_value || '')).length), es.length], byWeek = e => weekOf(e.day), unitsOf = () => Object.fromEntries(D.units.map(u => [u.id, u]));
 async function pMyReport() {
   $('#pt').textContent = 'My report'; const from = evFrom(), me1 = me;
   if (!(EV && EV.from <= from)) {
@@ -2586,20 +2659,20 @@ async function pMyReport() {
     try { await syncEv(from); } catch (e) { if (me === me1 && onRep()) { $('#page').innerHTML = `<div class="warnbar">Couldn't load your report: ${esc(e.message)}</div><button class="btn pri" id="ra">Try again</button>`; $('#ra').onclick = pMyReport; } return; }
     if (me !== me1 || !onRep()) return;
   } else if (S.repAt !== D) { S.repAt = D; const had = EV; syncEv(from).then(() => { if (EV !== had && me === me1 && onRep()) redraw(); }).catch(() => {}); }
-  const wk = S.rv === 'week', list = designWork(EV.rows, unitsOf(), true), now = wk ? weekOf(D.today) : D.today, per = Array.from({ length: wk ? 4 : 7 }, (_, i) => shift(now, -i * (wk ? 7 : 1)));
+  const wk = S.rv === 'week', list = designWork(EV.rows, unitsOf(), true, wk ? byWeek : undefined), now = wk ? weekOf(D.today) : D.today, per = Array.from({ length: wk ? 4 : 7 }, (_, i) => shift(now, -i * (wk ? 7 : 1)));
   if (!per.includes(S.rp)) S.rp = per[0];
-  const at = p => list.filter(e => (wk ? weekOf(e.day) : e.day) === p), name = p => wk ? (p === now ? 'This week' : `${fd(p)} to ${fd(shift(p, 6))}`) : p === D.today ? 'Today' : `${DOW[pd(p).getUTCDay()]} ${fd(p)}`, es = at(S.rp), n = workN(es), shown = es.filter(e => WORK.some(w => w[1].test(e.to_value || '')));
+  const at = p => list.filter(e => (wk ? weekOf(e.day) : e.day) === p), name = p => wk ? (p === now ? 'This week' : `${fd(p)} to ${fd(shift(p, 6))}`) : p === D.today ? 'Today' : `${DOW[pd(p).getUTCDay()]} ${fd(p)}`, es = at(S.rp), n = workN(es), shown = es;
   $('#page').innerHTML = `<div class="segs">${[['day', 'Daily'], ['week', 'Weekly']].map(([k, l]) => `<button type="button" class="btn${(wk ? 'week' : 'day') === k ? ' on' : ''}" id="w-${k}" aria-pressed="${(wk ? 'week' : 'day') === k}" data-rv="${k}">${l}</button>`).join('')}</div>
-    <div class="panel hero"><div style="min-width:150px"><div class="k">My work</div><div style="font-size:26px;font-weight:700">${name(S.rp)}</div></div><div class="pills">${[['Sent to customers', n[0]], ['Customer edits', n[1]], ['Approved', n[2]], ['Uploaded', n[3]]].map(([l, v]) => `<div class="pill static"><b>${v}</b><span>${l}</span></div>`).join('')}</div></div>
-    <div class="grid2 rpg"><div class="panel"><h2>${wk ? 'Last 4 weeks' : 'Last 7 days'}</h2><table class="dtable sm"><tr><th>${wk ? 'Week' : 'Day'}</th>${WORK.map(w => `<th class="n">${w[0]}</th>`).join('')}</tr>${per.map((p, i) => `<tr class="${p === S.rp ? 'sel' : ''}"><td><button type="button" class="lnk" id="w-p${i}" data-rp="${p}" aria-pressed="${p === S.rp}">${name(p)}</button></td>${workN(at(p)).map(v => `<td class="n">${v || '<span class="mut">0</span>'}</td>`).join('')}</tr>`).join('')}</table><p class="sub rpn">A book counts once a day for each step. Your work stays in your report when a book moves to another designer. Your team leader sees these same numbers.</p></div>
-    <div class="panel"><h2>Books</h2>${shown.length ? shown.slice(0, 200).map(e => `<${workTag(e)}><time>${wk ? fd(e.day) : new Date(new Date(e.at).getTime() + 108e5).toISOString().slice(11, 16)}</time><div><b>${esc(D.byId[e.order_id]?.unit_count > 1 ? e.unit_id : e.order_id)}</b> <span dir="auto">${esc(D.byId[e.order_id]?.customer_name || '')}</span> <span class="st s-design">${esc(e.to_value)}</span>${D.byId[e.order_id] ? '' : MOVED}</div></${D.byId[e.order_id] ? 'a' : 'div'}>`).join('') : `<p class="msg">Nothing sent, approved or uploaded ${wk ? 'in this week' : 'on this day'}${S.rp === now ? ' yet' : ''}.</p>`}</div></div>`;
+    <div class="panel hero"><div style="min-width:150px"><div class="k">My work</div><div style="font-size:26px;font-weight:700">${name(S.rp)}</div></div><div class="pills">${[['Designs', n[2]], ['Design sent', n[0]], ['Approved', n[1]]].map(([l, v]) => `<div class="pill static"><b>${v}</b><span>${l}</span></div>`).join('')}</div></div>
+    <div class="grid2 rpg"><div class="panel"><h2>${wk ? 'Last 4 weeks' : 'Last 7 days'}</h2><table class="dtable sm"><tr><th>${wk ? 'Week' : 'Day'}</th>${WHEAD.map(w => `<th class="n">${w}</th>`).join('')}</tr>${per.map((p, i) => `<tr class="${p === S.rp ? 'sel' : ''}"><td><button type="button" class="lnk" id="w-p${i}" data-rp="${p}" aria-pressed="${p === S.rp}">${name(p)}</button></td>${workN(at(p)).map(v => `<td class="n">${v || '<span class="mut">0</span>'}</td>`).join('')}</tr>`).join('')}</table><p class="sub rpn">Each design counts once, with its last status: Design Sent or Approved. Your work stays in your report when a book moves to another designer. Your team leader sees these same numbers.</p></div>
+    <div class="panel"><h2>Books</h2>${shown.length ? shown.slice(0, 200).map(e => `<${workTag(e)}><time>${wk ? fd(e.day) : new Date(new Date(e.at).getTime() + 108e5).toISOString().slice(11, 16)}</time><div><b>${esc(D.byId[e.order_id]?.unit_count > 1 ? e.unit_id : e.order_id)}</b> <span dir="auto">${esc(D.byId[e.order_id]?.customer_name || '')}</span> <span class="st s-des">${esc(e.to_value)}</span>${D.byId[e.order_id] ? '' : MOVED}</div></${D.byId[e.order_id] ? 'a' : 'div'}>`).join('') : `<p class="msg">Nothing sent or approved ${wk ? 'in this week' : 'on this day'}${S.rp === now ? ' yet' : ''}.</p>`}</div></div>`;
   $$('#page [data-rv]').forEach(b => b.onclick = () => { S.rv = b.dataset.rv; S.rp = null; redraw(); });
   $$('#page [data-rp]').forEach(b => b.onclick = () => { S.rp = b.dataset.rp; redraw(); });
 }
 function weekPanel(all) {   // the same count for the people who lead
   const uOf = unitsOf(), now = weekOf(D.today), per = [0, 1, 2, 3].map(i => shift(now, -7 * i)); if (!per.includes(S.rw)) S.rw = now;
-  const es = designWork(EV.rows, uOf).filter(e => weekOf(e.day) === S.rw), ids = [...new Set([...D.designers.filter(d => d.team && d.active && (all || D.units.some(u => u.designer_id === d.id))).map(d => d.id), ...es.map(e => doneBy(e, uOf))])].filter(Boolean);
-  return `<div class="panel" id="rwk"><div class="ph"><h2>Design work by week</h2><select id="w-wk" class="vas" aria-label="Week">${per.map(p => opt(p, p === now ? 'This week' : `${fd(p)} to ${fd(shift(p, 6))}`, S.rw)).join('')}</select></div><table class="dtable sm"><tr><th>Designer</th>${WORK.map(w => `<th class="n">${w[0]}</th>`).join('')}</tr>${ids.map(id => [D.designers.find(d => d.id === id)?.name || '—', workN(es.filter(e => doneBy(e, uOf) === id))]).sort((a, b) => b[1][3] - a[1][3] || b[1][0] - a[1][0]).map(([l, n]) => `<tr><td><b>${esc(l)}</b></td>${n.map(v => `<td class="n">${v || '<span class="mut">0</span>'}</td>`).join('')}</tr>`).join('')}</table></div>`;
+  const es = designWork(EV.rows, uOf, undefined, byWeek).filter(e => weekOf(e.day) === S.rw), ids = [...new Set([...D.designers.filter(d => d.team && d.active && (all || D.units.some(u => u.designer_id === d.id))).map(d => d.id), ...es.map(e => doneBy(e, uOf))])].filter(Boolean);
+  return `<div class="panel" id="rwk"><div class="ph"><h2>Design work by week</h2><select id="w-wk" class="vas" aria-label="Week">${per.map(p => opt(p, p === now ? 'This week' : `${fd(p)} to ${fd(shift(p, 6))}`, S.rw)).join('')}</select></div><table class="dtable sm"><tr><th>Designer</th>${WHEAD.map(w => `<th class="n">${w}</th>`).join('')}</tr>${ids.map(id => [D.designers.find(d => d.id === id)?.name || '—', workN(es.filter(e => doneBy(e, uOf) === id))]).sort((a, b) => b[1][2] - a[1][2] || b[1][1] - a[1][1]).map(([l, n]) => `<tr><td><b>${esc(l)}</b></td>${n.map(v => `<td class="n">${v || '<span class="mut">0</span>'}</td>`).join('')}</tr>`).join('')}</table></div>`;
 }
 async function pReports() {
   if (me.scope === 'own') return;   // an answer that arrives after the role changed
@@ -2619,27 +2692,26 @@ async function pReports() {
   const uOf = S.uOf && S.uAt === D ? S.uOf : (S.uAt = D, S.uOf = Object.fromEntries(D.units.map(u => [u.id, u])));
   const des = designWork(S.ev, uOf), is = (e, re) => re.test(e.to_value || '');
   const shipped = S.ev.filter(e => e.what === 'Status' && is(e, /^shipped/i)), uniq = es => [...new Map(es.map(e => [e.order_id, e])).values()];
-  const strip = Array.from({ length: 14 }, (_, i) => shift(start, i)).map(d => ({ d, a: des.filter(e => e.day === d && is(e, /^design sent/i)).length, b: all ? uniq(shipped.filter(e => e.day === d)).length : 0 }));
+  const strip = Array.from({ length: 14 }, (_, i) => shift(start, i)).map(d => ({ d, a: des.filter(e => e.day === d).length, b: all ? uniq(shipped.filter(e => e.day === d)).length : 0 }));
   const mx = Math.max(1, ...strip.map(x => Math.max(x.a, x.b))), day = S.day, dn = d => d === D.today ? 'Today' : `${DOW[pd(d).getUTCDay()]} ${fd(d)}`;
-  const today = des.filter(e => e.day === day), sent = today.filter(e => is(e, /^design sent/i)), up = today.filter(e => is(e, /^uploaded/i)), out = uniq(shipped.filter(e => e.day === day));
+  const today = des.filter(e => e.day === day), out = uniq(shipped.filter(e => e.day === day));
   // still on Ship Today when the day ended
   const lastOf = {}; S.ev.forEach(e => { if (e.what === 'Status' && e.day <= day) lastOf[e.unit_id || e.order_id] = e; });
   const left = day === D.today ? D.orders.filter(o => o.main_status === 'Ship Today').map(o => ({ order_id: o.id, at: o.status_since })) : uniq(Object.values(lastOf).filter(e => is(e, /^ship today/i)));
-  const COL = WORK;
   const ids = [...new Set([...D.designers.filter(d => d.team && d.active && (all || D.units.some(u => u.designer_id === d.id))).map(d => d.id), ...today.map(e => doneBy(e, uOf))])].filter(Boolean);
-  const rows = ids.map(id => { const es = today.filter(e => doneBy(e, uOf) === id); return { id, name: D.designers.find(d => d.id === id)?.name || '—', es, n: COL.map(c => es.filter(e => is(e, c[1])).length) }; }).sort((a, b) => b.n[0] - a.n[0] || b.es.length - a.es.length || a.name.localeCompare(b.name));
+  const rows = ids.map(id => { const es = today.filter(e => doneBy(e, uOf) === id); return { id, name: D.designers.find(d => d.id === id)?.name || '—', es, n: workN(es) }; }).sort((a, b) => b.n[2] - a.n[2] || b.n[1] - a.n[1] || a.name.localeCompare(b.name));
   const who = me.scope === 'own' ? rows[0] : rows.find(x => x.id === S.rwho), nm = id => esc(D.byId[id]?.customer_name || '');
   const line = (e, extra) => `<${workTag(e, e.at ? '' : ' nt')}>${e.at ? `<time>${new Date(new Date(e.at).getTime() + 108e5).toISOString().slice(11, 16)}</time>` : ''}<div><b>${esc(e.unit_id && D.byId[e.order_id]?.unit_count > 1 ? e.unit_id : e.order_id)}</b> <span dir="auto">${nm(e.order_id)}</span>${extra}${D.byId[e.order_id] ? '' : MOVED}</div></${D.byId[e.order_id] ? 'a' : 'div'}>`;
   const pill = (v, l, cls = '') => `<div class="pill static ${cls}"><b>${v}</b><span>${l}</span></div>`;
-  $('#page').innerHTML = `<div id="rp">${all ? freshNote() : ''}<div class="panel"><div class="ph"><div><h2>Pick a day</h2><div class="legend"><span><i class="sw" style="background:var(--or)"></i>Designs sent to customers</span>${all ? '<span><i class="sw" style="background:var(--blue)"></i>Orders shipped</span>' : ''}</div></div>
+  $('#page').innerHTML = `<div id="rp">${all ? freshNote() : ''}<div class="panel"><div class="ph"><div><h2>Pick a day</h2><div class="legend"><span><i class="sw" style="background:var(--or)"></i>Designs sent or approved</span>${all ? '<span><i class="sw" style="background:var(--blue)"></i>Orders shipped</span>' : ''}</div></div>
       <div class="acts" style="margin:0"><button class="btn" id="rb">Earlier</button><button class="btn" id="rn" ${end === D.today ? 'disabled' : ''}>Later</button></div></div>
-      <div class="days">${strip.map((x, i) => `<button class="day${x.d === day ? ' on' : ''}${i < 7 ? ' far' : ''}" data-d="${x.d}" aria-pressed="${x.d === day}" aria-label="${dn(x.d)}: ${x.a} designs sent${all ? `, ${x.b} orders shipped` : ''}"><div class="pair"><i style="height:${x.a / mx * 72}px;background:var(--or)"></i>${all ? `<i style="height:${x.b / mx * 72}px;background:var(--blue)"></i>` : ''}</div><span>${DOW[pd(x.d).getUTCDay()]}</span><span>${pd(x.d).getUTCDate()}</span></button>`).join('')}</div></div>
-    <div class="panel hero"><div style="min-width:160px"><div class="k">${day === D.today ? 'So far today' : 'That day'}</div><div style="font-size:26px;font-weight:700">${dn(day)}</div></div><div class="pills">${pill(sent.length, 'Designs sent')}${pill(up.length, 'Designs uploaded')}${all ? pill(out.length, 'Orders shipped') + pill(left.length, day === D.today ? 'Still to ship' : 'Not shipped that day', left.length && day !== D.today ? 'late' : '') : ''}</div></div>
-    <div class="${all ? 'grid2' : ''}">${me.scope === 'own' ? '' : `<div class="panel"><h2>Designers</h2><p class="sub">Status changes each designer made or had in hand. Tap a name for the full list.</p><table class="dtable sm"><tr><th>Designer</th>${COL.map(([l], i) => `<th class="n${i === 1 ? ' hm' : ''}">${l}</th>`).join('')}</tr>
-      ${rows.map(x => `<tr class="click${who?.id === x.id ? ' sel' : ''}${x.es.length ? '' : ' z'}" data-rw="${x.id}" tabindex="0"><td><b>${esc(x.name)}</b></td>${x.n.map((v, i) => `<td class="n${i === 1 ? ' hm' : ''}">${v || '<span class="mut">0</span>'}</td>`).join('')}</tr>`).join('')}</table></div>`}
+      <div class="days">${strip.map((x, i) => `<button class="day${x.d === day ? ' on' : ''}${i < 7 ? ' far' : ''}" data-d="${x.d}" aria-pressed="${x.d === day}" aria-label="${dn(x.d)}: ${x.a} designs sent or approved${all ? `, ${x.b} orders shipped` : ''}"><div class="pair"><i style="height:${x.a / mx * 72}px;background:var(--or)"></i>${all ? `<i style="height:${x.b / mx * 72}px;background:var(--blue)"></i>` : ''}</div><span>${DOW[pd(x.d).getUTCDay()]}</span><span>${pd(x.d).getUTCDate()}</span></button>`).join('')}</div></div>
+    <div class="panel hero"><div style="min-width:160px"><div class="k">${day === D.today ? 'So far today' : 'That day'}</div><div style="font-size:26px;font-weight:700">${dn(day)}</div></div><div class="pills">${pill(today.length, 'Designs')}${workN(today).slice(0, 2).map((v, i) => pill(v, WORK[i][0])).join('')}${all ? pill(out.length, 'Orders shipped') + pill(left.length, day === D.today ? 'Still to ship' : 'Not shipped that day', left.length && day !== D.today ? 'late' : '') : ''}</div></div>
+    <div class="${all ? 'grid2' : ''}">${me.scope === 'own' ? '' : `<div class="panel"><h2>Designers</h2><p class="sub">Each design counts once, with its last status: Design Sent or Approved. Tap a name to see them.</p><table class="dtable sm"><tr><th>Designer</th>${WHEAD.map(l => `<th class="n">${l}</th>`).join('')}</tr>
+      ${rows.map(x => `<tr class="click${who?.id === x.id ? ' sel' : ''}${x.es.length ? '' : ' z'}" data-rw="${x.id}" tabindex="0"><td><b>${esc(x.name)}</b></td>${x.n.map(v => `<td class="n">${v || '<span class="mut">0</span>'}</td>`).join('')}</tr>`).join('')}</table></div>`}
       ${all ? `<div class="panel"><h2>Shipping</h2>${left.length ? `<div class="gh${day === D.today ? '' : ' late'}">${day === D.today ? 'Still to ship' : 'Not shipped that day'} <span>${left.length}</span></div>${left.slice(0, 60).map(e => line({ ...e, at: null, unit_id: null }, e.at ? `<div class="mut">On Ship Today since ${ft(e.at)}</div>` : '')).join('')}` : ''}
         <div class="gh">Shipped <span class="mut">${out.length}</span></div>${out.length ? out.map(e => line({ ...e, unit_id: null }, `<div class="mut">${esc([e.source, e.by_user].filter(Boolean).join(', '))}</div>`)).join('') : '<p class="msg">No orders were recorded as shipped.</p>'}</div>` : ''}</div>
-    ${who ? `<div class="panel" id="rt"><div class="ph"><div><h2>${me.scope === 'own' ? 'My changes' : esc(who.name)}</h2><p class="sub">Every design status change, in order.</p></div>${me.scope === 'own' ? '' : '<button class="btn" id="rx">Close</button>'}</div>${who.es.length ? who.es.map(e => line(e, `<div class="mut">${esc(e.from_value)} → <b style="color:var(--ink)">${esc(e.to_value)}</b></div>`)).join('') : '<p class="msg">No design status changes recorded on this day.</p>'}</div>` : ''}${weekPanel(all)}</div>`;
+    ${who ? `<div class="panel" id="rt"><div class="ph"><div><h2>${me.scope === 'own' ? 'My changes' : esc(who.name)}</h2><p class="sub">Each design once, with the time of its last status.</p></div>${me.scope === 'own' ? '' : '<button class="btn" id="rx">Close</button>'}</div>${who.es.length ? who.es.map(e => line(e, ` <span class="st s-des">${esc(e.to_value)}</span>`)).join('') : '<p class="msg">Nothing sent or approved on this day.</p>'}</div>` : ''}${weekPanel(all)}</div>`;
   $('#w-wk').onchange = e => { S.rw = e.target.value; pReports(); };
   $$('#page [data-d]').forEach(b => b.onclick = () => { S.day = b.dataset.d; pReports(); });
   $$('#page [data-rw]').forEach(el => { const go = () => { S.rwho = S.rwho === +el.dataset.rw ? null : +el.dataset.rw; pReports(); if (S.rwho) showUp('#rt'); }; el.onclick = go; el.onkeydown = e => { if (e.key === 'Enter') go(); }; });
