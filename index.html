@@ -287,6 +287,9 @@ dialog.pal{width:calc(100% - 24px);max-width:600px;margin:12vh auto auto;padding
 @media(max-width:760px){.inr{grid-template-columns:minmax(0,1fr);padding:14px 0}.inr .acts2 .btn,.whs .btn{min-height:44px}.inr .acts2 .btn{flex:1 1 auto;justify-content:center;text-align:center}#cf .ft{flex-wrap:wrap}#cf .ft>:first-child{flex:1 1 100%}}
 div.kpi:hover{border-color:var(--line)}a.pill{color:inherit;text-decoration:none}a.pill:hover{border-color:var(--or)}.scall{display:grid;grid-template-columns:130px minmax(0,1fr) minmax(0,1.2fr);gap:4px 16px;align-items:center;padding:10px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}.scall:first-of-type{border-top:0}.scall:hover b{text-decoration:underline}.scall .tag{justify-self:start}.stp1{display:grid;grid-template-columns:210px minmax(0,1fr) 60px 60px;gap:12px;align-items:center;padding:6px 0}.stp1 i{display:block;height:14px;border-radius:0 6px 6px 0;background:var(--ch1)}.stp1 b,.stp1 .mut{text-align:right}.dr .wrap{white-space:normal;display:inline-block;max-width:34ch;font-size:12.5px}#sch{margin-bottom:14px}#sv h2+.pills{margin-top:12px}
 @media(max-width:760px){.scall{grid-template-columns:minmax(0,1fr);justify-items:start;padding:12px 0}.stp1{grid-template-columns:minmax(0,1fr) auto auto}.stp1 i{grid-column:1/-1;grid-row:2;justify-self:start}.onav .btn{display:inline-flex;align-items:center;min-height:44px}#sv .dr tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 12px;padding:12px 0}#sv .dr tr:first-child{display:none}#sv .dr td{display:block;min-height:0;text-align:left;overflow-wrap:anywhere}#sv .dr td:before{display:block}#sv .dr td:first-child,#sv .dr td[data-l=Advice],#sv .dr td[data-l=""]{grid-column:1/-1}}
+.msr{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 390px}.msr .tags{gap:4px}.msc{display:flex;align-items:center;gap:8px;font-size:12.5px}.msc input{width:190px;min-height:40px;border:1px solid var(--line);border-radius:12px;background:var(--p);color:inherit;font:inherit;padding:6px 10px}.msd .search{width:auto;margin:0}.msd .acts2{flex-wrap:nowrap}h3.msh{font-size:14px;color:var(--mut)}.msd{margin-bottom:14px;align-items:center}.msd h2{margin:0}.msrep{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:var(--p2);border-radius:14px;padding:14px 18px;margin:12px 0 0;max-width:640px}.msh{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;margin:18px 0 0}.msh:first-child{margin-top:0}
+.msmade{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-top:14px;padding:12px 14px;background:var(--p2);border-radius:14px}.msmade p{margin:4px 0 0;overflow-wrap:anywhere}.cfb{margin:0 0 14px}
+@media(max-width:760px){.msr{grid-template-columns:minmax(0,1fr)}.msc input{min-height:44px;flex:1}.msr .msc{flex:1 1 100%}.msd .btn,.msmade .btn{min-height:44px;display:inline-flex;align-items:center}.msmade .acts2{flex:1 1 100%}}
 </style>
 </head>
 <body>
@@ -318,6 +321,7 @@ const stCls = s => 's-' + (STC[String(s || '').toLowerCase()] || 'none');
 const st = s => s ? `<span class="st ${stCls(s)}">${esc(s)}</span>` : '<span class="mut">—</span>';
 const STAGES = ['Waiting for photos', 'Before Designing (payment or review)', 'Assign a designer', 'Design', 'Approve & upload', 'Batch', 'Print', 'Ship', 'With Boxy', 'Other'];
 const ICON = {
+  mysales: '<svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/></svg>',
   incoming: '<svg viewBox="0 0 24 24"><path d="M4 13l2.5-8h11L20 13v6H4zM4 13h5l1.5 2.5h3L15 13h5"/></svg>',
   upsells: '<svg viewBox="0 0 24 24"><path d="M4 11V4h7l9 9-7 7zM8 8h.01"/></svg>',
   finance: '<svg viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11M4 20h16M9 20v-6h6v6"/></svg>',
@@ -476,7 +480,7 @@ const LISTNAME = { today: 'Delivered today', late: 'Late (past the promised date
   stagelate: 'Over a stage time limit', door_over: `Open, already past ${TARGET} days since Designing`, door_risk: `Will pass ${TARGET} days within 3 days` };
 
 /* ---------- shell ---------- */
-const MENU = [['Work', ['now', 'incoming', 'orders', 'tickets', 'shipping']], ['My designs', ['mywork', 'upsells', 'myreport']], ['Production', ['teams', 'production', 'batches']], ['Business', ['customers', 'sales', 'money', 'finance', 'reports']], ['', ['settings']]], FOLD = ['intake', 'boxy', 'follow'];
+const MENU = [['Work', ['now', 'mysales', 'incoming', 'orders', 'tickets', 'shipping']], ['My designs', ['mywork', 'upsells', 'myreport']], ['Production', ['teams', 'production', 'batches']], ['Business', ['customers', 'sales', 'money', 'finance', 'reports']], ['', ['settings']]], FOLD = ['intake', 'boxy', 'follow'];
 function shell() {
   const navs = pages(), by = Object.fromEntries(navs.map(p => [p[0], p])), link = ([k, l, i]) => `<a class="nav" data-r="${k}" href="#/${k}">${i}<span>${l}</span>${DRAFTS[k] && !FOLD.includes(k) ? '<em>Draft</em>' : ''}</a>`, n = list => list.map(link).join('');
   const fold = FOLD.filter(k => by[k]), side = !seesAll() ? n(navs) : MENU.map(([h, ks]) => { const l = ks.filter(k => by[k]).map(k => by[k]); return l.length ? `${h ? `<p class="navh">${h}</p>` : '<p class="navh"></p>'}${n(l)}` : ''; }).join('') + (fold.length ? `<details class="fold"${fold.some(onPage) ? ' open' : ''}><summary data-n="${fold.length}">More drafts</summary>${n(fold.map(k => by[k]))}</details>` : '');
@@ -495,11 +499,11 @@ const viewAs = id => { if (me0?.role !== 'owner' || !D || !ROLES) return ''; con
 function asRole(v) {
   const [key, id] = v.split(':'), r = ROLES.find(x => x.key === key), d = RAW.designers.find(x => x.id === +id);
   S.as = r ? { v, name: d ? `${d.name} (${r.name})` : r.name } : null;
-  me = r ? { ...me0, role: r.key, role_name: r.name, name: d?.name || me0.name, scope: r.scope, money: r.money, contacts: r.contacts, edit: r.can_edit, pages: r.pages, designer_id: d?.id || null, scan: r.can_edit || r.key === 'shipping', ship_alerts: r.key === 'shipping', confirm: r.can_edit || r.key === 'sales', form_alerts: true } : me0;
+  me = r ? { ...me0, role: r.key, role_name: r.name, name: d?.name || me0.name, scope: r.scope, money: r.money, contacts: r.contacts, edit: r.can_edit, pages: r.pages, designer_id: d?.id || null, scan: r.can_edit || r.key === 'shipping', ship_alerts: r.key === 'shipping', agent: null, confirm: r.can_edit || r.key === 'sales', form_alerts: true } : me0;
   Object.assign(S, { ups: null, upErr: '', upAt: null, rq: null, oc: {}, mv: null, o: null, top: 0, team: null, who: null, tf: null, nt: null, dx: null, uOf: null, back: '', backTo: '' }); leaveDrawer(true); $('#warn')?.remove();
   build(); shell(); if (!pages().some(p => onPage(p[0]))) history.replaceState(null, '', '#/' + pages()[0][0]); route(); setLive(!loadErr && S.live !== false); loadTickets();
 }
-const ASK = /^(hidden_orders|hub_(data|events|me|link_state)|incoming|designs_waiting|my_upsells|customer_card|order_money_card|ship_problems|sales_data|fin_(data|desk|review|lines|journal|month)|is_dashboard_user)$/, rpc0 = sb.rpc.bind(sb);
+const ASK = /^(hidden_orders|hub_(data|events|me|link_state)|incoming|designs_waiting|my_upsells|customer_card|order_money_card|ship_problems|sales_data|my_sales|fin_(data|desk|review|lines|journal|month)|is_dashboard_user)$/, rpc0 = sb.rpc.bind(sb);
 sb.rpc = (n, a) => S.as && !ASK.test(n) ? Promise.resolve({ data: null, error: { message: `You are looking as ${S.as.name}, so nothing is saved.` } }) : rpc0(n, a);
 async function loadRoles() { if (me0?.role !== 'owner' || ROLES) return; const { data } = await sb.from('hub_roles').select('key,name,scope,money,contacts,can_edit,pages,sort').order('sort').then(r => r, () => ({})); if (data && me) { ROLES = data; putAs(); } }
 function putAs() { if (ROLES && D && !$('#as')) { $('#rf')?.insertAdjacentHTML('beforebegin', viewAs('as')); $('#as') && ($('#as').onchange = e => asRole(e.target.value)); } }
@@ -512,7 +516,9 @@ function pages() {
   const all = { now: ['Now', ICON.now], orders: ['Orders', ICON.orders], ...(canConfirm() ? { incoming: ['Incoming', ICON.incoming], tickets: ['Tickets', ICON.tickets] } : {}), teams: [me.scope === 'own' ? 'My work' : me.scope === 'team' ? 'My team' : 'Teams', ICON.teams], tickets: ['Tickets', ICON.tickets], shipping: ['Shipping', ICON.shipping], production: ['Production', ICON.prod], reports: [me.scope === 'own' ? 'My report' : 'Reports', ICON.reports], ...(me.money && seesAll() ? { sales: ['Sales', ICON.sales] } : {}) };
   if (canAsk() && !both()) { all.upsells = ['Upsells', ICON.upsells]; return ['teams', 'tickets', 'upsells', 'reports', ...(me.scope === 'own' ? [] : ['orders'])].filter(k => k === 'upsells' || (me.pages || []).includes(k)).map(k => [k, ...all[k]]); }
   const mine = both() ? { mywork: ['My work', ICON.mywork], upsells: ['Upsells', ICON.upsells], myreport: ['My report', ICON.reports] } : {}; Object.assign(all, mine);
+  if (canSell()) mine.mysales = all.mysales = [me.agent ? 'My sales' : 'Sales agents', ICON.mysales];
   const keys = Object.keys(all).filter(k => mine[k] || (me.pages || []).includes(k)); if (both()) { const top = ['now', 'mywork', 'tickets', 'orders', 'upsells', 'myreport'], at = k => (top.indexOf(k) + 1 || 99); keys.sort((a, b) => at(a) - at(b)); }   // the first four are the phone's bottom bar
+  if (me.agent) keys.sort((a, b) => (b === 'mysales') - (a === 'mysales'));   // a sales agent starts there
   if (!seesAll()) keys.sort((a, b) => (b === 'teams') - (a === 'teams') || (b === 'tickets') - (a === 'tickets'));
   return [...keys.map(k => [k, ...all[k]]), ...(keepsBooks() ? [['finance', 'Finance', ICON.finance]] : []), ...(isOwner() ? Object.entries(DRAFTS).map(([k, l]) => [k, l, ICON[k]]) : []), ...(isOwner() ? [['settings', 'Settings', ICON.settings]] : [])];
 }
@@ -839,7 +845,7 @@ function drawOrders(fresh) {
   S.tall = y; S.listHash = ordersHash();
   if (document.activeElement !== $('#q')) $('#q').value = S.o.q;
   if (S.sel.size) { const here = new Set(S.list.map(o => o.id)); S.sel.forEach(id => here.has(id) || S.sel.delete(id)); }   // only what is on the screen can be changed
-  $('#no-new').hidden = !canWrite(); $('#nw').innerHTML = coming();
+  $('#no-new').hidden = !canMake() || !canEdit(); $('#nw').innerHTML = coming();
   // lanes: how many orders are in each, counted inside the chosen filters
   const on = facets().flatMap(f => chosen(f[0]).map(v => [f, v])), any = on.length || S.o.q, was = S.laneN, now = {};
   LANES.forEach(([k]) => now[k] = base.filter(o => k === 'attention' ? o.why && o.why !== 'old' : inLane(o, k)).length);
@@ -1249,7 +1255,7 @@ function drawOrder(o, got) {
   wireTickets(); keepFocus(had);
 }
 const wa = p => { const m = mobile(p); return m ? 'https://wa.me/964' + m.slice(1) : ''; }, waLink = p => wa(p) ? ` <a class="olink wal" href="${wa(p)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>` : '';
-const tg = (t, p) => { const n = String(t || '').replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069\s]/g, '').replace(/^https?:\/\/t\.me\//i, '').replace(/^@/, ''), m = mobile(n) || mobile(p); return /^[a-z]\w{3,}$/i.test(n) ? 'https://t.me/' + n : m ? 'https://t.me/+964' + m.slice(1) : ''; };   // by name, else by phone number
+const tg = (t, p) => { const n = String(t || '').replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069\s]/g, '').replace(/^https?:\/\/t\.me\//i, '').replace(/^@/, ''), m = mobile(n) || mobile(p); return /^id:\d+$/.test(n) ? 'tg://user?id=' + n.slice(3) : /^[a-z]\w{3,}$/i.test(n) ? 'https://t.me/' + n : m ? 'https://t.me/+964' + m.slice(1) : ''; };   // by name, else by phone number
 
 /* ---------- DESIGN STEPS: what a designer does with a book, here and in the list ---------- */
 const DSTEPS = ['Not Started', 'Designing', 'Design Sent', 'Customer Edits', 'Approved', 'Uploaded'];
@@ -1488,7 +1494,7 @@ async function saveNew(n) {
   if (error) { n.err = whyNot(error); if ($('#nd')) drawNew(); else warn(`${n.name}'s order wasn't saved. ${n.err}`); return; }
   S.nd = null; try { sessionStorage.removeItem(newKey()); } catch { /* nothing was kept */ }
   if ($('#nd')) shutNew(); await refresh(false, []);
-  warn(`Saved. The order of ${n.name} gets its MS code in about 5 minutes.`, () => actNew(data.id, 'drop'), true);
+  warn(data.order ? `Saved. The order of ${n.name} is ${data.order}.` : `Saved. The order of ${n.name} gets its MS code in about 5 minutes.`, () => actNew(data.id, 'drop'), true);
 }
 async function actNew(id, what) {
   const { error } = await sb.rpc('act_new_order', { p_id: id, p_do: what }).then(r => r, x => ({ error: x })); if (!me) return;
@@ -2579,9 +2585,82 @@ function drawShipDay() {
 }
 async function loadBad() { const day = S.sday || D.today, who = me, { data } = await sb.rpc('ship_problems', { p_day: day }).then(r => r, () => ({})); if (me !== who || !data) return; const was = JSON.stringify(shipBad[day]); shipBad[day] = data; if (JSON.stringify(data) !== was) drawShipDay(); }
 
+/* ---------- MY SALES: a sales agent's day, the forms and orders from their link, those without an agent, who opened the link. The owner and admins can open anyone's. ---------- */
+const canSell = () => !!me?.agent || ['owner', 'admin'].includes(me?.role), ORDERPAGE = 'https://a1obeidi.github.io/thikra-order/?s=';
+const MST = [['day', 'My day'], ['forms', 'Forms'], ['orders', 'Orders'], ['free', 'No agent'], ['follow', 'Follow up']], MSP = [['month', 'This month'], ['last', 'Last month'], ['7', '7 days'], ['30', '30 days']];
+const chatTo = x => { const n = String(x.telegram || '').replace(/^@/, ''), m = mobile(x.phone); return x.channel === 'WhatsApp' && m ? ['WhatsApp', wa(m)] : /^\w{3,}$/.test(n) ? ['Telegram', 'https://t.me/' + n] : x.tg_id ? ['Telegram', 'tg://user?id=' + x.tg_id] : m ? ['Telegram, by phone', 'https://t.me/+964' + m.slice(1)] : null; };
+const chatBtn = x => { const c = chatTo(x); return c ? `<a class="btn" href="${esc(c[1])}" target="_blank" rel="noopener noreferrer">${c[0]}</a>` : ''; };
+const myLink = (d, ch) => (d.links?.[ch] || ORDERPAGE) + d.agent.slice(1) + ch, whoseForm = f => `<div><b dir="auto">${esc(f.name)}</b><div class="mut">${[f.city && `<span dir="auto">${esc(f.city)}</span>`, formBooks(f), agoOf(f.at)].filter(Boolean).join(', ')}</div></div>`;
+// which ad the customer came from: typed text stays until it is saved
+const adBox = (id, was, how) => `<label class="msc"><span class="mut">Ad</span><input id="b-ad${esc(id)}" ${how}="${esc(id)}" value="${esc(S.ads?.[id] ?? was ?? '')}" placeholder="Which ad?" dir="auto" maxlength="80" autocomplete="off"></label>`;
+function msAt() {
+  const [path, qs = ''] = location.hash.split('?'), q = new URLSearchParams(qs), v = MST.some(x => x[0] === path.split('/')[2]) ? path.split('/')[2] : 'day', d = q.get('d'), day = /^\d{4}-\d\d-\d\d$/.test(d || '') && d <= D.today ? d : D.today, p = MSP.some(x => x[0] === q.get('p')) ? q.get('p') : 'month', m1 = D.today.slice(0, 8) + '01', l1 = shift(m1, -1).slice(0, 8) + '01';
+  return { v, day, p, a: q.get('a') || me.agent || 's1', range: v === 'day' ? [day, day] : v === 'orders' ? { month: [m1, D.today], last: [l1, shift(m1, -1)], 7: [shift(D.today, -6), D.today], 30: [shift(D.today, -29), D.today] }[p] : [shift(D.today, -29), D.today] };
+}
+const msHash = (v, o = {}) => { const n = msAt(), q = new URLSearchParams(), a = o.a || n.a, d = o.d || (v === 'day' ? n.day : ''), p = o.p || n.p; if (a !== me.agent) q.set('a', a); if (v === 'day' && d && d !== D.today) q.set('d', d); if (v === 'orders' && p !== 'month') q.set('p', p); return `#/mysales/${v}${q.size ? '?' + q : ''}`; };
+async function loadMy(force) {
+  const n = msAt(), k = [n.a, ...n.range].join(), who = me; if (S.my?.k === k && !force && Date.now() - S.my.at < 6e4 || S.myBusy === k) return; S.myBusy = k;
+  const { data, error } = await sb.rpc('my_sales', { p_agent: n.a, p_from: n.range[0], p_to: n.range[1] }).then(r => r, x => ({ error: x })); if (S.myBusy === k) S.myBusy = null; if (me !== who || !onPage('mysales') || [msAt().a, ...msAt().range].join() !== k) return;
+  const was = JSON.stringify([S.my?.k, S.my?.d, S.my?.err]); S.my = error ? { k, at: 0, d: S.my?.k === k ? S.my.d : null, err: whyNot(error) } : { k, at: Date.now(), d: data }; if (JSON.stringify([S.my.k, S.my.d, S.my.err]) !== was) { const f = focusNow(); pMySales(true); keepFocus(f); }
+}
+function pMySales(still) {
+  const n = msAt(), d = S.my?.k === [n.a, ...n.range].join() ? S.my.d : null, own = me.agent === n.a; $('#pt').textContent = own ? 'My sales' : 'Sales agents'; if (!still) { clearInterval(S.myT); S.myT = setInterval(() => { if (!onPage('mysales')) return clearInterval(S.myT); if (!document.hidden) loadMy(true); }, 6e4); loadMy(); }
+  const err = S.my?.err && !S.myBusy ? `<div class="warnbar">Couldn't load this page. ${esc(S.my.err)} <button type="button" class="btn" id="b-myagain">Try again</button></div>` : '';
+  if (!d) { $('#page').innerHTML = err || '<div class="sk" style="height:110px;margin-bottom:14px"></div><div class="sk" style="height:340px"></div>'; if (err) $('#b-myagain').onclick = () => { S.my = null; pMySales(); }; return; }
+  const cnt = { forms: d.forms.filter(f => f.state === 'waiting').length, free: d.free.length + d.nobody.length, follow: n.v === 'follow' && d.people.length };
+  $('#page').innerHTML = err + (d.agents ? `<div class="segs" role="group" aria-label="Sales agent">${Object.entries(d.agents).map(([k, t]) => `<a class="btn${k === d.agent ? ' on' : ''}" href="${msHash(n.v, { a: k })}"${k === d.agent ? ' aria-current="true"' : ''}>${esc(t)}</a>`).join('')}</div>` : '')
+    + `<nav class="fsub" aria-label="My sales pages">${MST.map(([k, l]) => `<a href="${msHash(k)}"${k === n.v ? ' aria-current="page"' : ''}>${k === 'day' && !own ? 'The day' : l}${cnt[k] ? ` <b>${cnt[k]}</b>` : ''}</a>`).join('')}</nav><div id="mv1">${{ day: msDay, follow: msFollow, forms: msForms, orders: msOrders, free: msFree }[n.v](d, n, own)}</div>`;
+  wireMy(d, n);
+}
+// one line per order: its books, its price, who, what brought them
+function msList(d, list, own) {
+  const by = new Map(); list.forEach(b => by.set(b.order_id, [...(by.get(b.order_id) || []), b]));
+  return [...by].map(([id, bs]) => { const o = bs[bs.length - 1], sum = bs.reduce((t, b) => t + (b.amount || 0), 0);
+    return `<div class="inr msr"><div><a class="olink" href="#/order/${encodeURIComponent(id)}">${esc(id)}</a> <span dir="auto">${esc(o.name || '')}</span><div class="mut">${bs.map(b => `${b.magazine ? 'Magazine' : 'Book'}${b.size ? ' ' + esc(b.size) : ''}${b.pages ? `, ${b.pages} pages` : ''}${b.what ? `, ${esc(b.what.replace(/\\/g, '/'))}` : ''}`).join('<br>')}</div></div>
+      <div><b>${iqd(sum)} IQD</b><div class="tags">${o.paid ? '' : '<span class="tag soon">No down payment yet</span>'}<span class="tag">${esc(o.status || '')}</span></div></div>
+      <div class="acts2">${adBox(id, o.came, 'data-came')}${chatBtn(o)}</div></div>`; }).join('');
+}
+function msDay(d, n, own) {
+  const mag = d.books.filter(b => b.magazine).length, ids = new Set(d.books.map(b => b.order_id)), noAd = new Set(d.books.filter(b => !b.came).map(b => b.order_id)).size, filled = d.forms.filter(f => bday(f.at) === n.day).length, now = n.day === D.today;
+  return `<div class="ph msd"><h2>${now ? 'Today' : dayName(n.day)}</h2><div class="acts2"><a class="btn" href="${msHash('day', { d: shift(n.day, -1) })}">Day before</a><input type="date" class="search" id="b-myd" aria-label="Day" value="${n.day}" max="${D.today}">${now ? '' : `<a class="btn" href="${msHash('day', { d: shift(n.day, 1) })}">Day after</a>`}</div></div>
+    <div class="kpis">${sKpi('Sold', d.books.length, `${some(mag, 'magazine')}, ${some(d.books.length - mag, 'book')}, in ${some(ids.size, 'order')}`)}${sKpi('Amount, IQD', iqd(sumOf(d.books, b => b.amount || 0)), 'Without what designers added later')}${sKpi('Opened the link', d.opened, 'Each person counts once')}${sKpi('Filled in the form', filled, `${some(d.forms.filter(f => f.state === 'waiting').length, 'form')} to confirm now`)}</div>
+    <div class="panel"><h2>Sold ${now ? 'today' : 'that day'}</h2>${noAd ? `<p class="sub">${some(noAd, 'order')} without an ad. Write which ad the customer came from, and the report shows it.</p>` : ''}${msList(d, d.books, own) || '<p class="msg">Nothing sold on this day yet. An order counts on the day it is confirmed.</p>'}</div>
+    <div class="panel"><div class="ph"><div><h2>Daily report</h2><p class="sub">${d.posted ? `Posted in Slack ${ft(d.posted)}.` : 'Made from the orders above, the way the team writes it in Slack.'}</p></div><button type="button" class="btn" id="b-myrep">Copy the report</button></div><pre class="msrep" dir="rtl" lang="ar">${esc(d.report || '')}</pre></div>`;
+}
+function msFollow(d, n, own) {
+  return `<div class="panel"><h2>${own ? 'Your link' : 'The link'}</h2><p class="sub">The same link for every customer. Forms sent through it come to ${own ? 'you' : 'this agent'}.</p>${[['t', 'Telegram'], ['w', 'WhatsApp']].map(([ch, l]) => `<div class="msmade"><div><b>For ${l} customers</b><p dir="ltr">${esc(myLink(d, ch))}</p></div><button type="button" class="btn" id="b-link${ch}" data-link="${ch}">Copy the link</button></div>`).join('')}</div>
+    <div class="panel"><h2>Opened the link, sent no form</h2><p class="sub">The last 30 days. Only people who opened it inside Telegram: a normal browser doesn't tell us who it is.</p>${d.people.map(p => `<div class="inr msr"><div><b dir="auto">${esc(p.name || p.telegram || 'No name')}</b>${p.telegram ? `<div class="mut">@${esc(p.telegram)}</div>` : ''}</div><div class="mut">${agoOf(p.at)}</div><div class="acts2">${chatBtn(p)}</div></div>`).join('') || '<p class="msg">Nobody to follow up.</p>'}</div>`;
+}
+function msFree(d, n, own) {
+  const mine = own ? '' : '<p class="sub">Only the sales agent can take one here. You can choose the agent on the order itself.</p>';
+  return `<div class="panel"><h2>Forms to confirm</h2><p class="sub">Forms from the general link. If it is your customer, press the button and finish the order: it is counted for you.</p>${d.free.map(f => `<div class="inr msr">${whoseForm(f)}<div class="tags"><span class="tag soon">To confirm</span></div><div class="acts2">${chatBtn(f)}${own && canConfirm() ? `<button type="button" class="btn pri" id="b-fc${f.id}" data-fc="${f.id}" data-me="1"${canMake() ? '' : ' disabled'}>I sold this, confirm</button>` : ''}</div></div>`).join('') || '<p class="msg">No forms without an agent.</p>'}</div>
+    <div class="panel"><h2>Orders</h2><p class="sub">Confirmed in the last 30 days without a sales agent. Take only what you sold: it shows in the order's history.</p>${mine}${d.nobody.map(o => `<div class="inr msr"><div><a class="olink" href="#/order/${encodeURIComponent(o.id)}">${esc(o.id)}</a> <span dir="auto">${esc(o.name || '')}</span></div><div class="mut">${dayName(o.day)}, ${some(o.books, 'book')}</div><div class="acts2">${own ? `${adBox(o.id, '', 'data-adn')}<button type="button" class="btn" id="b-mine${esc(o.id)}" data-mine="${esc(o.id)}">I sold this</button>` : ''}</div></div>`).join('') || '<p class="msg">Every order has its sales agent.</p>'}</div>`;
+}
+function msForms(d) {
+  const st = { waiting: ['soon', 'To confirm'], confirmed: ['ok', 'Confirmed'], discarded: ['', 'Discarded'] }, row = f => `<div class="inr msr">${whoseForm(f)}<div class="tags"><span class="tag ${st[f.state]?.[0] || ''}">${st[f.state]?.[1] || esc(f.state)}${f.state !== 'waiting' && f.by ? ` by <span dir="auto">${esc(f.by)}</span>` : ''}</span>${f.order_id ? `<a class="olink" href="#/order/${encodeURIComponent(f.order_id)}">${esc(f.order_id)}</a>` : ''}</div><div class="acts2">${chatBtn(f)}${f.state === 'waiting' && canConfirm() ? `<button type="button" class="btn pri" id="b-fc${f.id}" data-fc="${f.id}"${canMake() ? '' : ' disabled'}>Check and confirm</button>` : ''}</div></div>`, w = d.forms.filter(f => f.state === 'waiting'), r = d.forms.filter(f => f.state !== 'waiting');
+  return `<div class="panel"><h2>To confirm</h2><p class="sub">Customers who filled in the form from ${me.agent === d.agent ? 'your' : 'this'} link. You or the operations team can confirm: whoever is first.</p>${w.map(row).join('') || '<p class="msg">No forms are waiting.</p>'}</div><div class="panel"><h2>The last 30 days</h2>${r.map(row).join('') || '<p class="msg">No other forms.</p>'}</div>`;
+}
+function msOrders(d, n, own) {
+  const days = new Map(); d.books.forEach(b => days.set(b.day, [...(days.get(b.day) || []), b]));
+  return `<div class="segs" role="group" aria-label="Time">${MSP.map(([k, l]) => `<a class="btn${k === n.p ? ' on' : ''}" href="${msHash('orders', { p: k })}"${k === n.p ? ' aria-current="true"' : ''}>${l}</a>`).join('')}</div>
+    <div class="kpis">${sKpi('Sold', d.books.length, `${some(new Set(d.books.map(b => b.order_id)).size, 'order')}`)}${sKpi('Amount, IQD', iqd(sumOf(d.books, b => b.amount || 0)), 'Canceled orders are left out')}</div>
+    <div class="panel">${[...days].map(([day, bs]) => `<div class="msh"><a class="olink" href="${msHash('day', { d: day })}">${dayName(day)}</a><span class="mut">${some(bs.length, 'book')}, ${iqd(sumOf(bs, b => b.amount || 0))} IQD</span></div>${msList(d, bs, own)}`).join('') || '<p class="msg">No orders in this time.</p>'}</div>`;
+}
+function wireMy(d, n) {
+  const ads = S.ads ||= {}, say1 = async (name, args, good) => { const { error } = await sb.rpc(name, args).then(r => r, x => ({ error: x })); if (!me) return false; if (error) warn("That wasn't saved. " + whyNot(error)); else if (good) warn(good, null, true); await loadMy(true); return !error; }, copy = async (b, t) => { const ok = await navigator.clipboard.writeText(t).then(() => true, () => false); b.textContent = ok ? 'Copied' : "Couldn't copy"; };
+  $('#b-myagain') && ($('#b-myagain').onclick = () => loadMy(true)); $('#b-myd') && ($('#b-myd').onchange = e => { if (e.target.value && e.target.value <= D.today) location.hash = msHash('day', { d: e.target.value }); });
+  $('#b-myrep') && ($('#b-myrep').onclick = async e => { const b = e.target; await S.adSave; const t = S.my?.d?.report || d.report; copy($('#b-myrep') || b, t); });   // an ad typed just before is in it
+  const V = $('#mv1'); V.oninput = e => { const x = e.target.dataset, id = x.came || x.adn; if (id) ads[id] = e.target.value; };
+  V.onkeydown = e => { if (e.key === 'Enter' && e.target.dataset.came) e.target.blur(); };
+  V.addEventListener('focusout', async e => { const id = e.target.dataset?.came, v = ads[id]; if (!id || v == null || !V.isConnected) return; if (v.trim() === (d.books.find(b => b.order_id === id)?.came || '')) return void delete ads[id]; if (await (S.adSave = say1('set_came', { p_order: id, p_came: v })) && ads[id] === v) delete ads[id]; });
+  $('#page').onclick = async e => { const b = e.target.closest('[data-fc],[data-mine],[data-link]'); if (!b) return; const x = b.dataset; if (x.link) return copy(b, myLink(d, x.link));
+    if (x.fc) { if (!INC?.forms.some(f => f.id === +x.fc)) await loadInc(); if (!INC?.forms.some(f => f.id === +x.fc)) return loadMy(true); openConfirm(+x.fc); if (x.me) { S.cf.agent = me.agent; drawConfirm(); } return; }
+    b.disabled = true; if (await say1('claim_order', { p_order: x.mine, p_came: ads[x.mine] || '' }, `${x.mine} is yours now.`)) delete ads[x.mine]; else b.disabled = false; };
+}
+
 /* ---------- INCOMING: order forms from Telegram to confirm, and orders that wait for a down payment ---------- */
 let INC = null, incErr = '', incT = null;   // only in memory: it holds phone numbers and addresses
-const canConfirm = () => !!me?.confirm;
+const canConfirm = () => !!me?.confirm, canMake = () => !!(D?.link.numbers || D?.link.edit);
 async function loadInc() {
   clearTimeout(incT); if (!canConfirm()) return; const who = me;
   const { data, error } = await sb.rpc('incoming').then(r => r, x => ({ error: x })); if (me !== who) return;
@@ -2592,7 +2671,7 @@ async function loadInc() {
 const agentPick = (n, id) => !INC?.agents ? '' : `<label>Sales agent<select id="${id}" name="agent">${opt('', 'Choose', n.agent || '')}${Object.entries(INC.agents).filter(([k]) => k !== 'none').map(([k, t]) => opt(k, t, n.agent)).join('')}${opt('direct', 'No agent', n.agent)}</select></label>`;
 const agentHole = n => INC?.agents && !n.agent ? ['Choose the sales agent, or No agent.', 'agent'] : null;
 const FOR = ['Gifts', 'Travel', 'Umrah/Haj', 'Friends', 'Marriage\\Engagement', 'Graduation', 'Birthday', 'Baby', 'Personal', 'Family', 'Relationship', 'Bf to Gf', 'GF TO BF', 'Honeymoon', 'Siblings', 'Biography', 'Diary', 'Story(writings)', 'Catalog', '6th Journey'];   // the spellings of Main's own list
-const formChat = f => f.telegram ? ['Telegram', 'https://t.me/' + encodeURIComponent(f.telegram)] : !mobile(f.phone) ? null : f.source === 'pasted' && !f.tg_id || f.channel === 'WhatsApp' ? ['WhatsApp', wa(f.phone)] : ['Telegram, by phone', 'https://t.me/+964' + mobile(f.phone).slice(1)];
+const formChat = f => f.telegram ? ['Telegram', 'https://t.me/' + encodeURIComponent(f.telegram)] : f.tg_id ? ['Telegram', 'tg://user?id=' + f.tg_id] : !mobile(f.phone) ? null : f.source === 'pasted' && !f.tg_id || f.channel === 'WhatsApp' ? ['WhatsApp', wa(f.phone)] : ['Telegram, by phone', 'https://t.me/+964' + mobile(f.phone).slice(1)];
 const formBook = f => `${f.type === 'مجلة' ? 'softcover A4' : 'hardcover' + (f.size?.match(/A4|B5|A5/) ? ' ' + f.size.match(/A4|B5|A5/)[0] : '')}`, formBooks = f => { const m = new Map(); for (const i of f.items || Array(f.qty || 1).fill(f)) m.set(formBook(i), (m.get(formBook(i)) || 0) + 1); return [...m].map(([b, n]) => `${n} ${b}`).join(' + '); }, agoOf = t => { const m = Math.max(0, Math.round((Date.now() - new Date(t)) / 6e4)); return m < 1 ? 'just now' : m < 60 ? `${m} min ago` : m < 1440 ? `${some(Math.round(m / 60), 'hour')} ago` : `${days(Math.round(m / 1440))} ago`; };
 function incBell() {
   const dev = sub && Notification.permission === 'granted', on = me.form_alerts; if (!dev) return pushLine('Get told when a new order form arrives');
@@ -2601,11 +2680,11 @@ function incBell() {
 function pIncoming(tab) {
   const dep = tab === 'deposits'; $('#pt').textContent = 'Incoming';
   if (!INC) { $('#page').innerHTML = incErr ? `<div class="warnbar">Couldn't load the forms: ${esc(incErr)}</div><button class="btn pri" id="b-inc">Try again</button>` : '<div class="sk" style="height:320px"></div>'; if ($('#b-inc')) $('#b-inc').onclick = loadInc; return; }
-  const F = INC.forms, W = INC.deposits.filter(x => D.byId[x.id]), lock = D.link.edit ? '' : '<p class="warnbar soon">The link with Main is not running right now, so nothing can be confirmed here. Use Slack until it is back.</p>';
+  const F = INC.forms, W = INC.deposits.filter(x => D.byId[x.id]), lock = canMake() ? '' : '<p class="warnbar soon">The link with Main is not running right now, so nothing can be confirmed here. Use Slack until it is back.</p>';
   const form = f => { const c = formChat(f), old = mobile(f.phone) ? D.orders.filter(o => o.open && mobile(o.phone) === mobile(f.phone)) : [];
     return `<div class="inr"><div><b dir="auto">${esc(f.name)}</b><div class="mut">${[f.city && `<span dir="auto">${esc(f.city)}</span>`, formBooks(f), agoOf(f.at)].filter(Boolean).join(', ')}</div></div>
       <div class="tags">${f.agent && !/^no agent/.test(f.agent) ? `<span class="tag" dir="auto">${esc(f.agent.replace(' · ', ', '))}</span>` : ''}${f.source === 'pasted' ? '<span class="tag">Pasted in Slack</span>' : f.channel ? `<span class="tag">${esc(f.channel)} link</span>` : ''}${f.unverified ? '<span class="tag late">Telegram could not confirm who sent it</span>' : ''}${old.length ? `<span class="tag soon">Has ${old.length === 1 ? 'an open order' : 'open orders'}: ${old.slice(0, 2).map(o => esc(o.id)).join(', ')}</span>` : ''}</div>
-      <div class="acts2">${c ? `<a class="btn" href="${esc(c[1])}" target="_blank" rel="noopener noreferrer">${c[0]}</a>` : ''}<button type="button" class="btn" id="b-fx${f.id}" data-fx="${f.id}">Discard</button><button type="button" class="btn pri" id="b-fc${f.id}" data-fc="${f.id}"${D.link.edit ? '' : ' disabled'}>Check and confirm</button></div></div>`; };
+      <div class="acts2">${c ? `<a class="btn" href="${esc(c[1])}" target="_blank" rel="noopener noreferrer">${c[0]}</a>` : ''}<button type="button" class="btn" id="b-fx${f.id}" data-fx="${f.id}">Discard</button><button type="button" class="btn pri" id="b-fc${f.id}" data-fc="${f.id}"${canMake() ? '' : ' disabled'}>Check and confirm</button></div></div>`; };
   const wait = x => { const o = D.byId[x.id], n = x.since ? Math.max(0, Math.round((pd(D.today) - pd(x.since)) / 864e5)) : null, a = seesOrders();
     return `<div class="inr"><div>${a ? `<a class="olink" href="#/order/${encodeURIComponent(o.id)}">${esc(o.id)}</a>` : `<b>${esc(o.id)}</b>`} <span dir="auto">${esc(o.customer_name || '')}</span><div class="mut">${[o.governorate && `<span dir="auto">${esc(o.governorate)}</span>`, seesMoney() && toNum(o.total_price) ? `${iqd(toNum(o.total_price))} IQD` : '', esc(o.main_status || '')].filter(Boolean).join(', ')}</div></div>
       <div class="tags">${n == null ? '' : `<span class="tag${n > 14 ? ' late' : n > 3 ? ' soon' : ''}">${n ? `Ordered ${days(n)} ago` : 'Ordered today'}</span>`}</div><div class="acts2">${wa(o.phone) ? `<a class="btn" href="${wa(o.phone)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>` : ''}<button type="button" class="btn pri" id="b-dp${esc(o.id)}" data-dp="${esc(o.id)}"${D.link.edit ? '' : ' disabled'}>Write the amount</button></div></div>`; };
@@ -2628,14 +2707,14 @@ function openConfirm(id) {
   const f = INC.forms.find(x => x.id === id); if (!f) return; S.cfs ||= {};
   if (!S.cfs[id]) { let city = f.city || '', address = f.address || ''; if (!GOV[city]) { const g = Object.keys(GOV).find(k => (city + ' ' + address).trim().startsWith(k)); address = g ? (city + ' ' + address).trim().slice(g.length).replace(/^[\s,،-]+/, '') : [city, address].filter(Boolean).join(' '); city = g || ''; }
     const d0 = bizDay(), what = (f.what || '').split(', ').filter(x => FOR.includes(x));
-    S.cfs[id] = { id, key: crypto.randomUUID(), name: f.name, phone: mobile(f.phone) || f.phone, city, address, instagram: f.instagram || '', date: d0, books: (f.items || Array(f.qty || 1).fill(f)).map(i => { const soft = i.type === 'مجلة'; return { cover: soft ? 'Softcover' : 'Hardcover', size: soft ? 'A4' : i.size?.match(/A4|B5|A5/)?.[0] || '', pages: String(i.pages || (soft ? 20 : '')), what: [...what] }; }), price: f.price || '', down: '', from: f.agent_code || f.agent?.match(/^s\d+/)?.[0] || (/^no agent/.test(f.agent || '') ? 'none' : '') }; S.cfs[id].agent = INC.agents?.[S.cfs[id].from] && S.cfs[id].from !== 'none' ? S.cfs[id].from : ''; }
+    S.cfs[id] = { id, key: crypto.randomUUID(), name: f.name, phone: mobile(f.phone) || f.phone, city, address, instagram: f.instagram || '', telegram: f.telegram || '', came: f.came || '', date: d0, books: (f.items || Array(f.qty || 1).fill(f)).map(i => { const soft = i.type === 'مجلة'; return { cover: soft ? 'Softcover' : 'Hardcover', size: soft ? 'A4' : i.size?.match(/A4|B5|A5/)?.[0] || '', pages: String(i.pages || (soft ? 20 : '')), what: [...what] }; }), price: f.price || '', down: '', from: f.agent_code || f.agent?.match(/^s\d+/)?.[0] || (/^no agent/.test(f.agent || '') ? 'none' : '') }; S.cfs[id].agent = INC.agents?.[S.cfs[id].from] && S.cfs[id].from !== 'none' ? S.cfs[id].from : ''; }
   S.cf = S.cfs[id]; S.cf.err = ''; sheet('cf', 'Confirm the order of ' + f.name, shutConfirm); drawConfirm(); $('#b-cx').focus();
 }
 const shutConfirm = () => { const id = S.cf?.id; S.cf = null; shut('cf', false, '#b-fc' + id); };
 const cfDay = n => n.setDay && n.promised >= D.today ? n.promised : suggestDay(n).day;
 function cfHole(n) {
   const b = n.books.findIndex(x => !x.cover || !x.size || !/^[1-9]\d{0,2}$/.test(x.pages)), w = n.books.findIndex(x => !x.what.length), which = i => n.books.length > 1 ? `Book ${i + 1}` : 'The book', num = v => /^\d{1,8}$/.test(v);
-  return !n.name.trim() ? ["Write the customer's name.", 'name'] : !mobile(n.phone) ? ['Write a phone number that starts with 07 and has 11 digits.', 'phone'] : !n.city ? ['Choose the city.', 'city'] : !n.address.trim() ? ['Write the address.', 'address'] : agentHole(n) || (b >= 0 ? [`${which(b)} needs a cover, a size and its pages.`, (!n.books[b].size ? 'size' : 'pages') + b] : w >= 0 ? [`Choose what ${n.books.length > 1 ? 'book ' + (w + 1) : 'the book'} is for.`, `w${w}-0`]
+  return !n.name.trim() ? ["Write the customer's name.", 'name'] : !mobile(n.phone) ? ['Write a phone number that starts with 07 and has 11 digits.', 'phone'] : !n.city ? ['Choose the city.', 'city'] : !n.address.trim() ? ['Write the address.', 'address'] : n.telegram && !/^@?\w{3,40}$/.test(n.telegram.trim()) ? ['The Telegram username has only English letters, numbers and _.', 'telegram'] : agentHole(n) || (b >= 0 ? [`${which(b)} needs a cover, a size and its pages.`, (!n.books[b].size ? 'size' : 'pages') + b] : w >= 0 ? [`Choose what ${n.books.length > 1 ? 'book ' + (w + 1) : 'the book'} is for.`, `w${w}-0`]
     : !num(n.price) ? ['Write the price.', 'price'] : n.down !== '' && !num(n.down) ? ['Write the down payment as a whole number, or leave it empty.', 'down'] : +n.down > +n.price ? ['The down payment is more than the price.', 'down'] : !n.date || n.date > D.today || n.date < shift(D.today, -60) ? ['The order date can be today or up to 60 days ago.', 'date'] : null);
 }
 const cfSum = n => `Total <b>${iqd(toNum(n.price))}</b>, left to collect <b>${iqd(Math.max(0, toNum(n.price) - toNum(n.down)))}</b>. ${n.down === '' ? 'Without a down payment the order goes to the waiting list.' : +n.down === 0 ? 'It is written as 0: nothing in advance.' : ''}`;
@@ -2644,30 +2723,31 @@ function drawConfirm() {
   const inp = (k, label, more = '') => `<label>${label}<input id="b-c${k}" name="${k}" value="${esc(n[k] ?? '')}" autocomplete="off" ${more}></label>`, sel = (k, i, label, list, v, off) => `<label>${label}<select id="b-c${k}${i}" name="${k}" data-b="${i}"${off ? ' disabled' : ''}>${['', ...list].map(x => opt(x, x || 'Choose', v)).join('')}</select></label>`;
   $('.dwi', d).innerHTML = `<div class="dh"><div class="dl"><h2>Confirm the order of <span dir="auto">${esc(n.name || 'this customer')}</span></h2><button type="button" class="ib" id="b-cx" aria-label="Close">${X}</button></div></div><div class="db">
     ${f?.unverified ? '<p class="warnbar soon">Telegram could not confirm who sent this form. Check with the customer in the chat first.</p>' : ''}
-    <section class="panel"><h3>Customer</h3><div class="flds two">${inp('name', 'Name', 'dir="auto" maxlength="80"')}${inp('phone', 'Phone', 'type="tel"')}<label>City<select id="b-ccity" name="city">${opt('', 'Choose', n.city)}${Object.entries(GOV).map(([a, e]) => opt(a, `${a}, ${e.split(' ')[0]}`, n.city)).join('')}</select></label>${inp('address', 'Address', 'dir="auto" maxlength="200"')}${inp('instagram', 'Instagram', 'maxlength="40"')}${inp('date', 'Bought on', `type="date" max="${D.today}" min="${shift(D.today, -60)}"`)}${agentPick(n, 'b-cagent')}</div>
+    <section class="panel"><h3>Customer</h3><div class="flds two">${inp('name', 'Name', 'dir="auto" maxlength="80"')}${inp('phone', 'Phone', 'type="tel"')}<label>City<select id="b-ccity" name="city">${opt('', 'Choose', n.city)}${Object.entries(GOV).map(([a, e]) => opt(a, `${a}, ${e.split(' ')[0]}`, n.city)).join('')}</select></label>${inp('address', 'Address', 'dir="auto" maxlength="200"')}${inp('instagram', 'Instagram', 'maxlength="40"')}${inp('telegram', 'Telegram username', 'maxlength="41" autocapitalize="none" spellcheck="false"')}${inp('date', 'Bought on', `type="date" max="${D.today}" min="${shift(D.today, -60)}"`)}${agentPick(n, 'b-cagent')}${inp('came', 'From which ad?', 'dir="auto" maxlength="80"')}</div>
       <div id="b-csame" role="status">${sameNow(n)}</div><label class="chk"><input type="checkbox" id="b-cwomen" name="women"${n.women ? ' checked' : ''}><span>Women-only team</span></label>${c ? `<p class="cfc"><a class="olink" href="${esc(c[1])}" target="_blank" rel="noopener noreferrer">Open the chat (${c[0]})</a>${f.tg_name ? ` <span class="mut" dir="auto">${esc(f.tg_name)}</span>` : ''}</p>` : ''}</section>
-    ${n.books.map((b, i) => `<section class="panel"><h3>${n.books.length > 1 ? `Book ${i + 1} of ${n.books.length}` : 'The book'}</h3><div class="flds three">${sel('cover', i, 'Cover', ['Hardcover', 'Softcover'], b.cover)}${sel('size', i, 'Size', ['A4', 'B5', 'A5'], b.size, isSoftB(b))}<label>Pages<input id="b-cpages${i}" name="pages" data-b="${i}" inputmode="numeric" autocomplete="off" value="${esc(b.pages)}"></label></div>
+    ${n.books.map((b, i) => `<section class="panel"><div class="ph"><h3>${n.books.length > 1 ? `Book ${i + 1} of ${n.books.length}` : 'The book'}</h3>${n.books.length > 1 ? `<button type="button" class="lnk" id="b-cdel${i}" data-del="${i}">Remove this book</button>` : ''}</div><div class="flds three">${sel('cover', i, 'Cover', ['Hardcover', 'Softcover'], b.cover)}${sel('size', i, 'Size', ['A4', 'B5', 'A5'], b.size, isSoftB(b))}<label>Pages<input id="b-cpages${i}" name="pages" data-b="${i}" inputmode="numeric" autocomplete="off" value="${esc(b.pages)}"></label></div>
       <p class="fl">What is it for? One or more</p><div class="whs" role="group" aria-label="What is ${n.books.length > 1 ? 'book ' + (i + 1) : 'the book'} for">${FOR.map((w, j) => `<button type="button" class="btn" id="b-cw${i}-${j}" data-w="${i}" data-x="${j}" aria-pressed="${b.what.includes(w)}">${esc(w.replace('\\', '/'))}</button>`).join('')}</div></section>`).join('')}
-    <section class="panel"><h3>Price and dates</h3><div class="flds two">${inp('price', n.books.length > 1 ? `Price for all ${n.books.length} books, IQD` : 'Price, IQD', 'inputmode="numeric"')}${inp('down', 'Down payment, IQD', 'inputmode="numeric" placeholder="Empty if not paid yet"')}</div><p class="mut" id="b-csum" role="status">${cfSum(n)}</p>
+    ${n.books.length < 5 ? '<p class="cfb"><button type="button" class="btn" id="b-cadd">Add another book</button></p>' : ''}<section class="panel"><h3>Price and dates</h3><div class="flds two">${inp('price', n.books.length > 1 ? `Price for all ${n.books.length} books, IQD` : 'Price, IQD', 'inputmode="numeric"')}${inp('down', 'Down payment, IQD', 'inputmode="numeric" placeholder="Empty if not paid yet"')}</div><p class="mut" id="b-csum" role="status">${cfSum(n)}</p>
       <div class="flds two"><label>Promised date<input type="date" id="b-cpromised" name="promised" value="${day}" min="${D.today}" max="${shift(D.today, 180)}"></label></div><p class="mut">${day < sug.day ? `Earlier than ${days(sug.u)}, so it is marked urgent in Main.` : `Suggested: ${fd(sug.day)}, ${days(sug.u)} after the order date. If the order starts later, this date moves with it.`}</p></section></div>
-    <div class="ft">${n.err ? `<p class="err" role="alert" id="b-cerr">${esc(n.err)}</p>` : '<span class="mut">Goes to Main and gets its MS code in about 5 minutes</span>'}<div class="acts2"><button type="button" class="btn" id="b-cno">Cancel</button><button type="button" class="btn pri" id="b-cgo"${n.busy ? ' disabled' : ''}>${n.busy ? 'Saving…' : 'Confirm order'}</button></div></div>`;
+    <div class="ft">${n.err ? `<p class="err" role="alert" id="b-cerr">${esc(n.err)}</p>` : `<span class="mut">${D.link.numbers ? 'Gets its MS code at once' : 'Goes to Main and gets its MS code in about 5 minutes'}</span>`}<div class="acts2"><button type="button" class="btn" id="b-cno">Cancel</button><button type="button" class="btn pri" id="b-cgo"${n.busy ? ' disabled' : ''}>${n.busy ? 'Saving…' : 'Confirm order'}</button></div></div>`;
   $('.db', d).scrollTop = top; keepFocus(had);
   d.oninput = e => { const t = e.target, v = t.inputMode === 'numeric' ? digits(t.value) : t.value; if (t.type === 'date' || t.tagName === 'SELECT' && t.name !== 'cover') return;   // those answer on change
     if (t.dataset.b != null) { n.books[t.dataset.b][t.name] = v; if (t.name === 'cover') { if (v === 'Softcover') n.books[t.dataset.b].size = 'A4'; drawConfirm(); } } else n[t.name] = t.type === 'checkbox' ? t.checked : v;
     if (t.name === 'phone') $('#b-csame').innerHTML = sameNow(n); if (t.name === 'price' || t.name === 'down') $('#b-csum').innerHTML = cfSum(n); };
   d.onchange = e => { const t = e.target; if (t.type === 'date') { n[t.name] = t.value; if (t.name === 'promised') n.setDay = !!t.value; drawConfirm(); } else if (t.tagName === 'SELECT' && t.name !== 'cover') { if (t.dataset.b != null) n.books[t.dataset.b][t.name] = t.value; else n[t.name] = t.value; } };
-  d.onclick = e => { const w = e.target.closest('[data-w]'), is = s => e.target.closest(s); if (is('#b-cx,#b-cno')) return shutConfirm(); if (is('#b-cgo')) return saveConfirm(); if (!w) return; const l = n.books[w.dataset.w].what, x = FOR[w.dataset.x], i = l.indexOf(x); if (i < 0) l.push(x); else l.splice(i, 1); w.setAttribute('aria-pressed', i < 0); };
+  d.onclick = e => { const w = e.target.closest('[data-w]'), is = s => e.target.closest(s); if (is('#b-cx,#b-cno')) return shutConfirm(); if (is('#b-cgo')) return saveConfirm(); const del = is('[data-del]');
+    if (is('#b-cadd')) { const l = n.books[n.books.length - 1]; n.books.push({ ...l, what: [...l.what] }); drawConfirm(); return $('#b-ccover' + (n.books.length - 1))?.focus(); } if (del) { n.books.splice(del.dataset.del, 1); drawConfirm(); return $('#b-cadd')?.focus(); } if (!w) return; const l = n.books[w.dataset.w].what, x = FOR[w.dataset.x], i = l.indexOf(x); if (i < 0) l.push(x); else l.splice(i, 1); w.setAttribute('aria-pressed', i < 0); };
 }
 async function saveConfirm() {
   const n = S.cf; if (!n || n.busy) return; const hole = cfHole(n);
   if (hole) { n.err = hole[0]; drawConfirm(); const el = $('#b-c' + hole[1]); el?.setAttribute('aria-invalid', 'true'); el?.scrollIntoView({ block: 'center' }); return el?.focus({ preventScroll: true }); }
   n.busy = true; n.err = ''; drawConfirm(); const promised = cfDay(n);
-  const { data, error } = await sb.rpc('confirm_form', { p_id: n.id, p_key: n.key, p: { name: n.name.trim(), phone: mobile(n.phone), city: n.city, address: n.address.trim(), instagram: n.instagram.trim().replace(/^@+/, ''), women: !!n.women, agent: n.agent === 'direct' && n.from === 'none' ? 'none' : n.agent, books: n.books.map(b => ({ cover: b.cover, size: b.size, pages: +b.pages, what: FOR.filter(w => b.what.includes(w)).join(', ') })),
+  const { data, error } = await sb.rpc('confirm_form', { p_id: n.id, p_key: n.key, p: { name: n.name.trim(), phone: mobile(n.phone), city: n.city, address: n.address.trim(), instagram: n.instagram.trim().replace(/^@+/, ''), telegram: n.telegram.trim().replace(/^@+/, ''), came: n.came.trim(), women: !!n.women, agent: n.agent === 'direct' && n.from === 'none' ? 'none' : n.agent, books: n.books.map(b => ({ cover: b.cover, size: b.size, pages: +b.pages, what: FOR.filter(w => b.what.includes(w)).join(', ') })),
     price: +n.price, down: n.down === '' ? '' : +n.down, date: n.date, promised, urgent: promised < suggestDay(n).day } }).then(r => r, x => ({ error: x }));
   n.busy = false; if (!me) return;
   if (error) { n.err = whyNot(error); if (S.cf === n) drawConfirm(); else warn(`The order of ${n.name} wasn't confirmed. ${n.err}`); return loadInc(); }
-  delete S.cfs[n.id]; INC.forms = INC.forms.filter(x => x.id !== n.id); badge(); if (S.cf === n) shutConfirm(); if (onPage('incoming')) redraw(); refresh(false, []); loadInc();
-  warn(`Confirmed. The order of ${n.name} gets its MS code in about 5 minutes.`, () => actNew(data.id, 'drop').then(loadInc), true);
+  delete S.cfs[n.id]; INC.forms = INC.forms.filter(x => x.id !== n.id); badge(); if (S.cf === n) shutConfirm(); if (onPage('incoming')) redraw(); if (onPage('mysales')) loadMy(true); refresh(false, []); loadInc();
+  warn(data.order ? `Confirmed. The order of ${n.name} is ${data.order}.` : `Confirmed. The order of ${n.name} gets its MS code in about 5 minutes.`, () => actNew(data.id, 'drop').then(loadInc), true);
 }
 
 /* ---------- SHIPPING: left from earlier days, then today's, then what Boxy has ---------- */
@@ -2811,12 +2891,14 @@ function drawMembers() {
       ${m.email ? '' : '<label>Email they sign in with<input id="me" type="email" autocomplete="off" required></label>'}
       ${m.role === 'owner' ? '' : `<label>Role<select id="mr">${S.roles.filter(x => x.key !== 'owner').map(x => opt(x.key, x.name, m.role || 'operations')).join('')}</select></label>
       <label id="mdl"><span id="mdt"></span><select id="md">${opt('', 'Choose a designer', m.designer_id)}${D.designers.filter(d => d.active || d.id === m.designer_id).map(d => opt(d.id, d.name + (d.team ? ', ' + d.team : ''), m.designer_id)).join('')}</select></label>
+      <label id="mal">Sales link<select id="ma2">${opt('', 'None', m.agent)}${Object.entries(INC?.agents || {}).filter(([k]) => k !== 'none').map(([k, t]) => opt(k, `${t} (${k})`, m.agent)).join('')}</select></label>
       <label>Sees money<select id="mm"></select></label>`}</div>
     <p class="mut" id="mx"></p><div class="acts"><button class="btn pri">${m.email ? 'Save' : 'Add member'}</button><button class="btn" type="button" id="mc">Cancel</button>
       ${m.email && m.role !== 'owner' ? `<button class="btn" type="button" id="mo">${m.active ? 'Turn off access' : 'Turn access back on'}</button>${m.active ? '' : '<button class="btn" type="button" id="mz">Remove</button>'}` : ''}<span class="mut" id="ms" role="status"></span></div></form>`;
   const line = m => { const ro = R[m.role] || {}, t = [];
     if (!m.active) t.push('<span class="tag late">Access off</span>');
     if (m.role !== 'owner' && ro.scope === 'all' && ro.can_edit && dn(m.designer_id)) t.push(`<span class="tag">Also designer: ${esc(dn(m.designer_id))}</span>`);
+    if (m.agent) t.push(`<span class="tag">Sales link: ${esc(INC?.agents?.[m.agent] || m.agent)}</span>`);
     if (m.role !== 'owner' && ro.scope !== 'all') t.push(dn(m.designer_id) ? `<span class="tag">${esc(dn(m.designer_id))}</span>` : '<span class="tag late">Not linked to a designer, sees nothing</span>');
     if (m.money_override != null && m.money_override !== ro.money) t.push(`<span class="tag soon">${m.money_override ? 'Sees money' : 'No money'}</span>`);
     return `<div class="mem${m.active ? '' : ' off'}"><div><b dir="auto">${esc(m.name || m.email)}</b><div class="mut">${esc(m.email)}</div></div><div class="tags"><b>${esc(ro.name || m.role)}</b>${t.join('')}</div>
@@ -2830,7 +2912,7 @@ function drawMembers() {
   if (!$('#mf')) return;
   const m = ed === '+' ? null : S.members.find(x => x.email === ed), say = t => $('#ms').innerHTML = `<span class="err">${esc(t)}</span>`;
   const done = async msg => { S.memEdit = null; S.memMsg = msg; await pMembers(); };
-  const roleUi = keep => { if (!$('#mr')) return; const ro = R[$('#mr').value], cur = keep ? (m?.money_override ?? '') : $('#mm').value; $('#mdl').hidden = ro.scope === 'all' && !ro.can_edit; $('#mdt').textContent = ro.scope === 'all' ? 'Also a designer? (optional)' : 'Which designer are they?'; $('#md').options[0].textContent = ro.scope === 'all' ? 'No' : 'Choose a designer';
+  const roleUi = keep => { if (!$('#mr')) return; const ro = R[$('#mr').value], cur = keep ? (m?.money_override ?? '') : $('#mm').value; $('#mdl').hidden = ro.scope === 'all' && !ro.can_edit; $('#mal').hidden = ro.scope !== 'all' || !INC?.agents; $('#mdt').textContent = ro.scope === 'all' ? 'Also a designer? (optional)' : 'Which designer are they?'; $('#md').options[0].textContent = ro.scope === 'all' ? 'No' : 'Choose a designer';
     $('#mm').innerHTML = opt('', `Same as the role (${ro.money ? 'yes' : 'no'})`, cur) + opt('true', 'Yes', cur) + opt('false', 'No', cur);
     $('#mx').textContent = `${ro.name}: ${SCOPE[ro.scope].toLowerCase()}. Pages: ${PG.filter(g => ro.pages.includes(g[0])).map(g => g[1]).join(', ')}.`; };
   roleUi(true); $('#mr') && ($('#mr').onchange = () => roleUi());
@@ -2841,7 +2923,7 @@ function drawMembers() {
     if (!v.name) return say('Enter a name.');
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return say('Enter a full email address.');
     if (!m && S.members.some(x => x.email === email)) return say('That email is already a member.');
-    if ($('#mr')) { v.role = $('#mr').value; const all = R[v.role].scope === 'all'; v.designer_id = all && !R[v.role].can_edit ? null : +$('#md').value || null; v.money_override = $('#mm').value === '' ? null : $('#mm').value === 'true';
+    if ($('#mr')) { v.role = $('#mr').value; const all = R[v.role].scope === 'all'; v.designer_id = all && !R[v.role].can_edit ? null : +$('#md').value || null; if (INC?.agents) v.agent = all && $('#ma2').value || null; v.money_override = $('#mm').value === '' ? null : $('#mm').value === 'true';
       if (!all && !v.designer_id) return say('Choose which designer this person is.'); }
     $('#mf .pri').disabled = true; $('#ms').textContent = 'Saving…';
     const { data, error } = m ? await sb.from('dashboard_users').update(v).eq('email', email).select('email') : await sb.from('dashboard_users').insert({ ...v, email }).select('email');
@@ -2971,7 +3053,7 @@ function go1() {
   let [, page = '', arg] = location.hash.split('?')[0].split('/');
   if (!['order', 'more'].includes(page) && !pages().some(p => p[0] === page)) page = pages()[0][0];
   if (page === 'order' && !seesOrders()) page = pages()[0][0];
-  if (page !== 'order') { S.back = ['now', 'incoming', 'production', 'shipping', 'teams', 'tickets', 'upsells', 'reports', 'mywork', 'myreport', 'sales'].includes(page) || (DRAFTS[page] && isOwner()) || (page === 'finance' && keepsBooks()) ? page : ''; S.backTo = DRAFTS[page] || page === 'finance' || page === 'sales' || page === 'shipping' ? location.hash : ''; }
+  if (page !== 'order') { S.back = ['now', 'incoming', 'production', 'shipping', 'teams', 'tickets', 'upsells', 'reports', 'mywork', 'myreport', 'sales', 'mysales'].includes(page) || (DRAFTS[page] && isOwner()) || (page === 'finance' && keepsBooks()) ? page : ''; S.backTo = DRAFTS[page] || page === 'finance' || page === 'sales' || page === 'mysales' || page === 'shipping' ? location.hash : ''; }
   if (!S.back && !pages().some(p => p[0] === 'orders')) S.back = pages()[0][0];   // an order opened from a notification: back to the first page
   if (page !== 'orders') { leaveDrawer(true); shut('fd', true); }
   const inMore = !$(`.bottom [data-r="${page === 'order' ? S.back || 'orders' : page}"]`);
@@ -2993,6 +3075,7 @@ function go1() {
   if (page === 'mywork') return pMyWork();
   if (page === 'myreport') return pMyReport();
   if (page === 'sales') return pSales();
+  if (page === 'mysales') return pMySales();
   if (page === 'more') return pMore();
   if (page === 'settings') return pSettings(arg);
   return pNow();
@@ -3108,7 +3191,7 @@ async function boot(session) {
   EV = null; begin(now); if (!copy) refresh(true);
 }
 sb.auth.onAuthStateChange((ev, session) => {
-  if (ev === 'SIGNED_OUT') { booting = me = D = RAW = EV = TK = INC = null; clearTimeout(incT); S.cf = S.cfs = S.sd = null; S.nt = null; S.note = {}; S.oc = {}; S.as = me0 = ROLES = S.o = S.mv = null; shutScan(); shipBad = {}; $$('dialog.dw').forEach(d => d.remove()); dropCopy(); return loginView('Signed out.'); }
+  if (ev === 'SIGNED_OUT') { booting = me = D = RAW = EV = TK = INC = null; clearTimeout(incT); S.cf = S.cfs = S.sd = S.my = S.ads = null; S.nt = null; S.note = {}; S.oc = {}; S.as = me0 = ROLES = S.o = S.mv = null; shutScan(); shipBad = {}; $$('dialog.dw').forEach(d => d.remove()); dropCopy(); return loginView('Signed out.'); }
   if (ev === 'INITIAL_SESSION' || ev === 'SIGNED_IN') setTimeout(() => boot(session), 0);
 });
 </script>
