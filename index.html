@@ -503,7 +503,7 @@ function asRole(v) {
   Object.assign(S, { ups: null, upErr: '', upAt: null, rq: null, oc: {}, mv: null, o: null, top: 0, team: null, who: null, tf: null, nt: null, dx: null, uOf: null, back: '', backTo: '' }); leaveDrawer(true); $('#warn')?.remove();
   build(); shell(); if (!pages().some(p => onPage(p[0]))) history.replaceState(null, '', '#/' + pages()[0][0]); route(); setLive(!loadErr && S.live !== false); loadTickets();
 }
-const ASK = /^(hidden_orders|hub_(data|events|me|link_state)|incoming|designs_waiting|my_upsells|customer_card|order_money_card|ship_problems|sales_data|my_sales|fin_(data|desk|review|lines|journal|month)|is_dashboard_user)$/, rpc0 = sb.rpc.bind(sb);
+const ASK = /^(hidden_orders|hub_(data|events|me|link_state)|designer_profiles|incoming|designs_waiting|my_upsells|customer_card|order_money_card|ship_problems|sales_data|my_sales|fin_(data|desk|review|lines|journal|month)|is_dashboard_user)$/, rpc0 = sb.rpc.bind(sb);
 sb.rpc = (n, a) => S.as && !ASK.test(n) ? Promise.resolve({ data: null, error: { message: `You are looking as ${S.as.name}, so nothing is saved.` } }) : rpc0(n, a);
 async function loadRoles() { if (me0?.role !== 'owner' || ROLES) return; const { data } = await sb.from('hub_roles').select('key,name,scope,money,contacts,can_edit,pages,sort').order('sort').then(r => r, () => ({})); if (data && me) { ROLES = data; putAs(); } }
 function putAs() { if (ROLES && D && !$('#as')) { $('#rf')?.insertAdjacentHTML('beforebegin', viewAs('as')); $('#as') && ($('#as').onchange = e => asRole(e.target.value)); } }
@@ -937,7 +937,7 @@ function setSt(to) {
   const list = o.units.filter(u => (!unit || u.id === unit) && u.main_status !== to).map(u => ({ unit: u.id, from: u.main_status, to })); if (list.length) saveMoves(id, list, '', null);
 }
 document.addEventListener('pointerdown', e => { if (ST && !e.target.closest('#stm,[data-st],[data-who]')) shutSt(); });
-document.addEventListener('click', e => { const b = e.target.closest('[data-who]'); if (b) { e.preventDefault(); e.stopPropagation(); openSt(b.dataset.who, b.id, true); } }, true);   // before the row's own link
+document.addEventListener('click', e => { const b = e.target.closest('button[data-who]'); if (b) { e.preventDefault(); e.stopPropagation(); openSt(b.dataset.who, b.id, true); } }, true);   // before the row's own link
 addEventListener('keydown', e => { if (ST && e.key === 'Escape') { e.preventDefault(); shutSt(true); } }); addEventListener('hashchange', () => shutSt()); addEventListener('resize', () => shutSt());
 
 /* Removing an order from the Hub: it is hidden, never erased, and can come back */
@@ -2208,8 +2208,57 @@ function designs() {
 const TFA = [['late', 'Over the limit', r => r.late], ['soon', 'Promised within 3 days', r => r.soon], ['hold', 'Waiting on customer', r => r.hold], ['ns', 'Not started', r => r.ns], ['all', 'All', () => true]];
 // a designer's own list: what to work on, what waits for a customer, what is uploaded and waits for a batch
 const TFO = [['active', 'To do', r => !r.hold && r.ds !== 'Uploaded'], ['hold', 'Waiting on customer', r => r.hold], ['done', 'Uploaded', r => r.ds === 'Uploaded']];
-function pTeams() {
+/* ---------- DESIGNER PROFILES: work, late books, pay and every design. Team leaders see their own team (the database decides) ---------- */
+const canProf = () => me?.scope === 'team' && !!me.designer_id || seesAll() && canEdit(), profAt = () => location.hash.split(/[/?]/)[2] || '', SH_FROM = '2026-12';   // the 20% counts as owed from this month; the months before stay apart until marked
+const monL = m => m ? `${mth(m)} ${m.slice(0, 4)}` : 'No date', profMine = l => me.scope === 'team' ? l.filter(x => D.designers.some(d => d.id === x.id && d.team === D.designers.find(y => y.id === me.designer_id)?.team)) : l;
+async function loadProf(id) {
+  const m = me, key = id || 'all', { data, error } = await sb.rpc('designer_profiles', id ? { p_id: id } : {}).then(r => r, x => ({ error: x })); if (me !== m) return;
+  if (S.pf?.me !== m) S.pf = { me: m }; S.pf[key] = error ? { ...S.pf[key], err: error.message } : { data, at: D }; if (onPage('teams') && profAt() === (id ? String(id) : 'designers')) redraw();
+}
+const prof = id => { const p = S.pf?.me === me ? S.pf : S.pf = { me }, key = id || 'all'; if (!p[key] || p[key].at && p[key].at !== D) { p[key] = { ...p[key], at: D }; loadProf(id); } return p[key]; };
+const teamTabs = cur => canProf() ? tabs('teams', [['work', 'Work'], ['designers', 'Designers']], cur) : '';
+const profWait = (p, id) => { $('#page').innerHTML = (id ? '<a class="back" href="#/teams/designers">All designers</a>' : teamTabs('designers')) + (p.err ? `<div class="warnbar">Couldn't load this page: ${esc(p.err)}</div><button type="button" class="btn pri" id="w-again">Try again</button>` : '<div class="sk" style="height:150px;margin-bottom:14px"></div><div class="sk" style="height:320px"></div>'); $('#w-again') && ($('#w-again').onclick = () => { S.pf = null; redraw(); }); };
+function pProfiles() {
+  $('#pt').textContent = me.scope === 'team' ? 'My team' : 'Teams'; const p = prof(); if (!p.data) return profWait(p);
+  const l = profMine(p.data), act = designs(), w = id => act.filter(r => r.u.designer_id === id), now = l.filter(x => x.team), rest = l.filter(x => !x.team), sum = k => sumOf(l, x => x[k]), old = sum('share_old'), nofee = sum('nofee');
+  const table = list => grid(['Designer', '>Active', '>Over the limit', '>Books to pay', '>For books, IQD', '>20% of upsells, IQD', '>To pay, IQD', '>Later, IQD'], list.map(x => { const a = w(x.id), late = a.filter(r => r.late).length; return [`<a class="olink" href="#/teams/${x.id}">${esc(x.name)}</a>${x.leader ? ' <span class="mut">leader</span>' : ''}`, a.length, late ? `<span class="tag late">${late}</span>` : 0, x.owed_n, iqd(x.owed), iqd(x.share), `<b>${iqd(x.owed + x.share)}</b>`, iqd(x.later)]; }), 'No designers here.');
+  $('#page').innerHTML = teamTabs('designers') + `<div class="panel hero"><div><div class="k">To pay designers now (IQD)</div><div class="v sm">${iqd(sum('owed') + sum('share'))}</div></div><div class="pills">${pill(iqd(sum('owed')), `For ${some(sum('owed_n'), 'finished book')}`)}${pill(iqd(sum('share')), '20% of upsells since December')}${pill(iqd(sum('later')), `Later, ${some(sum('later_n'), 'book')} not finished`)}</div></div>
+    ${old ? `<div class="panel"><p class="sub" style="margin:0"><b>${iqd(old)} IQD of the 20% is from before December.</b> It isn't in the total: nobody has written down whether it was paid. ${keepsBooks() ? 'Open a designer and press "Mark as paid" on the month.' : ''}</p></div>` : ''}
+    <div class="panel"><h2>${me.scope === 'team' ? 'My team' : 'In a team'}</h2><p class="sub">Paid or not comes from "Paid for designer?" in Main, the amount from "Designing Price". Open a name for everything.${nofee ? ` ${some(nofee, 'finished book')} without a price in Main ${nofee === 1 ? 'is' : 'are'} not in the total.` : ''}</p>${table(now)}</div>${rest.length ? `<div class="panel"><h2>Others and earlier designers</h2>${table(rest)}</div>` : ''}`;
+}
+const PFB = [['done', 'To pay'], ['later', 'Not finished'], ['paid', 'Paid'], ['all', 'All']];
+function pProfile(id) {
+  const p = prof(id), x = p.data; $('#pt').textContent = x?.name || 'Designer'; if (!x) return profWait(p, id);
+  const B = x.books.map(b => ({ id: b[0], order: b[1], name: b[2], month: b[3], day: b[4], book: b[5], ds: b[6], ms: b[7], fee: b[8], st: b[9] })), of = s => B.filter(b => b.st === s), fees = s => sumOf(of(s), b => b.fee), alive = B.filter(b => b.st !== 'dead'), ups = x.upsells.filter(u => u.state !== 'refused'), sp = x.share_paid;
+  const sold = m => sumOf(ups.filter(u => u.day.slice(0, 7) === m), u => u.price), share = m => Math.round(sold(m) * UP_SHARE), left = m => share(m) - (sp[m]?.amount || 0), um = [...new Set(ups.map(u => u.day.slice(0, 7)))], since = um.filter(m => m >= SH_FROM), shareDue = since.reduce((t, m) => t + left(m), 0), got = sumOf(x.received, r => r.amount);
+  const act = designs().filter(r => r.u.designer_id === id).sort((a, b) => b.over - a.over || (a.o.left ?? 1e9) - (b.o.left ?? 1e9)), late = act.filter(r => r.late), hold = act.filter(r => r.hold);
+  const ms = [...new Set([D.today.slice(0, 7), ...alive.map(b => b.month || ''), ...um, ...x.received.map(r => r.month)])].sort().reverse(), v = PFB.some(f => f[0] === S.pfb) ? S.pfb : 'done';
+  const uOf = unitsOf(), wk = EV && EV.from <= evFrom() ? designWork(EV.rows, uOf, undefined, byWeek).filter(e => doneBy(e, uOf) === id) : null, w0 = weekOf(D.today);
+  if (S.pfe !== D) { S.pfe = D; const had = EV; syncEv(evFrom()).then(() => { if (EV !== had && onPage('teams') && profAt() === String(id)) redraw(); }).catch(() => { S.pfe = null; }); }
+  const mark = m => !share(m) ? '' : sp[m] && left(m) <= 0 ? `<span class="tag ok">Paid</span>${keepsBooks() ? ` <button type="button" class="lnk" id="w-un${m}" data-un="${m}" aria-label="Undo paid for ${monL(m)}">Undo</button>` : ''}` : (m < SH_FROM ? '<span class="tag">Not known</span>' : `<span class="tag soon">${sp[m] ? iqd(left(m)) + ' left' : 'To pay'}</span>`) + (keepsBooks() ? ` <button type="button" class="btn" id="w-pd${m}" data-pd="${m}" aria-label="Mark the 20% of ${monL(m)} as paid">Mark as paid</button>` : '');
+  const time = r => r.over ? `<span class="tag late">${days(r.over)} over</span>` : r.hold ? `<span class="tag">${r.since ? 'Waiting ' + days(r.since) : 'Waiting since today'}</span>` : r.since == null ? '' : `<span class="mut">${days(r.since)}</span>`;
+  const olink = (o, l) => D.byId[o] && seesOrders() ? `<a class="olink" href="#/order/${encodeURIComponent(o)}">${esc(l)}</a>` : `<b>${esc(l)}</b>`;
+  $('#page').innerHTML = `<a class="back" href="#/teams/designers">All designers</a>
+    <div class="panel hero"><div><div class="k">To pay ${esc(x.name)} now (IQD)</div><div class="v sm">${iqd(fees('done') + shareDue)}</div><div class="mut">${esc([x.team, x.leader && 'team leader'].filter(Boolean).join(', ') || 'Not in a team')}</div></div><div class="pills">${pill(iqd(fees('done')), some(of('done').length, 'finished book'))}${pill(iqd(shareDue), '20% of upsells since December')}${pill(iqd(fees('later')), `Later, ${some(of('later').length, 'book')} not finished`)}${pill(iqd(got), 'Received so far')}</div></div>
+    <div class="panel"><h2>Working on now</h2><div class="pills" style="margin-bottom:12px">${pill(act.length, 'Active')}${pill(late.length, 'Over the time limit', late.length ? 'late' : '')}${pill(hold.length, 'Waiting on customer')}${pill(act.filter(r => r.ds === 'Not Started' && !r.hold).length, 'Not started')}</div>
+      ${grid(['Book', 'Design status', 'In this status', 'Assigned', 'Promised'], act.map(r => [`${olink(r.u.order_id, bname(r.u.id))} <span dir="auto">${esc(r.u.customer_name || '')}</span>`, dst(r.ds), time(r), r.u.assigned_on ? fd(bday(r.u.assigned_on)) : '', r.o.due_date ? `<span class="${r.o.left < 0 && !r.hold ? 'tag late' : ''}">${fd(r.o.due_date)}</span>` : '']), 'No active designs.')}</div>
+    <div class="grid2 rpg"><div class="panel"><h2>Finished work, last 4 weeks</h2>${wk ? `<table class="dtable sm"><tr><th>Week</th>${WHEAD.map(h => `<th class="n">${h}</th>`).join('')}</tr>${[0, 1, 2, 3].map(i => shift(w0, -7 * i)).map(p => `<tr><td>${p === w0 ? 'This week' : `${fd(p)} to ${fd(shift(p, 6))}`}</td>${workN(wk.filter(e => weekOf(e.day) === p)).map(n => `<td class="n">${n || '<span class="mut">0</span>'}</td>`).join('')}</tr>`).join('')}</table><p class="sub rpn">Each design counts once a week, with its last status.</p>` : '<div class="sk" style="height:160px"></div>'}</div>
+    <div class="panel"><h2>Money received</h2>${x.received.length ? `<table class="dtable sm"><tr><th>Month</th><th>Written in Finance as</th><th class="n">IQD</th></tr>${x.received.map(r => `<tr><td>${r.day ? fd(r.day) : monL(r.month)}</td><td><span dir="auto">${esc(r.note || '')}</span>${r.unsure ? ' <span class="tag soon">Name to check</span>' : ''}</td><td class="n">${iqd(r.amount)}</td></tr>`).join('')}</table>` : '<p class="msg">Finance has no payment under this name.</p>'}<p class="sub rpn">Finance has one amount per payment. It can include a bonus or upsells, so it isn't always equal to the books marked as paid.</p></div></div>
+    <div class="panel"><h2>By month</h2>${grid(['Month', '>Books', '>For books, IQD', '>Upsells sold, IQD', '>Their 20%, IQD', '20% paid?', '>Received, IQD'], ms.map(m => { const a = alive.filter(b => (b.month || '') === m); return [monL(m), a.length, iqd(sumOf(a, b => b.fee)), iqd(sold(m)), iqd(share(m)), mark(m), iqd(sumOf(x.received.filter(r => r.month === m), r => r.amount))]; }), '')}<p class="sub rpn">Books count in the month of the order date. Upsells of canceled, refunded or returned orders don't count.</p></div>
+    <div class="panel" id="pfl"><h2>Every design</h2><div class="segs">${PFB.map(([k, l]) => `<button type="button" class="btn${v === k ? ' on' : ''}" id="w-b${k}" data-pb="${k}" aria-pressed="${v === k}">${l} <b>${k === 'all' ? B.length : of(k).length}</b></button>`).join('')}</div><input class="search" id="w-pq" type="search" placeholder="Search MS code or customer" aria-label="Search designs" value="${esc(S.pq || '')}" autocomplete="off"><div id="pfr"></div></div>
+    <div class="panel"><h2>Upsells</h2>${grid(['Date', 'Order', 'Upsell', '>Price, IQD', '>Their 20%, IQD'], x.upsells.map(u => [fd(u.day), `${olink(u.order_id, u.code)} <span dir="auto">${esc(u.name || '')}</span>`, esc(upText(u)), iqd(u.price), u.state === 'refused' ? '<span class="tag late">Not counted</span>' : iqd(Math.round(u.price * UP_SHARE))]), 'No upsells yet.')}</div>`;
+  const rows = () => { const q = plain((S.pq || '').trim()), l = (v === 'all' ? B : of(v)).filter(b => !q || plain([b.id, b.name].join(' ')).includes(q)), one = id => D.byId[id]?.unit_count > 1;
+    $('#pfr').innerHTML = grid(['Book', 'Date', 'Type', 'Design', 'Order status', '>Fee, IQD', 'Pay'], l.map(b => [`${olink(b.order, D.byId[b.order] ? bname(b.id) : b.id)} <span dir="auto">${esc(b.name || '')}</span>`, b.day ? fd(b.day) : '', esc(b.book), b.ds ? esc(b.ds) : '', st(b.ms), b.fee == null ? '<span class="tag soon">No price</span>' : iqd(b.fee), { paid: '<span class="tag ok">Paid</span>', done: '<span class="tag soon">To pay</span>', later: '<span class="tag">Later</span>', dead: '<span class="mut">Canceled</span>' }[b.st]]), q ? 'No design matches that search.' : 'Nothing here.'); };
+  rows(); $('#w-pq').oninput = e => { S.pq = e.target.value; rows(); };
+  $$('#pfl [data-pb]').forEach(b => b.onclick = () => { S.pfb = b.dataset.pb; redraw(); });
+  const save = async (m, amount) => { const { error } = await sb.rpc('set_share_paid', { p_id: id, p_month: m, p_amount: amount }).then(r => r, e => ({ error: e })); if (!me) return; if (error) return warn(whyNot(error)); await loadProf(id); S.pf.all = null; warn(amount == null ? `The 20% of ${monL(m)} is no longer marked as paid.` : `The 20% of ${monL(m)} is marked as paid.`, null, true); };
+  $$('#page [data-pd]').forEach(b => b.onclick = () => { b.disabled = true; save(b.dataset.pd, share(b.dataset.pd)).finally(() => { b.disabled = false; }); }); $$('#page [data-un]').forEach(b => b.onclick = () => { b.disabled = true; save(b.dataset.un, null).finally(() => { b.disabled = false; }); });
+}
+
+function pTeams(arg) {
   if (me.scope === 'own') return pMyWork();
+  if (canProf() && arg === 'designers') return pProfiles();
+  if (canProf() && /^\d+$/.test(arg || '')) return pProfile(+arg);
   const own = me.scope === 'own', all = designs(), TF = own ? TFO : TFA;
   $('#pt').textContent = own ? 'My designs' : me.scope === 'team' ? 'My team' : 'Teams';
   const teams = [...new Set(D.designers.filter(d => d.team).map(d => d.team))].sort().filter(t => seesAll() || (me.scope === 'team' && t === D.designers.find(d => d.id === me.designer_id)?.team));
@@ -2225,7 +2274,7 @@ function pTeams() {
       <table class="dtable sm" style="margin-top:12px"><tr><th>Designer</th><th class="n">Over limit</th><th class="n">Not started</th><th class="n hm">Waiting</th><th class="n">Active</th></tr>
       ${mem.map(({ d, rs }) => `<tr class="click${W === d.id ? ' sel' : ''}" data-who="${d.id}" tabindex="0"><td><b>${esc(d.name)}</b></td><td class="n" style="color:${c(rs, 'late') ? 'var(--late)' : 'var(--mut)'}">${c(rs, 'late')}</td><td class="n">${c(rs, 'ns')}</td><td class="n hm">${c(rs, 'hold')}</td><td class="n">${rs.length}</td></tr>`).join('')}</table></div>`; };
   const noneLate = c(none, 'late');
-  $('#page').innerHTML = (canAsk() && !both() ? '<div class="ph mwh"><p>Designs you request come to you, not to the team.</p><button type="button" class="btn pri" id="w-ask">Request designs</button></div>' : '') + (seesAll() && none.length ? `<div class="panel ph"><div><h2>${none.length} designs need a designer</h2><p class="sub" style="margin:0">${noneLate ? `<b style="color:var(--late)">${noneLate} are past the ${days(D.limit['Assign a designer'])} limit.</b> ` : ''}${canAssign() ? 'Tick the orders, then choose who gets them.' : ''}</p></div>${canAssign() && me.pages.includes('orders') ? '<a class="btn pri" href="#/orders?v=design&ds=Nobody+yet">Give them to designers</a>' : '<button class="btn pri" id="tn">Show them</button>'}</div>` : '')
+  $('#page').innerHTML = teamTabs('work') + (canAsk() && !both() ? '<div class="ph mwh"><p>Designs you request come to you, not to the team.</p><button type="button" class="btn pri" id="w-ask">Request designs</button></div>' : '') + (seesAll() && none.length ? `<div class="panel ph"><div><h2>${none.length} designs need a designer</h2><p class="sub" style="margin:0">${noneLate ? `<b style="color:var(--late)">${noneLate} are past the ${days(D.limit['Assign a designer'])} limit.</b> ` : ''}${canAssign() ? 'Tick the orders, then choose who gets them.' : ''}</p></div>${canAssign() && me.pages.includes('orders') ? '<a class="btn pri" href="#/orders?v=design&ds=Nobody+yet">Give them to designers</a>' : '<button class="btn pri" id="tn">Show them</button>'}</div>` : '')
     + (own ? '' : `<div class="${teams.length > 1 ? 'grid2' : ''}">${teams.map(card).join('')}</div>`)
     + `<div class="panel" id="tl"></div>`;
   $('#w-ask') && ($('#w-ask').onclick = openAsk);
@@ -2246,7 +2295,7 @@ function pTeams() {
     $$('#tr [data-step]').forEach(b => b.onclick = () => setDesign(b.dataset.u, b.dataset.step));
     $('#tw').textContent = who;
   };
-  $('#tl').innerHTML = `<div class="ph"${own ? ' hidden' : ''}><h2 id="tw"></h2>${T || W ? '<button class="btn" id="tx">Show everyone</button>' : ''}</div>
+  $('#tl').innerHTML = `<div class="ph"${own ? ' hidden' : ''}><h2 id="tw"></h2><span class="acts2">${W && canProf() ? `<a class="btn" href="#/teams/${W}">Open profile</a>` : ''}${T || W ? '<button class="btn" id="tx">Show everyone</button>' : ''}</span></div>
     <div class="segs"${own ? '' : ' style="margin-top:8px"'}>${TF.map(([k, l]) => `<button class="btn${S.tf === k ? ' on' : ''}" data-tf="${k}">${l} <b>${c(scope, k)}</b></button>`).join('')}</div>
     <input class="search" id="tq" type="search" placeholder="${own ? 'Search MS code or customer' : 'Search MS code, customer or designer'}" aria-label="Search designs" value="${esc(S.tq || '')}" autocomplete="off"><div id="tr"></div>`;
   const pick = (t, w) => { S.team = t; S.who = w; S.tf = null; pTeams(); showUp('#tl'); };
@@ -3088,7 +3137,7 @@ function go1() {
   if (DRAFTS[page]) return pDraft(page, arg);
   if (page === 'incoming') return pIncoming(arg);
   if (page === 'production') return pProduction();
-  if (page === 'teams') return pTeams();
+  if (page === 'teams') return pTeams(arg);
   if (page === 'tickets') return pTickets(arg);
   if (page === 'shipping') return pShipping(arg);
   if (page === 'reports') return me.scope === 'own' ? pMyReport() : pReports();
