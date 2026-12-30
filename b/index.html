@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>غلاف الكتاب</title><link rel="icon" href="../icon-192.png">
+<style>
+:root{--bg:#f3f2ef;--p:#fff;--ink:#1f1a16;--mut:#6f655c;--or:#c94a12;--line:#ebe6e0;--f:'Geeza Pro','Noto Sans Arabic','Segoe UI',system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#120e0b;--p:#1c1612;--ink:#f7efe8;--mut:#a2948a;--or:#ff8a57;--line:#33281f}}
+*{box-sizing:border-box}html,body{margin:0;overflow-x:clip}body{background:var(--bg);color:var(--ink);font:18px/1.6 var(--f);min-height:100dvh;padding:16px}
+main{max-width:900px;margin:auto}h1{font-size:clamp(38px,11vw,72px);line-height:1.1;margin:8px 0 4px;font-weight:800;text-align:center}
+p{margin:0 0 14px;text-align:center;color:var(--mut)}#s b{color:var(--ink)}img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:var(--p)}
+button{display:block;margin:0 auto;min-height:48px;padding:10px 26px;border:0;border-radius:12px;background:#c94a12;color:#fff;font:inherit;font-weight:700}button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+</style>
+</head>
+<body><main><h1 id="h" dir="ltr">…</h1><p id="s" role="status">جارٍ البحث عن الغلاف</p><div id="c"></div></main>
+<script>
+const $ = i => document.getElementById(i), say = (h, s) => { $('h').textContent = h; $('s').textContent = s; $('c').replaceChildren(); };
+async function show() {
+  const code = location.hash.slice(1); if (!/^[A-Za-z0-9]{12}$/.test(code)) return say('؟', 'الرمز غير صحيح. امسح الرمز الموجود في آخر صفحة من الكتاب.');
+  say('…', 'جارٍ البحث عن الغلاف'); let d; const t = new AbortController(), k = setTimeout(() => t.abort(), 12000);
+  try { const r = await fetch('https://qxdgzkywxukpquqzvdkd.supabase.co/functions/v1/book?c=' + code, { signal: t.signal }); if (!r.ok) throw 0; d = await r.json(); }
+  catch { say('…', 'لا يوجد اتصال. حاول مرة أخرى.'); const b = document.createElement('button'); b.textContent = 'حاول مرة أخرى'; b.onclick = show; return $('c').append(b); } finally { clearTimeout(k); }
+  if (location.hash.slice(1) !== code) return;
+  if (d.gone) return say('ذكرى', 'هذا الكتاب من ذكرى ستور.'); if (!d.label) return say('؟', 'هذا الرمز غير معروف.');
+  say(d.label, ''); $('s').innerHTML = 'القياس <b dir="ltr"></b>'; $('s').lastChild.textContent = d.size; document.title = d.label;
+  if (d.pic) { const i = new Image(); i.alt = 'الغلاف ' + d.label; i.src = 'data:image/jpeg;base64,' + d.pic; $('c').append(i); } else $('s').append('، صورة الغلاف غير متوفرة. ابحث عن الرمز نفسه في ملف الأغلفة.');
+}
+addEventListener('hashchange', show); show();
+</script>
+</body>
+</html>

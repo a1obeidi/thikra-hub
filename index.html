@@ -2463,6 +2463,28 @@ async function booklet(L, src) {
   const sides = sheetSides(src.getPageCount()), one = async (l, t) => { const o = await L.PDFDocument.create(); await addSheets(L, o, src, l, t); return o.save(); };
   return { fronts: await one(sides.filter((x, i) => i % 2 === 0), false), backs: await one(sides.filter((x, i) => i % 2), true), sheets: sides.length / 2 };
 }
+/* Hard covers. The cover is one wide PDF: page 1 the artwork, page 2 the outlines. The Hub itself writes the code, so interior and cover always belong together. */
+const COVERS = { A4: [488, 330], B5: [450, 320] }, OUTL = { A4: [125.5, 30.5], B5: [133, 47.5] }, K = 72 / 25.4;   // OUTL: where the template has the code, in mm from the left and the bottom
+function checkCover(doc, size) {
+  const ps = doc.getPages(), [w, h] = COVERS[size], bad = []; if (ps.length !== 2) bad.push(`The cover has ${ps.length === 1 ? '1 page' : ps.length + ' pages'}. It needs 2: the artwork, then the outlines.`);
+  ps.some((p, i) => { const s = seen(p); if (Math.abs(mm(s.w) - w) <= 1.5 && Math.abs(mm(s.h) - h) <= 1.5) return false; const is = Object.keys(COVERS).find(k => Math.abs(mm(s.w) - COVERS[k][0]) <= 1.5 && Math.abs(mm(s.h) - COVERS[k][1]) <= 1.5); return bad.push(`Page ${i + 1} is ${is ? `an ${is} cover` : `${Math.round(mm(s.w))} x ${Math.round(mm(s.h))} mm`}. ${size === 'A4' ? 'An A4' : 'A B5'} cover is ${w} x ${h} mm.`); });
+  return bad;
+}
+function flat(p) { const s = seen(p); if (s.r) throw new Error('The last page is turned inside the PDF. Export it again.'); return s; }
+async function label(L, doc, p, text, cx, cy, size, w, h) {   // black on a white field, centred on a point
+  const f = await doc.embedFont(L.StandardFonts.Helvetica), tw = f.widthOfTextAtSize(text, size); w = Math.max(w, tw + 6 * K);
+  p.drawRectangle({ x: cx - w / 2, y: cy - h / 2, width: w, height: h, color: L.rgb(1, 1, 1) }); p.drawText(text, { x: cx - tw / 2, y: cy - size * .35, size, font: f, color: L.rgb(0, 0, 0) });
+}
+async function stampLast(L, doc, text, link, qr) {   // the last page: the square code low on the left, the MS code low in the middle
+  const p = doc.getPages().at(-1), s = flat(p), q = qr(0, 'M'); q.addData(link); q.make();
+  const n = q.getModuleCount(), box = 25 * K, m = box / (n + 8), x = s.x + 12 * K, y = s.y + 10 * K; let d = '';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) { let e = c; while (e + 1 < n && q.isDark(r, e + 1)) e++; d += `M${c} ${r}H${e + 1}V${r + 1}H${c}Z`; c = e; }
+  p.drawRectangle({ x, y, width: box, height: box, color: L.rgb(1, 1, 1) }); p.drawSvgPath(d, { x: x + 4 * m, y: y + box - 4 * m, scale: m, color: L.rgb(0, 0, 0) });
+  await label(L, doc, p, text, s.x + s.w / 2, s.y + 14 * K, 10, 0, 7 * K); return doc.save();
+}
+async function stampCover(L, doc, text, size) {   // over the place where the template has the code, so a wrong one typed there disappears
+  const p = doc.getPages()[1], s = flat(p), [x, y] = OUTL[size]; await label(L, doc, p, text, s.x + x * K, s.y + y * K, 16, 74 * K, 22 * K); return doc.save();
+}
 /* Send one file to its Drive address in pieces. After a lost connection it asks how much arrived and goes on from there. */
 const PIECE = 8 * 2 ** 20;
 function putPiece(url, body, range, tell) {
@@ -2480,72 +2502,86 @@ async function sendFile(url, file, tell, wait = 2000) {
   }
 }
 let pdfT = null; const pdfLib = () => pdfT ||= new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js'; s.integrity = 'sha384-weMABwrltA6jWR8DDe9Jp5blk+tZQh7ugpCsF3JwSA53WZM9/14PjS5LAJNHNjAI'; s.crossOrigin = 'anonymous'; s.onload = () => ok(window.PDFLib); s.onerror = () => { pdfT = null; s.remove(); no(new Error("Couldn't load the PDF reader. Check the connection, then try again.")); }; document.head.append(s); });
+let qrT = null; const qrLib = () => qrT ||= new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js'; s.integrity = 'sha384-8FWZA6BGMXhsfO+BLtrJK0We6gg5o1JyO8xQm6peWDEUs17ACA5ziE/NIAkl9z2k'; s.crossOrigin = 'anonymous'; s.onload = () => ok(window.qrcode); s.onerror = () => { qrT = null; s.remove(); no(new Error("Couldn't load the QR code maker. Check the connection, then try again.")); }; document.head.append(s); });
+const isHard = u => /hard/i.test(u.cover_type || ''), printSize = u => isHard(u) && u.size !== 'A4' ? 'B5' : u.size, KINDS = { interior: 'interior', cover: 'cover, الغلاف' };   // A5 hard covers are printed as B5
+const BOOKLINK = 'https://a1obeidi.github.io/thikra-hub/b/#';   // what the QR code on the last page opens: the cover, for the binder
 const sha = async b => [...new Uint8Array(await crypto.subtle.digest('SHA-256', b))].map(x => x.toString(16).padStart(2, '0')).join(''), mb = n => (n / 1e6 < 10 ? (n / 1e6).toFixed(1) : Math.round(n / 1e6)) + ' MB';
-const canFile = u => !!D.link.files && isSoft(u) && u.main_status === 'Designing' && ['Approved', 'Uploaded'].includes(u.design_status) && (canEdit() || !seesAll()) && !S.as;
-const wantPages = u => u.pages ? Math.ceil(u.pages / 4) * 4 + 4 : null, pagesNote = (n, u) => wantPages(u) && n !== wantPages(u) ? `${n} pages in the file. ${u.pages} ordered, plus the cover, is usually ${wantPages(u)}.` : '';
+const canFile = u => !!D.link.files && (isSoft(u) || isHard(u)) && u.main_status === 'Designing' && ['Approved', 'Uploaded'].includes(u.design_status) && (canEdit() || !seesAll()) && !S.as;
+const wantPages = u => isHard(u) ? u.pages : u.pages ? Math.ceil(u.pages / 4) * 4 + 4 : null, pagesNote = (n, u) => wantPages(u) && n !== wantPages(u) ? `${n} pages in the file. ${isHard(u) ? `${u.pages} ordered.` : `${u.pages} ordered, plus the cover, is usually ${wantPages(u)}.`}` : '';
 async function askDrive(url, body, tries = 3) {   // the script answers in text; a hiccup is asked again
   for (let i = 1; ; i++) { let r = null; try { r = await (await fetch(url, { method: 'POST', body: JSON.stringify(body) })).json(); } catch { /* asked again */ } if (r?.ok) return r; if (r && !/did not answer/.test(r.error) || i >= tries) throw new Error(r?.error || "Couldn't reach Google Drive. Check the connection, then try again."); await new Promise(ok => setTimeout(ok, 1500 * i)); }
 }
 /* sending: goes on while the person works on other pages of the Hub */
 const SEND = {}; addEventListener('beforeunload', e => { if (Object.values(SEND).some(x => x.on) || PREP?.on) e.preventDefault(); });
 const sendTag = id => { const x = SEND[id]; return !x ? '' : x.on ? `<span class="tag" data-snd="${esc(id)}">Sending ${Math.floor(x.p * 100)}%</span>` : x.err ? '<span class="tag late">File not sent</span>' : ''; };
-const fileBtn = (u, key, place = 'd') => !canFile(u) ? '' : SEND[u.id]?.on ? sendTag(u.id) : `${sendTag(u.id)}<button type="button" class="btn${u.design_status === 'Approved' ? ' pri' : ''}" id="${place}-${key}-up" data-fu="${esc(u.id)}">${u.design_status === 'Approved' ? 'Upload the file' : 'Send a new file'}</button>`;
+const fileBtn = (u, key, place = 'd') => !canFile(u) ? '' : SEND[u.id]?.on ? sendTag(u.id) : `${sendTag(u.id)}<button type="button" class="btn${u.design_status === 'Approved' ? ' pri' : ''}" id="${place}-${key}-up" data-fu="${esc(u.id)}">${u.design_status === 'Approved' ? (isHard(u) ? 'Upload the files' : 'Upload the file') : 'Send a new file'}</button>`;
 document.addEventListener('click', e => { const b = e.target.closest('[data-fu]'); if (b) openFile(b.dataset.fu, '#' + CSS.escape(b.id)); });
-function openFile(id, back) { const u = D.units.find(x => x.id === id); if (!u) return; const x = SEND[id]; S.fu = { id, back, file: x?.err ? x.file : null, ok: x?.err ? x.ok : null, err: x?.err || '' }; sheet('fu', 'Upload the file', shutFile); drawFile(); $('#fu-f').focus(); }
+function openFile(id, back) {
+  const u = D.units.find(x => x.id === id); if (!u) return; const x = SEND[id]; S.fu = { id, back, slots: x?.err ? x.slots : Object.fromEntries((isHard(u) ? ['interior', 'cover'] : ['interior']).map(k => [k, {}])), err: x?.err || '', in: [] };
+  sheet('fu', 'Upload the file', shutFile); drawFile(); $('#fu-f').focus(); if (isHard(u)) askCode2(S.fu);
+}
+const askCode2 = p => p.ask ||= sb.rpc('file_code', { p_unit: p.id }).then(r => r, e => ({ error: e })).then(({ data, error }) => { if (error) { p.ask = null; throw new Error(whyNot(error).replace(', so this wasn\'t saved', '')); } Object.assign(p, { code: data.code, label: data.label, in: data.in }); if (S.fu === p) drawFile(); }).catch(e => { p.err = e.message; if (S.fu === p) drawFile(); });
 function shutFile() { const b = S.fu?.back; S.fu = null; shut('fu', false, b); }
 function drawFile() {
-  const d = $('#fu'), p = S.fu; if (!d || !p) return; const u = D.units.find(x => x.id === p.id), had = document.activeElement?.id; if (!u) return shutFile();
+  const d = $('#fu'), p = S.fu; if (!d || !p) return; const u = D.units.find(x => x.id === p.id), had = document.activeElement?.id; if (!u) return shutFile(); const hard = isHard(u), size = printSize(u), L = Object.values(p.slots), ok = L.some(x => x.ok) && L.every(x => !x.busy && !x.bad && !x.err), other = L.find(x => x.ok?.other)?.ok.other, id = k => k === 'cover' ? 'fu-f2' : 'fu-f';
+  const zone = (k, x) => `<label class="drop" data-dz="${k}"><input type="file" id="${id(k)}" accept="application/pdf,.pdf"><b>${x.file ? esc(x.file.name) : hard ? `Choose the ${KINDS[k]}` : 'Choose the PDF'}</b><span class="mut">${x.busy ? 'Checking the file…' : x.ok ? `${x.ok.pages} pages, ${esc(size)}, ${mb(x.file.size)}` : p.in.includes(k) ? 'This one is in the Hub. Choose a file only to replace it.' : k === 'cover' ? `One PDF with 2 pages: the artwork, then the outlines. ${COVERS[size].join(' x ')} mm.` : hard ? `One PDF, ${esc(size)}, all pages without the cover.` : `One PDF, ${esc(u.size)}, all pages with the cover. You can also drop it here.`}</span></label>
+    <div role="status">${x.bad?.length ? `<p class="err"><b>This file can't be printed.</b></p>${x.bad.map(t => `<p class="err">${esc(t)}</p>`).join('')}<p>Correct it in Canva, download it again and choose it here.</p>` : x.err ? `<p class="err">${esc(x.err)}</p>` : ''}${x.ok?.other ? `<div class="note"><b>Is this the right book?</b> The file's name says ${esc(x.ok.other)}, this is ${esc(u.order_id)}.</div>` : ''}${x.ok?.note ? `<div class="note"><b>Check the pages.</b> ${esc(x.ok.note)}</div>` : ''}</div>`;
   $('.dwi', d).innerHTML = `<div class="dh"><div class="dl"><h2>Upload ${esc(bname(u.id))}</h2><button type="button" class="ib" id="fux" aria-label="Close">${X}</button></div><p class="mut" dir="auto" style="margin:4px 0 0">${esc(u.customer_name || '')}</p></div><div class="db"><section class="panel">
-    <label class="drop" id="fu-d"><input type="file" id="fu-f" accept="application/pdf,.pdf"><b>${p.file ? esc(p.file.name) : 'Choose the PDF'}</b><span class="mut">${p.busy ? 'Checking the file…' : p.ok ? `${p.ok.pages} pages, ${esc(u.size)}, ${mb(p.file.size)}` : `One PDF, ${esc(u.size)}, all pages with the cover. You can also drop it here.`}</span></label>
-    <div role="status">${p.bad?.length ? `<p class="err"><b>This file can't be printed.</b></p>${p.bad.map(t => `<p class="err">${esc(t)}</p>`).join('')}<p>Correct it in Canva, download it again and choose it here.</p>` : p.err ? `<p class="err">${esc(p.err)}</p>` : ''}${p.ok?.other ? `<div class="note"><b>Is this the right book?</b> The file's name says ${esc(p.ok.other)}, this is ${esc(u.order_id)}.</div>` : ''}${p.ok?.note ? `<div class="note"><b>Check the pages.</b> ${esc(p.ok.note)}</div>` : ''}</div>
-    ${u.design_status === 'Uploaded' ? '<p class="mut">The new file takes the place of the one sent before.</p>' : '<p class="mut">The book is marked Uploaded by itself when the file has arrived.</p>'}</section></div>
-    <div class="ft"><button type="button" class="btn" id="fu-no">Cancel</button><button type="button" class="btn pri" id="fu-go"${p.ok && !p.busy ? '' : ' disabled'}>${p.ok?.other ? 'Send it anyway' : 'Send the file'}</button></div>`;
+    ${Object.entries(p.slots).map(([k, x]) => zone(k, x)).join('')}${p.err ? `<p class="err" role="alert">${esc(p.err)}</p>` : ''}
+    ${hard ? `<p class="mut">The Hub writes the MS code and a QR code on the last page, and the code on the outlines of the cover. Leave them out of the design.</p>` : ''}<p class="mut">${u.design_status === 'Uploaded' ? 'A new file takes the place of the one sent before.' : hard ? 'The book is marked Uploaded by itself when both files have arrived.' : 'The book is marked Uploaded by itself when the file has arrived.'}</p></section></div>
+    <div class="ft"><button type="button" class="btn" id="fu-no">Cancel</button><button type="button" class="btn pri" id="fu-go"${ok ? '' : ' disabled'}>${other ? 'Send it anyway' : L.filter(x => x.ok).length > 1 ? 'Send both files' : 'Send the file'}</button></div>`;
   if (had) document.getElementById(had)?.focus();
-  $('#fux').onclick = $('#fu-no').onclick = shutFile; $('#fu-f').onchange = e => e.target.files[0] && checkFile(e.target.files[0]);
-  const z = $('#fu-d'); z.ondragover = e => { e.preventDefault(); z.classList.add('over'); }; z.ondragleave = () => z.classList.remove('over'); z.ondrop = e => { e.preventDefault(); z.classList.remove('over'); if (e.dataTransfer.files[0]) checkFile(e.dataTransfer.files[0]); };
-  $('#fu-go').onclick = () => { if (!p.ok) return; const { id, file, ok } = p; shutFile(); sendBook(id, file, ok); };
+  $('#fux').onclick = $('#fu-no').onclick = shutFile;
+  $$('[data-dz]', d).forEach(z => { const k = z.dataset.dz; $('input', z).onchange = e => e.target.files[0] && checkFile(e.target.files[0], k); z.ondragover = e => { e.preventDefault(); z.classList.add('over'); }; z.ondragleave = () => z.classList.remove('over'); z.ondrop = e => { e.preventDefault(); z.classList.remove('over'); if (e.dataTransfer.files[0]) checkFile(e.dataTransfer.files[0], k); }; });
+  $('#fu-go').onclick = () => { if (!ok) return; const { id, slots } = p; shutFile(); sendBook(id, slots); };
 }
-async function checkFile(file) {
-  const p = S.fu, u = D.units.find(x => x.id === p.id); Object.assign(p, { file, ok: null, bad: null, err: '', busy: true }); drawFile();
+async function checkFile(file, kind = 'interior') {
+  const p = S.fu, u = D.units.find(x => x.id === p.id), hard = isHard(u), size = printSize(u), x = p.slots[kind] = { file, busy: true }, mine = () => S.fu === p && p.slots[kind] === x; p.err = ''; drawFile();
   try {
     if (file.size > 1e9) throw new Error('The file is bigger than 1 GB.');
-    const L = await pdfLib(), b = await file.arrayBuffer().catch(() => { throw new Error("The file couldn't be read. Choose it again."); }), doc = await readPdf(L, b), bad = checkBook(doc, u.size, true); if (S.fu !== p || p.file !== file) return;
+    const L = await pdfLib(); let b = await file.arrayBuffer().catch(() => { throw new Error("The file couldn't be read. Choose it again."); }); const doc = await readPdf(L, b), bad = kind === 'cover' ? checkCover(doc, size) : checkBook(doc, size, !hard); if (!mine()) return;
     const says = plain(file.name).match(/ms\s*[-_ ]?\s*(\d+)/)?.[1], n = doc.getPageCount();
-    if (bad.length) p.bad = bad; else p.ok = { pages: n, sha: await sha(b), other: says && says !== u.order_id.replace(/\D/g, '') ? 'MS-' + says : '', note: pagesNote(n, u) };
-  } catch (e) { if (S.fu !== p || p.file !== file) return; p.err = e.message; }
-  p.busy = false; if (S.fu === p) drawFile();
+    if (bad.length) x.bad = bad; else {
+      if (hard) { await askCode2(p); if (!p.code) throw new Error('The code of this book could not be made. Choose the file again.'); b = kind === 'cover' ? await stampCover(L, doc, p.label, size) : await stampLast(L, doc, p.label, BOOKLINK + p.code, await qrLib()); }
+      const ok = { pages: n, sha: await sha(b), body: hard ? new Blob([b], { type: 'application/pdf' }) : file, other: says && says !== u.order_id.replace(/\D/g, '') ? 'MS-' + says : '', note: kind === 'cover' ? '' : pagesNote(n, u) }; x.ok = ok;
+    }
+  } catch (e) { x.err = e.message; }
+  x.busy = false; if (mine()) drawFile();
 }
-async function sendBook(id, file, ok) {
-  const x = SEND[id] = { on: true, p: 0, file, ok }, o = D.units.find(u => u.id === id)?.order_id, tell = p => { x.p = p; $$(`[data-snd="${CSS.escape(id)}"]`).forEach(e => { e.textContent = p < 1 ? `Sending ${Math.floor(p * 100)}%` : 'Almost there'; }); }; redraw();
+async function sendBook(id, slots) {
+  const go = Object.entries(slots).filter(([, s]) => s.ok), all = go.reduce((n, [, s]) => n + s.ok.body.size, 0), x = SEND[id] = { on: true, p: 0, slots }, o = D.units.find(u => u.id === id)?.order_id, tell = p => { x.p = p; $$(`[data-snd="${CSS.escape(id)}"]`).forEach(e => { e.textContent = p < 1 ? `Sending ${Math.floor(p * 100)}%` : 'Almost there'; }); }; let miss = null, was = 0; redraw();
   try {
-    const { data: t, error } = await sb.rpc('file_start', { p_unit: id, p_bytes: file.size, p_pages: ok.pages, p_sha: ok.sha }).then(r => r, e => ({ error: e })); if (error) throw new Error(whyNot(error).replace("this wasn't saved", "the file wasn't sent"));
-    const s = await askDrive(t.url, { ticket: t.ticket }), got = await sendFile(s.url, file, tell); await askDrive(t.url, { ticket: t.ticket, id: got.id }, 5);
-    delete SEND[id]; if (!me) return; warn(`The file of ${bname(id)} is in. The book is marked Uploaded.`, null, true); PL = null; refresh(false, [o]);
-  } catch (e) { if (SEND[id] !== x) return; x.on = false; x.err = e.message; if (!me) return; warn(`The file of ${bname(id)} wasn't sent. ${e.message}`); redraw(); }
+    for (const [k, s] of go) {
+      const f = s.ok, { data: t, error } = await sb.rpc('file_start', { p_unit: id, p_bytes: f.body.size, p_pages: f.pages, p_sha: f.sha, p_kind: k }).then(r => r, e => ({ error: e })); if (error) throw new Error(whyNot(error).replace("this wasn't saved", "the file wasn't sent"));
+      const at = was, a = await askDrive(t.url, { ticket: t.ticket }), got = await sendFile(a.url, f.body, p => tell((at + p * f.body.size) / all)); miss = (await askDrive(t.url, { ticket: t.ticket, id: got.id }, 5)).missing; was += f.body.size; slots[k] = {};   // a second try sends only what is left
+    }
+    delete SEND[id]; if (!me) return; warn(miss ? `The ${miss === 'cover' ? 'interior' : 'cover'} of ${bname(id)} is in. The ${miss} is still missing.` : `${go.length > 1 ? 'Both files' : 'The file'} of ${bname(id)} ${go.length > 1 ? 'are' : 'is'} in. The book is marked Uploaded.`, null, true); PL = null; refresh(false, [o]);
+  } catch (e) { if (SEND[id] !== x) return; x.on = false; x.err = e.message; if (!me) return; warn(`The file${go.length > 1 ? 's' : ''} of ${bname(id)} ${go.length > 1 ? "weren't all" : "wasn't"} sent. ${e.message}`); redraw(); }
 }
 
-/* the Print page: soft covers for Anas */
+/* the Print page: soft covers for Anas, hard covers for Halab */
 let PL = null, PREP = null; const PWAIT = {};   // PL: the files the Hub has; PREP: the batch being made in this tab
-const prepKey = 'hub-prep', prepSaved = () => { try { return JSON.parse(localStorage.getItem(prepKey)); } catch { return null; } }, keepPrep = v => { try { v ? localStorage.setItem(prepKey, JSON.stringify(v)) : localStorage.removeItem(prepKey); } catch { /* private window */ } };
-async function loadPrint() { const m = me, at = D, { data, error } = await sb.rpc('print_list').then(r => r, x => ({ error: x })); if (me !== m) return; PL = { at, list: error ? PL?.list : new Map(data.map(f => [f.unit, f])), err: error && whyNot(error).replace(', so this wasn\'t saved', '') }; if (onPage('print')) redraw(); }
-const anasTop = () => Math.max(0, ...D.batches.filter(b => b.printer === 'Anas').map(b => b.batch_no || 0));
-const softBooks = () => D.units.filter(u => isSoft(u) && u.main_status === 'Designing' && ['Approved', 'Uploaded'].includes(u.design_status)).sort((a, b) => a.order_id.replace(/\D/g, '') - b.order_id.replace(/\D/g, '') || a.unit_no - b.unit_no);
+const prepKey = 'hub-prep', isHalab = () => location.hash.startsWith('#/print/halab'), prepSaved = () => { try { return JSON.parse(localStorage.getItem(prepKey)); } catch { return null; } }, keepPrep = v => { try { v ? localStorage.setItem(prepKey, JSON.stringify(v)) : localStorage.removeItem(prepKey); } catch { /* private window */ } };
+async function loadPrint() { const m = me, at = D, { data, error } = await sb.rpc('print_list').then(r => r, x => ({ error: x })); if (me !== m) return; PL = { at, list: error ? PL?.list : new Map(data.filter(f => f.kind !== 'cover').map(f => [f.unit, f])), cov: error ? PL?.cov : new Map(data.filter(f => f.kind === 'cover').map(f => [f.unit, f])), err: error && whyNot(error).replace(', so this wasn\'t saved', '') }; if (onPage('print')) redraw(); }
+const topOf = p => Math.max(0, ...D.batches.filter(b => b.printer === p).map(b => b.batch_no || 0));
+const printBooks = halab => D.units.filter(u => (halab ? isHard(u) : isSoft(u)) && u.main_status === 'Designing' && ['Approved', 'Uploaded'].includes(u.design_status)).sort((a, b) => a.order_id.replace(/\D/g, '') - b.order_id.replace(/\D/g, '') || a.unit_no - b.unit_no);
 function pPrint() {
   $('#pt').textContent = 'Print'; if (PL?.at !== D && !PWAIT.on) { PWAIT.on = true; loadPrint().finally(() => { PWAIT.on = false; }); }
   if (!D.link.files) { $('#page').innerHTML = '<section class="panel"><p class="msg">Sending files from the Hub is not switched on yet.</p></section>'; return; }
   const l = PL?.list; if (!l) { $('#page').innerHTML = PL?.err ? `<div class="warnbar">Couldn't load the files: ${esc(PL.err)}</div><button type="button" class="btn pri" id="b-re">Try again</button>` : '<div class="sk" style="height:320px"></div>'; $('#b-re') && ($('#b-re').onclick = () => { PL = null; redraw(); }); return; }
-  const all = softBooks(), ready = all.filter(u => l.has(u.id)), none = all.filter(u => !l.has(u.id)), off = S.poff ||= new Set(), on = ready.filter(u => !off.has(u.id)), top = anasTop(), no = S.pno ?? String(top + 1), done = !PREP?.on && prepSaved(), left = done ? done.units.filter(x => all.some(u => u.id === x)) : [], run = PREP;
-  const row = u => { const f = l.get(u.id), st1 = run?.on || run?.at ? run.st[u.id] : null, note = pagesNote(f.pages, u); return `<tr${on.includes(u) ? ' class="sel"' : ''}><td class="ck"><label><input type="checkbox" id="b-k${esc(u.id)}" data-pk="${esc(u.id)}"${on.includes(u) ? ' checked' : ''}${run?.on ? ' disabled' : ''} aria-label="${esc(bname(u.id))}"></label></td><td><a class="olink" href="#/order/${encodeURIComponent(u.order_id)}">${esc(bname(u.id))}</a></td><td dir="auto">${esc(u.customer_name || '')}</td><td>${esc(u.designer || '')}</td><td>${f.pages}${note ? ` <span class="tag soon" title="${esc(note)}">${u.pages} ordered</span>` : ''}</td><td class="mut">${mb(f.bytes)}, ${fd(bday(f.at))}</td><td>${st1 ? `<span class="${st1.err ? 'err' : 'mut'}">${esc(st1.err || st1.t)}</span>` : ''}</td></tr>`; };
-  $('#page').innerHTML = `${left.length ? `<section class="panel" id="pdone"><h2>${esc(done.batch)} is made</h2><p>${some(left.length, 'book')}, ${some(done.sheets, 'A3 sheet')}. The files are in the folder you chose, in "${esc(done.dir)}".</p><p class="mut">Print the FRONTS first, at 100%. Put the same stack back with the empty side up, then print the BACKS.</p><div class="acts2" style="justify-content:flex-start"><button type="button" class="btn pri" id="b-sent"${S.psent ? ' disabled' : ''}>${S.psent ? 'Saving…' : `Mark ${some(left.length, 'book')} as Sent to Anas`}</button><button type="button" class="btn" id="b-forget">Not now, close this</button></div></section>` : ''}
-    <section class="panel"><h2>Soft covers for Anas</h2><p class="sub">${ready.length ? `${some(ready.length, 'book')} ready, oldest code first.` : 'No book is ready. A book is ready when its file is uploaded in the Hub.'}</p>${PL.err ? `<p class="err">These files may be old. ${esc(PL.err)}</p>` : ''}
-    ${ready.length ? `<div class="prb"><label>Batch<span><b>Anas-</b><input id="b-no" inputmode="numeric" autocomplete="off" value="${esc(no)}"${run?.on ? ' disabled' : ''}></span></label><label>How many books<input id="b-n" inputmode="numeric" autocomplete="off" value="${on.length}"${run?.on ? ' disabled' : ''}></label>${run?.on ? `<button type="button" class="btn" id="b-stop">Stop</button>` : `<button type="button" class="btn pri" id="b-go"${on.length ? '' : ' disabled'}>Prepare ${some(on.length, 'book')}</button>`}</div>
-    <div role="status">${run?.on ? `<p>${run.stop ? 'Stopping after this book…' : `Making book ${Math.min(run.n + 1, run.total)} of ${run.total}. Keep this tab open.`}</p><div class="pbar"><i style="width:${run.n / run.total * 100}%;background:var(--or)"></i></div>` : S.perr ? `<p class="err">${esc(S.perr)}</p>` : ''}</div>
-    <div class="uwrap" style="position:relative"><table class="utable"><tr><th><span class="sr">Select</span></th><th>Book</th><th>Customer</th><th>Designer</th><th>Pages</th><th>File</th><th><span class="sr">Progress</span></th></tr>${ready.map(row).join('')}</table></div>` : ''}</section>
-    ${none.length ? `<section class="panel"><h2>Approved, but no file in the Hub</h2><p class="sub">${some(none.length, 'book')}. The designer uploads it from My work, or you can do it here.</p>${none.map(u => `<div class="rw"><span><a class="olink" href="#/order/${encodeURIComponent(u.order_id)}">${esc(bname(u.id))}</a> <span dir="auto">${esc(u.customer_name || '')}</span> <span class="mut">${esc(u.designer || 'No designer')}, ${esc(u.design_status)}</span></span><span class="acts2">${canFile(u) ? SEND[u.id]?.on ? sendTag(u.id) : `${sendTag(u.id)}<button type="button" class="btn" id="b-u${esc(u.id)}" data-fu="${esc(u.id)}" aria-label="Upload the file of ${esc(bname(u.id))}">Upload</button>` : ''}</span></div>`).join('')}</section>` : ''}`;
+  const halab = isHalab(), pr = halab ? 'Halab' : 'Anas', has = u => l.has(u.id) && (!halab || PL.cov.has(u.id)), all = printBooks(halab), ready = all.filter(has), none = all.filter(u => !has(u)), off = S.poff ||= new Set(), on = ready.filter(u => !off.has(u.id)), top = topOf(pr), no = S.pno?.[pr] ?? String(top + 1), saved = !PREP?.on && prepSaved(), done = saved && saved.batch.startsWith(pr) && saved, left = done ? done.units.filter(x => all.some(u => u.id === x)) : [], run = PREP?.pr === pr ? PREP : null, busy = !!PREP?.on;
+  const row = u => { const f = l.get(u.id), st1 = run?.on || run?.at ? run.st[u.id] : null, note = pagesNote(f.pages, u); return `<tr${on.includes(u) ? ' class="sel"' : ''}><td class="ck"><label><input type="checkbox" id="b-k${esc(u.id)}" data-pk="${esc(u.id)}"${on.includes(u) ? ' checked' : ''}${run?.on ? ' disabled' : ''} aria-label="${esc(bname(u.id))}"></label></td><td><a class="olink" href="#/order/${encodeURIComponent(u.order_id)}">${esc(bname(u.id))}</a></td><td dir="auto">${esc(u.customer_name || '')}</td><td>${esc(u.designer || '')}</td>${halab ? `<td>${printSize(u)}</td>` : ''}<td>${f.pages}${note ? ` <span class="tag soon" title="${esc(note)}">${u.pages} ordered</span>` : ''}</td><td class="mut">${mb(f.bytes + (PL.cov.get(u.id)?.bytes || 0))}, ${fd(bday(f.at))}</td><td>${st1 ? `<span class="${st1.err ? 'err' : 'mut'}">${esc(st1.err || st1.t)}</span>` : ''}</td></tr>`; };
+  $('#page').innerHTML = `${tabs('print', [['anas', 'Soft covers, Anas', printBooks(false).length], ['halab', 'Hard covers, Halab', printBooks(true).length]], halab ? 'halab' : 'anas')}${left.length ? `<section class="panel" id="pdone"><h2>${esc(done.batch)} is made</h2>${halab ? `<p>${some(left.length, 'book')}. Every file is in Google Drive, checked, in "${esc(done.dir)}". <a href="${esc(done.url)}" target="_blank" rel="noopener">Open the folder</a></p><p class="mut">Look at it and share it with Halab first, then mark the books.</p>${done.nopic?.length ? `<div class="note"><b>No picture yet for ${esc(done.nopic.map(bname).join(', '))}.</b> The binder will see only the code there.</div>` : ''}` : `<p>${some(left.length, 'book')}, ${some(done.sheets, 'A3 sheet')}. The files are in the folder you chose, in "${esc(done.dir)}".</p><p class="mut">Print the FRONTS first, at 100%. Put the same stack back with the empty side up, then print the BACKS.</p>`}<div class="acts2" style="justify-content:flex-start"><button type="button" class="btn pri" id="b-sent"${S.psent ? ' disabled' : ''}>${S.psent ? 'Saving…' : `Mark ${some(left.length, 'book')} as Sent to ${pr}`}</button><button type="button" class="btn" id="b-forget">Not now, close this</button></div></section>` : ''}
+    <section class="panel"><h2>${halab ? 'Hard covers for Halab' : 'Soft covers for Anas'}</h2><p class="sub">${ready.length ? `${some(ready.length, 'book')} ready, oldest code first.` : halab ? 'No book is ready. A book is ready when its interior and its cover are uploaded in the Hub.' : 'No book is ready. A book is ready when its file is uploaded in the Hub.'}</p>${PL.err ? `<p class="err">These files may be old. ${esc(PL.err)}</p>` : ''}
+    ${ready.length ? `<div class="prb"><label>Batch<span><b>${pr}-</b><input id="b-no" inputmode="numeric" autocomplete="off" value="${esc(no)}"${run?.on ? ' disabled' : ''}></span></label><label>How many books<input id="b-n" inputmode="numeric" autocomplete="off" value="${on.length}"${run?.on ? ' disabled' : ''}></label>${run?.on ? `<button type="button" class="btn" id="b-stop">Stop</button>` : `<button type="button" class="btn pri" id="b-go"${on.length && !busy ? '' : ' disabled'}>Prepare ${some(on.length, 'book')}</button>`}</div>
+    <div role="status">${run?.on ? `<p>${run.stop ? 'Stopping…' : `${run.say || `Making book ${Math.min(run.n + 1, run.total)} of ${run.total}.`} Keep this tab open.`}</p><div class="pbar"><i style="width:${run.n / run.total * 100}%;background:var(--or)"></i></div>` : S.perr && S.perrAt === pr ? `<p class="err">${esc(S.perr)}</p>` : ''}</div>
+    <div class="uwrap" style="position:relative"><table class="utable"><tr><th><span class="sr">Select</span></th><th>Book</th><th>Customer</th><th>Designer</th>${halab ? '<th>Size</th>' : ''}<th>Pages</th><th>File</th><th><span class="sr">Progress</span></th></tr>${ready.map(row).join('')}</table></div>` : ''}</section>
+    ${none.length ? `<section class="panel"><h2>${halab ? 'Approved, but a file is missing' : 'Approved, but no file in the Hub'}</h2><p class="sub">${some(none.length, 'book')}. The designer uploads it from My work, or you can do it here.</p>${none.map(u => `<div class="rw"><span><a class="olink" href="#/order/${encodeURIComponent(u.order_id)}">${esc(bname(u.id))}</a> <span dir="auto">${esc(u.customer_name || '')}</span> <span class="mut">${esc(u.designer || 'No designer')}, ${esc(u.design_status)}${halab && (l.has(u.id) || PL.cov.has(u.id)) ? `, only the ${l.has(u.id) ? 'interior' : 'cover'} is here` : ''}</span></span><span class="acts2">${canFile(u) ? SEND[u.id]?.on ? sendTag(u.id) : `${sendTag(u.id)}<button type="button" class="btn" id="b-u${esc(u.id)}" data-fu="${esc(u.id)}" aria-label="Upload the file of ${esc(bname(u.id))}">Upload</button>` : ''}</span></div>`).join('')}</section>` : ''}${halab ? backPanel() : ''}`;
+  if ($('#b-back')) { getReader(); $('#b-back').onclick = () => openScan('', false, true); }
   $$('#page [data-pk]').forEach(c => c.onchange = () => { off[c.checked ? 'delete' : 'add'](c.dataset.pk); redraw(); });
-  const n = $('#b-n'); if (n) { n.onchange = () => { const k = Number(digits(n.value)); S.poff = new Set(ready.slice(Math.max(0, k || 0)).map(u => u.id)); redraw(); }; $('#b-no').oninput = e => { S.pno = digits(e.target.value).replace(/\D/g, '').slice(0, 5); }; }
-  $('#b-go') && ($('#b-go').onclick = () => prepare(on, Number(S.pno ?? no))); $('#b-stop') && ($('#b-stop').onclick = () => { PREP.stop = true; redraw(); });
-  $('#b-forget') && ($('#b-forget').onclick = () => { keepPrep(null); PREP = null; redraw(); }); $('#b-sent') && ($('#b-sent').onclick = () => sentToAnas(done.batch, left));
+  const n = $('#b-n'); if (n) { n.onchange = () => { const k = Number(digits(n.value)); S.poff = new Set(ready.slice(Math.max(0, k || 0)).map(u => u.id)); redraw(); }; $('#b-no').oninput = e => { (S.pno ||= {})[pr] = digits(e.target.value).replace(/\D/g, '').slice(0, 5); }; }
+  $('#b-go') && ($('#b-go').onclick = () => (halab ? prepareHalab : prepare)(on, Number(S.pno?.[pr] ?? no))); $('#b-stop') && ($('#b-stop').onclick = () => { PREP.stop = true; redraw(); });
+  $('#b-forget') && ($('#b-forget').onclick = () => { keepPrep(null); PREP = null; redraw(); }); $('#b-sent') && ($('#b-sent').onclick = () => sentTo(done, left));
 }
 async function readFile(url, ticket, f, tell) {   // three pieces at a time, then every byte is checked
   const out = new Uint8Array(f.bytes); let parts = 1, next = 1, have = 0, size = 0;
@@ -2555,12 +2591,12 @@ async function readFile(url, ticket, f, tell) {   // three pieces at a time, the
 }
 const saveIn = async (dir, name, bytes) => { const w = await (await dir.getFileHandle(name, { create: true })).createWritable(); try { await w.write(bytes); await w.close(); } catch (e) { await w.abort().catch(() => {}); throw new Error(e.name === 'QuotaExceededError' ? 'There is no space left on this computer.' : "Couldn't save on this computer: " + e.message); } };
 async function prepare(books, no) {
-  if (PREP?.on) return; const say = t => { S.perr = t; redraw(); }; if (!(no > 0)) { say('Write the number of the batch.'); return $('#b-no').focus(); }
-  if (no !== anasTop() + 1 && !D.batches.some(b => b.id === 'Anas-' + no)) { say(`There is no batch Anas-${no}. The next one is Anas-${anasTop() + 1}.`); return $('#b-no').focus(); }
+  if (PREP?.on) return; const pr = 'Anas', say = t => { S.perr = t; S.perrAt = pr; redraw(); }; if (!(no > 0)) { say('Write the number of the batch.'); return $('#b-no').focus(); }
+  if (no !== topOf(pr) + 1 && !D.batches.some(b => b.id === 'Anas-' + no)) { say(`There is no batch Anas-${no}. The next one is Anas-${topOf(pr) + 1}.`); return $('#b-no').focus(); }
   if (!window.showDirectoryPicker) return say('Open the Hub in Chrome on a computer to prepare a batch: this browser can\'t save into a folder.');
   let dir; try { dir = await showDirectoryPicker({ id: 'thikra-batches', mode: 'readwrite', startIn: 'downloads' }); } catch (e) { return e.name === 'AbortError' ? null : say("The folder couldn't be opened. Choose another one."); }
   let name = 'Batch ' + no; for (let i = 2; await dir.getDirectoryHandle(name).then(() => true, () => false); i++) name = `Batch ${no} (${i})`;   // an earlier folder is never written over
-  const batch = 'Anas-' + no, run = PREP = { on: true, at: true, n: 0, total: books.length, st: {} }, set = (u, t, err) => { run.st[u.id] = { t, err }; if (onPage('print')) redraw(); }, files = new Map(PL.list), good = []; S.perr = ''; keepPrep(null); let sheets = 0; redraw();
+  const batch = 'Anas-' + no, run = PREP = { on: true, at: true, pr, n: 0, total: books.length, st: {} }, set = (u, t, err) => { run.st[u.id] = { t, err }; if (onPage('print')) redraw(); }, files = new Map(PL.list), good = []; S.perr = ''; S.perrAt = pr; keepPrep(null); let sheets = 0; redraw();
   try {
     const L = await pdfLib(), { data, error } = await sb.rpc('print_open', { p_files: books.map(u => files.get(u.id).file) }).then(r => r, x => ({ error: x })); if (error) throw new Error(whyNot(error).replace(', so this wasn\'t saved', ''));
     const main = await dir.getDirectoryHandle(name, { create: true }), out = await main.getDirectoryHandle('Booklets', { create: true }), covers = await L.PDFDocument.create();
@@ -2580,10 +2616,56 @@ async function prepare(books, no) {
   } catch (e) { S.perr = e.message; }
   run.on = false; if (!me) return; if (good.length) warn(`${name} is made: ${some(good.length, 'book')}.`, null, true); if (onPage('print')) { redraw(); if (good.length) showUp('#pdone'); }
 }
-async function sentToAnas(batch, ids) {   // the batch first, then the status, both through the same saving as everywhere else
-  const us = () => D.units.filter(u => ids.includes(u.id)); if (S.psent) return; S.psent = true; redraw();
+/* a batch for Halab: the covers are joined here, everything else happens inside Google Drive */
+async function prepareHalab(books, no) {
+  if (PREP?.on) return; const pr = 'Halab', fail = t => { S.perr = t; S.perrAt = pr; redraw(); }; if (!(no > 0)) { fail('Write the number of the batch.'); return $('#b-no').focus(); }
+  if (no !== topOf(pr) + 1 && !D.batches.some(b => b.id === 'Halab-' + no)) { fail(`There is no batch Halab-${no}. The next one is Halab-${topOf(pr) + 1}.`); return $('#b-no').focus(); }
+  const run = PREP = { on: true, at: true, pr, n: 0, total: books.length * 2, st: {}, say: 'Starting.' }, show = () => { if (onPage('print')) redraw(); }, set = (u, t, err) => { run.st[u.id] = { t, err }; show(); }, list = PL.list, cov = PL.cov, halt = () => { if (run.stop) throw new Error('You stopped it. Nothing was marked.'); }; S.perr = ''; S.perrAt = pr; keepPrep(null); show(); let made = null;
+  try {
+    const L = await pdfLib(), { data, error } = await sb.rpc('halab_open', { p_no: no, p_units: books.map(u => u.id) }).then(r => r, x => ({ error: x })); if (error) throw new Error(whyNot(error).replace(', so this wasn\'t saved', ''));
+    const url = data.url, ticket = data.ticket, stale = books.find(u => !data.files[list.get(u.id).file] || !data.files[cov.get(u.id).file]); if (stale) { PL = null; throw new Error(`${bname(stale.id)} has a newer file. Prepare again.`); }
+    // 1. the covers, joined per size in the order of the codes; two are fetched at a time
+    const joined = {}; run.say = 'Joining the covers.';
+    for (const size of ['A4', 'B5']) {
+      const us = books.filter(u => printSize(u) === size); if (!us.length) continue; const out = await L.PDFDocument.create(), get = u => { const f = cov.get(u.id), p = readFile(url, data.files[f.file], f, p => set(u, `Cover ${Math.floor(p * 100)}%`)).then(b => ({ b }), e => ({ e })); return p; }, ahead = [];
+      for (let i = 0; i < us.length; i++) {
+        halt(); ahead[i] ||= get(us[i]); if (us[i + 1]) ahead[i + 1] ||= get(us[i + 1]); const { b, e } = await ahead[i]; ahead[i] = null; if (e) { set(us[i], '', e.message); throw new Error(`${bname(us[i].id)}: ${e.message}`); }
+        const src = await readPdf(L, b), bad = checkCover(src, size); if (bad.length) { set(us[i], '', bad[0]); throw new Error(`${bname(us[i].id)}: ${bad[0]}`); } (await out.copyPages(src, [0, 1])).forEach(p => out.addPage(p)); run.n++; set(us[i], 'Cover joined');
+      }
+      joined[size] = new Blob([await out.save()], { type: 'application/pdf' });
+    }
+    // 2. the folder, and the interiors copied inside Drive
+    halt(); run.say = 'Copying the interiors in Google Drive.'; show(); const dir = await askDrive(url, { ticket, step: 'open' }), ord = [...books]; let nopic = [];
+    for (let from = 0; from < ord.length;) { halt(); const r = await askDrive(url, { ticket, step: 'copy', from }, 5); for (const u of ord.slice(from, r.done)) { run.n++; run.st[u.id] = { t: 'In the folder' }; } from = r.done; show(); }
+    // 3. the joined covers go up, then Drive counts everything
+    for (const [size, body] of Object.entries(joined)) { halt(); const k = await sha(await body.arrayBuffer()), a = await askDrive(url, { ticket, step: 'cover', size, bytes: body.size }), got = await sendFile(a.url, body, p => { const t = `Sending ${size} Covers.pdf, ${Math.floor(p * 100)}%.`; if (t !== run.say) { run.say = t; show(); } }); if ((await askDrive(url, { ticket, step: 'cover', size, id: got.id }, 5)).sha !== k) throw new Error(`${size} Covers.pdf arrived damaged. Prepare again.`); }
+    run.say = 'Checking the folder.'; show(); let c = await askDrive(url, { ticket, step: 'check' }, 5); if (c.nopic.length) { for (let from = 0; from < ord.length;) from = (await askDrive(url, { ticket, step: 'copy', from }, 5)).done; c = await askDrive(url, { ticket, step: 'check' }, 5); }   // a picture that wasn't ready is asked for once more
+    nopic = c.nopic; if (c.books !== books.length) throw new Error(`Drive has ${c.books} books, not ${books.length}. Prepare again.`);
+    made = { batch: 'Halab-' + no, dir: dir.name, url: dir.url, units: books.map(u => u.id), files: Object.fromEntries(books.map(u => [u.id, [list.get(u.id).file, cov.get(u.id).file]])), nopic }; keepPrep(made);
+  } catch (e) { S.perr = e.message; }
+  run.on = false; if (!me) return; if (made) warn(`${made.dir} is made: ${some(books.length, 'book')}.`, null, true); if (onPage('print')) { redraw(); if (made && isHalab()) showUp('#pdone'); }
+}
+/* what came back: each batch that still has books in Halab */
+function backPanel() {
+  const m = {}; D.units.forEach(u => { if (/^Halab-/.test(u.batch_id || '') && !['Canceled', 'Refund'].includes(u.main_status)) { const b = m[u.batch_id] ||= { n: 0, out: 0 }; b.n++; if (u.main_status === 'Sent to Halab') b.out++; } }); const l = Object.entries(m).filter(x => x[1].out).sort((a, b) => b[0].replace(/\D/g, '') - a[0].replace(/\D/g, ''));
+  return `<section class="panel"><div class="ph"><h2>Back from Halab</h2><button type="button" class="btn pri scan0" id="b-back">${SCANI} Scan the books</button></div><p class="sub" style="margin-top:10px">Scan the QR code on the last page and the book is marked Printed. Books without a QR code: type the MS code.</p>${l.length ? l.map(([k, b]) => `<div class="rw"><span><b>${esc(k)}</b> <span class="mut">${b.n - b.out} of ${b.n} back</span></span><span>${some(b.out, 'book')} still there</span></div>`).join('') : '<p class="msg">Nothing is in Halab right now.</p>'}</section>`;
+}
+async function gotBook(code) {   // the code of a book, or its MS code typed by hand
+  const me1 = SC, box = $('#scr'); if (!me1 || me1.busy) return; clearTimeout(me1.nx); box.hidden = true; me1.busy = true; $('#sch').textContent = 'Checking…'; const p = { p_code: code.includes('#') ? code.split('#').pop() : code }; let r;
+  try { r = await askScan(p, 'print_scan').catch(e => { if (e.said) throw e; return askScan(p, 'print_scan'); }); }   // no answer: ask once more, nothing is saved twice
+  catch (e) { r = { ok: false, kind: e.said ? 'Not saved' : 'No answer', msg: e.said ? e.message : 'The connection is too weak, so it is not sure this scan was saved. Try again: nothing is saved twice.', retry: true }; }
+  if (r.ok && D) { const o = RAW.units.find(u => u.id === r.unit); if (o) { put(RAW, { order: o.order_id, unit: r.unit, to: 'Printed' }); build(); } }
+  if (SC !== me1) return; me1.busy = false; $('#sch').textContent = 'Hold the code inside the square'; beep(r.ok); const again = () => { clearTimeout(me1.nx); if (SC !== me1) return; box.hidden = true; if (matchMedia('(pointer:fine)').matches) $('#scc').focus(); }, back = r.total - r.left;
+  box.className = r.ok ? 'ok' : 'bad'; box.setAttribute('role', r.ok ? 'status' : 'alert'); box.hidden = false; if (r.ok) Object.assign(me1, { skip: code, seen: Date.now() });
+  box.innerHTML = r.ok ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><h2>${esc(r.label)} is printed</h2>${r.batch ? `<p>${esc(r.batch)}: ${r.left ? `${back} of ${r.total} back` : `all ${r.total} are back`}</p>` : ''}<div class="scb"><button type="button" class="btn inv" id="scn">Next book</button><button type="button" class="btn" id="scd">Done</button></div>`
+    : `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg><h2>${esc(r.kind)}</h2><p>${esc(r.msg)}</p><div class="scb"><button type="button" class="btn inv" id="scn">${r.retry ? 'Try again' : 'Scan again'}</button><button type="button" class="btn" id="scd">Back to the list</button></div>`;
+  $('#scn').onclick = r.retry ? () => gotBook(code) : again; $('#scd').onclick = shutScan; $('#scn').focus(); if (r.ok) me1.nx = setTimeout(again, 1500);
+}
+async function sentTo(done, ids) {   // the batch first, then the status, both through the same saving as everywhere else
+  const batch = done.batch, to = 'Sent to ' + batch.split('-')[0], us = () => D.units.filter(u => ids.includes(u.id)); if (S.psent) return; S.psent = true; redraw();
+  if (done.files) { await loadPrint(); const x = !PL?.err && ids.find(i => PL.list.get(i)?.file !== done.files[i][0] || PL.cov.get(i)?.file !== done.files[i][1]); if (PL?.err || x) { S.psent = false; S.perrAt = 'Halab'; S.perr = PL?.err || `${bname(x)} got a newer file after the folder was made. Prepare the batch again.`; warn(S.perr); return redraw(); } }
   const b = us().filter(u => u.batch_id !== batch).map(u => ({ order: u.order_id, unit: u.id, from: u.batch_id || '', to: batch })); if (b.length) await savePick('batch', b);
-  const go = us().filter(u => u.batch_id === batch && u.main_status === 'Designing').map(u => ({ order: u.order_id, unit: u.id, from: u.main_status, to: 'Sent to Anas' })); if (go.length) await savePick('move', go);
+  const go = us().filter(u => u.batch_id === batch && u.main_status === 'Designing').map(u => ({ order: u.order_id, unit: u.id, from: u.main_status, to })); if (go.length) await savePick('move', go);
   S.psent = false; if (!me) return; S.pno = null; if (!us().some(u => u.main_status === 'Designing')) { keepPrep(null); PREP = null; } redraw();
 }
 
@@ -2787,14 +2869,14 @@ const hasBoxy = o => (o.boxy_id || '').replace(/\D/g, '').length >= 8, canScan =
 const finder = 'BarcodeDetector' in window ? (() => { try { return new BarcodeDetector({ formats: ['qr_code', 'code_128'] }); } catch { return null; } })() : null;
 const getReader = () => { if (finder || window.jsQR || $('#jsqr')) return; const s = document.createElement('script'); Object.assign(s, { id: 'jsqr', src: JSQR[0], integrity: JSQR[1], crossOrigin: 'anonymous' }); s.onerror = () => s.remove(); document.head.append(s); };   // iPhones have no reader of their own
 let SC = null;
-async function openScan(order = '', fresh = false) {   // fresh: the code of a new shipment for this order
+async function openScan(order = '', fresh = false, printed = false) {   // fresh: the code of a new shipment for this order
   if (SC) return; getReader();
-  const o = order && D.byId[order], me1 = SC = { order, fresh, old: o?.boxy_id || '', extra: '', busy: false, skip: '', seen: 0 };
+  const o = order && D.byId[order], me1 = SC = { order, fresh, printed, old: o?.boxy_id || '', extra: '', busy: false, skip: '', seen: 0 };
   try { SC.snd = new (window.AudioContext || window.webkitAudioContext)(); } catch { /* no sound */ }   // made on the press: phones allow sound only then
   document.body.insertAdjacentHTML('beforeend', `<dialog id="sc" aria-labelledby="sct"><div class="sch"><div><b id="sct"></b><small id="scs" dir="auto"></small></div><button type="button" class="btn" id="scx">Close</button></div>
     <div class="scv"><video id="scm" playsinline muted></video><i class="scf" aria-hidden="true"></i><p id="sch" role="status">Starting the camera…</p></div>
     <form class="scg" id="scg"><input id="scc" autocomplete="off" autocapitalize="characters" placeholder="Or type the code: BXO-…" aria-label="Boxy code"><button class="btn pri">Check</button></form><section id="scr" hidden></section></dialog>`);
-  const d = $('#sc'); $('#sct').textContent = fresh ? 'New Boxy code for ' + o.id : o ? 'Scan the label of ' + o.id : 'Scan a Boxy label'; $('#scs').textContent = o ? [o.customer_name, o.governorate, bookText(o.units)].filter(Boolean).join(', ') : '';
+  const d = $('#sc'); if (printed) { $('#scc').placeholder = 'Or type the code: MS-…'; $('#scc').setAttribute('aria-label', 'MS code'); } $('#sct').textContent = printed ? 'Scan the last page of a book' : fresh ? 'New Boxy code for ' + o.id : o ? 'Scan the label of ' + o.id : 'Scan a Boxy label'; $('#scs').textContent = o ? [o.customer_name, o.governorate, bookText(o.units)].filter(Boolean).join(', ') : '';
   d.addEventListener('cancel', e => { e.preventDefault(); shutScan(); }); $('#scx').onclick = shutScan; d.showModal(); if (matchMedia('(pointer:fine)').matches) $('#scc').focus(); else $('#scx').focus();
   $('#scg').onsubmit = e => { e.preventDefault(); const v = $('#scc').value.trim(); if (v && !SC.busy) { $('#scc').value = ''; gotCode(v); } };
   try {
@@ -2803,7 +2885,7 @@ async function openScan(order = '', fresh = false) {   // fresh: the code of a n
     SC.cam = st; $('#scm').srcObject = st; await $('#scm').play(); if (SC !== me1) return; $('#sch').textContent = 'Hold the code inside the square'; look1();
   } catch { if (SC === me1) { d.classList.add('nocam'); $('#sch').textContent = 'The camera is blocked or missing. Allow it for this page in the settings of your browser, then open the scanner again. You can also type the code below.'; } }
 }
-function shutScan() { if (!SC) return; clearTimeout(SC.t); clearTimeout(SC.nx); SC.cam?.getTracks().forEach(t => t.stop()); SC.snd?.close().catch(() => {}); SC = null; $('#sc')?.remove(); if (D && onPage('shipping')) redraw(); }
+function shutScan() { if (!SC) return; clearTimeout(SC.t); clearTimeout(SC.nx); SC.cam?.getTracks().forEach(t => t.stop()); SC.snd?.close().catch(() => {}); SC = null; $('#sc')?.remove(); if (D && (onPage('shipping') || onPage('print'))) redraw(); }
 document.addEventListener('visibilitychange', () => { if (document.hidden && SC && !SC.busy) shutScan(); });
 async function look1() {
   const me1 = SC; if (!me1?.cam) return;
@@ -2840,7 +2922,7 @@ async function newCode(code) {   // a returned order goes out again: its new cod
   $('#scd').onclick = shutScan; if (r) $('#scd').focus(); else { $('#scn').onclick = () => { if (retry) return newCode(code); box.hidden = true; $('#scc').focus(); }; $('#scn').focus(); }
 }
 async function gotCode(code, force = false, partial = false) {
-  if (SC?.fresh) return newCode(code);
+  if (SC?.printed) return gotBook(code); if (SC?.fresh) return newCode(code);
   const me1 = SC; if (!me1 || me1.busy) return; clearTimeout(me1.nx); $('#scr').hidden = true;
   me1.busy = true; $('#sch').textContent = 'Checking…'; const p = { p_order: me1.order || null, p_code: code, p_force: force, p_partial: partial }, t0 = performance.now(); let r;
   try { r = await askScan(p).catch(e => { if (e.said) throw e; return askScan(p); }); }   // no answer: ask once more, the database saves a scan only once

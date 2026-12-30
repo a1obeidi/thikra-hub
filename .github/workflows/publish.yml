@@ -24,6 +24,7 @@ jobs:
           test -s index.html
           mkdir site
           cp index.html sw.js manifest.webmanifest icon-192.png icon-512.png site/
+          cp -r b site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
