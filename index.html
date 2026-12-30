@@ -504,7 +504,7 @@ function asRole(v) {
   Object.assign(S, { ups: null, upErr: '', upAt: null, rq: null, oc: {}, mv: null, o: null, top: 0, team: null, who: null, tf: null, nt: null, dx: null, uOf: null, back: '', backTo: '' }); leaveDrawer(true); $('#warn')?.remove();
   build(); shell(); if (!pages().some(p => onPage(p[0]))) history.replaceState(null, '', '#/' + pages()[0][0]); route(); setLive(!loadErr && S.live !== false); loadTickets();
 }
-const ASK = /^(boxy_desk|delivery_of|hidden_orders|hub_(data|events|me|link_state)|designer_profiles|incoming|designs_waiting|my_upsells|customer_card|order_money_card|ship_problems|sales_data|my_sales|fin_(data|desk|review|lines|journal|month)|is_dashboard_user)$/, rpc0 = sb.rpc.bind(sb);
+const ASK = /^(boxy_desk|boxy_asks|delivery_of|hidden_orders|hub_(data|events|me|link_state)|designer_profiles|incoming|designs_waiting|my_upsells|customer_card|order_money_card|ship_problems|sales_data|my_sales|fin_(data|desk|review|lines|journal|month)|is_dashboard_user)$/, rpc0 = sb.rpc.bind(sb);
 sb.rpc = (n, a) => S.as && !ASK.test(n) ? Promise.resolve({ data: null, error: { message: `You are looking as ${S.as.name}, so nothing is saved.` } }) : rpc0(n, a);
 async function loadRoles() { if (me0?.role !== 'owner' || ROLES) return; const { data } = await sb.from('hub_roles').select('key,name,scope,money,contacts,can_edit,pages,sort').order('sort').then(r => r, () => ({})); if (data && me) { ROLES = data; putAs(); } }
 function putAs() { if (ROLES && D && !$('#as')) { $('#rf')?.insertAdjacentHTML('beforebegin', viewAs('as')); $('#as') && ($('#as').onchange = e => asRole(e.target.value)); } }
@@ -2824,6 +2824,18 @@ async function loadDesk() {
   const was = sendOn(); if (data) BXD = { ...data, t: Date.now() }; else if (!BXD) BXD = { err: error.message }; S.bxl = error && BXD.t ? whyNot(error) : '';
   if (inSend() && $('#bxs')) drawSend(); else if (was !== sendOn() && location.hash.startsWith('#/shipping')) redraw();
 }
+// parcels Boxy waits with until someone answers
+let BXA = null;
+async function loadAsks() {
+  if (loadAsks.busy) return; loadAsks.busy = true; const m = me, { data, error } = await sb.rpc('boxy_asks').then(r => r, x => ({ error: x })); loadAsks.busy = false; if (me !== m) return;
+  if (data) BXA = { list: data, t: Date.now() }; else BXA = { list: BXA?.list, err: error.message, t: Date.now() }; drawAsks();
+}
+function drawAsks() {
+  const el = $('#bxa'); if (!el) return; const l = BXA?.list;
+  el.innerHTML = `<div class="panel"><h2>Boxy needs an answer</h2>${BXA?.err ? `<div class="warnbar">Couldn't load this list: ${esc(BXA.err)} <button type="button" class="btn" id="bxa-re">Try again</button></div>` : ''}${!BXA ? '<div class="sk" style="height:64px"></div>' : !l ? '' : !l.length ? '<p class="sub">Nothing is waiting for you.</p>' : `<p class="sub">Boxy holds these parcels until someone answers. Ask the customer, then answer in Boxy.</p>${l.map(x => { const o = D.byId[x.orders?.[0]];
+    return `<div class="shr"><div class="ship"><div><span class="code">${(x.orders || []).map(i => D.byId[i] ? codeLink(D.byId[i]) : esc(i)).join(', ') || esc(x.books)}</span> <span dir="auto">${esc(o?.customer_name || '')}</span><div class="mut"><span dir="auto">${esc(o?.governorate || '')}</span></div><div><b dir="auto">${esc(x.why)}</b></div></div><div class="tags">${x.code ? `<span class="tag">${esc(x.code)}</span>` : ''}</div><div class="mut">${x.since ? 'Since ' + fd(bday(x.since)) : ''}</div></div></div>`; }).join('')}`}</div>`;
+  if ($('#bxa-re')) $('#bxa-re').onclick = () => { BXA = null; drawAsks(); loadAsks(); };
+}
 async function boxyCall(body) {   // the function answers what happened to each order; no answer = not sure, the list tells
   if (S.as) throw Error(`You are looking as ${S.as.name}, so nothing is sent.`);
   const { data, error } = await sb.functions.invoke('boxy-send', { body }); if (!error) return data;
@@ -2912,12 +2924,13 @@ function pShipping(tab = 'ship') {
     const a = seesOrders();
     return `<div class="shr"><${a ? `a class="ship" href="#/order/${encodeURIComponent(o.id)}"` : 'div class="ship"'}><div><span class="code">${esc(o.id)}</span> <span dir="auto">${esc(o.customer_name || '')}</span><div class="mut"><span dir="auto">${esc(o.governorate || '')}</span>${since && since < D.today ? `${o.governorate ? ', ' : ''}on Ship Today since ${fd(since)}` : ''}</div><div>${esc(bookText(us))}</div></div><div class="tags">${t.join('')}</div>
       <div>${o.left == null ? '' : `<span class="tag ${o.left < 0 ? 'late' : o.left <= 3 ? 'soon' : ''}">${o.left < 0 ? 'Promised ' + fd(o.due_date) + ', ' + -o.left + 'd late' : o.left === 0 ? 'Promised today' : 'Promised ' + fd(o.due_date)}</span>`}</div></${a ? 'a' : 'div'}>${canScan() ? `<button type="button" class="btn scan1" id="b-${esc(o.id)}" data-scan="${esc(o.id)}">Scan<span class="sr"> the label of ${esc(o.id)}</span></button>` : ''}</div>`; };
-  $('#page').innerHTML = freshNote() + tabs('shipping', [['ship', 'To ship', ship.length], ...(sendOn() ? [['send', 'Send to Boxy', BXD?.ready ? BXD.ready.filter(c => !c.reship && !c.late_books?.length).length : null]] : []), ...(canScan() ? [['report', 'Report']] : []), ['boxy', 'With Boxy', boxy.length], ['returned', 'Returned', back.length]], tab) + (tab === 'send' ? '<div id="bxs"></div>' : tab === 'returned' ? '<div id="bk"></div>' : tab === 'report' ? '<div class="panel" id="sday"></div>' : tab === 'boxy' ? `<div class="panel"><h2>With Boxy</h2><p class="sub">${boxy.length ? `${some(boxy.length, 'order')} handed over and not delivered yet, longest first.` : 'No orders are with Boxy right now.'}</p>${boxy.length ? seesOrders() ? orderRows(boxy, { col: 'In status', books: true }) : boxy.map(o => `<div class="tl nt"><div><b>${esc(o.id)}</b> <span dir="auto">${esc(o.customer_name || '')}</span><div>${esc(bookText(o.units))}</div><div class="mut">${esc(o.governorate || '')}</div></div></div>`).join('') : ''}</div>`
+  $('#page').innerHTML = freshNote() + tabs('shipping', [['ship', 'To ship', ship.length], ...(sendOn() ? [['send', 'Send to Boxy', BXD?.ready ? BXD.ready.filter(c => !c.reship && !c.late_books?.length).length : null]] : []), ...(canScan() ? [['report', 'Report']] : []), ['boxy', 'With Boxy', boxy.length], ['returned', 'Returned', back.length]], tab) + (tab === 'send' ? '<div id="bxs"></div>' : tab === 'returned' ? '<div id="bk"></div>' : tab === 'report' ? '<div class="panel" id="sday"></div>' : tab === 'boxy' ? `${canSend() ? '<div id="bxa"></div>' : ''}<div class="panel"><h2>With Boxy</h2><p class="sub">${boxy.length ? `${some(boxy.length, 'order')} handed over and not delivered yet, longest first.` : 'No orders are with Boxy right now.'}</p>${boxy.length ? seesOrders() ? orderRows(boxy, { col: 'In status', books: true }) : boxy.map(o => `<div class="tl nt"><div><b>${esc(o.id)}</b> <span dir="auto">${esc(o.customer_name || '')}</span><div>${esc(bookText(o.units))}</div><div class="mut">${esc(o.governorate || '')}</div></div></div>`).join('') : ''}</div>`
     : (canScan() ? shipBell() : '') + `<div class="panel hero"><div><div class="k">Orders to ship</div><div class="v">${ship.length}</div></div><div class="pills">
       <div class="pill static${late.length ? ' late' : ''}"><b>${late.length}</b><span>Left from an earlier day</span></div><div class="pill static"><b>${now.length}</b><span>Set today</span></div>
       <div class="pill static good"><b id="sn">…</b><span>Shipped today</span></div></div>${canScan() ? `<button type="button" class="btn pri scan0" id="b-scan">${SCANI}Scan a label</button>` : ''}</div>
     <div class="panel"><h2>To ship</h2><p class="sub">Orders on Ship Today, oldest first.</p>
       ${ship.length ? '<input class="search" id="sq" type="search" placeholder="Search code, name, city, batch, cover" aria-label="Search orders to ship" autocomplete="off"><div id="sl"></div>' : '<p class="msg">Nothing is on Ship Today. Orders appear here when their status is set to Ship Today.</p>'}</div>`);
+  if (tab === 'boxy' && canSend()) { drawAsks(); if (!(Date.now() - BXA?.t < 60000)) loadAsks(); }
   if (tab === 'send') return drawSend(); if (tab === 'report') { drawShipDay(); loadBad(); } if (tab === 'returned') { drawBack(); if (canScan()) getReader(); }
   if (tab === 'ship' && canScan()) { getReader(); wirePush(); $('#b-scan').onclick = () => openScan(); if ($('#b-ship')) $('#b-ship').onclick = () => setBell(!me.ship_alerts); }
   const draw = () => { const n = t => t.toLowerCase().replace(/[\s-]+/g, ' ').trim(), q = n(S.sq || ''), m = x => !q || n([x.o.id, x.o.customer_name, x.o.governorate, bookText(x.us)].join(' ')).includes(q), a = late.filter(m), b = now.filter(m);
@@ -3330,14 +3343,14 @@ async function boot(session) {
   if (copy) { EV = ev?.email === email ? ev : null; me = copy.me; RAW = copy.raw; build(copy.at); begin(copy.me); refresh(); }
   const [{ data: ok, error }, { data: mine, error: e2 }] = await asked;
   if (copy && (error || e2)) return;   // no connection: keep showing the copy, marked as reconnecting
-  if (error || !ok) { me = D = RAW = EV = TK = INC = BXD = null; dropCopy(); $('#root').innerHTML = `<div class="login"><h1>No access yet</h1><p class="sub">${esc(email)} is signed in but isn't on the Hub list. Ask the Hub's owner to add you.</p><button class="btn" id="so">Sign out</button></div>`; $('#so').onclick = signOut; return; }
+  if (error || !ok) { me = D = RAW = EV = TK = INC = BXD = BXA = null; dropCopy(); $('#root').innerHTML = `<div class="login"><h1>No access yet</h1><p class="sub">${esc(email)} is signed in but isn't on the Hub list. Ask the Hub's owner to add you.</p><button class="btn" id="so">Sign out</button></div>`; $('#so').onclick = signOut; return; }
   if (e2 || !mine) { $('#root').innerHTML = `<div class="login"><h1>Couldn't open the Hub</h1><p class="sub">${esc(e2?.message || 'Your access could not be read.')}</p><button class="btn pri" onclick="location.reload()">Try again</button></div>`; return; }
   const now = { email, ...mine };
   if (copy && JSON.stringify(now) === JSON.stringify(me)) return;
   EV = null; begin(now); if (!copy) refresh(true);
 }
 sb.auth.onAuthStateChange((ev, session) => {
-  if (ev === 'SIGNED_OUT') { booting = me = D = RAW = EV = TK = INC = BXD = null; S.dlv = S.bxs = S.bxp = S.bxc = null; clearTimeout(incT); S.cf = S.cfs = S.sd = S.my = S.ads = null; S.nt = null; S.note = {}; S.oc = {}; S.as = me0 = ROLES = S.o = S.mv = null; shutScan(); shipBad = {}; $$('dialog.dw').forEach(d => d.remove()); dropCopy(); return loginView('Signed out.'); }
+  if (ev === 'SIGNED_OUT') { booting = me = D = RAW = EV = TK = INC = BXD = BXA = null; S.dlv = S.bxs = S.bxp = S.bxc = null; clearTimeout(incT); S.cf = S.cfs = S.sd = S.my = S.ads = null; S.nt = null; S.note = {}; S.oc = {}; S.as = me0 = ROLES = S.o = S.mv = null; shutScan(); shipBad = {}; $$('dialog.dw').forEach(d => d.remove()); dropCopy(); return loginView('Signed out.'); }
   if (ev === 'INITIAL_SESSION' || ev === 'SIGNED_IN') setTimeout(() => boot(session), 0);
 });
 </script>
