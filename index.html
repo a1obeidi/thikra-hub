@@ -177,6 +177,8 @@ h1,h2{text-wrap:balance}
 .inv .ivsum{width:min(360px,100%);margin:32px 0 0 auto}.ivsum td{padding:6px 0;overflow-wrap:anywhere}.ivsum td+td,.ivsum th+th{padding-left:20px}.ivsum th{text-align:left;font-size:20px;padding:12px 0 0;border-top:1.5px solid var(--ink)}.ivsum tr:nth-last-child(2) td{padding-bottom:12px}.inv footer{margin-top:36px;color:var(--mut);font-size:12.5px}.ivx{background:var(--lateb);color:var(--late-t);border-radius:12px;padding:12px 16px;margin:20px 0 0;print-color-adjust:exact;-webkit-print-color-adjust:exact}
 @media screen and (max-width:760px){.inv{padding:10px 18px}.ivh{padding:20px}.ivh strong{font-size:36px}.ivh .n{text-align:left}.inv header .lockup{width:112px}.inv h2{font-size:18px}.ivl thead{display:none}.ivl tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--line)}.ivl td{padding:0;border:0}.ivl td:first-child{grid-column:1}.ivl td.n{grid-column:2;grid-row:1}.ivl td:nth-child(n+2):not(.n){grid-column:1/-1;font-size:12.5px;color:var(--mut)}.ivl td:nth-child(3):nth-last-child(4):not(:empty):before{content:'Assigned '}.ivl td:nth-child(4):nth-last-child(3):not(:empty):before{content:'Approved '}.ivl td:nth-child(5):nth-last-child(2):not(:empty):before{content:'Took '}}
 @page invoice{size:A4;margin:0}
+.drop{display:grid;gap:4px;margin-bottom:14px;padding:22px;border:1.5px dashed var(--mut);border-radius:14px;cursor:pointer;overflow-wrap:anywhere}.drop:hover,.drop.over{background:var(--p2);border-color:var(--orf)}.drop:focus-within{outline:2px solid var(--orf);outline-offset:2px}.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.prb{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:flex-end;margin:0 0 14px}.prb label{display:grid;gap:4px;font-size:13px;color:var(--mut)}.prb label span{display:flex;align-items:center;gap:4px;color:var(--ink)}.prb input{width:96px;min-height:40px;border:1px solid var(--line);background:var(--p);color:var(--ink);border-radius:12px;padding:8px 12px;font:inherit}@media(max-width:760px){.prb input{font-size:16px;min-height:44px}}
 @media print{.ivb,.ivu,.top{display:none!important}.inv{page:invoice;max-width:none;border:0;border-radius:0;box-shadow:none;padding:0 14mm;font-size:12px}.ivl td{padding-block:6px}.ivl td>b+span{display:inline;margin-left:8px;unicode-bidi:isolate}.ivt>thead td,.ivt>tfoot td{height:13mm}body:has(.inv),.app:has(.inv){background:#fff}}
 @media print{.side,.bottom,.top .sync,.segs,.finbar,#warn{display:none!important}.app{display:block}.main{padding:0;max-width:none}.panel{border:0;box-shadow:none;padding:0}.uwrap{overflow:visible}.rep th,.rep td{padding:4px 6px;font-size:10px}}
 .navh{margin:14px 14px 4px;font-size:12px;font-weight:600;color:var(--mut)}.side{overflow-y:auto;scrollbar-width:thin}.side .nav,.side .navh,.side .brand,.side .me{flex:none}.side:has(.navh){gap:0;padding-block:16px}.side:has(.navh) .nav{padding:8px 14px}.side:has(.navh) .brand{margin-bottom:10px}.hero .v.sm{font-size:48px}
@@ -337,6 +339,7 @@ const ICON = {
   mysales: '<svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/></svg>',
   incoming: '<svg viewBox="0 0 24 24"><path d="M4 13l2.5-8h11L20 13v6H4zM4 13h5l1.5 2.5h3L15 13h5"/></svg>',
   upsells: '<svg viewBox="0 0 24 24"><path d="M4 11V4h7l9 9-7 7zM8 8h.01"/></svg>',
+  print: '<svg viewBox="0 0 24 24"><path d="M7 8V4h10v4M7 17H4V8h16v9h-3M7 14h10v6H7z"/></svg>',
   finance: '<svg viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11M4 20h16M9 20v-6h6v6"/></svg>',
   intake: '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
   batches: '<svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg>',
@@ -493,7 +496,7 @@ const LISTNAME = { today: 'Delivered today', late: 'Late (past the promised date
   stagelate: 'Over a stage time limit', door_over: `Open, already past ${TARGET} days since Designing`, door_risk: `Will pass ${TARGET} days within 3 days` };
 
 /* ---------- shell ---------- */
-const MENU = [['Work', ['now', 'mysales', 'incoming', 'orders', 'tickets', 'shipping']], ['My designs', ['mywork', 'upsells', 'myreport']], ['Production', ['teams', 'production', 'batches']], ['Business', ['customers', 'sales', 'money', 'finance', 'reports']], ['', ['settings']]], FOLD = ['intake', 'boxy', 'follow'];
+const MENU = [['Work', ['now', 'mysales', 'incoming', 'orders', 'tickets', 'shipping']], ['My designs', ['mywork', 'upsells', 'myreport']], ['Production', ['teams', 'production', 'print', 'batches']], ['Business', ['customers', 'sales', 'money', 'finance', 'reports']], ['', ['settings']]], FOLD = ['intake', 'boxy', 'follow'];
 function shell() {
   const navs = pages(), by = Object.fromEntries(navs.map(p => [p[0], p])), link = ([k, l, i]) => `<a class="nav" data-r="${k}" href="#/${k}">${i}<span>${l}</span>${DRAFTS[k] && !FOLD.includes(k) ? '<em>Draft</em>' : ''}</a>`, n = list => list.map(link).join('');
   const fold = FOLD.filter(k => by[k]), side = !seesAll() ? n(navs) : MENU.map(([h, ks]) => { const l = ks.filter(k => by[k]).map(k => by[k]); return l.length ? `${h ? `<p class="navh">${h}</p>` : '<p class="navh"></p>'}${n(l)}` : ''; }).join('') + (fold.length ? `<details class="fold"${fold.some(onPage) ? ' open' : ''}><summary data-n="${fold.length}">More drafts</summary>${n(fold.map(k => by[k]))}</details>` : '');
@@ -516,7 +519,7 @@ function asRole(v) {
   Object.assign(S, { ups: null, upErr: '', upAt: null, rq: null, oc: {}, mv: null, o: null, top: 0, team: null, who: null, tf: null, nt: null, dx: null, uOf: null, back: '', backTo: '' }); leaveDrawer(true); $('#warn')?.remove();
   build(); shell(); if (!pages().some(p => onPage(p[0]))) history.replaceState(null, '', '#/' + pages()[0][0]); route(); setLive(!loadErr && S.live !== false); loadTickets();
 }
-const ASK = /^(pay_sheet|pay_slip|boxy_desk|boxy_asks|delivery_of|hidden_orders|hub_(data|events|me|link_state)|designer_profiles|incoming|designs_waiting|my_upsells|customer_card|order_money_card|ship_problems|sales_data|my_sales|fin_(data|desk|review|lines|journal|month)|is_dashboard_user)$/, rpc0 = sb.rpc.bind(sb);
+const ASK = /^(print_list|pay_sheet|pay_slip|boxy_desk|boxy_asks|delivery_of|hidden_orders|hub_(data|events|me|link_state)|designer_profiles|incoming|designs_waiting|my_upsells|customer_card|order_money_card|ship_problems|sales_data|my_sales|fin_(data|desk|review|lines|journal|month)|is_dashboard_user)$/, rpc0 = sb.rpc.bind(sb);
 sb.rpc = (n, a) => S.as && !ASK.test(n) ? Promise.resolve({ data: null, error: { message: `You are looking as ${S.as.name}, so nothing is saved.` } }) : rpc0(n, a);
 async function loadRoles() { if (me0?.role !== 'owner' || ROLES) return; const { data } = await sb.from('hub_roles').select('key,name,scope,money,contacts,can_edit,pages,sort').order('sort').then(r => r, () => ({})); if (data && me) { ROLES = data; putAs(); } }
 function putAs() { if (ROLES && D && !$('#as')) { $('#rf')?.insertAdjacentHTML('beforebegin', viewAs('as')); $('#as') && ($('#as').onchange = e => asRole(e.target.value)); } }
@@ -533,7 +536,7 @@ function pages() {
   const keys = Object.keys(all).filter(k => mine[k] || (me.pages || []).includes(k)); if (both()) { const top = ['now', 'mywork', 'tickets', 'orders', 'upsells', 'myreport'], at = k => (top.indexOf(k) + 1 || 99); keys.sort((a, b) => at(a) - at(b)); }   // the first four are the phone's bottom bar
   if (me.agent) keys.sort((a, b) => (b === 'mysales') - (a === 'mysales'));   // a sales agent starts there
   if (!seesAll()) keys.sort((a, b) => (b === 'teams') - (a === 'teams') || (b === 'tickets') - (a === 'tickets'));
-  return [...keys.map(k => [k, ...all[k]]), ...(keepsBooks() ? [['finance', 'Finance', ICON.finance]] : []), ...(isOwner() ? Object.entries(DRAFTS).map(([k, l]) => [k, l, ICON[k]]) : []), ...(isOwner() ? [['settings', 'Settings', ICON.settings]] : [])];
+  return [...keys.map(k => [k, ...all[k]]), ...(canEdit() ? [['print', 'Print', ICON.print]] : []), ...(keepsBooks() ? [['finance', 'Finance', ICON.finance]] : []), ...(isOwner() ? Object.entries(DRAFTS).map(([k, l]) => [k, l, ICON[k]]) : []), ...(isOwner() ? [['settings', 'Settings', ICON.settings]] : [])];
 }
 function pMore() {
   $('#pt').textContent = 'More';
@@ -1283,7 +1286,7 @@ function designPanel(o, evs, c, loaded) {
     const run = S.fill?.key === u.id && S.fill.to >= 0 && Date.now() - S.fill.t < 1000 ? S.fill : null, lo = run && Math.min(run.from, run.to), hi = run && Math.max(run.from, run.to), up = run && run.to > run.from;
     const time = s => s === ds && u.design_since ? u.design_since : mine.find(e => e.to_value === s)?.at, btn = (to, label, pri, id) => `<button type="button" class="btn${pri ? ' pri' : ''}" id="d-${key}-${id}" data-u="${esc(u.id)}" data-step="${esc(to)}"${off}>${label}</button>`;
     return `<div class="bk"><div class="ph"><div><b>${esc(o.units.length > 1 ? u.id + ', ' : '')}${esc([u.size, u.cover_type, u.pages && u.pages + ' pages', u.designer || 'no designer yet'].filter(Boolean).join(', '))}</b>${hold ? ` <span class="tag">Waiting on customer${u.design_since ? ' since ' + ft(bagh(u.design_since)) : ''}</span>` : ''}${Number(u.late_days) > 0 ? ` <span class="tag late">${days(u.late_days)} over the limit</span>` : ''}</div>
-      <div class="acts2">${canAssign() && ds !== 'Uploaded' && (u.designer_id || o.units.length > 1 || !$('#dw')) ? `<button type="button" class="btn${u.designer_id ? '' : ' pri'}" id="d-${key}-a" data-asg="${esc(u.id)}">${u.designer_id ? 'Change designer' : 'Assign a designer'}</button>` : ''}${chat ? `<a class="btn" href="${chat}" target="_blank" rel="noopener">Message on Telegram</a>` : ''}${can ? (hold ? btn(real || 'Design Sent', `Customer answered`, true, 'n') : (ds === 'Uploaded' ? '' : btn('Customer Delay', 'Waiting on customer', false, 'w')) + (next ? btn(next[0], next[1], true, 'n') : '')) : ''}</div></div>
+      <div class="acts2">${canAssign() && ds !== 'Uploaded' && (u.designer_id || o.units.length > 1 || !$('#dw')) ? `<button type="button" class="btn${u.designer_id ? '' : ' pri'}" id="d-${key}-a" data-asg="${esc(u.id)}">${u.designer_id ? 'Change designer' : 'Assign a designer'}</button>` : ''}${chat ? `<a class="btn" href="${chat}" target="_blank" rel="noopener">Message on Telegram</a>` : ''}${fileBtn(u, key)}${can ? (hold ? btn(real || 'Design Sent', `Customer answered`, true, 'n') : (ds === 'Uploaded' ? '' : btn('Customer Delay', 'Waiting on customer', false, 'w')) + (next ? btn(next[0], next[1], true, 'n') : '')) : ''}</div></div>
       <ol class="jr ds" aria-label="Design steps of ${esc(u.id)}">${DSTEPS.map((s, k) => { const t = time(s), now = k === cur, done = k < cur && (s !== 'Customer Edits' || t), text = `<b>${s}</b><span>${k <= cur && t ? ft(bagh(t)) : k < cur ? (s === 'Customer Edits' ? 'Not needed' : loaded ? 'Time not recorded' : '') : now ? 'Now' : cur < 0 ? (t ? ft(bagh(t)) : '') : 'Not yet'}</span>`;
         return `<li class="${done ? 'done' : now ? (s === 'Uploaded' ? 'done' : 'now') : 'todo'}${run && k >= lo && k < hi ? up ? ' fill' : ' drain' : ''}${run && k === run.to ? ' land' : ''}"${run ? ` style="--d:${run.t - Date.now() + LSTEP * (k === run.to ? hi - lo - 1 : up ? k - lo : hi - 1 - k)}ms"` : ''}${now ? ' aria-current="step"' : ''}>${can ? `<button type="button" class="sb" id="d-${key}-${k}" data-u="${esc(u.id)}" data-step="${s}"${now && !hold ? ' disabled' : off}>${text}</button>` : `<div class="sb">${text}</div>`}</li>`; }).join('')}</ol>
       ${u.file_name ? `<div class="fnm"><span class="mut">File name</span><b dir="auto">${esc(u.file_name)}</b><button type="button" class="btn" data-copy="${esc(u.file_name)}">Copy</button></div>` : ''}</div>`; }).join('')}</div>`;
@@ -2411,7 +2414,7 @@ function pMyWork() {
   const row = r => { const k = r.u.id, key = k.replace(/\W/g, ''), busy = pend.some(p => p.design && p.unit === k), open = S.mw === k, tk = S.nt?.unit === k;
     return `<div class="mw${open || tk ? ' open' : ''}" data-row="${esc(k)}" data-at="${r.at}"><div class="mwa"><a class="code" href="#/order/${encodeURIComponent(r.u.order_id)}">${esc(r.o.unit_count > 1 ? k : r.u.order_id)}</a> <span dir="auto">${esc(r.u.customer_name || '')}</span>${openTk(r.u.order_id).length ? ' <a class="tag soon" href="#/tickets">Open ticket</a>' : ''}<div class="mut">${esc(book(r))}</div></div>
       <div class="mwb"><div class="mwt">${dst(r.ds)}${when(r)}</div>${dLine(r.u, r.ds)}${why(r) ? `<div class="mut">${why(r)}</div>` : ''}</div>
-      <div class="mwc">${canDesign() ? `<button type="button" class="btn${open ? ' on' : ''}" id="d-${key}" data-mw="${esc(k)}" aria-expanded="${open}"${busy ? ' disabled' : ''}>${busy ? 'Saving…' : 'Change status'}</button>` : ''}${hasTk() ? `<button type="button" class="btn${tk ? ' on' : ''}" id="t-m${key}" data-mt="${esc(k)}" aria-expanded="${tk}">Create a ticket</button>` : ''}</div>
+      <div class="mwc">${fileBtn(r.u, key)}${canDesign() ? `<button type="button" class="btn${open ? ' on' : ''}" id="d-${key}" data-mw="${esc(k)}" aria-expanded="${open}"${busy ? ' disabled' : ''}>${busy ? 'Saving…' : 'Change status'}</button>` : ''}${hasTk() ? `<button type="button" class="btn${tk ? ' on' : ''}" id="t-m${key}" data-mt="${esc(k)}" aria-expanded="${tk}">Create a ticket</button>` : ''}</div>
       ${open && !busy ? stepPick(r) : ''}${tk ? ticketForm(r.u.order_id) : ''}</div>`; };
   $('#page').innerHTML = `<div class="ph mwh"><p>${some(now.length + by.next.length, 'book')} to design, ${by.hold.length} waiting on customers.</p>${canAsk() ? '<button type="button" class="btn pri" id="w-ask">Request designs</button>' : ''}</div>
     ${now.length ? `<section class="panel must" aria-labelledby="must"><h2 id="must">Must be done today <b>${now.length}</b></h2><p class="sub">Every design is uploaded within 48 hours of getting it. ${late ? `${late} ${late === 1 ? 'is' : 'are'} past that. Start at the top.` : ''}</p>${top.map(row).join('') || '<p class="msg">None of these match the search.</p>'}</section>` : `<section class="panel" id="mdone"><p class="msg">Nothing has to be finished today.</p></section>`}
@@ -2429,6 +2432,161 @@ function stepPick(r) {
   const next = r.hold ? 'Design Sent' : DNEXT[r.ds]?.[0], key = r.u.id.replace(/\W/g, '');
   return `<div class="nst" role="group" aria-label="New status of ${esc(bname(r.u.id))}">${DSTEPS.concat('Customer Delay').map((s, i) => { const l = s === 'Customer Delay' ? 'Waiting on customer' : s; return s === r.ds ? `<span class="btn" aria-current="step">${l} (now)</span>` : `<button type="button" class="btn${s === next ? ' pri' : ''}" id="d-${key}-${i}" data-u="${esc(r.u.id)}" data-step="${s}">${l}</button>`; }).join('')}</div>`;
 }
+
+/* ---------- PRINT FILES: a designer sends the finished PDF, the Print page makes the batch. The files are in the owner's Drive; a small script there gives and takes them. ---------- */
+/* Print files, made in the browser. L is pdf-lib. The page order is the one of make_booklets.py: Arabic binding, A3 sheets, backs turned 180 degrees. */
+const A4W = 595.28, A4H = 841.89, BOOKS = { A4: [210, 297], B5: [176, 250], A5: [148, 210] };
+const mm = pt => pt * 25.4 / 72;
+function seen(p) {   // the page as people see it
+  const b = p.getTrimBox(), r = ((p.getRotation().angle % 360) + 360) % 360; return r % 180 ? { ...b, w: b.height, h: b.width, r } : { ...b, w: b.width, h: b.height, r };
+}
+function sizeOf(w, h) { return Object.keys(BOOKS).find(k => Math.abs(mm(w) - BOOKS[k][0]) <= 1.06 && Math.abs(mm(h) - BOOKS[k][1]) <= 1.06) || null; }
+async function readPdf(L, bytes) { try { return await L.PDFDocument.load(bytes, { updateMetadata: false }); } catch (e) { throw new Error(/encrypt/i.test(e.message) ? 'This PDF has a password.' : 'This file is not a PDF that can be opened.'); } }
+/* what is wrong with an interior, in words; an empty list means it can be printed */
+function checkBook(doc, size, soft) {
+  const ps = doc.getPages(), bad = [], odd = [];
+  ps.forEach((p, i) => { const s = seen(p); if (sizeOf(s.w, s.h) !== size) odd.push([i + 1, s]); });
+  if (odd.length) { const [n, s] = odd[0]; bad.push((odd.length === ps.length ? 'The pages are ' : 'Page ' + n + (odd.length > 1 ? ' and ' + (odd.length - 1) + ' more are ' : ' is ')) + (sizeOf(s.w, s.h) || Math.round(mm(s.w)) + ' x ' + Math.round(mm(s.h)) + ' mm') + ', this book is ' + size + '.'); }
+  if (soft && ps.length % 4) bad.push(ps.length + ' pages. A soft cover needs a number that divides by 4: ' + Math.floor(ps.length / 4) * 4 + ' or ' + Math.ceil(ps.length / 4) * 4 + '.');
+  return bad;
+}
+function sheetSides(n) { const l = []; for (let i = 0; i < n / 2; i++) l.push(i % 2 ? [n - i, i + 1] : [i + 1, n - i]); return l; }   // [left, right] of sheet 1 front, sheet 1 back, sheet 2 front...
+async function addSheets(L, out, src, sides, turned) {
+  const ps = src.getPages(), used = [...new Set(sides.flat())], T = L.degrees(180);
+  const em = await out.embedPages(used.map(n => ps[n - 1]), used.map(n => { const b = seen(ps[n - 1]); if (b.r) throw new Error('Page ' + n + ' is turned inside the PDF. Export it again.'); return { left: b.x, bottom: b.y, right: b.x + b.width, top: b.y + b.height }; }));
+  for (const side of sides) {
+    const sh = out.addPage([A4W * 2, A4H]);
+    side.forEach((n, i) => sh.drawPage(em[used.indexOf(n)], turned ? { x: A4W * (2 - i), y: A4H, width: A4W, height: A4H, rotate: T } : { x: A4W * i, y: 0, width: A4W, height: A4H }));
+  }
+}
+async function booklet(L, src) {
+  const sides = sheetSides(src.getPageCount()), one = async (l, t) => { const o = await L.PDFDocument.create(); await addSheets(L, o, src, l, t); return o.save(); };
+  return { fronts: await one(sides.filter((x, i) => i % 2 === 0), false), backs: await one(sides.filter((x, i) => i % 2), true), sheets: sides.length / 2 };
+}
+/* Send one file to its Drive address in pieces. After a lost connection it asks how much arrived and goes on from there. */
+const PIECE = 8 * 2 ** 20;
+function putPiece(url, body, range, tell) {
+  return new Promise((ok, no) => { const x = new XMLHttpRequest(); x.open('PUT', url); x.timeout = 18e4; x.setRequestHeader('Content-Range', range); x.upload.onprogress = e => tell(e.loaded); x.onload = () => ok(x); x.onerror = x.ontimeout = () => no(new Error('lost')); x.send(body); });
+}
+async function sendFile(url, file, tell, wait = 2000) {
+  let at = 0, lost = 0, ask = false;
+  for (;;) {
+    let x; try { x = await putPiece(url, ask ? null : file.slice(at, at + PIECE), ask ? `bytes */${file.size}` : `bytes ${at}-${Math.min(at + PIECE, file.size) - 1}/${file.size}`, n => ask || tell(Math.min(1, (at + n) / file.size))); } catch { x = null; }
+    if (x && (x.status === 200 || x.status === 201)) { tell(1); return JSON.parse(x.responseText); }
+    if (x?.status === 308) { const r = /-(\d+)$/.exec(x.getResponseHeader('Range') || ''), was = at; at = r ? +r[1] + 1 : 0; ask = false; if (at > was) lost = 0; else if (++lost > 8) throw new Error('The connection is too weak right now. Press Try again.'); continue; }
+    if (x && x.status < 500 && x.status !== 429) throw new Error('Google Drive did not accept the file. Press Try again.');
+    if (++lost > 8) throw new Error('The connection was lost. Press Try again.');
+    ask = true; await new Promise(r => setTimeout(r, wait * Math.min(lost, 5)));
+  }
+}
+let pdfT = null; const pdfLib = () => pdfT ||= new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js'; s.integrity = 'sha384-weMABwrltA6jWR8DDe9Jp5blk+tZQh7ugpCsF3JwSA53WZM9/14PjS5LAJNHNjAI'; s.crossOrigin = 'anonymous'; s.onload = () => ok(window.PDFLib); s.onerror = () => { pdfT = null; s.remove(); no(new Error("Couldn't load the PDF reader. Check the connection, then try again.")); }; document.head.append(s); });
+const sha = async b => [...new Uint8Array(await crypto.subtle.digest('SHA-256', b))].map(x => x.toString(16).padStart(2, '0')).join(''), mb = n => (n / 1e6 < 10 ? (n / 1e6).toFixed(1) : Math.round(n / 1e6)) + ' MB';
+const canFile = u => !!D.link.files && isSoft(u) && u.main_status === 'Designing' && ['Approved', 'Uploaded'].includes(u.design_status) && (canEdit() || !seesAll()) && !S.as;
+const wantPages = u => u.pages ? Math.ceil(u.pages / 4) * 4 + 4 : null, pagesNote = (n, u) => wantPages(u) && n !== wantPages(u) ? `${n} pages in the file. ${u.pages} ordered, plus the cover, is usually ${wantPages(u)}.` : '';
+async function askDrive(url, body, tries = 3) {   // the script answers in text; a hiccup is asked again
+  for (let i = 1; ; i++) { let r = null; try { r = await (await fetch(url, { method: 'POST', body: JSON.stringify(body) })).json(); } catch { /* asked again */ } if (r?.ok) return r; if (r && !/did not answer/.test(r.error) || i >= tries) throw new Error(r?.error || "Couldn't reach Google Drive. Check the connection, then try again."); await new Promise(ok => setTimeout(ok, 1500 * i)); }
+}
+/* sending: goes on while the person works on other pages of the Hub */
+const SEND = {}; addEventListener('beforeunload', e => { if (Object.values(SEND).some(x => x.on) || PREP?.on) e.preventDefault(); });
+const sendTag = id => { const x = SEND[id]; return !x ? '' : x.on ? `<span class="tag" data-snd="${esc(id)}">Sending ${Math.floor(x.p * 100)}%</span>` : x.err ? '<span class="tag late">File not sent</span>' : ''; };
+const fileBtn = (u, key, place = 'd') => !canFile(u) ? '' : SEND[u.id]?.on ? sendTag(u.id) : `${sendTag(u.id)}<button type="button" class="btn${u.design_status === 'Approved' ? ' pri' : ''}" id="${place}-${key}-up" data-fu="${esc(u.id)}">${u.design_status === 'Approved' ? 'Upload the file' : 'Send a new file'}</button>`;
+document.addEventListener('click', e => { const b = e.target.closest('[data-fu]'); if (b) openFile(b.dataset.fu, '#' + CSS.escape(b.id)); });
+function openFile(id, back) { const u = D.units.find(x => x.id === id); if (!u) return; const x = SEND[id]; S.fu = { id, back, file: x?.err ? x.file : null, ok: x?.err ? x.ok : null, err: x?.err || '' }; sheet('fu', 'Upload the file', shutFile); drawFile(); $('#fu-f').focus(); }
+function shutFile() { const b = S.fu?.back; S.fu = null; shut('fu', false, b); }
+function drawFile() {
+  const d = $('#fu'), p = S.fu; if (!d || !p) return; const u = D.units.find(x => x.id === p.id), had = document.activeElement?.id; if (!u) return shutFile();
+  $('.dwi', d).innerHTML = `<div class="dh"><div class="dl"><h2>Upload ${esc(bname(u.id))}</h2><button type="button" class="ib" id="fux" aria-label="Close">${X}</button></div><p class="mut" dir="auto" style="margin:4px 0 0">${esc(u.customer_name || '')}</p></div><div class="db"><section class="panel">
+    <label class="drop" id="fu-d"><input type="file" id="fu-f" accept="application/pdf,.pdf"><b>${p.file ? esc(p.file.name) : 'Choose the PDF'}</b><span class="mut">${p.busy ? 'Checking the file…' : p.ok ? `${p.ok.pages} pages, ${esc(u.size)}, ${mb(p.file.size)}` : `One PDF, ${esc(u.size)}, all pages with the cover. You can also drop it here.`}</span></label>
+    <div role="status">${p.bad?.length ? `<p class="err"><b>This file can't be printed.</b></p>${p.bad.map(t => `<p class="err">${esc(t)}</p>`).join('')}<p>Correct it in Canva, download it again and choose it here.</p>` : p.err ? `<p class="err">${esc(p.err)}</p>` : ''}${p.ok?.other ? `<div class="note"><b>Is this the right book?</b> The file's name says ${esc(p.ok.other)}, this is ${esc(u.order_id)}.</div>` : ''}${p.ok?.note ? `<div class="note"><b>Check the pages.</b> ${esc(p.ok.note)}</div>` : ''}</div>
+    ${u.design_status === 'Uploaded' ? '<p class="mut">The new file takes the place of the one sent before.</p>' : '<p class="mut">The book is marked Uploaded by itself when the file has arrived.</p>'}</section></div>
+    <div class="ft"><button type="button" class="btn" id="fu-no">Cancel</button><button type="button" class="btn pri" id="fu-go"${p.ok && !p.busy ? '' : ' disabled'}>${p.ok?.other ? 'Send it anyway' : 'Send the file'}</button></div>`;
+  if (had) document.getElementById(had)?.focus();
+  $('#fux').onclick = $('#fu-no').onclick = shutFile; $('#fu-f').onchange = e => e.target.files[0] && checkFile(e.target.files[0]);
+  const z = $('#fu-d'); z.ondragover = e => { e.preventDefault(); z.classList.add('over'); }; z.ondragleave = () => z.classList.remove('over'); z.ondrop = e => { e.preventDefault(); z.classList.remove('over'); if (e.dataTransfer.files[0]) checkFile(e.dataTransfer.files[0]); };
+  $('#fu-go').onclick = () => { if (!p.ok) return; const { id, file, ok } = p; shutFile(); sendBook(id, file, ok); };
+}
+async function checkFile(file) {
+  const p = S.fu, u = D.units.find(x => x.id === p.id); Object.assign(p, { file, ok: null, bad: null, err: '', busy: true }); drawFile();
+  try {
+    if (file.size > 1e9) throw new Error('The file is bigger than 1 GB.');
+    const L = await pdfLib(), b = await file.arrayBuffer().catch(() => { throw new Error("The file couldn't be read. Choose it again."); }), doc = await readPdf(L, b), bad = checkBook(doc, u.size, true); if (S.fu !== p || p.file !== file) return;
+    const says = plain(file.name).match(/ms\s*[-_ ]?\s*(\d+)/)?.[1], n = doc.getPageCount();
+    if (bad.length) p.bad = bad; else p.ok = { pages: n, sha: await sha(b), other: says && says !== u.order_id.replace(/\D/g, '') ? 'MS-' + says : '', note: pagesNote(n, u) };
+  } catch (e) { if (S.fu !== p || p.file !== file) return; p.err = e.message; }
+  p.busy = false; if (S.fu === p) drawFile();
+}
+async function sendBook(id, file, ok) {
+  const x = SEND[id] = { on: true, p: 0, file, ok }, o = D.units.find(u => u.id === id)?.order_id, tell = p => { x.p = p; $$(`[data-snd="${CSS.escape(id)}"]`).forEach(e => { e.textContent = p < 1 ? `Sending ${Math.floor(p * 100)}%` : 'Almost there'; }); }; redraw();
+  try {
+    const { data: t, error } = await sb.rpc('file_start', { p_unit: id, p_bytes: file.size, p_pages: ok.pages, p_sha: ok.sha }).then(r => r, e => ({ error: e })); if (error) throw new Error(whyNot(error).replace("this wasn't saved", "the file wasn't sent"));
+    const s = await askDrive(t.url, { ticket: t.ticket }), got = await sendFile(s.url, file, tell); await askDrive(t.url, { ticket: t.ticket, id: got.id }, 5);
+    delete SEND[id]; if (!me) return; warn(`The file of ${bname(id)} is in. The book is marked Uploaded.`, null, true); PL = null; refresh(false, [o]);
+  } catch (e) { if (SEND[id] !== x) return; x.on = false; x.err = e.message; if (!me) return; warn(`The file of ${bname(id)} wasn't sent. ${e.message}`); redraw(); }
+}
+
+/* the Print page: soft covers for Anas */
+let PL = null, PREP = null; const PWAIT = {};   // PL: the files the Hub has; PREP: the batch being made in this tab
+const prepKey = 'hub-prep', prepSaved = () => { try { return JSON.parse(localStorage.getItem(prepKey)); } catch { return null; } }, keepPrep = v => { try { v ? localStorage.setItem(prepKey, JSON.stringify(v)) : localStorage.removeItem(prepKey); } catch { /* private window */ } };
+async function loadPrint() { const m = me, at = D, { data, error } = await sb.rpc('print_list').then(r => r, x => ({ error: x })); if (me !== m) return; PL = { at, list: error ? PL?.list : new Map(data.map(f => [f.unit, f])), err: error && whyNot(error).replace(', so this wasn\'t saved', '') }; if (onPage('print')) redraw(); }
+const anasTop = () => Math.max(0, ...D.batches.filter(b => b.printer === 'Anas').map(b => b.batch_no || 0));
+const softBooks = () => D.units.filter(u => isSoft(u) && u.main_status === 'Designing' && ['Approved', 'Uploaded'].includes(u.design_status)).sort((a, b) => a.order_id.replace(/\D/g, '') - b.order_id.replace(/\D/g, '') || a.unit_no - b.unit_no);
+function pPrint() {
+  $('#pt').textContent = 'Print'; if (PL?.at !== D && !PWAIT.on) { PWAIT.on = true; loadPrint().finally(() => { PWAIT.on = false; }); }
+  if (!D.link.files) { $('#page').innerHTML = '<section class="panel"><p class="msg">Sending files from the Hub is not switched on yet.</p></section>'; return; }
+  const l = PL?.list; if (!l) { $('#page').innerHTML = PL?.err ? `<div class="warnbar">Couldn't load the files: ${esc(PL.err)}</div><button type="button" class="btn pri" id="b-re">Try again</button>` : '<div class="sk" style="height:320px"></div>'; $('#b-re') && ($('#b-re').onclick = () => { PL = null; redraw(); }); return; }
+  const all = softBooks(), ready = all.filter(u => l.has(u.id)), none = all.filter(u => !l.has(u.id)), off = S.poff ||= new Set(), on = ready.filter(u => !off.has(u.id)), top = anasTop(), no = S.pno ?? String(top + 1), done = !PREP?.on && prepSaved(), left = done ? done.units.filter(x => all.some(u => u.id === x)) : [], run = PREP;
+  const row = u => { const f = l.get(u.id), st1 = run?.on || run?.at ? run.st[u.id] : null, note = pagesNote(f.pages, u); return `<tr${on.includes(u) ? ' class="sel"' : ''}><td class="ck"><label><input type="checkbox" id="b-k${esc(u.id)}" data-pk="${esc(u.id)}"${on.includes(u) ? ' checked' : ''}${run?.on ? ' disabled' : ''} aria-label="${esc(bname(u.id))}"></label></td><td><a class="olink" href="#/order/${encodeURIComponent(u.order_id)}">${esc(bname(u.id))}</a></td><td dir="auto">${esc(u.customer_name || '')}</td><td>${esc(u.designer || '')}</td><td>${f.pages}${note ? ` <span class="tag soon" title="${esc(note)}">${u.pages} ordered</span>` : ''}</td><td class="mut">${mb(f.bytes)}, ${fd(bday(f.at))}</td><td>${st1 ? `<span class="${st1.err ? 'err' : 'mut'}">${esc(st1.err || st1.t)}</span>` : ''}</td></tr>`; };
+  $('#page').innerHTML = `${left.length ? `<section class="panel" id="pdone"><h2>${esc(done.batch)} is made</h2><p>${some(left.length, 'book')}, ${some(done.sheets, 'A3 sheet')}. The files are in the folder you chose, in "${esc(done.dir)}".</p><p class="mut">Print the FRONTS first, at 100%. Put the same stack back with the empty side up, then print the BACKS.</p><div class="acts2" style="justify-content:flex-start"><button type="button" class="btn pri" id="b-sent"${S.psent ? ' disabled' : ''}>${S.psent ? 'Saving…' : `Mark ${some(left.length, 'book')} as Sent to Anas`}</button><button type="button" class="btn" id="b-forget">Not now, close this</button></div></section>` : ''}
+    <section class="panel"><h2>Soft covers for Anas</h2><p class="sub">${ready.length ? `${some(ready.length, 'book')} ready, oldest code first.` : 'No book is ready. A book is ready when its file is uploaded in the Hub.'}</p>${PL.err ? `<p class="err">These files may be old. ${esc(PL.err)}</p>` : ''}
+    ${ready.length ? `<div class="prb"><label>Batch<span><b>Anas-</b><input id="b-no" inputmode="numeric" autocomplete="off" value="${esc(no)}"${run?.on ? ' disabled' : ''}></span></label><label>How many books<input id="b-n" inputmode="numeric" autocomplete="off" value="${on.length}"${run?.on ? ' disabled' : ''}></label>${run?.on ? `<button type="button" class="btn" id="b-stop">Stop</button>` : `<button type="button" class="btn pri" id="b-go"${on.length ? '' : ' disabled'}>Prepare ${some(on.length, 'book')}</button>`}</div>
+    <div role="status">${run?.on ? `<p>${run.stop ? 'Stopping after this book…' : `Making book ${Math.min(run.n + 1, run.total)} of ${run.total}. Keep this tab open.`}</p><div class="pbar"><i style="width:${run.n / run.total * 100}%;background:var(--or)"></i></div>` : S.perr ? `<p class="err">${esc(S.perr)}</p>` : ''}</div>
+    <div class="uwrap" style="position:relative"><table class="utable"><tr><th><span class="sr">Select</span></th><th>Book</th><th>Customer</th><th>Designer</th><th>Pages</th><th>File</th><th><span class="sr">Progress</span></th></tr>${ready.map(row).join('')}</table></div>` : ''}</section>
+    ${none.length ? `<section class="panel"><h2>Approved, but no file in the Hub</h2><p class="sub">${some(none.length, 'book')}. The designer uploads it from My work, or you can do it here.</p>${none.map(u => `<div class="rw"><span><a class="olink" href="#/order/${encodeURIComponent(u.order_id)}">${esc(bname(u.id))}</a> <span dir="auto">${esc(u.customer_name || '')}</span> <span class="mut">${esc(u.designer || 'No designer')}, ${esc(u.design_status)}</span></span><span class="acts2">${canFile(u) ? SEND[u.id]?.on ? sendTag(u.id) : `${sendTag(u.id)}<button type="button" class="btn" id="b-u${esc(u.id)}" data-fu="${esc(u.id)}" aria-label="Upload the file of ${esc(bname(u.id))}">Upload</button>` : ''}</span></div>`).join('')}</section>` : ''}`;
+  $$('#page [data-pk]').forEach(c => c.onchange = () => { off[c.checked ? 'delete' : 'add'](c.dataset.pk); redraw(); });
+  const n = $('#b-n'); if (n) { n.onchange = () => { const k = Number(digits(n.value)); S.poff = new Set(ready.slice(Math.max(0, k || 0)).map(u => u.id)); redraw(); }; $('#b-no').oninput = e => { S.pno = digits(e.target.value).replace(/\D/g, '').slice(0, 5); }; }
+  $('#b-go') && ($('#b-go').onclick = () => prepare(on, Number(S.pno ?? no))); $('#b-stop') && ($('#b-stop').onclick = () => { PREP.stop = true; redraw(); });
+  $('#b-forget') && ($('#b-forget').onclick = () => { keepPrep(null); PREP = null; redraw(); }); $('#b-sent') && ($('#b-sent').onclick = () => sentToAnas(done.batch, left));
+}
+async function readFile(url, ticket, f, tell) {   // three pieces at a time, then every byte is checked
+  const out = new Uint8Array(f.bytes); let parts = 1, next = 1, have = 0, size = 0;
+  const one = async i => { const r = await askDrive(url, { ticket, part: i }), s = r.data; if (!i) { parts = r.parts; size = s.length; } const at = i * size; for (let k = 0; k < s.length; k++) out[at + k] = s.charCodeAt(k); tell(++have / parts); };
+  await one(0); await Promise.all([1, 2, 3].map(async () => { while (next < parts) await one(next++); }));
+  if (await sha(out) !== f.sha) throw new Error('The file arrived damaged. Prepare it again.'); return out;
+}
+const saveIn = async (dir, name, bytes) => { const w = await (await dir.getFileHandle(name, { create: true })).createWritable(); try { await w.write(bytes); await w.close(); } catch (e) { await w.abort().catch(() => {}); throw new Error(e.name === 'QuotaExceededError' ? 'There is no space left on this computer.' : "Couldn't save on this computer: " + e.message); } };
+async function prepare(books, no) {
+  if (PREP?.on) return; const say = t => { S.perr = t; redraw(); }; if (!(no > 0)) { say('Write the number of the batch.'); return $('#b-no').focus(); }
+  if (no !== anasTop() + 1 && !D.batches.some(b => b.id === 'Anas-' + no)) { say(`There is no batch Anas-${no}. The next one is Anas-${anasTop() + 1}.`); return $('#b-no').focus(); }
+  if (!window.showDirectoryPicker) return say('Open the Hub in Chrome on a computer to prepare a batch: this browser can\'t save into a folder.');
+  let dir; try { dir = await showDirectoryPicker({ id: 'thikra-batches', mode: 'readwrite', startIn: 'downloads' }); } catch (e) { return e.name === 'AbortError' ? null : say("The folder couldn't be opened. Choose another one."); }
+  let name = 'Batch ' + no; for (let i = 2; await dir.getDirectoryHandle(name).then(() => true, () => false); i++) name = `Batch ${no} (${i})`;   // an earlier folder is never written over
+  const batch = 'Anas-' + no, run = PREP = { on: true, at: true, n: 0, total: books.length, st: {} }, set = (u, t, err) => { run.st[u.id] = { t, err }; if (onPage('print')) redraw(); }, files = new Map(PL.list), good = []; S.perr = ''; keepPrep(null); let sheets = 0; redraw();
+  try {
+    const L = await pdfLib(), { data, error } = await sb.rpc('print_open', { p_files: books.map(u => files.get(u.id).file) }).then(r => r, x => ({ error: x })); if (error) throw new Error(whyNot(error).replace(', so this wasn\'t saved', ''));
+    const main = await dir.getDirectoryHandle(name, { create: true }), out = await main.getDirectoryHandle('Booklets', { create: true }), covers = await L.PDFDocument.create();
+    for (const u of books) {
+      if (run.stop) break; const f = files.get(u.id), base = f.name.replace(/\.pdf$/, '');
+      try {
+        if (!data.files[f.file]) throw new Error('There is a newer file. Prepare again.');
+        const bytes = await readFile(data.url, data.files[f.file], f, p => set(u, `Reading ${Math.floor(p * 100)}%`)); set(u, 'Making the booklet');
+        const src = await readPdf(L, bytes), bad = checkBook(src, u.size, true); if (bad.length) throw new Error(bad[0]); if (u.size !== 'A4') throw new Error('Only A4 soft covers fit on A3 sheets.');
+        const b = await booklet(L, src); await saveIn(main, f.name, bytes); await saveIn(out, base + '-booklet-FRONTS.pdf', b.fronts); await saveIn(out, base + '-booklet-BACKS.pdf', b.backs); await addSheets(L, covers, src, [[1, src.getPageCount()]], false);
+        sheets += b.sheets; good.push(u.id); set(u, 'Ready');
+      } catch (e) { set(u, '', e.message); }
+      run.n++;
+    }
+    if (good.length) { await saveIn(out, name + '-ALL-COVERS.pdf', await covers.save()); keepPrep({ batch, dir: name, units: good, sheets }); }
+    const miss = books.length - good.length; S.perr = miss ? `${some(miss, 'book')} ${miss === 1 ? 'is' : 'are'} not in the batch. ${run.stop ? 'You stopped it.' : 'The reason is beside each one.'}` : '';
+  } catch (e) { S.perr = e.message; }
+  run.on = false; if (!me) return; if (good.length) warn(`${name} is made: ${some(good.length, 'book')}.`, null, true); if (onPage('print')) { redraw(); if (good.length) showUp('#pdone'); }
+}
+async function sentToAnas(batch, ids) {   // the batch first, then the status, both through the same saving as everywhere else
+  const us = () => D.units.filter(u => ids.includes(u.id)); if (S.psent) return; S.psent = true; redraw();
+  const b = us().filter(u => u.batch_id !== batch).map(u => ({ order: u.order_id, unit: u.id, from: u.batch_id || '', to: batch })); if (b.length) await savePick('batch', b);
+  const go = us().filter(u => u.batch_id === batch && u.main_status === 'Designing').map(u => ({ order: u.order_id, unit: u.id, from: u.main_status, to: 'Sent to Anas' })); if (go.length) await savePick('move', go);
+  S.psent = false; if (!me) return; S.pno = null; if (!us().some(u => u.main_status === 'Designing')) { keepPrep(null); PREP = null; } redraw();
+}
+
 
 /* Request designs: how many books, then the Hub hands out whole orders from the ones without a designer */
 async function openAsk() {
@@ -3299,7 +3457,7 @@ function go1() {
   let [, page = '', arg] = location.hash.split('?')[0].split('/');
   if (!['order', 'more'].includes(page) && !pages().some(p => p[0] === page)) page = pages()[0][0];
   if (page === 'order' && !seesOrders()) page = pages()[0][0];
-  if (page !== 'order') { S.back = ['now', 'incoming', 'production', 'shipping', 'teams', 'tickets', 'upsells', 'reports', 'mywork', 'myreport', 'sales', 'mysales'].includes(page) || (DRAFTS[page] && isOwner()) || (page === 'finance' && keepsBooks()) ? page : ''; S.backTo = DRAFTS[page] || page === 'finance' || page === 'sales' || page === 'mysales' || page === 'shipping' ? location.hash : ''; }
+  if (page !== 'order') { S.back = ['now', 'incoming', 'production', 'shipping', 'teams', 'tickets', 'upsells', 'reports', 'mywork', 'myreport', 'sales', 'mysales', 'print'].includes(page) || (DRAFTS[page] && isOwner()) || (page === 'finance' && keepsBooks()) ? page : ''; S.backTo = DRAFTS[page] || page === 'finance' || page === 'sales' || page === 'mysales' || page === 'shipping' ? location.hash : ''; }
   if (!S.back && !pages().some(p => p[0] === 'orders')) S.back = pages()[0][0];   // an order opened from a notification: back to the first page
   if (page !== 'orders') { leaveDrawer(true); shut('fd', true); }
   const inMore = !$(`.bottom [data-r="${page === 'order' ? S.back || 'orders' : page}"]`);
@@ -3313,6 +3471,7 @@ function go1() {
   if (DRAFTS[page]) return pDraft(page, arg);
   if (page === 'incoming') return pIncoming(arg);
   if (page === 'production') return pProduction();
+  if (page === 'print') return pPrint();
   if (page === 'teams') return pTeams(arg);
   if (page === 'tickets') return pTickets(arg);
   if (page === 'shipping') return pShipping(arg);
